@@ -28,6 +28,21 @@ public sealed class LearningPathContentTests
     private static Dictionary<Guid, Guid> LessonMap() =>
         Lesson.Knowledge.ToDictionary(k => k.NodeId, _ => Lesson.LessonNodeId);
 
+    [Theory]
+    [InlineData(0, new int[0])]
+    [InlineData(2, new[] { 2 })]
+    [InlineData(6, new[] { 6 })]
+    [InlineData(7, new[] { 3, 4 })]
+    [InlineData(11, new[] { 5, 6 })]
+    [InlineData(12, new[] { 6, 6 })]
+    [InlineData(13, new[] { 4, 4, 5 })]
+    public void Matching_rounds_hold_at_most_six_pairs_and_stay_balanced(int count, int[] sizes)
+    {
+        var rounds = LearningContentBuilder.MatchingRounds(count);
+        rounds.Should().HaveCount(count).And.BeInAscendingOrder();
+        rounds.GroupBy(r => r).Select(g => g.Count()).Should().Equal(sizes);
+    }
+
     [Fact]
     public void Flashcards_and_matching_come_from_curriculum()
     {

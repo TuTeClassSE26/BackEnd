@@ -9,6 +9,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 /// <summary>
 /// Seeds tagged MCQ exams + graded attempts for Toán 9A student-assessment demos.
+/// Specs keep Cánh Diều codes (persona rules read them); questions are tagged with KNTT via <see cref="DemoCurriculumMap"/>.
 /// Idempotent on fixed AssessmentDemoId keys. Safe for targeted repairs.
 /// </summary>
 public sealed class StudentAssessmentDemoSeeder(ILogger<StudentAssessmentDemoSeeder> logger) : IDataSeeder
@@ -73,7 +74,7 @@ public sealed class StudentAssessmentDemoSeeder(ILogger<StudentAssessmentDemoSee
         new(
             "a1",
             "KT 15' — Phương trình quy về bậc nhất",
-            "Chương 1 Bài 1 (Cánh Diều Toán 9).",
+            "Chương 2 Bài 4 (Kết nối tri thức Toán 9).",
             WeekOffset: 0,
             Questions:
             [
@@ -93,7 +94,7 @@ public sealed class StudentAssessmentDemoSeeder(ILogger<StudentAssessmentDemoSee
         new(
             "a2",
             "KT — Phương trình & hệ bậc nhất hai ẩn",
-            "Chương 1 Bài 2 (Cánh Diều Toán 9).",
+            "Chương 1 Bài 1 (Kết nối tri thức Toán 9).",
             WeekOffset: 1,
             Questions:
             [
@@ -113,7 +114,7 @@ public sealed class StudentAssessmentDemoSeeder(ILogger<StudentAssessmentDemoSee
         new(
             "a3",
             "KT — Giải hệ bậc nhất hai ẩn",
-            "Chương 1 Bài 3 (Cánh Diều Toán 9).",
+            "Chương 1 Bài 2, Bài 3 (Kết nối tri thức Toán 9).",
             WeekOffset: 2,
             Questions:
             [
@@ -133,7 +134,7 @@ public sealed class StudentAssessmentDemoSeeder(ILogger<StudentAssessmentDemoSee
         new(
             "a4",
             "KT — Bất đẳng thức",
-            "Chương 2 Bài 1 (Cánh Diều Toán 9).",
+            "Chương 2 Bài 5 (Kết nối tri thức Toán 9).",
             WeekOffset: 3,
             Questions:
             [
@@ -153,7 +154,7 @@ public sealed class StudentAssessmentDemoSeeder(ILogger<StudentAssessmentDemoSee
         new(
             "a5",
             "KT — Bất phương trình bậc nhất một ẩn",
-            "Chương 2 Bài 2 (Cánh Diều Toán 9).",
+            "Chương 2 Bài 6 (Kết nối tri thức Toán 9).",
             WeekOffset: 4,
             Questions:
             [
@@ -199,7 +200,7 @@ public sealed class StudentAssessmentDemoSeeder(ILogger<StudentAssessmentDemoSee
         new(
             "a7",
             "KT — Căn thức cơ bản",
-            "Chương Căn thức Bài 1 (Cánh Diều Toán 9, code ch05).",
+            "Chương 3 Bài 7, Bài 10 (Kết nối tri thức Toán 9).",
             WeekOffset: 6,
             Questions:
             [
@@ -219,7 +220,7 @@ public sealed class StudentAssessmentDemoSeeder(ILogger<StudentAssessmentDemoSee
         new(
             "a8",
             "KT — Phép tính căn bậc hai",
-            "Chương Căn thức Bài 2 (Cánh Diều Toán 9, code ch05.b02).",
+            "Chương 3 Bài 8, Bài 9 (Kết nối tri thức Toán 9).",
             WeekOffset: 7,
             Questions:
             [
@@ -240,7 +241,7 @@ public sealed class StudentAssessmentDemoSeeder(ILogger<StudentAssessmentDemoSee
         new(
             "a9",
             "KT — Hệ thức lượng tam giác vuông",
-            "Chương Hệ thức lượng Bài 1 (Cánh Diều Toán 9, code ch06).",
+            "Chương 4 Bài 11 (Kết nối tri thức Toán 9).",
             WeekOffset: 8,
             Questions:
             [
@@ -260,7 +261,7 @@ public sealed class StudentAssessmentDemoSeeder(ILogger<StudentAssessmentDemoSee
         new(
             "a10",
             "KT — Đường tròn cơ bản",
-            "Chương Đường tròn Bài 1 (Cánh Diều Toán 9, code ch07).",
+            "Chương 5 Bài 13, 14, 17 (Kết nối tri thức Toán 9).",
             WeekOffset: 9,
             Questions:
             [
@@ -316,6 +317,7 @@ public sealed class StudentAssessmentDemoSeeder(ILogger<StudentAssessmentDemoSee
             .SingleOrDefaultAsync(a => a.AssignmentId == assignmentId, cancellationToken);
         if (existing is not null)
         {
+            existing.Description = exam.Description;
             await EnsureQuestionTagsAsync(db, exam, cancellationToken);
             return;
         }
@@ -352,7 +354,7 @@ public sealed class StudentAssessmentDemoSeeder(ILogger<StudentAssessmentDemoSee
                 Content = q.Content,
                 Score = 1m,
                 OrderIndex = q.Index,
-                CurriculumNodeId = CurriculumSeeder.IdFromCode(q.KnowledgeCode),
+                CurriculumNodeId = CurriculumSeeder.IdFromCode(DemoCurriculumMap.ForDemoQuestion(exam.Key, q.Index, q.KnowledgeCode)),
                 CognitiveLevel = q.Cognitive,
                 TagSource = QuestionTagSource.Teacher,
                 TagConfirmed = true,
@@ -414,7 +416,7 @@ public sealed class StudentAssessmentDemoSeeder(ILogger<StudentAssessmentDemoSee
                 continue;
             }
 
-            var nodeId = CurriculumSeeder.IdFromCode(qSpec.KnowledgeCode);
+            var nodeId = CurriculumSeeder.IdFromCode(DemoCurriculumMap.ForDemoQuestion(exam.Key, qSpec.Index, qSpec.KnowledgeCode));
             if (question.TagConfirmed
                 && question.CurriculumNodeId == nodeId
                 && question.CognitiveLevel == qSpec.Cognitive)

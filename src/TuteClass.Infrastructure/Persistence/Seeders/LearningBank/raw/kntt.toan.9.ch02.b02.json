@@ -1,0 +1,361 @@
+{
+ "code": "kntt.toan.9.ch02.b02",
+ "number": 5,
+ "name": "Bài 5: Bất đẳng thức và tính chất",
+ "chapter": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch02.b02.k01",
+   "name": "Nhắc lại thứ tự trên tập số thực (các kí hiệu >, ≥, <, ≤).",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch02.b02.k02",
+   "name": "Nhận biết bất đẳng thức, tính chất của bất đẳng thức.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch02.b02.k03",
+   "name": "Nhận biết tính chất của bất đẳng thức liên quan đến phép cộng và phép nhân.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch02.b02.k04",
+   "name": "Vận dụng được các tính chất bắc cầu và các tính chất liên quan đến phép cộng; phép nhân của bất đẳng thức.",
+   "level": "Apply"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-5-bat-dang-thuc-va-tinh-chat.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Bất đẳng thức mô tả phát biểu “ x là số không âm” là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$x\\le 0.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$x\\ge 0.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "x < 0.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "x > 0.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-5-bat-dang-thuc-va-tinh-chat.jsp",
+   "explanation": "Đáp án đúng là: B\nTa có: x là số không âm nên $x\\ge 0.$\nDo đó ta chọn phương án B."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho bất đẳng thức m > n Chọn kết luận đúng trong các kết luận sau:",
+   "options": [
+    {
+     "label": "A",
+     "content": "m + 4 < n + 4.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "m - 4 > n - 4.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "m - 1 < n - 1.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "n + 1 > m + 1.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-5-bat-dang-thuc-va-tinh-chat.jsp",
+   "explanation": "Đáp án đúng là: B\nVì m > n nên:\n⦁ m + 4 > n + 4. Do đó phương án A sai.\n⦁ m - 4 > n - 4. Do đó phương án B đúng.\n⦁ m - 1 > n - 1. Do đó phương án C sai.\n⦁ m + 1> n + 1 hay n + 1< m + 1. Do đó phương án D sai.\nVậy ta chọn phương án B."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho $x-2\\ge y-2.$ Bất đẳng thức thể hiện mối quan hệ giữa x và y là",
+   "options": [
+    {
+     "label": "A",
+     "content": "x < y.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "x > y.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$x\\le y.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$y\\le x$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-5-bat-dang-thuc-va-tinh-chat.jsp",
+   "explanation": "Đáp án đúng là: D\nVì $x-2\\ge y-2$ nên $x-2+2\\ge y-2+2$ hay $x\\ge y.$\nVậy ta chọn phương án D."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Trong các cặp bất đẳng thức sau, cặp bất đẳng thức nào cùng chiều?",
+   "options": [
+    {
+     "label": "A",
+     "content": "2,5 < 5, 8 và $2>\\sqrt{3}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$-1>-2\\sqrt{5}$ và $2>\\sqrt{3}.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "4,7 < 8 và 8 > a.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$2\\sqrt{7}>b$ và $-4b<6.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-5-bat-dang-thuc-va-tinh-chat.jsp",
+   "explanation": "Đáp án đúng là: B\nCác cặp bất đẳng thức ở phương án A, C, D là các cặp bất đẳng thức ngược chiều.\nCặp bất đẳng thức ở phương án B là cặp bất đẳng thức cùng chiều.\nVậy ta chọn phương án B."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Giả sử t là số giờ làm việc tối thiểu của công nhân trong một ngày. Dùng kí hiệu để viết bất đẳng thức trong trường hợp: “Số giờ làm việc tối thiểu của công nhân trong một ngày là 8 giờ” ta được",
+   "options": [
+    {
+     "label": "A",
+     "content": "$t\\ge 8.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "t > 8.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "t = 8.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "t < 8.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-5-bat-dang-thuc-va-tinh-chat.jsp",
+   "explanation": "Đáp án đúng là: A\nVì số giờ làm việc tối thiểu của công nhân trong một ngày là 8 giờ nên ta có $t\\ge 8.$\nVậy ta chọn phương án A."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Nếu a < b thì",
+   "options": [
+    {
+     "label": "A",
+     "content": "2a < 2b.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "-3a < - 3b.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "4a > 4b.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "3(b + 1) < 3(a +1).",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-5-bat-dang-thuc-va-tinh-chat.jsp",
+   "explanation": "Đáp án đúng là: A\n– Nếu a < b thì:\n⦁ 2a < 2b Do đó phương án A đúng.\n⦁ -3a > - 3b Do đó phương án B sai.\n⦁ 4a < 4 b Do đó phương án C sai.\n– Nếu a < b thì a + 1 < b + 1 Khi đó 3(a + 1) < 3( b +1).\nVì vậy phương án D sai.\nVậy ta chọn phương án A."
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Với hai số thực a, b khi ab < 0 thì ta nói:",
+   "options": [
+    {
+     "label": "A",
+     "content": "a, b cùng dương.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "a, b cùng âm.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "a, b cùng dấu.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "a, b trái dấu.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-5-bat-dang-thuc-va-tinh-chat.jsp",
+   "explanation": "Đáp án đúng là: D\nVới hai số thực a, b, khi ab < 0 thì ta nói a, b trái dấu và ngược lại.\nVới hai số thực a, b, khi ab > 0 thì ta nói a, b cùng dương hoặc a, b cùng âm (hay a, b cùng dấu) và ngược lại.\nVậy ta chọn phương án D."
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Biết $m+\\frac{2}{3}=n$, so sánh m , n ta được",
+   "options": [
+    {
+     "label": "A",
+     "content": "$n\\le m.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "m > n.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$m\\le n.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "m < n.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-5-bat-dang-thuc-va-tinh-chat.jsp",
+   "explanation": "Đáp án đúng là: D\nVì $m+\\frac{2}{3}=n$ nên $m-n=-\\frac{2}{3}.$\nMà $-\\frac{2}{3}<0.$\nSuy ra m - n < 0 Do đó m < n\nVậy ta chọn phương án D."
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Biết a - 3 < b, so sánh a + 10 và b + 13 ta được",
+   "options": [
+    {
+     "label": "A",
+     "content": "a + 10 > b + 13.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "a +10 < b +13.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$a+10\\le b+13.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "a + 10 = b + 13.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-5-bat-dang-thuc-va-tinh-chat.jsp",
+   "explanation": "Đáp án đúng là: B\nVì a - 3 < b nên a - 3 < b + 13 hay a + 10 < b + 13.\nVậy ta chọn phương án B."
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Cho x + y > 1 Khẳng định nào sau đây là đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}^{2}+{y}^{2}=\\frac{1}{2}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "${x}^{2}+{y}^{2}<\\frac{1}{2}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "${x}^{2}+{y}^{2}\\le \\frac{1}{2}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "${x}^{2}+{y}^{2}>\\frac{1}{2}.$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-5-bat-dang-thuc-va-tinh-chat.jsp",
+   "explanation": "Đáp án đúng là: D\nBình phương hai vế của bất đẳng thức x + y > 1 ta được: ${x}^{2}+2xy+{y}^{2}>1$ (1)\nTừ bất đẳng thức ${\\left(x-y\\right)}^{2}\\ge 0,$ ta có: ${x}^{2}-2xy+{y}^{2}\\ge 0$ (2)\nCộng từng vế của (1) và (2), ta được:\n$2{x}^{2}+\\left(2xy-2xy\\right)+2{y}^{2}>1+0$ hay $2{x}^{2}+2{y}^{2}>1.$\nTức là, $2\\left({x}^{2}+{y}^{2}\\right)>1.$\nKhi đó ${x}^{2}+{y}^{2}>\\frac{1}{2}.$\nVậy ta chọn phương án D."
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Cho hai số a và b sao cho a + 2025 < b + 2025. Khi đó:",
+   "options": [
+    {
+     "label": "a",
+     "content": "a < b.",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "-4a < -4b.",
+     "correct": false
+    },
+    {
+     "label": "c",
+     "content": "-4a + 2026 > -4b + 2026.",
+     "correct": true
+    },
+    {
+     "label": "d",
+     "content": "2a - 1013 > 2b - 1012.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-5-bat-dang-thuc-va-tinh-chat.jsp",
+   "explanation": "a) Đúng.\nVì a + 2025 < b + 2025 nên a + 2025 + (-2025) < b + 2025 + (-2025).\nDo đó, a < b.\nb) Sai.\nVì -4 < 0 và a < b nên -4a > -4b.\nVậy -4a > - 4b.\nc) Đúng.\nTheo b) có: -4a > -4b nên -4a + 2026 > -4b + 2026.\nd) Sai.\nVì -0,5 < 0 và -4a + 2026 > -4b + 2026 nên (-0,5).(-4a + 2026) > (-0,5).(-4b + 2026)\nDo đó, 2a - 1013 < 2b - 1013."
+  }
+ ]
+}

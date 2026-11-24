@@ -1,0 +1,311 @@
+{
+ "code": "kntt.toan.9.ch07.review",
+ "name": "Trắc nghiệm tổng hợp Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+ "chapter": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-6.jsp",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch07.b03.k01",
+   "name": "Luyện tập chung: Nhận biết hàm số y = ax 2 (a ≠ 0).",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b03.k02",
+   "name": "Luyện tập chung: Vẽ được đồ thị hàm số y = ax 2 (a ≠ 0).",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b03.k03",
+   "name": "Luyện tập chung: Vận dụng được công thức nghiệm của phương trình bậc hai một ẩn.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b03.k04",
+   "name": "Luyện tập chung: Tìm được nghiệm của phương trình bậc hai bằng máy tính cầm tay.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b06.k01",
+   "name": "Luyện tập chung: Củng cố, rèn luyện các kĩ năng:",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b06.k02",
+   "name": "Luyện tập chung: + Áp dụng định lí Viète để nhẩm nghiệm.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b06.k03",
+   "name": "Luyện tập chung: + Tìm hai số khi biết tổng và tích của chúng.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b06.k04",
+   "name": "Luyện tập chung: + Tìm giá trị của các biểu thức đối xứng đơn giản chứa các nghiệm của phương trình bậc hai.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b06.k05",
+   "name": "Luyện tập chung: Củng cố rèn luyện kĩ năng giải bài toán bằng cách lập phương trình bậc hai.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b07.k01",
+   "name": "Bài tập cuối chương 6: Ôn tập các kiến thức trong chương VI: Hàm số y = ax 2 (a ≠ 0), phương trình bậc hai một ẩn, định lí Viète.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b07.k02",
+   "name": "Bài tập cuối chương 6: Ôn tập giải phương trình bậc hai một ẩn, sử dụng định lí Viète để tính nhẩm nghiệm của phương trình bậc hai, tìm hai số khi biết tổng và tích của chúng.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b07.k03",
+   "name": "Bài tập cuối chương 6: Vận dụng phương trình bậc hai một ẩn và định lí Viète giải quyết một số vấn đề thực tiễn.",
+   "level": "Apply"
+  }
+ ],
+ "questions": [
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho phương trình $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$ có $\\Delta ={b}^{2}-4ac.$ Khẳng định nào sau đây là đúng",
+   "options": [
+    {
+     "label": "A",
+     "content": "Phương trình có hai nghiệm phân biệt khi $\\Delta >0$; phương trình vô nghiệm khi $\\Delta =0.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Phương trình có hai nghiệm phân biệt khi $\\Delta >0$; phương trình có nghiệm kép khi $\\Delta =0.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "Phương trình có nghiệm phân biệt khi $\\Delta \\ge 0$; phương trình vô nghiệm khi $\\Delta =0.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Phương trình có hai nghiệm phân biệt khi $\\Delta =0$; phương trình vô nghiệm khi $\\Delta <0.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-6.jsp",
+   "explanation": "Đáp án: B\nXét phương trình bậc hai một ẩn $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$ Tính biệt thức $\\Delta ={b}^{2}-4ac.$\nNếu $\\Delta >0$ thì phương trình có hai nghiệm phân biệt: ${x}_{1}=\\frac{-b+\\sqrt{\\Delta }}{2a}; {x}_{2}=\\frac{-b-\\sqrt{\\Delta }}{2a}.$\nNếu $\\Delta =0$ thì phương trình có nghiệm kép ${x}_{1}={x}_{2}=-\\frac{b}{2a}.$\nNếu $\\Delta <0$ thì phương trình vô nghiệm."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Nếu hai số $x; y$ có $x+y=S$ và $xy=P$ (điều kiện ${S}^{2}-4P\\ge 0$) thì $x; y$ là hai nghiệm của phương trình",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}^{2}+Sx+P=0.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "${x}^{2}-Sx+P=0.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "${x}^{2}+Sx-P=0.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "${x}^{2}-Sx-P=0.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-6.jsp",
+   "explanation": "Đáp án: B\nNếu hai số có tổng bằng $S$ và tích bằng $P$ thì hai số đó là hai nghiệm của phương trình bậc hai ${x}^{2}-Sx+P=0.$\nĐiều kiện để có hai số đó là ${S}^{2}-4P\\ge 0$."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Một hình chữ nhật có chiều dài gấp 3 lần chiều rộng. Nếu cả chiều dài và chiều rộng cùng tăng thêm 5 cm thì được một hình chữ nhật mới có diện tích bằng $153{\\text{ cm}}^{\\text{2}}.$ Nếu gọi chiều rộng của hình chữ nhật là $x$ (cm) với $x>0$ và chiều dài của hình chữ nhật là $3x$ cm. Khi đó, chiều rộng và chiều dài hình chữ nhật sau khi tăng thêm lần lượt là $x+5$ (cm) và $3x+5$ (cm). Phương trình của bài toán để tính chu vi hình chữ nhật ban đầu là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\left(x+5\\right)\\left(3x+5\\right)=153.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\left(x-5\\right)\\left(3x+5\\right)=153.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\left(x+5\\right)\\left(3x-5\\right)=153.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\left(x+5\\right)\\left(3-x\\right).5=153.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-6.jsp",
+   "explanation": "Đáp án: A\nGọi chiều rộng của hình chữ nhật là $x$ (cm) với $x>0$ và chiều dài của hình chữ nhật là là $3x$ cm.\nChiều rộng và chiều dài hình chữ nhật sau khi tăng thêm lần lượt là $x+5$ (cm) và $3x+5$ (cm).\nVì hình chữ nhật mới có diện tích bằng $153{\\text{ cm}}^{\\text{2}}$ nên ta có phương trình $\\left(x+5\\right)\\left(3x+5\\right)=153.$"
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho hàm số bậc hai $y=4{x}^{2}.$ Giá trị của $y$ khi $x=-2$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$y=-16.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$y=4.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$y=16.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$y=-4.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-6.jsp",
+   "explanation": "Đáp án: A\nThay $x=-2$ vào hàm số bậc hai $y=4{x}^{2}$ ta được $y=4.{\\left(-2\\right)}^{2}=16.$\nVậy giá trị của $y$ khi $x=-2$ là $y=-16.$"
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho phương trình $2{x}^{2}+2\\sqrt{11}x+3=0.$ Khẳng định nào sau đây là đúng",
+   "options": [
+    {
+     "label": "A",
+     "content": "Phương trình có hai nghiệm phân biệt.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "Phương trình vô nghiệm.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Phương trình có nghiệm kép.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Phương trình có vô số nghiệm",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-6.jsp",
+   "explanation": "Đáp án: A\nTa có: ${\\Delta }^{'}={\\left(\\sqrt{11}\\right)}^{2}-2.3=5>0$.\nVậy phương trình có hai nghiệm phân biệt."
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Tìm nghiệm của phương trình $2{x}^{2}-2\\sqrt{5}x+1=0.$",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}_{1}=\\frac{2\\sqrt{5}+\\sqrt{3}}{2}; {x}_{2}=\\frac{2\\sqrt{5}-\\sqrt{3}}{2}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "${x}_{1}=\\frac{\\sqrt{5}+\\sqrt{3}}{2}; {x}_{2}=\\frac{\\sqrt{5}-\\sqrt{3}}{2}.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "${x}_{1}={x}_{2}=\\frac{\\sqrt{5}}{2}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "${x}_{1}=\\sqrt{5}+\\sqrt{3}; {x}_{2}=\\sqrt{5}-\\sqrt{3}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-6.jsp",
+   "explanation": "Đáp án: B\nTa có ${\\Delta }^{'}={\\left(\\sqrt{5}\\right)}^{2}-2.1=3>0$.\nPhương trình có hai nghiệm phân biệt ${x}_{1}=\\frac{2\\sqrt{5}+\\sqrt{3}}{2}; {x}_{2}=\\frac{2\\sqrt{5}-\\sqrt{3}}{2}.$",
+   "flag": "key B but explanation ends on A"
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Cho phương trình ${x}^{2}-4mx+4{m}^{2}-2=0 \\left(1\\right)$ có hai nghiệm phân biệt là ${x}_{1}; {x}_{2}$. Giá trị của biểu thức $P={x}_{1}^{2}+4m{x}_{2}-12{m}^{2}-6$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "-4",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "3",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "-6",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "5",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-6.jsp",
+   "explanation": "Đáp án: A\nTa có ${\\Delta }^{'}={\\left(2m\\right)}^{2}-\\left(4{m}^{2}-2\\right)=2>0$ với mọi $m$\nDo đó, phương trình (1) luôn có hai nghiệm phân biệt ${x}_{1}; {x}_{2}$ với mọi $m$.\nKhi đó, theo định lý Viète: ${x}_{1}+{x}_{2}=4m$\n$P={x}_{1}^{2}+4m{x}_{2}-12{m}^{2}-6$\n$=\\left({x}_{1}^{2}-4m{x}_{1}+4{m}^{2}-2\\right)+4m\\left({x}_{1}+{x}_{2}\\right)-16{m}^{2}-4$\n$=0+4m\\cdot 4m-16{m}^{2}-4=-4.$\nVậy $P=-4.$"
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Trên mặt phẳng tọa độ Oxy, cho parabol (P): y = $\\frac{1}{2}{x}^{2}$ và đường thẳng (d): y = x - m (m là tham số).",
+   "options": [
+    {
+     "label": "a",
+     "content": "Đồ thị hàm số (P): y = $\\frac{1}{2}{x}^{2}$ nằm trên trục hoành.",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "Với m = 0 thì (d) cắt (P) tại hai điểm phân biệt có hoành độ là 0 và -2.",
+     "correct": false
+    },
+    {
+     "label": "c",
+     "content": "Với m = $\\frac{1}{2}$ thì (d) và (P) không cắt nhau.",
+     "correct": false
+    },
+    {
+     "label": "d",
+     "content": "Với m < $\\frac{1}{2}$ thì (d) cắt (P) tại hai điểm phân biệt.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-6.jsp",
+   "explanation": "Đáp án đúng là: a) Đúng. b) Sai. c) Sai. d) Đúng.\na) Đúng.\nVì (P): y = $\\frac{1}{2}{x}^{2}$ có hệ số a = $\\frac{1}{2}>0$ nên đồ thị hàm số (P): y = $\\frac{1}{2}{x}^{2}$ nằm trên trục hoành.\nb) Sai.\nVới m = 0 thì ta có đường thẳng (d): y = x.\nXét phương trình hoành độ giao điểm $\\frac{1}{2}{x}^{2}=x$.\nSuy ra $\\frac{1}{2}{x}^{2}-x=0$ hay x2 - 2x = 0, do đó x(x - 2) = 0\nSuy ra x = 0 hoặc x = 2.\nVậy với m = 0 thì (d) cắt (P) tại hai điểm phân biệt có hoành độ là 0 và 2.\nc) Sai.\nVới m = $\\frac{1}{2}$ thì ta có đường thẳng (d): y = x - $\\frac{1}{2}$.\nXét phương trình hoành độ giao điểm $\\frac{1}{2}{x}^{2}=x-\\frac{1}{2}$\nSuy ra x2 - 2x + 1 = 0 hay (x - 1)2 = 0, do đó x = 1.\nVậy với m = $\\frac{1}{2}$ thì (d) và (P) cắt nhau tại điểm có hoành độ x = 1.\nd) Đúng.\nXét phương trình hoành độ giao điểm của (d) và (P), ta có:\n$\\frac{1}{2}{x}^{2}=x-m$ hay x2 - 2x + 2m = 0 (1).\nTa có biệt thức của phương trình (1) là: $\\Delta =4-8m$.\nĐể (d) và (P) cắt nhau tại hai điểm phân biệt thì phương trình (1) có hai nghiệm phân biệt.\nSuy ra $\\Delta >0$ hay 4 - 8m > 0, do đó m < $\\frac{1}{2}$.\nVậy với m < $\\frac{1}{2}$ thì (d) cắt (P) tại hai điểm phân biệt."
+  }
+ ]
+}

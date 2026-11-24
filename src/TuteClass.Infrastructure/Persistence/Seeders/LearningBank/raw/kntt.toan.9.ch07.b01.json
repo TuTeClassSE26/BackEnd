@@ -1,0 +1,303 @@
+{
+ "code": "kntt.toan.9.ch07.b01",
+ "number": 18,
+ "name": "Bài 18: Hàm số y = ax 2 (a ≠ 0)",
+ "chapter": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch07.b01.k01",
+   "name": "Thiết lập bảng giá trị của hàm số y = a x 2 ( a ≠ 0 ).",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b01.k02",
+   "name": "Vẽ đồ thị của hàm số y = a x 2 ( a ≠ 0 ).",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b01.k03",
+   "name": "Nhận biết tính đối xứng trục và trục đối xứng của đồ thị hàm số y = a x 2 ( a ≠ 0 ). .",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b01.k04",
+   "name": "Giải quyết một số vấn đề thực tiễn gắn với hàm số y = a x 2 ( a ≠ 0 ). .",
+   "level": "Apply"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Hàm số $y=a{x}^{2} \\left(a\\ne 0\\right)$ xác định với",
+   "options": [
+    {
+     "label": "A",
+     "content": "mọi giá trị $x\\in \\mathbb{R}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "mọi giá trị $x\\in ℤ.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "mọi giá trị $x\\in ℕ.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "mọi giá trị $x\\in {ℕ}^{*}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "explanation": "Đáp án: A\nHàm số $y=a{x}^{2} \\left(a\\ne 0\\right)$ xác định với mọi giá trị $x\\in \\mathbb{R}.$\nĐồ thị hàm số $y=a{x}^{2} \\left(a\\ne 0\\right)$ là một đường cong."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Kết luận nào sau đây là sai khi nói về đồ thị hàm số $y=a{x}^{2} \\left(a\\ne 0\\right)$?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Đồ thị hàm số nhận trục tung làm trục đối xứng.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Với $a<0$ thì đồ thị nằm phía dưới trục hoành và $O\\left(0;0\\right)$ là điểm cao nhất của đồ thị.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Với $a>0$ thì đồ thị nằm phía trên trục hoành và $O\\left(0;0\\right)$ là điểm cao nhất của đồ thị.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "Với $a>0$ thì đồ thị nằm phía trên trục hoành và $O\\left(0;0\\right)$ là điểm thấp nhất của đồ thị.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "explanation": "Đáp án: C\nĐồ thị của hàm số $y=a{x}^{2} \\left(a\\ne 0\\right)$ là một đường cong, gọi là đường parabol, có các tính chất sau:\nCó đỉnh là gốc tọa độ $O;$\nCó trục đối xứng là $Oy;$\nNằm phía trên trục hoành nếu $a>0$ và nằm phía dưới trục hoành nếu $a<0$"
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Điểm đối xứng với điểm $\\left(x;y\\right)$ qua trục $Oy$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$O\\left(0;0\\right)$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\left(-x;y\\right).$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$\\left(x;y\\right).$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\left(x;-y\\right).$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "explanation": "Đáp án: B\nHai điểm $\\left(x;y\\right).$ và $\\left(-x;y\\right)$ đối xứng nhau qua trục tung $Oy$"
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Điểm nào sau đây thuộc đồ thị hàm số $y=3{x}^{2} ?$",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\left(-1 ; -3\\right).$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\left(4 ; 12\\right).$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\left(-2 ; -6\\right).$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\left(1 ; 3\\right).$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "explanation": "Đáp án: D\n+Điểm $\\left(-1 ; -3\\right)$ không thuộc đồ thị hàm số $y=3{x}^{2}$ vì $3{\\left(-1\\right)}^{2}=3\\ne -3.$\n+Điểm $\\left(4 ; 12\\right)$ không thuộc đồ thị hàm số $y=3{x}^{2}$ vì ${3.4}^{2}=48\\ne 12.$\n+Điểm $\\left(-2 ; -6\\right)$ không thuộc đồ thị hàm số $y=3{x}^{2}$ vì $2.{\\left(-2\\right)}^{2}=8\\ne -6.$\n+Đi $\\left(1 ; 3\\right)$ thuộc đồ thị hàm số $y=3{x}^{2}$ vì ${3.1}^{2}=3.$"
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Trong mặt phẳng tọa độ $Oxy$, cho hàm số $y=\\left(m+2\\right){x}^{2}$ có đồ thị đi qua điểm $\\left(-1 ; 3\\right).$ Khi đó giá trị của $m$ tương ứng là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$m=-1.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$m=1.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$m=0.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$m=2.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "explanation": "Đáp án: A\nHàm số $y=\\left(m+2\\right){x}^{2}$ có đồ thị đi qua điểm $\\left(-1 ; 3\\right)$ nên ta có:\n$3=\\left(m+2\\right){\\left(-1\\right)}^{2}$\n$m+2=3$\n$m=1$\nVậy để đồ thị hàm số $y=\\left(m+2\\right){x}^{2}$ đi qua điểm $\\left(-1 ; 3\\right)$ thì $m=1$",
+   "flag": "key A but explanation ends on B"
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Để vẽ được đồ thị hàm số $y=\\frac{-1}{4}{x}^{2}$ cần xác định các điểm nào sau đây?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\left(-4; -4\\right); \\left(-2; -1\\right); \\left(0; 0\\right); \\left(2; -1\\right); \\left(4; -4\\right).$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\left(-4; 4\\right); \\left(-2; -1\\right); \\left(0; 0\\right); \\left(2; -1\\right); \\left(4; -4\\right).$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$\\left(-4; -4\\right); \\left(-2; 1\\right); \\left(0; 0\\right); \\left(2; -1\\right); \\left(4; -4\\right).$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\left(-4; -4\\right); \\left(2; -1\\right); \\left(0; 0\\right); \\left(2; 1\\right); \\left(4; -4\\right).$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "explanation": "Đáp án: B\nTa thấy:\n+Điểm $\\left(-4; -4\\right)$ thuộc đồ thị hàm số $y=\\frac{-1}{4}{x}^{2}$ vì $\\frac{-1}{4}{\\left(-4\\right)}^{2}=-4$.\n+Điểm $\\left(-2; -1\\right)$ thuộc đồ thị hàm số $y=\\frac{-1}{4}{x}^{2}$ vì $\\frac{-1}{4}{\\left(-2\\right)}^{2}=-1$.\n+Điểm $\\left(0; 0\\right)$ thuộc đồ thị hàm số $y=\\frac{-1}{4}{x}^{2}$ vì $\\frac{-1}{4}{0}^{2}=0$.\n+Điểm $\\left(2; -1\\right)$ thuộc đồ thị hàm số $y=\\frac{-1}{4}{x}^{2}$ $\\frac{-1}{4}{2}^{2}=-1$ vì .\n+Điểm $\\left(4; -4\\right)$ thuộc đồ thị hàm số $y=\\frac{-1}{4}{x}^{2}$ vì $\\frac{-1}{4}{4}^{2}=-4$.\nVậy để vẽ được đồ thị hàm số $y=\\frac{-1}{4}{x}^{2}$ cần xác định các điểm $\\left(-4; 4\\right); \\left(-2; -1\\right); \\left(0; 0\\right); \\left(2; -1\\right); \\left(4; -4\\right).$"
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho hàm số $y=-2{x}^{2}$ có đồ thị là $\\left(P\\right).$ Tọa độ các điểm thuộc $\\left(P\\right)$ có tung độ bằng -6 là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\left(\\sqrt{3}; -6\\right); \\left(-\\sqrt{3}; -6\\right).$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\left(-6; \\sqrt{3}\\right); \\left(-6; -\\sqrt{3}\\right).$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\left(\\sqrt{3}; -6\\right).$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\left(-72;-6\\right).$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "explanation": "Đáp án: A\nĐiểm thuộc $\\left(P\\right)$ có tung độ bằng -6 thì hoành độ $x$ thỏa mãn phương trình $-6=-2{x}^{2}$ nên ${x}^{2}=3.$\nDo đó $x=3$ hoặc $x=-3$\nVậy tọa độ các điểm cần tìm là $\\left(\\sqrt{3}; -6\\right); \\left(-\\sqrt{3}; -6\\right).$"
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Cho hàm số $y={x}^{2}$ có đồ thị là $\\left(P\\right).$ Đường thẳng đi qua hai điểm thuộc $\\left(P\\right)$ có hoành độ bằng -1 và 2 là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$y=-x+2.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$y=x+2.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$y=-x-2.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$y=x-2.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "explanation": "Đáp án: B\n+Điểm thuộc $\\left(P\\right)$ có hoành độ bằng -1 thì tung độ là $y={\\left(-1\\right)}^{2}=1.$\nKhi đó, điểm $\\left(-1 ; 1\\right)$ đi qua hai điểm thuộc $\\left(P\\right)$ có hoành độ bằng -1.\n+Điểm thuộc $\\left(P\\right)$ có hoành độ bằng 2 thì tung độ là $y={2}^{2}=4.$\nKhi đó, điểm $\\left(2 ; 4\\right)$ đi qua hai điểm thuộc $\\left(P\\right)$ có hoành độ bằng 2.\nĐường thẳng cần tìm có dạng $y=ax+b \\left(d\\right)$\nĐường thẳng đi qua hai điểm thuộc $\\left(P\\right)$ có hoành độ bằng -1 và 2 nên ta có\n\nVậy đường thẳng cần tìm là $y=x+2.$",
+   "explanationHasImage": true
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Cho hàm số $\\left(P\\right):y=\\frac{a{x}^{2}}{2}$ có đồ thị là parabol (P). Với a = 4 thì:",
+   "options": [
+    {
+     "label": "a",
+     "content": "Đồ thị hàm số (P) nằm trên trục hoành.",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "Đồ thị hàm số (P) đi qua điểm $A\\left(-\\sqrt{3};6\\right)$.",
+     "correct": true
+    },
+    {
+     "label": "c",
+     "content": "Đồ thị (P) không đi qua điểm B(-2; -8).",
+     "correct": false
+    },
+    {
+     "label": "d",
+     "content": "Các điểm trên (P) là $\\left(-\\frac{1}{2};\\frac{1}{2}\\right)$; $\\left(\\frac{1}{2};\\frac{1}{2}\\right)$; (0; 0) cách đều hai trục đều tọa độ.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+   "explanation": "Đáp án đúng là:\na) Đúng.\nb) Đúng.\nc) Sai.\nd) Đúng.\na) Đúng.\nVới a = 4 thì $\\left(P\\right):y=\\frac{4{x}^{2}}{2}=2{x}^{2}$.\nVì hệ số của (P) lớn hơn 0 nên đồ thì của hàm số (P) nằm trên trục hoành.\nb) Đúng.\nThay tọa độ điểm $A\\left(-\\sqrt{3};6\\right)$ vào (P): y = 2x2, ta được: $2\\cdot {\\left(\\sqrt{3}\\right)}^{2}=6$.\nDo đó, đồ thị hàm số (P) đi qua điểm $A\\left(-\\sqrt{3};6\\right)$.\nc) Sai.\nThay x = -2 vào (P), ta được: 2.(-2)2 = -8.\nDo đó, đồ thị (P) đi qua điểm B(-2; -8).\nVậy c đúng.\nd) Đúng.\nGọi A(x0; y0) là điểm thuộc đồ thị hàm số y = 2x2 cách đều hai trục tọa độ.\nTa có: d(A; Ox) = |y0| = $2{x}_{0}^{2}$; d(A; Oy) = |x0|. Theo giả thiết thì ta có: $2{x}_{0}^{2}$ = |x0|.\nSuy ra |x0| = 0 hoặc |x0| = $\\frac{1}{2}$.\nSuy ra x0 = $\\frac{1}{2}$ hoặc x0 = $-\\frac{1}{2}$; x0 = 0\nVậy $\\left(\\frac{1}{2};\\frac{1}{2}\\right)$; $\\left(-\\frac{1}{2};\\frac{1}{2}\\right)$; $\\left(0;0\\right)$ là các điểm trên parabol cách đều hai trục tọa độ."
+  }
+ ]
+}

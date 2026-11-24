@@ -29,6 +29,9 @@ public sealed class StudentAssessmentDemoSeederTests
         demoAssignments.Should().HaveCount(10);
         demoAssignments.SelectMany(a => a.Questions).Should().OnlyContain(q =>
             q.TagConfirmed && q.CurriculumNodeId.HasValue && q.CognitiveLevel.HasValue);
+        // The class uses Kết nối tri thức: every demo question is tagged with a KNTT knowledge node.
+        var knttNodes = DemoCurriculumMap.KnttCodes.Select(CurriculumSeeder.IdFromCode).ToHashSet();
+        demoAssignments.SelectMany(a => a.Questions).Should().OnlyContain(q => knttNodes.Contains(q.CurriculumNodeId!.Value));
 
         var minhAnhAttempts = await db.AssignmentAttempts
             .Where(a =>
@@ -67,24 +70,14 @@ public sealed class StudentAssessmentDemoSeederTests
 
     private static async Task SeedCurriculumNodesAsync(ApplicationDbContext db)
     {
-        var codes = new[]
-        {
-            "cd.toan.9.ch01.b01.k01", "cd.toan.9.ch01.b01.k02", "cd.toan.9.ch01.b01.k03", "cd.toan.9.ch01.b01.k04",
-            "cd.toan.9.ch01.b02.k01", "cd.toan.9.ch01.b02.k02", "cd.toan.9.ch01.b02.k03",
-            "cd.toan.9.ch01.b03.k01", "cd.toan.9.ch01.b03.k02", "cd.toan.9.ch01.b03.k03",
-            "cd.toan.9.ch02.b01.k01", "cd.toan.9.ch02.b01.k02",
-            "cd.toan.9.ch02.b02.k01", "cd.toan.9.ch02.b02.k02",
-            "cd.toan.9.ch05.b01.k01", "cd.toan.9.ch05.b01.k02", "cd.toan.9.ch05.b02.k01",
-            "cd.toan.9.ch06.b01.k01", "cd.toan.9.ch06.b01.k02", "cd.toan.9.ch06.b01.k03",
-            "cd.toan.9.ch07.b01.k01", "cd.toan.9.ch07.b01.k02", "cd.toan.9.ch07.b01.k03"
-        };
+        var codes = DemoCurriculumMap.KnttCodes.ToList();
 
         foreach (var code in codes)
         {
             db.CurriculumNodes.Add(new CurriculumNode
             {
                 CurriculumNodeId = CurriculumSeeder.IdFromCode(code),
-                TextbookSeriesId = SeedConstants.TextbookSeriesCanhDieuId,
+                TextbookSeriesId = SeedConstants.TextbookSeriesKnttId,
                 SubjectId = SeedConstants.SubjectToanId,
                 GradeLevel = ClassGradeLevels.Grade9,
                 NodeType = CurriculumNodeType.Knowledge,

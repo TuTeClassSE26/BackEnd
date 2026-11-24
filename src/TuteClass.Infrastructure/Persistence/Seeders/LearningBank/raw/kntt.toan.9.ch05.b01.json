@@ -1,0 +1,331 @@
+{
+ "code": "kntt.toan.9.ch05.b01",
+ "number": 13,
+ "name": "Bài 13: Mở đầu về đường tròn",
+ "chapter": "Chương 5: Đường tròn",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch05.b01.k01",
+   "name": "Nhận biết một điểm thuộc hay không thuộc một đường tròn.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch05.b01.k02",
+   "name": "Nhận biết hai điểm đối xứng nhau qua một tâm, qua một trục.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch05.b01.k03",
+   "name": "Nhận biết tâm đối xứng và trục đối xứng của đường tròn.",
+   "level": "Recognize"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Tâm đối xứng của đường tròn là",
+   "options": [
+    {
+     "label": "A",
+     "content": "Điểm bất kì bên trong đường tròn.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Điểm bất kì bên ngoài đường tròn.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Điểm bất kì trên đường tròn.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Tâm của đường tròn.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "explanation": "Đáp án: D\nTâm đối xứng của đường tròn là tâm của đường tròn đó.\nVậy ta chọn phương án D."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Khẳng định nào sau đây là đúng khi nói về trục đối xứng của đường tròn?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Đường tròn không có trục đối xứng.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Đường tròn có duy nhất một trục đối xứng.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Đường tròn có hai trục đối xứng là hai đường thẳng đi qua tâm và vuông góc với nhau.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Đường tròn có vô số trục đối xứng.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "explanation": "Đáp án: D\nĐường tròn là hình có trục đối xứng.\nMỗi đường thẳng đi qua tâm của đường tròn là một trục đối xứng của đường tròn.\nDo đó đường tròn có vô số trục đối xứng.\nVậy ta chọn phương án D."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho đường tròn $\\left(O;5\\text{ cm}\\right)$ và một điểm K bất kì. Biết rằng Khẳng định nào sau đây đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Điểm K nằm trong đường tròn $\\left(O;5\\text{ cm}\\right)$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Điểm K nằm ngoài đường tròn $\\left(O;5\\text{ cm}\\right)$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "Điểm K nằm trên đường tròn $\\left(O;5\\text{ cm}\\right)$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Điểm K thuộc đường tròn $\\left(O;5\\text{ cm}\\right)$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "explanation": "Đáp án: B\nTa thấy đường tròn $\\left(O;5\\text{ cm}\\right)$ có bán kính $R=5\\text{ (cm).}$\nVì $7\\text{ (cm)}>5\\text{ (cm)}$ nên $OK>R.$\nDo đó điểm K nằm ngoài đường tròn $\\left(O;5\\text{ cm}\\right)$\nVậy ta chọn phương án B."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Hình tròn tâm O bán kính R là hình gồm các điểm",
+   "options": [
+    {
+     "label": "A",
+     "content": "nằm trên và nằm trong đường tròn $\\left(O ;R\\right).$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "nằm trên đường tròn $\\left(O ;R\\right).$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "nằm trong đường tròn $\\left(O ;R\\right).$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "nằm ngoài đường tròn $\\left(O ;R\\right).$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "explanation": "Đáp án: A\nHình tròn tâm O bán kính R là hình gồm các điểm nằm trên và nằm trong đường tròn $\\left(O ;R\\right).$\nVậy ta chọn phương án A."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho đường tròn $\\left(O ;R\\right)$ và một điểm G bất kì. Ta nói điểm G nằm trên đường tròn $\\left(O ;R\\right)$ nếu",
+   "options": [
+    {
+     "label": "A",
+     "content": "$OG>R.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$OG<R.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$OG=R.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$OG\\ne R.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "explanation": "Đáp án: C\nCho đường tròn $\\left(O ;R\\right).$ Ta có điểm G nằm trên đường tròn $\\left(O ;R\\right)$ nếu $OG=R.$\nVậy ta chọn phương án C."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho tam giác ABC vuông tại A có $BC=12\\text{ cm}.$ Bán kính đường tròn đi qua ba đỉnh của tam giác đó bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "4 cm",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "5 cm",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "6 cm",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "8 cm",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "explanation": "Đáp án: B\n\nXét $\\Delta ABC$ vuông tại A , gọi O là trung điểm của cạnh huyền BC , khi đó ta có AO là đường trung tuyến ứng với cạnh huyền nên $AO=\\frac{BC}{2}=BO=CO$\nDo đó đường tròn $\\left(O\\right)$ đường kính BC đi qua ba đỉnh của tam giác ABC vuông tại A .\nVậy bán kính của đường tròn đó là $\\frac{BC}{2}=\\frac{12}{2}=6\\text{ (cm).}$",
+   "explanationHasImage": true
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho hình chữ nhật ABCD có $AC=16\\text{ cm}.$ Biết rằng bốn điểm cùng thuộc một đường tròn. Gọi O là giao điểm của hai đường chéo AC và BD . Tâm và bán kính của đường tròn đó là",
+   "options": [
+    {
+     "label": "A",
+     "content": "Tâm D bán kính $R=16\\text{ cm}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Tâm O bán kính $R=16\\text{ cm}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Tâm O bán kính $R=8\\text{ cm}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "Tâm O bán kính $R=4\\text{ cm}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "explanation": "Đáp án: C\n\nTa có O là giao điểm của hai đường chéo AC và BD\nSuy ra O là trung điểm của AC và BD\nDo đó $OA=OC$ và $OB=OD.$\nMà AC = BD (do AC và BD là hai đường chéo của hình chữ nhật ).\nSuy ra $OA=OC=OB=OD.$\nNhư vậy bốn điểm $A,B,C,D$ cùng thuộc đường tròn tâm O bán kính OA\nVì O là trung điểm của AC nên $OA=\\frac{AC}{2}=\\frac{16}{2}=8\\text{ (cm).}$\nVậy đường tròn cần tìm có tâm O bán kính $R=OA=8\\text{ (cm)}$.\nDo đó ta chọn phương án C.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho đường tròn $\\left(O;R\\right).$ Đường thẳng d đi qua tâm Ocắt đường tròn (O) tại hai điểm A, C. Đường thẳng ${d}^{'}$ (khác d) đi qua tâm O cắt đường tròn (O) tại hai điểm $B,D.$ Khi đó tứ giác ABCDlà hình gì?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Hình vuông.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Hình chữ nhật.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "Hình bình hành.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Hình thoi.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "explanation": "Đáp án: B\n\nVì đường thẳng d đi qua tâm O cắt đường tròn $\\left(O;R\\right)$ tại hai điểm $A,C$ nên $OA=OC=R$.\nChứng minh tương tự, ta được $OB=OD=R$.\nDo đó tứ giác ABCDcó hai đường chéo AC và BD cắt nhau tại trung điểm O của mỗi đường nên là hình bình hành.\nMà $AC=BD=2R$ nên tứ giác ABCDlà hình chữ nhật.\nDo đó ta chọn phương án B.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho hình vuông ABCD cạnh a. Khẳng định nào sau đây đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Đường tròn đi qua cả bốn đỉnh của hình vuông ABCD cạnh a có tâm là điểm A và bán kính $R=a\\sqrt{2}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Đường tròn đi qua cả bốn đỉnh của hình vuông ABCD cạnh a có tâm là giao điểm của hai đường chéo AC, BD và bán kính $R=a\\sqrt{2}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Đường tròn đi qua cả bốn đỉnh của hình vuông ABCD cạnh a có tâm là điểm Av $AC=BD$ à bán kính $R=\\frac{a\\sqrt{2}}{2}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Đường tròn đi qua cả bốn đỉnh của hình vuông ABCD cạnh a có tâm là giao điểm của hai đường chéo AC, BD và bán kính $R=\\frac{a\\sqrt{2}}{2}.$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "explanation": "Đáp án: D\n\nGọi O là giao điểm của hai đường chéo AC và BD của hình vuông ABCD\nSuy ra O là trung điểm của AC và BD\nDo đó $OA=OC$ và $OB=OD$.\nMà $AC=BD$ (do AC và BD là hai đường chéo của hình vuông ).\nVì vậy $OA=OC=OB=OD.$\nVậy bốn điểm $A,B,C,D$ của hình vuông ABCD cùng thuộc đường tròn tâm O bán kính OA\nTa có $AB=BC=a$ (do ABCD là hình vuông cạnh a).\nÁp dụng định lí Pythagore cho tam giác ABC vuông tại B ta được:\n$A{C}^{2}=A{B}^{2}+B{C}^{2}={a}^{2}+{a}^{2}=2{a}^{2}.$\nSuy ra $AC=a\\sqrt{2}.$ Do đó $OA=\\frac{AC}{2}=\\frac{a\\sqrt{2}}{2}.$\nVậy đường tròn đi qua cả bốn đỉnh của hình vuông ABCD cạnh a có tâm là giao điểm của hai đường chéo AC, BD và bán kính $R=\\frac{a\\sqrt{2}}{2}.$\nDo đó ta chọn phương án D.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Cho tam giác ABC cân tại A có $\\widehat{A }=120^{\\circ}.$ Biết rằng các đỉnh của tam giác nằm trên đường tròn tâm O bán kính 4 cm.Khi đó diện tích tam giác ABC bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$4\\sqrt{3}{\\text{ cm}}^{2}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$2\\sqrt{3}{\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{\\sqrt{3}}{2}{\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{\\sqrt{3}}{4}{\\text{ cm}}^{2}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-13-mo-dau-ve-duong-tron.jsp",
+   "explanation": "Đáp án: A\n\nKẻ $AH\\perp BC$ tại H\nTam giác ABC cân tại A có AH là đường cao nên AHcũng là đường trung trực của đoạn BC\nDo đó B, C đối xứng với nhau qua AH\nMà $B,C\\in \\left(O\\right)$, suy ra đường thẳng AH đi qua O\nTam giác ABC cân tại A có AH là đường cao nên AHcũng là đường phân giác của tam giác ABC. Do đó $\\widehat{OAC}=\\frac{\\widehat{BAC}}{2}=\\frac{120^{\\circ}}{2}=60^{\\circ}.$\nXét tam giác OAC cân tại O(do $OC=OA=R=4\\text{ cm})$ có $\\widehat{OAC}=60^{\\circ}$ nên tam giác OAC đều.\nDo đó $AC=OC=OA=R=4\\text{ cm}.$\nXét $\\Delta ACH$ vuông tại H ta có:\n⦁ $AH=AC\\cdot \\cos \\widehat{OAC}=4\\cdot \\cos 60^{\\circ}=2\\text{ (cm);}$\n⦁ $CH=AC\\cdot \\sin \\widehat{OAC}=4\\cdot \\sin 60^{\\circ}=2\\sqrt{3}\\text{ (cm).}$\nVì H là trung điểm BC(do B, C đối xứng với nhau qua AH) nên $BC=2\\cdot HC=2\\cdot 2\\sqrt{3}=4\\sqrt{3}\\text{ (cm).}$\nVậy ${S}_{\\Delta ABC}=\\frac{1}{2}\\cdot AH\\cdot BC=\\frac{1}{2}\\cdot 2\\cdot 4\\sqrt{3}=4\\sqrt{3}{\\text{ (cm}}^{2}\\text{).}$\nDo đó ta chọn phương án A.",
+   "explanationHasImage": true
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "code": "kntt.toan.9.ch08.b04",
+ "number": 24,
+ "name": "Bài 24: Bảng tần số, tần số tương đối ghép nhóm và biểu đồ",
+ "chapter": "Chương 7: Tần số và tần số tương đối",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch08.b04.k01",
+   "name": "Thiết lập bảng tần số ghép nhóm, bảng tần số tương đối ghép nhóm.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch08.b04.k02",
+   "name": "Vẽ biểu đồ để biểu diễn bảng tần số ghép nhóm.",
+   "level": "Apply"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-24-bang-tan-so-tan-so-tuong-doi-ghep-nhom.jsp",
+ "questions": [
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Biểu đồ tần số tương đối ghép nhóm dạng cột là",
+   "options": [
+    {
+     "label": "A",
+     "content": "biểu đồ gồm các cột dùng để biểu diễn bảng tần số.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "biểu đồ gồm các cột liền nhau dùng để biểu diễn bảng tần số tương đối.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "biểu đồ gồm các cột dùng để biểu diễn bảng tần số tương đối ghép nhóm.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "biểu đồ gồm các cột liền nhau dùng để biểu diễn bảng tần số tương đối ghép nhóm.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-24-bang-tan-so-tan-so-tuong-doi-ghep-nhom.jsp",
+   "explanation": "Đáp án: D\nBiểu đồ tần số tương đối ghép nhóm dạng cột là biểu đồ gồm các cột liền nhau dùng để biểu diễn bảng tần số tương đối ghép nhóm.\nDo đó ta chọn phương án D."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Trục ngang của biểu đồ tần số tương đối ghép nhóm dạng cột xác định",
+   "options": [
+    {
+     "label": "A",
+     "content": "tần số tương đối của nhóm số liệu.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "đơn vị độ dài phù hợp với các tần số tương đối.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "các nhóm số liệu cần biểu diễn.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "tiêu đề cho biểu đồ.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-24-bang-tan-so-tan-so-tuong-doi-ghep-nhom.jsp",
+   "explanation": "Đáp án: C\nTrục ngang của biểu đồ tần số tương đối ghép nhóm dạng cột xác định các nhóm số liệu cần biểu diễn.\nDo đó ta chọn phương án C."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Trục ngang của biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng dùng để",
+   "options": [
+    {
+     "label": "A",
+     "content": "biểu diễn các giá trị đại diện cho các nhóm số liệu.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "thể hiện tần số tương đối.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "biểu diễn các nhóm số liệu.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "tiêu đề cho biểu đồ.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-24-bang-tan-so-tan-so-tuong-doi-ghep-nhom.jsp",
+   "explanation": "Đáp án: A\nTrục ngang của biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng dùng để biểu diễn các giá trị đại diện cho các nhóm số liệu.\nDo đó ta chọn phương án A."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Bạn Hà ghi lại cự li nhảy xa của các bạn trong câu lạc bộ thể thao ở bảng tần số ghép nhóm sau (đơn vị: mét):\nTrong bảng tần số ghép nhóm, có bao nhiêu nhóm số liệu?",
+   "options": [
+    {
+     "label": "A",
+     "content": "4 nhóm.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "3 nhóm.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "5 nhóm.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "8 nhóm.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-24-bang-tan-so-tan-so-tuong-doi-ghep-nhom.jsp",
+   "explanation": "Đáp án: A\nQuan sát bảng tần số ghép nhóm, ta thấy có 4 nhóm số liệu là:\nDo đó ta chọn phương án A.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Khối lượng (đơn vị: gam) của 32 củ khoai tây thu được được ghi lại trong bảng tần số tương đối ghép nhóm sau:\nMột củ khoai tây có khối lượng 86 gam. Vậy củ khoai tây đó nằm ở nhóm số liệu nào?",
+   "options": [
+    {
+     "label": "A",
+     "content": "[70; 80)",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "[80; 90)",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "[90; 100)",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "[100; 110)",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-24-bang-tan-so-tan-so-tuong-doi-ghep-nhom.jsp",
+   "explanation": "Đáp án: B\nVì 86 ∈ [80; 90) nên củ khoai tây đó nằm ở nhóm số liệu [80; 90)\nVậy ta chọn phương án B."
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Giáo viên chủ nhiệm lớp 9A đã thống kê lại số buổi nghỉ học của các học sinh trong một năm học như sau:\nGiá trị đại diện của nhóm [8; 12) là",
+   "options": [
+    {
+     "label": "A",
+     "content": "6,5",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "10.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "12.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "13.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-24-bang-tan-so-tan-so-tuong-doi-ghep-nhom.jsp",
+   "explanation": "Đáp án: A\nGiá trị đại diện của nhóm [8; 12) là: ${x}_{3}=\\frac{8+12}{2}=10.$\nDo đó giá trị đại diện của nhóm [8; 12) là 10.\nVậy ta chọn phương án A."
+  }
+ ]
+}

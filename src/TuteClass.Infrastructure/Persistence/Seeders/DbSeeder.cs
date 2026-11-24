@@ -106,7 +106,8 @@ public sealed class DbSeeder(
                          or ClassSeeder
                          or AssignmentSeeder
                          or StudentAssessmentDemoSeeder
-                         or StudentAssessmentTaxonomySeeder).OrderBy(s => s.Order))
+                         or StudentAssessmentTaxonomySeeder
+                         or LearningBankSeeder).OrderBy(s => s.Order))
         {
             logger.LogInformation("Running targeted repair via {Seeder}...", seeder.GetType().Name);
             await seeder.SeedAsync(db, cancellationToken);

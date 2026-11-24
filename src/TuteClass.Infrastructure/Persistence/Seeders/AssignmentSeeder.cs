@@ -144,7 +144,7 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
                 (SeedConstants.SeedPublishedExamQ1OptionDId, "14", false, 4)
             ],
             now,
-            CurriculumSeeder.IdFromCode("cd.toan.9.ch01.b01.k03"),
+            CurriculumSeeder.IdFromCode(DemoCurriculumMap.ToKntt("cd.toan.9.ch01.b01.k03")),
             CognitiveLevel.Apply);
 
         AddMcq(
@@ -161,7 +161,7 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
                 (SeedConstants.SeedPublishedExamQ2OptionDId, "x = 6", false, 4)
             ],
             now,
-            CurriculumSeeder.IdFromCode("cd.toan.9.ch01.b01.k03"),
+            CurriculumSeeder.IdFromCode(DemoCurriculumMap.ToKntt("cd.toan.9.ch01.b01.k03")),
             CognitiveLevel.Apply);
 
         AddMcq(
@@ -178,7 +178,7 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
                 (SeedConstants.SeedPublishedExamQ3OptionDId, "20", false, 4)
             ],
             now,
-            CurriculumSeeder.IdFromCode("cd.toan.9.ch05.b01.k01"),
+            CurriculumSeeder.IdFromCode(DemoCurriculumMap.ToKntt("cd.toan.9.ch05.b01.k01")),
             CognitiveLevel.Recognize);
 
         db.Assignments.Add(assignment);
@@ -575,11 +575,11 @@ public sealed class AssignmentSeeder(ILogger<AssignmentSeeder> logger) : IDataSe
         var specs = new Dictionary<Guid, (Guid NodeId, CognitiveLevel Level)>
         {
             [SeedConstants.SeedPublishedExamQuestion1Id] =
-                (CurriculumSeeder.IdFromCode("cd.toan.9.ch01.b01.k03"), CognitiveLevel.Apply),
+                (CurriculumSeeder.IdFromCode(DemoCurriculumMap.ToKntt("cd.toan.9.ch01.b01.k03")), CognitiveLevel.Apply),
             [SeedConstants.SeedPublishedExamQuestion2Id] =
-                (CurriculumSeeder.IdFromCode("cd.toan.9.ch01.b01.k03"), CognitiveLevel.Apply),
+                (CurriculumSeeder.IdFromCode(DemoCurriculumMap.ToKntt("cd.toan.9.ch01.b01.k03")), CognitiveLevel.Apply),
             [SeedConstants.SeedPublishedExamQuestion3Id] =
-                (CurriculumSeeder.IdFromCode("cd.toan.9.ch05.b01.k01"), CognitiveLevel.Recognize)
+                (CurriculumSeeder.IdFromCode(DemoCurriculumMap.ToKntt("cd.toan.9.ch05.b01.k01")), CognitiveLevel.Recognize)
         };
 
         var changed = false;

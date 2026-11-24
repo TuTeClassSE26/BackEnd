@@ -1,0 +1,231 @@
+{
+ "code": "kntt.toan.9.ch08.b02",
+ "number": 23,
+ "name": "Bài 23: Bảng tần số tương đối và biểu đồ tần số tương đối",
+ "chapter": "Chương 7: Tần số và tần số tương đối",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch08.b02.k01",
+   "name": "Thiết lập được bảng tần số tương đối, biểu đồ tần số tương đối.",
+   "level": "Understand"
+  },
+  {
+   "code": "kntt.toan.9.ch08.b02.k02",
+   "name": "Giải thích được ý nghĩa, vai trò của tần số tương đối trong thực tiễn.",
+   "level": "Understand"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-23-bang-tan-so-tuong-doi-va-bieu-do-tan-so.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Tần số tương đối còn được gọi là",
+   "options": [
+    {
+     "label": "A",
+     "content": "tần suất.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "tần số.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "bảng tần số tương đối.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "biểu đồ tần số tương đối.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-23-bang-tan-so-tuong-doi-va-bieu-do-tan-so.jsp",
+   "explanation": "Đáp án: A\nTần số tương đối còn được gọi là tần suất.\nDo đó ta chọn phương án A."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho ${x}_{1}=3$ là một trong các giá trị khác nhau của mẫu dữ liệu cỡ $n=20.$ Biết rằng tần số của giá trị này là ${m}_{1}=8.$ Khi đó tần số tương đối ${f}_{1}$ của giá trị ${x}_{1}$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$15\\%.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$20\\%.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$40\\%.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$60\\%.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-23-bang-tan-so-tuong-doi-va-bieu-do-tan-so.jsp",
+   "explanation": "Đáp án: C\nTa có ${f}_{1}=\\frac{{m}_{1}}{n}\\cdot 100\\%=\\frac{8}{20}\\cdot 100\\%=40\\%.$\nVậy ta chọn phương án C."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Điền vào chỗ trống: “... là ước lượng cho xác suất xuất hiện giá trị đó.”",
+   "options": [
+    {
+     "label": "A",
+     "content": "Biểu đồ tần số tương đối.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Tần số của một giá trị.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Tần số tương đối của tất cả các giá trị.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Tần số tương đối của một giá trị.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-23-bang-tan-so-tuong-doi-va-bieu-do-tan-so.jsp",
+   "explanation": "Đáp án: D\nTa điền như sau: “Tần số tương đối của một giá trị là ước lượng cho xác suất xuất hiện giá trị đó.”\nDo đó ta chọn phương án D."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Dạng thường gặp của biểu đồ tần số tương đối là",
+   "options": [
+    {
+     "label": "A",
+     "content": "chỉ biểu đồ cột.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "biểu đồ hình quạt tròn và biểu đồ đoạn thẳng.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "biểu đổ cột và biểu đồ hình quạt tròn.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "biểu đồ cột, biểu đồ đoạn thẳng và biểu đồ hình quạt tròn.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-23-bang-tan-so-tuong-doi-va-bieu-do-tan-so.jsp",
+   "explanation": "Đáp án: C\nDạng thường gặp của biểu đồ tần số tương đối là biểu đồ cột và biểu đồ hình quạt tròn.\nDo đó ta chọn phương án C."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Để xác định số đo cung tương ứng của các hình quạt dùng để biểu diễn tần số tương đối của $k$ giá trị, ta sử dụng công thức",
+   "options": [
+    {
+     "label": "A",
+     "content": "$360^{\\circ}\\cdot {f}_{i},$ với $i=1,...,k.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$180^{\\circ}\\cdot {f}_{i},$ với $i=1,...,k.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{{f}_{i}}{360^{\\circ}},$ với $i=1,...,k.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{{f}_{i}}{180^{\\circ}},$ với $i=1,...,k.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-23-bang-tan-so-tuong-doi-va-bieu-do-tan-so.jsp",
+   "explanation": "Đáp án: A\nTa xác định số đo cung tương ứng của các hình quạt dùng để biểu diễn tần số tương đối của $k$ giá trị theo công thức $360^{\\circ}\\cdot {f}_{i},$ với $i=1,...,k.$\nDo đó ta chọn phương án A."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Kết quả bài thi 200 câu trắc nghiệm Tiếng Anh trên Internet của 80 học sinh với thang điểm 2000 được ghi lại như sau:\nCó 3 học sinh được 880 điểm; 24 học sinh được 1450 điểm; 30 học sinh được 1650 điểm; 21 học sinh được 1800 điểm; 2 học sinh được 2000 điểm.\nTần số tương đối của học sinh đạt được 2000 điểm là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$25\\%.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$80\\%.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$2\\%.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$2,5\\%.$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-23-bang-tan-so-tuong-doi-va-bieu-do-tan-so.jsp",
+   "explanation": "Đáp án: D\nTheo đề, ta có tổng cộng 80 học sinh có kết quả bài thi 200 câu trắc nghiệm Tiếng Anh trên Internet.\nSuy ra $n=80.$\nTa thấy số học sinh đạt được 2000 điểm có tần số $m=2.$\nDo đó tần số tương đối của học sinh đạt được 2000 điểm là:\n$f=\\frac{m}{n}\\cdot 100\\%=\\frac{2}{80}\\cdot 100\\%=2,5\\%.$\nVậy ta chọn phương án D."
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Thống kê về phần trăm khối lượng các loại hoa quả bán được trong một tháng của một cửa hàng được ghi lại như sau: $25\\%$ khối lượng bán được là Cam; $32\\%$ khối lượng bán được là Xoài; $10\\%$ là Thanh Long; còn lại là Ổi. Biết tổng khối lượng hoa quả bán được trong tháng đó là 200 kg. Khi đó khối lượng Ổi đã bán là",
+   "options": [
+    {
+     "label": "A",
+     "content": "133 kg.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "66 kg.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "33 kg.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "166 kg.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-23-bang-tan-so-tuong-doi-va-bieu-do-tan-so.jsp",
+   "explanation": "Đáp án: B\nGọi ${m}_{4}$ (kg) là khối lượng Ổi bán được trong tháng đó và ${f}_{4} \\left(\\%\\right)$ là tần số tương đối của khối lượng bán được là Ổi.\nVì tổng khối lượng hoa quả bán được trong tháng đó là 200 kg nên ta có $n=200$ (kg).\nTần số tương đối của khối lượng Ổi bán được trong một tháng là:\n$100\\%-25\\%-32\\%-10\\%=33\\%.$\nTức là, ${f}_{4}=33\\%.$\nSuy ra ${m}_{4}=200\\cdot 33\\%=66$ (kg).\nDo đó khối lượng Ổi đã bán là 66 kg.\nVậy ta chọn phương án B."
+  }
+ ]
+}

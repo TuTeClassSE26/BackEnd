@@ -1,0 +1,337 @@
+{
+ "code": "kntt.toan.9.ch04.b01",
+ "number": 11,
+ "name": "Bài 11: Tỉ số lượng giác của góc nhọn",
+ "chapter": "Chương 4: Hệ thức lượng trong tam giác vuông",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch04.b01.k01",
+   "name": "Nhận biết sin, côsin, tang, côtang của góc nhọn.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch04.b01.k02",
+   "name": "Giải thích bảng tỉ số lượng giác của các góc 30°, 45°, 60°.",
+   "level": "Understand"
+  },
+  {
+   "code": "kntt.toan.9.ch04.b01.k03",
+   "name": "Giải thích quan hệ giữa tỉ số lượng giác của hai góc phụ nhau.",
+   "level": "Understand"
+  },
+  {
+   "code": "kntt.toan.9.ch04.b01.k04",
+   "name": "Biết dùng máy tính cầm tay để tính sin, côsin, tang, côtang của một góc nhọn.",
+   "level": "Recognize"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho tam giác MNP vuông tại M có góc nhọn P bằng $\\alpha .$ Khi đó $\\cos \\alpha$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\cos \\alpha =\\frac{MP}{NP}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\cos \\alpha =\\frac{MN}{MP}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\cos \\alpha =\\frac{MN}{NP}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\cos \\alpha =\\frac{MP}{MN}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "explanation": "Đáp án: A\n\nTheo định nghĩa tỉ số lượng giác trong tam giác vuông, ta có tam giác MNP vuông tại M nên $\\cos \\alpha =\\frac{MP}{NP}.$\nVậy ta chọn phương án A.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho góc nhọn $\\alpha .$ Khẳng định nào sau đây đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$0<\\sin \\alpha <1 ; 0<\\cos \\alpha <1.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "< $-1<\\sin \\alpha <1 ; -1<\\cos \\alpha <1.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$-1<\\sin \\alpha <0 ; -1<\\cos \\alpha <0.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$-1\\le \\sin \\alpha <0 ; -1\\le \\cos \\alpha <0.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "explanation": "Đáp án: A\nTheo định nghĩa tỉ số lượng giác trong tam giác vuông, ta có các tỉ số lượng giác của góc nhọn $\\alpha$ luôn dương và $\\sin \\alpha <1 ; \\cos \\alpha <1.$\nDo đó $0<\\sin \\alpha <1 ; 0<\\cos \\alpha <1.$\nVậy ta chọn phương án A."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho $\\beta$ là góc nhọn bất kì. Khẳng định nào sau đây đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\sin \\beta =\\frac{1}{\\tan \\beta }.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\cos \\beta =\\frac{1}{\\tan \\beta }.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\cot \\beta =\\frac{1}{\\tan \\beta }.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$\\cot \\beta =\\frac{1}{\\sin \\beta }.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "explanation": "Đáp án: C\nTheo định nghĩa tỉ số lượng giác trong tam giác vuông, ta có $\\cot \\beta =\\frac{1}{\\tan \\beta }.$\nVậy ta chọn phương án C."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho tam giác vuông có góc nhọn $\\alpha .$ Khẳng định nào sau đây sai?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Tỉ số giữa cạnh đối và cạnh kề được gọi là tang của góc $\\alpha$ kí hiệu $\\tan \\alpha .$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Tỉ số giữa cạnh đối và cạnh huyền được gọi là sin của góc $\\alpha$ kí hiệu $\\sin \\alpha .$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Tỉ số giữa cạnh huyền và cạnh kề được gọi là côsin của góc $\\alpha$ kí hiệu $cot\\alpha .$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "Tỉ số giữa cạnh kề và cạnh huyền được gọi là côsin của góc $\\alpha$ kí hiệu $cos\\alpha .$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "explanation": "Đáp án: C\nPhương án A, B, D đúng.\nPhương án C sai. Sửa lại: Tỉ số giữa cạnh kề và cạnh đối được gọi là côtang của góc $\\alpha$ kí hiệu $cot\\alpha .$\nVậy ta chọn phương án C."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho $\\alpha ,\\beta$ là hai góc phụ nhau. Kết luận nào sau đây đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\sin \\alpha =\\cot \\beta .$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\sin \\alpha =\\tan \\beta .$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\sin \\alpha =\\cos \\beta .$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$\\text{cos}\\alpha =\\cot \\beta .$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "explanation": "Đáp án: C\nVì $\\alpha ,\\beta$ là hai góc phụ nhau nên $\\beta =90^{\\circ}-\\alpha .$\nTheo định lí tỉ số lượng giác của hai góc phụ nhau, ta có:\n$\\sin \\alpha =\\cos \\left(90^{\\circ}-\\alpha \\right)=\\cos \\beta ;$\n$\\tan \\alpha =\\cot \\left(90^{\\circ}-\\alpha \\right)=\\cot \\beta .$\nVậy ta chọn phương án C."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho tam giác ABC vuông tại A. Trong các khẳng định sau, khẳng định nào đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\sin B=\\tan C.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\tan B=\\cos C.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\sin C=\\cos B.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{AB}{AC}=\\frac{\\cos C}{\\cos B}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "explanation": "Đáp án: C\n\nCách 1.Do tam giác ABC vuông tại A nên\n⦁ $\\sin B=\\frac{AC}{BC}$ và $\\tan C=\\frac{AB}{AC}.$ Suy ra $\\sin B\\ne \\tan C.$ Do đó phương án A sai.\n⦁ $\\tan B=\\frac{AC}{AB}$ và $\\cos C=\\frac{AC}{BC}.$ Suy ra $\\tan B\\ne \\cos C.$ Do đó phương án B sai.\n⦁ $\\sin C=\\frac{AB}{BC}$ và $\\cos B=\\frac{AB}{BC}.$ Suy ra $\\sin C=\\cos B.$ Do đó phương án C đúng.\n⦁ $\\cos B=\\frac{AB}{BC}$ và $\\cos C=\\frac{AC}{BC}.$\nSuy ra $\\frac{\\cos C}{\\cos B}=\\frac{AC}{BC}:\\frac{AB}{BC}=\\frac{AC}{BC}\\cdot \\frac{BC}{AB}=\\frac{AC}{AB}\\ne \\frac{AB}{AC}.$ Do đó phương án D sai.\nVậy ta chọn phương án C.\nCách 2. Vì tam giác ABC vuông tại A nên $\\widehat{B }+\\widehat{C }=90^{\\circ},$ do đó hai góc A và B là hai góc phụ nhau.\nDo đó $\\sin B=\\cos C; \\cos B=\\sin C; \\tan B=\\cot C; \\cot B=\\tan C.$\nVậy ta chọn phương án C.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho tam giác ABC vuông tại C có $AC=1\\text{ cm}, BC=2\\text{ cm}.$ Tỉ số lượng giác $\\sin B, \\cos B$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\sin B=\\frac{\\sqrt{5}}{5};\\cos B=\\frac{2\\sqrt{5}}{5}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\sin B=\\frac{1}{\\sqrt{3}};\\cos B=\\frac{2\\sqrt{3}}{3}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\sin B=\\frac{2\\sqrt{5}}{5};\\cos B=\\frac{\\sqrt{5}}{5}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\sin B=\\frac{1}{2};\\cos B=\\frac{2}{\\sqrt{5}}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "explanation": "Đáp án: A\n\nÁp dụng định lí Pythagore cho tam giác ABC vuông tại C, ta được:\n$A{B}^{2}=A{C}^{2}+B{C}^{2}={1}^{2}+{2}^{2}=5.$ Suy ra $AB=\\sqrt{5}\\text{ (cm).}$\nVì tam giác ABC vuông tại C nên $\\sin B=\\frac{AC}{AB}=\\frac{1}{\\sqrt{5}}=\\frac{\\sqrt{5}}{5}; \\cos B=\\frac{BC}{AB}=\\frac{2}{\\sqrt{5}}=\\frac{2\\sqrt{5}}{5}.$\nVậy ta chọn phương án A.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho tam giác ABC vuông tại C có $AC=1,2\\text{ cm}, AB=1,5\\text{ cm}.$ Tỉ số lượng giác $\\tan B$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\tan B=\\frac{4\\sqrt{41}}{41}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\tan B=\\frac{4}{3}.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$\\tan B=\\frac{3}{4}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\tan B=\\frac{4}{5}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "explanation": "Đáp án: B\n\nÁp dụng định lí Pythagore cho tam giác ABC vuông tại C, ta được:\n$B{C}^{2}=A{B}^{2}-A{C}^{2}=1,{5}^{2}-1,{2}^{2}=0,81.$\nSuy ra $BC=0,9\\text{ (cm).}$\nVì tam giác ABC vuông tại C nên $\\tan B=\\frac{AC}{BC}=\\frac{1,2}{0,9}=\\frac{4}{3}.$\nVậy ta chọn phương án B.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho tam giác DEF vuông tại D có $DE=\\sqrt{2}\\text{ cm}, EF=\\sqrt{10}\\text{ cm}.$ Tỉ số lượng giác $\\cot E$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\cot E=\\frac{1}{2}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\cot E=2.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\cot E=\\frac{\\sqrt{5}}{5}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\cot E=\\sqrt{5}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "explanation": "Đáp án: A\n\nÁp dụng định lí Pythagore cho tam giác DEF vuông tại D, ta được:\n$D{F}^{2}=E{F}^{2}-D{E}^{2}={\\left(\\sqrt{10}\\right)}^{2}-{\\left(\\sqrt{2}\\right)}^{2}=8.$ Suy ra $DF=2\\sqrt{2}\\text{ (cm).}$\nVì tam giác DEF vuông tại D nên $\\cot E=\\frac{DE}{DF}=\\frac{\\sqrt{2}}{2\\sqrt{2}}=\\frac{1}{2}.$\nVậy ta chọn phương án A.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Một mảnh vườn hình chữ nhật có chiều dài 30 m, chiều rộng $10\\sqrt{3}\\text{ m}.$ Khi đó góc giữa đường chéo và chiều dài của mảnh vườn bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$30^{\\circ}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$45^{\\circ}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$60^{\\circ}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$75^{\\circ}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+   "explanation": "Đáp án: A\n\nGọi $MNPQ$ là mảnh vườn hình chữ nhật và $\\alpha$ là góc giữa đường chéo NQvà chiều dài MNcủa mảnh vườn hình chữ nhật.\nVì tam giác MNQvuông tại Mnên $\\tan \\alpha =\\tan \\widehat{MNQ}=\\frac{MQ}{MN}=\\frac{10\\sqrt{3}}{30}=\\frac{\\sqrt{3}}{3}.$\nSử dụng máy tính cầm tay, chuyển máy tính về chế độ “độ”, sau đó ấn liên tiếp các phím\n\nMàn hình hiện lên kết quả: 30. Nghĩa là, $\\alpha =30^{\\circ}.$\nDo đó góc giữa đường chéo và chiều dài của mảnh vườn bằng $30^{\\circ}.$\nVậy ta chọn phương án A.",
+   "explanationHasImage": true
+  }
+ ]
+}

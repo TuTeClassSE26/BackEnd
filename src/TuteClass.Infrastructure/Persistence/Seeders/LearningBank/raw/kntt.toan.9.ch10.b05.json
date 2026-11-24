@@ -1,0 +1,269 @@
+{
+ "code": "kntt.toan.9.ch10.b05",
+ "number": 30,
+ "name": "Bài 30: Đa giác đều",
+ "chapter": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch10.b05.k01",
+   "name": "Nhận dạng được đa giác đều. Nhận biết được những hình phẳng có dạng đa giác đều trong tự nhiên, nghệ thuật, kiến trúc, công nghệ chế tạo,...",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b05.k02",
+   "name": "Nhận biết được vẻ đẹp của thế giới tự nhiên biểu hiện qua tính đều.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b05.k03",
+   "name": "Nhận biết được phép quay. Mô tả được các phép quay giữ nguyên hình đa giác đều.",
+   "level": "Recognize"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-30-da-giac-deu.jsp",
+ "questions": [
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Đa giác đều là một đa giác",
+   "options": [
+    {
+     "label": "A",
+     "content": "Có 3 cạnh và 3 góc bằng nhau.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Có 7 cạnh và 7 góc bằng nhau.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Có các cạnh và các góc bằng nhau.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "Có 8 cạnh và 8 góc bằng nhau.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-30-da-giac-deu.jsp",
+   "explanation": "Đáp án: C\nĐa giác đều là một đa giác có các cạnh và các góc bằng nhau."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Các phép quay có thể có với một đa giác đều tâm $O$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "Phép quay thuận chiều và phép quay đảo chiều.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Phép quay thuận chiều và phép quay ngược chiều.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "Phép quay xuôi chiều và phép quay đảo chiều.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Phép quay xuôi chiều và phép quay ngược chiều.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-30-da-giac-deu.jsp",
+   "explanation": "Đáp án: B\nCác phép quay có thể có với một đa giác đều tâm $O$ là phép quay thuận chiều tâm $O$ và phép quay ngược chiều tâm $O$."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Với một phép quay góc $\\alpha$ thì $\\alpha$ có thể nhận các giá trị:",
+   "options": [
+    {
+     "label": "A",
+     "content": "$0^{\\circ}\\le \\alpha \\le 180^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$0^{\\circ}<\\alpha <180^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$0^{\\circ}\\le \\alpha \\le 360^{\\circ}$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$0^{\\circ}<\\alpha <360^{\\circ}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-30-da-giac-deu.jsp",
+   "explanation": "Đáp án: C\nVới một phép quay góc $\\alpha$ thì $\\alpha$ có thể nhận các giá trị là $0^{\\circ}\\le \\alpha \\le 360^{\\circ}$."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Mỗi góc của bát giác đều nội tiếp đường tròn tâm $O$ có số đo là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$120^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$150^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$90^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$135^{\\circ}$.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-30-da-giac-deu.jsp",
+   "explanation": "Đáp án: D\n\nSố đo mỗi góc của một bát giác đều là: $\\frac{180^{\\circ}.\\left(8-2\\right)}{8}=135^{\\circ}$.\nVậy số đo mỗi góc của một bát giác đều là $135^{\\circ}$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho đa giác đều 11 cạnh có độ dài mỗi cạnh là 5 cm. Chu vi đa giác đều này là",
+   "options": [
+    {
+     "label": "A",
+     "content": "45 cm.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "50 cm.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "60 cm.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "55 cm.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-30-da-giac-deu.jsp",
+   "explanation": "Đáp án: D\nChu vi đa giác đều 11 cạnh đã cho là: $11.5=55\\left(\\text{cm}\\right)$."
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho ngũ giác đều $ABCDE$. Khẳng định nào sau đây là sai?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Ngũ giác đều $ABCDE$ có một tâm đối xứng.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Mỗi góc trong của ngũ giác đều $ABCDE$ là $108^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Tổng các góc trong của ngũ giác đều $ABCDE$ là $450^{\\circ}$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "Tổng các góc trong của ngũ giác đều $ABCDE$ là $540^{\\circ}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-30-da-giac-deu.jsp",
+   "explanation": "Đáp án: C\n\nTổng các góc trong của một ngũ giác đều là: $180^{\\circ}\\left(5-2\\right)=540^{\\circ}$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho hình vuông tâm $O$. Số phép quay thuận chiều tâm $O$ góc α với $0^{\\circ}\\le \\alpha <360^{\\circ}$, biến hình vuông trên thành chính nó là",
+   "options": [
+    {
+     "label": "A",
+     "content": "1.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "2.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "3.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "4.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-30-da-giac-deu.jsp",
+   "explanation": "Đáp án: D\nVới $0^{\\circ}\\le \\alpha <360^{\\circ}$, các phép quay thuận chiều tâm $O$ biến hình vuông trên thành chính nó là $0^{\\circ} ; 90^{\\circ} ; 180^{\\circ} ; 270^{\\circ}.$"
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Cho lục giác đều $ABCDEF$ tâm $O$. Gọi $M,N$ lần lượt là trung điểm của $EF,BD.$ Khẳng định nào sau đây là sai?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$N$ là trung điểm $OC$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\Delta AFM=\\Delta AON.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Tam giác $AMN$ đều.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Cả A, B, C đều sai.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-30-da-giac-deu.jsp",
+   "explanation": "Đáp án: D\n\n- Xét phương án A:\nTổng 6 góc của lục giác đều $ABCDEF$ bằng tổng các góc trong hai tứ giác $ABCD$ và $AFED.$\nSuy ra tổng 6 góc của lục giác đều $ABCDEF$ bằng $2\\cdot 360^{\\circ}=720^{\\circ}.$\nDo tất cả các góc của lục giác đều bằng nhau nên số đo mỗi góc của lục giác đều bằng $\\frac{720^{\\circ}}{6}=120^{\\circ}$ hay $\\widehat{AFM}=\\widehat{BCD}=120^{\\circ}.$\nVì $CB=CD$ (chứng minh trên) nên tam giác $BCD$ cân tại $C$\nDo đó $CO$ vừa là đường trung tuyến, vừa là đường phân giác của tam giác $BCD$.\nVì vậy $\\widehat{OCB}=\\frac{\\widehat{BCD}}{2}=\\frac{120^{\\circ}}{2}=60^{\\circ}.$\nTa có $OB=OC$ (vì $O$ là tâm của lục giác đều $ABCDEF$).\nSuy ra tam giác $OBC$ cân tại $O$.\nMà $\\widehat{OCB}=60^{\\circ}$ (chứng minh trên).Do đó tam giác $OBC$ đều.\nChứng minh tương tự cho các tam giác $OCD,OAB,OAF, ODE, OEF,$ ta được $\\Delta OCD,\\Delta OAB,\\Delta OAF,\\Delta ODE, \\Delta OEF$ là các tam giác đều.\nTa có tam giác $OBC$ đều nên $OB=BC=OC,$ mà $OB=OC=OD$ và $BC=CD$ nên $OB=BC=CD=OD.$ Suy ra tứ giác $OBCD$ là hình thoi.\nDo đó hai đường chéo $OC$ và $BD$ vuông góc với nhau tại trung điểm C của mỗi đường.\nVậy N là trung điểm $OC$\n- Xét phương án B:\nTa có $\\widehat{AOB}=\\widehat{BOC}=60^{\\circ}$ (vì các tam giác đều).\nSuy ra $\\widehat{AOC}=\\widehat{AOB}+\\widehat{BOC}=60^{\\circ}+60^{\\circ}=120^{\\circ}.$\nTa có $EF=OC$ (cùng bằng OF) và $M,N$ lần lượt là trung điểm $EF,OC$ nên $FM=ON.$\nXét $\\Delta AFM$ và $\\Delta AON$ có:\n$\\widehat{AFM}=\\widehat{AON}=120^{\\circ} ;$\n$AF=AO$ (tam giác $OAF$ đều);\n$FM=ON$ (chứng minh trên).\nDo đó $\\Delta AFM=\\Delta AON\\left(\\text{c.g.c}\\right)\\text{.}$\n- Xét phương án C:\nTừ kết quả câu b), ta được $AM=AN$ và $\\widehat{FAM}=\\widehat{OAN} .$\nSuy ra $\\Delta AMN$ cân tại $A$\nTa có $\\widehat{FAO}=60^{\\circ}$ (do $\\Delta OAF$ đều).\nSuy ra $\\widehat{FAM}+\\widehat{MAO}=60^{\\circ}$ nên $\\widehat{OAN}+\\widehat{MAO}=60^{\\circ}$ hay $\\widehat{MAN}=60^{\\circ}.$\nXét $\\Delta AMN$ cân tại $A$ có $\\widehat{MAN}=60^{\\circ}$ nên $\\Delta AMN$ đều.\nDo đó phương án D sai.",
+   "explanationHasImage": true
+  }
+ ]
+}

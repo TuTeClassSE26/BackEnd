@@ -1,0 +1,362 @@
+{
+ "code": "kntt.toan.9.ch07.b02",
+ "number": 19,
+ "name": "Bài 19: Phương trình bậc hai một ẩn",
+ "chapter": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch07.b02.k01",
+   "name": "Nhận biết khái niệm phương trình bậc hai một ẩn.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b02.k02",
+   "name": "Giải phương trình bậc hai một ẩn.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b02.k03",
+   "name": "Tính nghiệm của phương trình bậc hai một ẩn bằng máy tính cầm tay.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch07.b02.k04",
+   "name": "Vận dụng phương trình bậc hai một ẩn vào giải quyết bài toán thực tiễn.",
+   "level": "Apply"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-19-phuong-trinh-bac-hai-mot-an.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Phương trình nào dưới đây là phương trình bậc hai một ẩn?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$3{x}^{2}-3\\sqrt{x}+2=0.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$2{x}^{2}-2022=0.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$4x+\\frac{1}{x}-5=0.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$5x-1=0.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-19-phuong-trinh-bac-hai-mot-an.jsp",
+   "explanation": "Đáp án: B\nPhương trình bậc hai một ẩn là phương trình có dạng $a{x}^{2}+bx+c=0,$ trong đó $x$ là ẩn; $a, b, c$ là những số cho trước gọi là hệ số và $a\\ne 0$.\nDo đó, phương trình là phương trình bậc hai một ẩn."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Khẳng định nào sau đây sai?",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}^{2}-4x-3=0$ trong đó $a=1; b=-4; c=-3.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$4{x}^{2}-\\sqrt{2}x+1=0$ trong đó $a=4; b=-\\sqrt{2}; c=1.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "${x}^{2}-4x-5=0$ trong đó $a=1; b=-4; c=5.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$\\sqrt{5}{x}^{2}-m-1=0$ trong đó $a=\\sqrt{5}; b=0; c=-m-1.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-19-phuong-trinh-bac-hai-mot-an.jsp",
+   "explanation": "Đáp án: C\nĐáp án C sai vì ${x}^{2}-4x-5=0$ trong đó $a=1; b=-4; c=-5.$"
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho phương trình $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$ có biệt thức $\\Delta ={b}^{2}-4ac.$ Phương trình đã cho có nghiệm khi",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\Delta <0.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\Delta =0.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\Delta \\ge 0.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$\\Delta >0.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-19-phuong-trinh-bac-hai-mot-an.jsp",
+   "explanation": "Đáp án: C\nXét phương trình bậc hai một ẩn $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right)$ có $\\Delta ={b}^{2}-4ac.$\n+ Nếu $\\Delta >0$ thì phương trình có hai nghiệm phân biệt: ${x}_{1}=\\frac{-b+\\sqrt{\\Delta }}{2a}; {x}_{2}=\\frac{-b-\\sqrt{\\Delta }}{2a}.$\n+Nếu $\\Delta =0$ thì phương trình có nghiệm kép ${x}_{1}={x}_{2}=-\\frac{b}{2a}.$\n+Nếu $\\Delta <0$ thì phương trình vô nghiệm.\nVậy phương trình đã cho có nghiệm khi $\\Delta \\ge 0.$"
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Phương trình $4{x}^{2}+9=0$ có bao nhiêu nghiệm?",
+   "options": [
+    {
+     "label": "A",
+     "content": "vô nghiệm.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "1 nghiệm.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "2nghiệm.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "3nghiệm.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-19-phuong-trinh-bac-hai-mot-an.jsp",
+   "explanation": "Đáp án: A\nTa có $4{x}^{2}+9=0$ suy ra $4{x}^{2}=-9$ suy ra ${x}^{2}=\\frac{-9}{4}<0$ (vô lí).\nVậy phương trình $4{x}^{2}+9=0$ vô nghiệm."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Giả sử ${x}_{1}; {x}_{2}$ là hai nghiệm của phương trình bậc hai $a{x}^{2}+bx+c=0$ có ${\\Delta }^{'}>0.$ Khẳng định nào say đây là đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Phương trình có hai nghiệm ${x}_{1}=-\\frac{{b}^{'}+\\sqrt{\\Delta }}{2a}; {x}_{2}=-\\frac{{b}^{'}-\\sqrt{\\Delta }}{2a}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Phương trình có hai nghiệm phân biệt ${x}_{1}=-\\frac{{b}^{'}+\\sqrt{\\Delta }}{2a}; {x}_{2}=-\\frac{{b}^{'}-\\sqrt{\\Delta }}{2a}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Phương trình có hai nghiệm ${x}_{1}=-\\frac{{b}^{'}+\\sqrt{{\\Delta }^{'}}}{2a}; {x}_{2}=-\\frac{{b}^{'}-\\sqrt{{\\Delta }^{'}}}{2a}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Phương trình có hai nghiệm phân biệt ${x}_{1}=-\\frac{{b}^{'}+\\sqrt{{\\Delta }^{'}}}{2a}; {x}_{2}=-\\frac{{b}^{'}-\\sqrt{{\\Delta }^{'}}}{2a}.$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-19-phuong-trinh-bac-hai-mot-an.jsp",
+   "explanation": "Đáp án: D\nXét phương trình bậc hai một ẩn với $a{x}^{2}+bx+c=0 \\left(a\\ne 0\\right) ,$ và ${\\Delta }^{'}={{b}^{'}}^{2}-4ac.$\n+ Nếu ${\\Delta }^{'}>0$ thì phương trình có hai nghiệm phân biệt: ${x}_{1}=-\\frac{{b}^{'}+\\sqrt{{\\Delta }^{'}}}{2a}; {x}_{2}=-\\frac{{b}^{'}-\\sqrt{{\\Delta }^{'}}}{2a}.$\n+Nếu ${\\Delta }^{'}>0$ thì phương trình có nghiệm kép ${x}_{1}={x}_{2}=-\\frac{{b}^{'}}{a}.$\n+Nếu ${\\Delta }^{'}>0$ thì phương trình vô nghiệm."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Nghiệm của phương trình $2{x}^{2}-5x+2=0$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}_{1}=-2; {x}_{2}=-1.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "${x}_{1}=2; {x}_{2}=-\\frac{1}{2}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "${x}_{1}=2; {x}_{2}=\\frac{1}{2}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "${x}_{1}=-\\frac{1}{2}; {x}_{2}=-2.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-19-phuong-trinh-bac-hai-mot-an.jsp",
+   "explanation": "Đáp án: C\nPhương trình $2{x}^{2}-5x+2=0$ có $\\Delta ={\\left(-5\\right)}^{2}-4.2.2=9>0$.\nDo đó, phương trình có hai nghiệm phân biệt ${x}_{1}=\\frac{5+\\sqrt{9}}{2.2}=2$ và ${x}_{1}=\\frac{5-\\sqrt{9}}{2.2}=2$"
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Phương trình $9{x}^{2}-30x+25=0$ có nghiệm là",
+   "options": [
+    {
+     "label": "A",
+     "content": "${x}_{1}={x}_{2}=\\frac{5}{3}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "${x}_{1}={x}_{2}=-\\frac{5}{3}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "${x}_{1}={x}_{2}=-\\frac{3}{3}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "${x}_{1}={x}_{2}=\\frac{3}{5}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-19-phuong-trinh-bac-hai-mot-an.jsp",
+   "explanation": "Đáp án: A\nPhương trình $9{x}^{2}-30x+25=0$ có $\\Delta ={\\left(-30\\right)}^{2}-4.9.25=0$\nSuy ra phương trình có nghiệm kép ${x}_{1}={x}_{2}=\\frac{30}{2.9}=\\frac{5}{3}.$"
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho phương trình $3{x}^{2}+6x+9=0$. Kết luận nào sau đây đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\Delta =72$ và phương trình có hai nghiệm phân biệt.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\Delta =-72$ và phương trình có hai nghiệm phân biệt.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\Delta =0$ và phương trình có nghiệm kép.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\Delta =-72$ và phương trình vô nghiệm.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-19-phuong-trinh-bac-hai-mot-an.jsp",
+   "explanation": "Đáp án: D\nPhương trình $3{x}^{2}+6x+9=0$ có $\\Delta ={6}^{2}-4.3.9=-72<0$.\nSuy ra phương trình vô nghiệm."
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Phương trình nào sau đây nhận $x=1$ và $x=-3$ làm nghiệm?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$2{x}^{2}+6x=0.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "${x}^{2}-2x+1=0.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "${x}^{2}+2x-3=0.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$\\sqrt{3}{x}^{2}+x-3=0.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-19-phuong-trinh-bac-hai-mot-an.jsp",
+   "explanation": "Đáp án: C\nPhương trình nhận $x=1$ và $x=-3$ làm nghiệm có dạng:\n$\\left(x+1\\right)\\left(x+3\\right)=0$ hay ${x}^{2}+3x-x-3=0$ hay ${x}^{2}+2x-3=0.$"
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Tích các nghiệm của phương trình $\\left(x+2\\right)\\left(x+3\\right)\\left(x+5\\right)\\left(x+6\\right)=504$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "2",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "-2",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "-9",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "9",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-19-phuong-trinh-bac-hai-mot-an.jsp",
+   "explanation": "Đáp án: C\nTa có $\\left(x+2\\right)\\left(x+3\\right)\\left(x+5\\right)\\left(x+6\\right)=504$\n\n$\\left({x}^{2}+8x+12\\right)\\left({x}^{2}+8x+15\\right)=504 \\left(*\\right)$\nĐặt $t={x}^{2}+8x$, phương trình $\\left(*\\right)$ trở thành $\\left(t+12\\right)\\left(t+15\\right)=420$\n${t}^{2}+27t+180=504$\n${t}^{2}+27t-324=0$\n$\\left(t-9\\right)\\left(t+36\\right)=0$\n$t=9$ hoặc $t=-32$\nTa xét hai trường hợp sau:\n\nVì ${\\left(x+4\\right)}^{2}\\ge 0$ với mọi $x\\in \\mathbb{R},$ nên phương trình $\\left(***\\right)$ vô nghiệm.\nVậy tích các nghiệm của phương trình đã cho là: $1.\\left(-9\\right)=-9.$",
+   "explanationHasImage": true
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Cho phương trình mx2 - 3x + 1 = 0 ( m là tham số). Khi đó:",
+   "options": [
+    {
+     "label": "a",
+     "content": "Biệt thức $\\Delta =9-4m$.",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "Phương trình có hai nghiệm phân biệt khi m > $\\frac{9}{4}$.",
+     "correct": false
+    },
+    {
+     "label": "c",
+     "content": "Phương trình vô nghiệm khi m < $\\frac{9}{4},m\\ne 0$.",
+     "correct": false
+    },
+    {
+     "label": "d",
+     "content": "Phương trình có nghiệm kép x = $\\frac{2}{3}$ khi m = $\\frac{9}{4}$.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-19-phuong-trinh-bac-hai-mot-an.jsp",
+   "explanation": "Đáp án đúng là: a) Đúng. b) Sai. c) Sai. d) Đúng.\na) Đúng.\nTa có: mx2 - 3x + 1 = 0 có biệt thức là $\\Delta ={(-3)}^{2}-4m=9-4m$.\nb) Sai.\nĐể phương trình có hai nghiệm phân biệt thì $\\left\\{\\begin{array}{l}a\\ne 0\\\\\\Delta >0\\end{array}\\right.$,\nSuy ra $\\left\\{\\begin{array}{l}m\\ne 0\\\\9-4m>0\\end{array}\\right.$ do đó $\\left\\{\\begin{array}{l}m\\ne 0\\\\m<\\frac{9}{4}\\end{array}\\right.$.\nVậy để phương trình có hai nghiệm phân biệt thì m < $\\frac{9}{4},m\\ne 0$.\nc) Sai.\nĐể phương trình vô nghiệm thì $\\left\\{\\begin{array}{l}a\\ne 0\\\\\\Delta <0\\end{array}\\right.$ hay $\\left\\{\\begin{array}{l}m\\ne 0\\\\9-4m<0\\end{array}\\right.$ suy ra $\\left\\{\\begin{array}{l}m\\ne 0\\\\m>\\frac{4}{9}\\end{array}\\right.$.\nKết hợp điều kiện được m > $\\frac{9}{4}$.\nVậy để phương trình vô nghiệm thì m > $\\frac{9}{4}$.\nd) Đúng.\nThay x = $\\frac{2}{3}$ vào phương trình, ta được: $m{\\left(\\frac{2}{3}\\right)}^{2}-3.\\frac{2}{3}+1=0$ hay $\\frac{4}{9}m-1=0$ do đó $\\frac{4}{9}m=1$ suy ra m = $\\frac{9}{4}$.\nPhương trình có nghiệm kép x = $\\frac{2}{3}$ khi $m=\\frac{9}{4}$."
+  }
+ ]
+}

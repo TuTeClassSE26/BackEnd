@@ -1,0 +1,351 @@
+{
+ "code": "kntt.toan.9.ch02.b01",
+ "number": 4,
+ "name": "Bài 4: Phương trình quy về phương trình bậc nhất một ẩn",
+ "chapter": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch02.b01.k01",
+   "name": "Giải phương trình tích dạng (ax + b)(cx + d) = 0.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch02.b01.k02",
+   "name": "Giải phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.",
+   "level": "Apply"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Phương trình nào sau đây là phương trình tích?",
+   "options": [
+    {
+     "label": "A",
+     "content": "x + 5 = x - 3.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "(x +5 )(x - 3) = 1.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "(x + 5)(x - 3 )= 0.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$\\left(x+5\\right)\\left(x-3\\right)\\ne 0$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat.jsp",
+   "explanation": "Đáp án đúng là: C\nPhương trình tích là (x + 5)(x - 3 )= 0."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Phương trình 3( x - 5) - 2x(5 - x) = 0 biến đổi về phương trình tích có dạng là",
+   "options": [
+    {
+     "label": "A",
+     "content": "(x - 5) (3 - 2x) = 0.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "(x - 5) (2x - 3) = 0.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "(x - 5) (3+ 2x) = 0.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "(5- x) (3 - 2x) = 0",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat.jsp",
+   "explanation": "Đáp án đúng là: C\nTa có:\n3(x - 5) - 2x( 5 - x) = 0\n3(x - 5) + 2x(x - 5) = 0\n(x - 5)(3 + 2x) = 0\nVậy ta chọn phương án C."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Phương trình nào dưới đây là phương trình chứa ẩn ở mẫu?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{2x}{3}-4=0$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{x+1}{2x}+3=0$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{x+1}{2}=\\frac{x+3}{4}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{x-1}{2}=0$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat.jsp",
+   "explanation": "Đáp án đúng là: B\nPhương trình chứa ẩn ở mẫu là $\\frac{x+1}{2x}+3=0$."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Điều kiện xác định của phương trình $\\frac{x+1}{x-6}+3x=\\frac{x-5}{{x}^{2}+6}$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$x\\ne -6$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$x\\ne 6$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$x\\ne 6$ và $x\\ne 0$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$x\\ne 6$ và $x\\ne -6$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat.jsp",
+   "explanation": "Đáp án đúng là: B\nĐiều kiện xác định của phương trình là: $x-6\\ne 0$ (do ${x}^{2}+6>0$ với mọi $x\\in \\mathbb{R})$ hay $x\\ne 6$."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Mẫu thức chung đơn giản nhất khi quy đồng mẫu thức hai vế của phương trình $\\frac{x+3}{x-3}+\\frac{2x-1}{3-x}=5$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "${\\left(x-3\\right)}^{2}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "(x - 3) (3 - x).",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "x - 3.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "5(x - 3).",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat.jsp",
+   "explanation": "Đáp án đúng là: C\nTa viết phương trình $\\frac{x+3}{x-3}+\\frac{2x-1}{3-x}=5$ thành $\\frac{x+3}{x-3}-\\frac{2x-1}{x-3}=5$\nDo đó mẫu chung đơn giản nhất khi quy đồng mẫu thức hai vế của phương trình đó là x - 3."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Gọi S là tập hợp tất cả các nghiệm của phương trình - 4( x - 5) (9 - 3x) = 0. Khẳng định nào sau đây là đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$S=\\left\\{-5;3\\right\\}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$S=\\left\\{5;-3\\right\\}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$S=\\left\\{-5;-3\\right\\}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$S=\\left\\{5;3\\right\\}.$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat.jsp",
+   "explanation": "Đáp án đúng là: D\nGiải phương trình:\n- 4(x - 5) (9 - 3x) = 0\n(x - 5) (9 - 3x) = 0\nx - 5 = 0 hoặc 9 - 3x = 0\nx = 5 hoặc x = 3.\nNhư vậy, các nghiệm của phương trình đã cho là x = 5; x = 3\nKhi đó tập hợp tất cả các nghiệm của phương trình đã cho là $S=\\left\\{5; 3\\right\\}.$\nVậy ta chọn phương án D."
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Phương trình $\\frac{x+6}{x+5}+\\frac{3}{2}=2$ có nghiệm là",
+   "options": [
+    {
+     "label": "A",
+     "content": "x = - 7.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "x = 7.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$x=-\\frac{7}{3}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$x=-\\frac{3}{7}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat.jsp",
+   "explanation": "Đáp án đúng là: A\nĐiều kiện xác định: $x\\ne -5.$\nGiải phương trình:\n$\\frac{x+6}{x+5}+\\frac{3}{2}=2$\n$\\frac{x+6}{x+5}=\\frac{1}{2}$\n2(x + 6) = x + 5\n2x + 12 = x + 5\nx = - 7.\nTa thấy x = - 7 thỏa mãn điều kiện xác định của phương trình.\nVậy phương trình đã cho có nghiệm là x = - 7\nTa chọn phương án A."
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Điều kiện xác định của phương trình $\\frac{2}{x+3}-\\frac{5x}{{x}^{3}+27}=\\frac{-x}{{x}^{2}-3x+9}$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$x\\ne 0$ và $x\\ne 3.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$x\\ne -3.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$x\\ne 3.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$x\\in \\mathbb{R} .$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat.jsp",
+   "explanation": "Đáp án đúng là: B\nTa có ${x}^{3}+27=\\left(x+3\\right)\\left({x}^{2}-3x+9\\right)$.\nTa thấy rằng ${x}^{2}-3x+9={\\left(x-\\frac{3}{2}\\right)}^{2}+\\frac{27}{4}\\ne 0$ với mọi $x\\in \\mathbb{R}.$\nĐiều kiện xác định của phương trình đã cho là: $x+3\\ne 0$, tức là $x\\ne -3.$\nVậy ta chọn phương án B."
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Gọi S là tập hợp tất cả các nghiệm của phương trình x(4x + 8) - 16x - 32 = 0. Khẳng định nào sau đây là đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$S=\\left\\{4\\right\\}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$S=\\left\\{-2\\right\\}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$S=\\left\\{4;-2\\right\\}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$S=\\varnothing .$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat.jsp",
+   "explanation": "Đáp án đúng là: C\nGiải phương trình:\nx(4x + 8) - 16x - 32 = 0\nx(4x + 8) - 4(4x + 8) = 0\n(x - 4) (4x + 8) = 0\n4(x - 4)(x + 2) = 0\nx - 4 = 0 hoặc x + 2 = 0\nx = 4 hoặc x = - 2.\nVì vậy phương trình đã cho có hai nghiệm là x = 4 và x = - 2 nên $S=\\left\\{4;-2\\right\\}.$\nVậy ta chọn phương án C."
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Cho hai biểu thức $A=\\frac{3}{3x+1}+\\frac{2}{1-3x}$ và $B=\\frac{x-5}{9{x}^{2}-1}.$ Có bao nhiêu giá trị nào của x để hai biểu thức A và B có cùng một giá trị?",
+   "options": [
+    {
+     "label": "A",
+     "content": "0.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "1.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "2.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "3.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat.jsp",
+   "explanation": "Đáp án đúng là: B\nTheo đề, ta có A = B\nTức là, $\\frac{3}{3x+1}+\\frac{2}{1-3x}=\\frac{x-5}{9{x}^{2}-1}$ (1)\nĐiều kiện xác định: $x\\ne \\frac{1}{3}$ và $x\\ne -\\frac{1}{3}.$\nTừ (1), ta có: $\\frac{3}{3x+1}-\\frac{2}{3x-1}=\\frac{x-5}{\\left(3x+1\\right)\\left(3x-1\\right)}$\n$\\frac{3\\left(3x-1\\right)}{\\left(3x+1\\right)\\left(3x-1\\right)}-\\frac{2\\left(3x+1\\right)}{\\left(3x-1\\right)\\left(3x+1\\right)}=\\frac{x-5}{\\left(3x+1\\right)\\left(3x-1\\right)}$\n3(3x - 1) - 2(3x + 1) = x - 5\n9x - 3 - 6x - 2 = x - 5\n2x = 0\nx = 0 (thỏa mãn điều kiện xác định).\nVậy khi x = 0 thì A = B\nDo đó ta chọn phương án B."
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Một công nhân dự kiến làm 33 sản phẩm trong một thời gian nhất định. Trước khi thực hiện, xí nghiệp giao thêm cho công nhân đó 29 sản phẩm nữa. Do đó mặc dù mỗi giờ công nhân đó đã làm thêm 3 sản phẩm nhưng vẫn hoàn thành chậm hơn dự kiến 1 giờ 30 phút. Gọi năng suất dự kiến của công nhân đó là x (sản phẩm/giờ, $x\\in {ℕ}^{∗})$. Khi đó:",
+   "options": [
+    {
+     "label": "a",
+     "content": "Thời gian công nhân làm hết 33 sản phẩm theo dự kiến là $\\frac{33}{x}$ (giờ).",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "Thời gian người công nhân đó làm trên thực tế là $\\frac{62}{x+3}$ (giờ)",
+     "correct": true
+    },
+    {
+     "label": "c",
+     "content": "Phương trình biểu diễn bài toán là $\\frac{62}{x+3}-\\frac{33}{x}=\\frac{3}{2}$.",
+     "correct": true
+    },
+    {
+     "label": "d",
+     "content": "Năng suất dự kiến của công nhân đó là hơn $\\frac{22}{3}$ sản phẩm/giờ.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat.jsp",
+   "explanation": "a) Đúng.\nNăng suất thực tế của người công nhân là x + 3 (sản phẩm/giờ).\nThời gian công nhân làm hết 33 sản phẩm theo dự kiến là: $\\frac{33}{x}$ (giờ).\nb) Đúng.\nSố sản phẩm người công nhân được giao trên thực tế là: 33+ 29 = 62 (sản phẩm).\nThời gian người công nhân đó làm trên thực tế là: $\\frac{62}{x+3}$ (giờ).\nc) Đúng.\nMặc dù mỗi giờ công nhân đó đã làm thêm 3 sản phẩm những vẫn hoàn thành chậm hơn dự kiến 1 giờ 30 phút $=\\frac{3}{2}$ giờ, nên ta có phương trình: $\\frac{62}{x+3}-\\frac{33}{x}=\\frac{3}{2}$.\nd) Sai.\nGiải phương trình:\n$\\frac{62\\cdot 2x}{2x\\left(x+3\\right)}-\\frac{33\\cdot 2\\left(x+3\\right)}{2x\\left(x+3\\right)}=\\frac{3x\\left(x+3\\right)}{2x\\left(x+3\\right)}$\n$62\\cdot 2x-33\\cdot 2\\left(x+3\\right)=3x\\left(x+3\\right)$\n$124x-66x-198=3{x}^{2}+9x$\n$3{x}^{2}-49x+198=0$\n$3{x}^{2}-27x-22x+198=0$\n$3x\\left(x-9\\right)-22\\left(x-9\\right)=0$\n(x - 9) (3x - 22) = 0\n3x - 22 = 0 hoặc x - 9 = 0\n3x = 22 hoặc x = 9\n$x=\\frac{22}{3}$ (không thỏa mãn) hoặc x = 9 (thỏa mãn).\nDo đó năng suất dự kiến của công nhân đó là 9 (sản phẩm/giờ).\nVậy ta chọn phương án B."
+  }
+ ]
+}

@@ -1,0 +1,309 @@
+{
+ "code": "kntt.toan.9.ch10.review",
+ "name": "Trắc nghiệm tổng hợp Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+ "chapter": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-9.jsp",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch10.b03.k01",
+   "name": "Luyện tập chung: Nhắc lại được khái niệm góc nội tiếp của đường tròn và định lí về số đo của góc nội tiếp so với số đo cung bị chắn.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b03.k02",
+   "name": "Luyện tập chung: Nhắc lại được khái niệm đường tròn ngoại tiếp một tam giác và cách xác định tâm, bán kính của đường tròn ngoại tiếp của tam giác vuông, tam giác đều.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b03.k03",
+   "name": "Luyện tập chung: Nhắc lại được khái niệm đường tròn nội tiếp một tam giác và cách xác định tâm, bán kính của đường tròn nội tiếp của tam giác đều.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b03.k04",
+   "name": "Luyện tập chung: Vận dụng các tính chất của góc nội tiếp, tâm đường tròn ngoại tiếp, nội tiếp một tam giác để làm các bài toán hình học đơn giản.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b06.k01",
+   "name": "Luyện tập chung: Nhắc lại được khái niệm tứ giác nội tiếp một đường tròn và định lí về tổng hai góc đối của một tứ giác nội tiếp.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b06.k02",
+   "name": "Luyện tập chung: Luyện tập xác định tâm và tính được bán kính của đường tròn ngoại tiếp hình chữ nhật, hình vuông.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b06.k03",
+   "name": "Luyện tập chung: Luyện tập nhận biết các loại đa giác đều đơn giản và các phép quay giữ nguyên đa giác đều đó.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b06.k04",
+   "name": "Luyện tập chung: Vận dụng các tính chất của góc nội tiếp, góc trong tứ giác nội tiếp để làm các bài toán hình học đơn giản.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b07.k01",
+   "name": "Bài tập cuối chương 9: Vận dụng mối liên hệ giữa số đo góc nội tiếp để tính được số đo các góc có các cạnh chứa các dây cung của một đường tròn.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b07.k02",
+   "name": "Bài tập cuối chương 9: Ôn tập các kiến thức trong chương IX: Góc nội tiếp, tứ giác nội tiếp, đa giác đều và phép quay.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b07.k03",
+   "name": "Bài tập cuối chương 9: Ôn tập tính số đo các góc nội tiếp của đường tròn, xác định cạnh và góc của đa giác đều, xác định các yếu tố của phép quay.",
+   "level": "Apply"
+  }
+ ],
+ "questions": [
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Khẳng định nào sau đây là sai?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Các góc nội tiếp bằng nhau chắn các cung bằng nhau.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Góc nội tiếp chắn nửa đường tròn là góc vuông.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Các góc nội tiếp cùng chắn một cung hoặc chắn các cung bằng nhau thì bằng nhau.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Trong một đường tròn, số đo của góc nội tiếp bằng số đo của cung bị chắn.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-9.jsp",
+   "explanation": "Đáp án: D\nTrong một đường tròn, số đo của góc nội tiếp bằng nửa số đo của cung bị chắn."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Đường tròn ngoại tiếp đa giác là đường tròn",
+   "options": [
+    {
+     "label": "A",
+     "content": "Tiếp xúc tất cả các cạnh của đa giác đó.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Đi qua tất cả các đỉnh của đa giác đó.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "Cắt tất cả các cạnh của đa giác đó.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Đi qua tâm của đa giác đó.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-9.jsp",
+   "explanation": "Đáp án: B\nĐường tròn ngoại tiếp đa giác là đường tròn đi qua tất cả các đỉnh của đa giác đó."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Trong các hình sau, hình nội tiếp được trong đường tròn là:",
+   "options": [
+    {
+     "label": "A",
+     "content": "Hình thang, hình chữ nhật.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Hình thang cân, hình bình hành.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Hình thoi, hình vuông.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "Hình thang, hình chữ nhật, hình vuông.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-9.jsp",
+   "explanation": "Đáp án: C\nHình thoi và hình vuông có đường chéo cắt nhau tại trung điểm mỗi đường nên nội tiếp đường tròn có tâm là giao điểm hai đường chéo và bán kính bằng nửa đường chéo."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Phép quay với $O$ là tâm biến tam giác đều thành chính nó là phép quay thuận chiều một góc:",
+   "options": [
+    {
+     "label": "A",
+     "content": "$90^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$100^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$110^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$120^{\\circ}$.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-9.jsp",
+   "explanation": "Đáp án: D\nPhép quay thuận chiều tâm một góc $0^{\\circ}; 120^{\\circ}; 240^{\\circ}; 360^{\\circ}$ biến tam giác đều thành chính nó."
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Khi tứ giác $MNPQ$ nội tiếp đường tròn, và có $\\widehat{M}=90^{\\circ}$. Khi đó, góc $P$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$90^{\\circ}$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$180^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$110^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$120^{\\circ}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-9.jsp",
+   "explanation": "Đáp án: A\n\nTứ giác $MNPQ$ nội tiếp đường tròn nên $\\widehat{M}+\\widehat{P}=180^{\\circ}$ hay $\\widehat{P}=180^{\\circ}-\\widehat{M}=180^{\\circ}-90^{\\circ}=90^{\\circ}$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Tam giác đều $ABC$ nội tiếp đường tròn. Khi đó góc $AOB$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$120^{\\circ}$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$60^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$140^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$80^{\\circ}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-9.jsp",
+   "explanation": "Đáp án: A\n\nGóc $AOB$ và $ACB$ lần lượt là góc ở tâm và góc nội tiếp cùng chắn cung $AB$ của đường tròn $\\left(O\\right)$ nên $\\widehat{AOB}=2\\widehat{ACB}=2\\cdot 60^{\\circ}=120^{\\circ}$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho đường tròn $\\left(O\\right)$. Trên $\\left(O\\right)$ lấy ba điểm $A,B,D$ sao cho $\\widehat{AOB}=120^{\\circ}$, $AD=BD$. Khi đó tam giác $ABD$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "tam giác đều.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "tam giác vuông tại $D$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "tam giác vuông cân tại $D$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "tam giác vuông tại $A$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-9.jsp",
+   "explanation": "Đáp án: A\n\nVì $\\widehat{AOB}$ và $\\widehat{ADB}$ lần lượt là góc ở tâm và góc nội tiếp cùng chắn cung $AB$ của $\\left(O\\right)$.\nDo đó $\\widehat{ADB}=\\frac{1}{2}\\widehat{AOB}=\\frac{1}{2}\\cdot 120^{\\circ}=60^{\\circ}$.\nMà tam giác $ADB$ cân tại D do $AD=BD$ nên tam giác $ADB$ là tam giác đều.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Tứ giác $ABCD$ nội tiếp đường tròn có hai cạnh đối $AB$ và $CD$ cắt nhau tại $M$ và $\\widehat{BAD}=70^{\\circ}$. Số đo $\\widehat{BCM}$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$60^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$70^{\\circ}$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$80^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$90^{\\circ}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-9.jsp",
+   "explanation": "Đáp án: B\n\nTứ giác $ABCD$ nội tiếp nên ta có:\n$\\widehat{DAB}+\\widehat{BCD}=180^{\\circ}$ nên $\\widehat{BCD}=180^{\\circ}-70^{\\circ}=110^{\\circ}$.\nMà $\\widehat{BCD}+\\widehat{BCM}=180^{\\circ}$ (hai góc kề bù)\nDo đó $\\widehat{BCM}=180^{\\circ}-110^{\\circ}=70^{\\circ}$.\nVậy $\\widehat{BCM}=70^{\\circ}$.",
+   "explanationHasImage": true
+  }
+ ]
+}

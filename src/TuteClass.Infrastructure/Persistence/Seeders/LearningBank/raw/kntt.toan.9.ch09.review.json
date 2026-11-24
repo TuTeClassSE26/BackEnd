@@ -1,0 +1,305 @@
+{
+ "code": "kntt.toan.9.ch09.review",
+ "name": "Trắc nghiệm tổng hợp Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+ "chapter": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch09.b03.k01",
+   "name": "Luyện tập chung: Củng cố các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan tới phép thử.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch09.b03.k02",
+   "name": "Luyện tập chung: Rèn luyện kĩ năng mô tả không gian mẫu và tính xác suất của biến cố.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch09.b04.k01",
+   "name": "Bài tập cuối chương 8: Ôn tập các khái niệm phép thử, không gian mẫu, kết quả thuận lợi cho biến cố liên quan đến phép thử.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch09.b04.k02",
+   "name": "Bài tập cuối chương 8: Ôn tập kĩ năng mô tả không gian mẫu và tính xác suất của biến cố.",
+   "level": "Apply"
+  }
+ ],
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Các kết quả của phép thử nào sau đây không cùng khả năng xảy ra?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Gieo một con xúc xắc 2 lần.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Tung một đồng xu 2 lần.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Chọn ngẫu nhiên một số có 3 chữ số.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Xạ thủ bắn vào một tấm bia hình tròn có các đường tròn đồng tâm.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "explanation": "Đáp án: D\nKhả năng xuất hiện các mặt của 1 con xúc xắc là như nhau nên các kết quả của phép thử A là đồng khả năng.\nKhả năng xuất hiện các mặt của 1 đồng xu là như nhau nên các kết quả của phép thử B là đồng khả năng.\nKhả năng xuất hiện được chọn của các số là như nhau nên các kết quả của phép thử C là đồng khả năng.\nCác vòng tròn đồng tâm trên tấm bia có diện tích khác nhau nên các kết quả của phép thử D không đồng khả năng."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Trong một hộp có các tờ giấy giống nhau ghi các số từ 1 đến 18. Lấy ngẫu nhiên một tờ giấy trong hộp. Số phần tử của không gian mẫu của phép thử là",
+   "options": [
+    {
+     "label": "A",
+     "content": "1.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "9.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "18.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "24.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "explanation": "Đáp án: C\nKhông gian mẫu của phép thử là .\nVậy không gian mẫu của phép thử có $\\frac{18-1}{1}+1=18$ (phần tử).",
+   "explanationHasImage": true
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Chọn ngẫu nhiên một số tự nhiên có 3 chữ số. Số kết quả thuận lợi cho biến cố “Số được chọn chia hết cho 10” là",
+   "options": [
+    {
+     "label": "A",
+     "content": "900.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "90.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "9.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "5.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "explanation": "Đáp án: B\nCác kết quả thuận lợi cho biến cố là $100 ; 110 ; 120 ; \\ldots ; 980 ; 990.$\nSố kết quả thuận lợi cho biến cố là $\\frac{990-100}{10}+1=90$ (kết quả)."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Một hộp chứa 4 quả cầu trắng và 6 quả cầu xanh có kích thước và khối lượng như nhau. Lấy ngẫu nhiên 3 quả cầu từ trong hộp. Hoạt động nào sau đây không phải là biến cố của phép thử trên?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Ba quả cầu lấy ra cùng màu với nhau.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Ba quả cầu lấy ra có ít nhất một quả màu trắng.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Ba quả cầu lấy ra gồm có ba màu.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "Ba quả cầu lấy ra có nhiều nhất hai quả cầu màu xanh.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "explanation": "Đáp án: C\nCác quả cầu trong hộp chỉ có hai màu trắng và xanh nên không thể xảy ra trường hợp lấy được ba quả cầu có ba màu."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Bạn An viết lên bảng một số tự nhiên có 2 chữ số và nhỏ hơn 50. Số kết quả thuận lợi của biến cố “Số được viết là số tròn chục” là",
+   "options": [
+    {
+     "label": "A",
+     "content": "10.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "15.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "20.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "30.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "explanation": "Đáp án: C\nKhông gian mẫu của phép thử là\nKhông gian mẫu của phép thử có $\\frac{50-10}{1}+1=41$ (phần tử).\nCác kết quả thuận lợi cho biến cố là $10 ; 20 ; 30 ; 40; 50.$\nDo đó có 5 kết quả thuận lợi cho biến cố.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Lấy ngẫu nhiên hai viên bi từ một thùng có 4 bi xanh, 5 bi đỏ và 6 bi vàng. Số phần tử của không gian mẫu là",
+   "options": [
+    {
+     "label": "A",
+     "content": "30.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "17.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "105.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "210.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "explanation": "Đáp án: C\nTổng số bi trong thùng là $4+5+6=15$ (viên bi).\nSố cách chọn ngẫu nhiên 1 viên bi là 15 cách chọn.\nSố cách chọn ngẫu nhiên viên bi còn lại là 14 cách chọn.\nSuy ra số cách lấy ngẫu nhiên hai viên bi từ thùng là $15\\cdot 14=210$ (cách).\nTuy nhiên mỗi cách chọn đã bị tính 2 lần.\nDo đó số phần tử của không gian mẫu là: $\\frac{210}{2}=105$ (phần tử)."
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Một xạ thủ bắn vào một tấm bia được chia thành các ô bằng nhau đánh số từ 1 đến 10. Xác suất để xạ thủ bắn được điểm tốt (từ 8 đến 10 điểm) là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{3}{10}$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{5}{10}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{8}{10}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{9}{10}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "explanation": "Đáp án: A\nKhông gian mẫu của phép thử là\nKhông gian mẫu của phép thử có 10 phần tử.\nVì các ô trên tấm bảng bằng nhau nên các kết quả của phép thử có cùng khả năng xảy ra.\nCó 3 kết quả thuận lợi cho phép thử là 8; 9; 10.\nVậy xác suất để xạ thủ bắn được điểm tốt là $P=\\frac{3}{10}.$",
+   "explanationHasImage": true
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Một lô hàng có 1000 sản phẩm, trong đó có 50 sản phẩm không đạt yêu cầu. Lấy ngẫu nhiên từ lô hàng đó 1 sản phẩm. Xác suất để sản phẩm lấy ra là sản phẩm tốt là",
+   "options": [
+    {
+     "label": "A",
+     "content": "0,94.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "0,95.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "0,96.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "0,97.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "explanation": "Đáp án: C\nSố kết quả có thể xảy ra khi lấy 1 sản phẩm bất kỳ là 1000 kết quả.\nSố sản phẩm tốt là $1000-50=950$ (sản phẩm).\nSuy ra có 950 kết quả thuận lợi cho biến cố.\nVậy xác suất xảy ra biến cố là $P=\\frac{950}{1 000}=0,95$.",
+   "flag": "key C but explanation ends on B"
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Chọn ngẫu nhiên một số tự nhiên có 3 chữ số. Gọi $A$ là biến cố “Số tự nhiên được chọn gồm 3 chữ số $3 ; 4 ; 5$ ”. Xác suất của biến cố $A$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{1}{900}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{2}{300}$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{2}{333}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{1}{999}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-8.jsp",
+   "explanation": "Đáp án: B\nKhông gian mẫu của phép thử là\nKhông gian mẫu của phép thử có $\\frac{999-100}{1}+1=900$ (phần tử).\nKhả năng được chọn của các số là như nhau nên các kết quả của phép thử là đồng khả năng.\nSố kết quả thuận lợi cho biến cố $A$ là số các số tự nhiên có 3 chữ số khác nhau được tạo thành từ 3 chữ số $3 ; 4 ; 5$.\nCó 6 kết quả thuận lợi cho biến cố A là $345 ; 354 ; 435 ; 453 ; 543 ; 534.$\nVậy xác suất xảy ra biến cố $P\\left(A\\right)=\\frac{6}{900}=\\frac{2}{300}.$",
+   "explanationHasImage": true
+  }
+ ]
+}
