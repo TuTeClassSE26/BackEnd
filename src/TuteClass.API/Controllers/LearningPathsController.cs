@@ -156,12 +156,14 @@ public sealed class LearningPathsController(ILearningPathService learningPathSer
     /// <summary>
     /// Publishes a draft. Missing content is filled first (knowledge cards → bank → AI, best effort); activities still
     /// empty are dropped; what went out short is listed in <c>warnings</c>. Can take minutes when AI runs.
+    /// <c>?topUp=false</c>: publish with the current questions only (no bank / AI top-up).
     /// </summary>
     [HttpPost("learning-paths/{learningPathId:guid}/publish")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(LearningPathPublishResultDto), StatusCodes.Status200OK)]
-    public async Task<ActionResult<LearningPathPublishResultDto>> Publish(Guid learningPathId, CancellationToken cancellationToken) =>
-        Ok(await learningPathService.PublishAsync(learningPathId, cancellationToken));
+    public async Task<ActionResult<LearningPathPublishResultDto>> Publish(
+        Guid learningPathId, [FromQuery] bool topUp = true, CancellationToken cancellationToken = default) =>
+        Ok(await learningPathService.PublishAsync(learningPathId, topUp, cancellationToken));
 
     [HttpPost("learning-paths/{learningPathId:guid}/archive")]
     [Authorize(Roles = RoleNames.Teacher)]
