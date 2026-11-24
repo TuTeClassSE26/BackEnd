@@ -17,6 +17,8 @@ namespace TuteClass.Application.Services.LearningPaths;
 /// <item>drops activities that are still empty (a test without questions cannot be taken);</item>
 /// <item>publishes and returns what it did plus a warning per activity that is still short.</item>
 /// </list>
+/// With <c>topUp = false</c> ("Công bố với câu hiện có") steps 2 and 3 are skipped: activities go out with the
+/// questions they already have; empty ones are still dropped.
 /// </summary>
 public sealed partial class LearningPathService
 {
@@ -26,7 +28,8 @@ public sealed partial class LearningPathService
     /// <summary>No new AI call starts after this, so the publish request stays well under the client timeout.</summary>
     private static readonly TimeSpan PublishAiTimeBudget = TimeSpan.FromMinutes(4);
 
-    public async Task<LearningPathPublishResultDto> PublishAsync(Guid learningPathId, CancellationToken cancellationToken = default)
+    public async Task<LearningPathPublishResultDto> PublishAsync(
+        Guid learningPathId, bool topUp = true, CancellationToken cancellationToken = default)
     {
         var path = await LoadForTeacherAsync(learningPathId, cancellationToken);
         if (path.Status != LearningPathStatuses.Draft)
@@ -36,7 +39,7 @@ public sealed partial class LearningPathService
         var cardActivities = RefreshFromCards(path, context);
 
         var fromBank = 0;
-        foreach (var activity in QuestionActivitiesMissing(path))
+        foreach (var activity in topUp ? QuestionActivitiesMissing(path) : [])
         {
             var added = FillFromBank(path, activity, context);
             if (added == 0)
@@ -45,7 +48,7 @@ public sealed partial class LearningPathService
             Touch(path, activity);
         }
 
-        var (byAi, aiNote) = await TopUpOnPublishAsync(path, context, cancellationToken);
+        var (byAi, aiNote) = topUp ? await TopUpOnPublishAsync(path, context, cancellationToken) : (0, (string?)null);
 
         var now = DateTime.UtcNow;
         var dropped = DropEmptyActivities(path, now);

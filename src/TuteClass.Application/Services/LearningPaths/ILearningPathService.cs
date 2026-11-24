@@ -63,7 +63,8 @@ public interface ILearningPathService
     /// Fills what is missing (knowledge cards → bank → AI, best effort), drops activities that are still empty and
     /// publishes. Never refuses because of missing questions: the result lists what went out short.
     /// </summary>
-    Task<LearningPathPublishResultDto> PublishAsync(Guid learningPathId, CancellationToken cancellationToken = default);
+    /// <param name="topUp">False: publish with the current questions (no bank / AI top-up), short activities stay short.</param>
+    Task<LearningPathPublishResultDto> PublishAsync(Guid learningPathId, bool topUp = true, CancellationToken cancellationToken = default);
 
     /// <summary>Rebuilds untouched flashcard / matching activities from the teacher's approved knowledge cards.</summary>
     Task<KnowledgeCardRefreshResultDto> RefreshCardsAsync(Guid learningPathId, CancellationToken cancellationToken = default);

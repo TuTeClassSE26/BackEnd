@@ -787,6 +787,27 @@ public sealed class LearningPathServiceFlowTests
     }
 
     [Fact]
+    public async Task Publish_with_current_questions_skips_bank_and_ai_and_keeps_short_activities()
+    {
+        await RemoveBankQuestionsAsync(_knowledgeB);
+        var created = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input(preTest: false, weeks: 4)));
+        var before = All(created).ToDictionary(a => a.ActivityId, a => a.MissingItemCount);
+        before.Values.Should().Contain(m => m > 0, "lesson B has no bank questions");
+
+        var result = await AsTeacher(s => s.PublishAsync(created.Summary.LearningPathId, topUp: false));
+
+        result.Path.Summary.Status.Should().Be(LearningPathStatuses.Published);
+        result.QuestionsFromBank.Should().Be(0);
+        result.QuestionsFromAi.Should().Be(0);
+        result.AiNote.Should().BeNull();
+        _ai.Verify(x => x.GenerateQuestionsAsync(It.IsAny<LearningPathAiQuestionRequest>(), It.IsAny<CancellationToken>()), Times.Never);
+        result.Warnings.Should().NotBeEmpty().And.OnlyContain(w => w.Contains("còn thiếu"));
+        // Short activities keep their questions; only the empty ones are dropped.
+        foreach (var activity in All(result.Path).Where(a => LearningActivityKinds.UsesQuestions(a.Kind)))
+            LearningContentJson.Deserialize<QuizContent>(StoredActivity(activity.ActivityId).ContentJson)!.Questions.Should().NotBeEmpty();
+    }
+
+    [Fact]
     public async Task Publish_without_any_question_drops_empty_tests_and_the_pre_test()
     {
         await RemoveBankQuestionsAsync(_knowledgeA.Concat(_knowledgeB));
