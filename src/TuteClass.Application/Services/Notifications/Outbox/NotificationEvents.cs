@@ -382,4 +382,37 @@ public static class NotificationEvents
             mentionedUserIds,
             ConversationId: conversationId);
     }
+
+    public static NotificationOutboxEnqueueCommand SessionCommentCreated(
+        Guid commentId,
+        Guid sessionId,
+        Guid classId,
+        string className,
+        string authorDisplayName,
+        string content,
+        bool isReply,
+        IReadOnlyList<Guid> recipientUserIds)
+    {
+        var summary = content.Trim();
+        if (summary.Length > 160)
+        {
+            summary = summary[..157] + "...";
+        }
+
+        var author = string.IsNullOrWhiteSpace(authorDisplayName) ? "Thành viên" : authorDisplayName.Trim();
+        return new(
+            NotificationEventTypes.SessionCommentCreated,
+            $"session.comment.created:{commentId:D}",
+            NotificationCategory.Schedule,
+            "Bình luận mới trong buổi học",
+            $"{author}: {summary}",
+            isReply
+                ? $"{author} đã trả lời bình luận trong buổi học của lớp {className}: {summary}"
+                : $"{author} đã bình luận trong buổi học của lớp {className}: {summary}",
+            className,
+            "ClassSession",
+            sessionId,
+            classId,
+            recipientUserIds);
+    }
 }

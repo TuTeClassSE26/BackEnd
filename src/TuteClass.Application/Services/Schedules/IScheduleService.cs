@@ -40,6 +40,31 @@ public interface IScheduleService
         Guid? classId = null,
         CancellationToken cancellationToken = default);
 
+    Task<LessonSummaryDto> UpdateSessionLessonAsync(
+        Guid sessionId,
+        UpdateSessionLessonInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<SessionCommentListDto> GetSessionCommentsAsync(
+        Guid sessionId,
+        CancellationToken cancellationToken = default);
+
+    Task<SessionCommentDto> CreateSessionCommentAsync(
+        Guid sessionId,
+        CreateSessionCommentInput input,
+        CancellationToken cancellationToken = default);
+
+    Task<SessionCommentDto> UpdateSessionCommentAsync(
+        Guid sessionId,
+        Guid commentId,
+        UpdateSessionCommentInput input,
+        CancellationToken cancellationToken = default);
+
+    Task DeleteSessionCommentAsync(
+        Guid sessionId,
+        Guid commentId,
+        CancellationToken cancellationToken = default);
+
     Task<TeacherSessionStatsDto> GetTeacherSessionStatsAsync(
         DateTime startDate,
         DateTime endDate,

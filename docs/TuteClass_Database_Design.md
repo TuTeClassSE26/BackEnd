@@ -2160,6 +2160,11 @@ CREATE INDEX IX_StudentRiskAlerts_StudentId ON "StudentRiskAlerts"("StudentId") 
 
 Bình luận/thảo luận trên buổi học hoặc bài tập — hỗ trợ reply lồng nhau.
 
+**Bình luận buổi học** (`/api/schedules/sessions/{sessionId}/comments`): gắn qua `LessonId`. `Lesson` của buổi được tạo khi có bình luận đầu tiên hoặc khi giáo viên sửa thông tin buổi.
+- Chỉ trả lời **một cấp**: trả lời một bình luận trả lời sẽ gắn vào bình luận gốc (`ParentCommentId` luôn trỏ tới comment gốc).
+- Xóa bình luận gốc thì xóa mềm luôn các trả lời của nó.
+- `UpdatedAt` khác null nghĩa là bình luận đã được sửa.
+
 ### Fields
 
 | Field | Type | Description |

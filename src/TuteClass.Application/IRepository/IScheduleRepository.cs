@@ -1,4 +1,5 @@
 using TuteClass.Domain.Entities.Classes;
+using TuteClass.Domain.Entities.Communication;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Application.Services.Schedules.Models;
 
@@ -44,6 +45,24 @@ public interface IScheduleRepository
     Task<List<ClassEntity>> GetUserAccessibleClassesAsync(
         Guid userId,
         CancellationToken cancellationToken = default);
+
+    /// <summary>Non-deleted comments of a lesson with their author, oldest first.</summary>
+    Task<List<Comment>> GetLessonCommentsAsync(
+        Guid lessonId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>One non-deleted comment of a lesson, tracked for update, with its author.</summary>
+    Task<Comment?> GetLessonCommentAsync(
+        Guid lessonId,
+        Guid commentId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Non-deleted direct replies of a comment, tracked for update.</summary>
+    Task<List<Comment>> GetCommentRepliesAsync(
+        Guid parentCommentId,
+        CancellationToken cancellationToken = default);
+
+    void AddComment(Comment comment);
 
     /// <summary>All classes taught by the user, any class status, with their subject.</summary>
     Task<List<ClassEntity>> GetTeacherOwnedClassesAsync(

@@ -168,6 +168,82 @@ public sealed class SchedulesController(IScheduleService service) : ControllerBa
     }
 
     [Authorize(Roles = RoleNames.Teacher)]
+    [HttpPut("sessions/{sessionId:guid}/lesson")]
+    [ProducesResponseType(typeof(LessonSummaryDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<LessonSummaryDto>> UpdateSessionLesson(
+        Guid sessionId,
+        [FromBody] UpdateSessionLessonRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.UpdateSessionLessonAsync(sessionId, request.ToInput(), cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpGet("sessions/{sessionId:guid}/comments")]
+    [ProducesResponseType(typeof(SessionCommentListDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<SessionCommentListDto>> GetSessionComments(
+        Guid sessionId,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetSessionCommentsAsync(sessionId, cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpPost("sessions/{sessionId:guid}/comments")]
+    [ProducesResponseType(typeof(SessionCommentDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<SessionCommentDto>> CreateSessionComment(
+        Guid sessionId,
+        [FromBody] CreateSessionCommentRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.CreateSessionCommentAsync(sessionId, request.ToInput(), cancellationToken);
+        return StatusCode(StatusCodes.Status201Created, result);
+    }
+
+    [HttpPut("sessions/{sessionId:guid}/comments/{commentId:guid}")]
+    [ProducesResponseType(typeof(SessionCommentDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<SessionCommentDto>> UpdateSessionComment(
+        Guid sessionId,
+        Guid commentId,
+        [FromBody] UpdateSessionCommentRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.UpdateSessionCommentAsync(sessionId, commentId, request.ToInput(), cancellationToken);
+        return Ok(result);
+    }
+
+    [HttpDelete("sessions/{sessionId:guid}/comments/{commentId:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeleteSessionComment(
+        Guid sessionId,
+        Guid commentId,
+        CancellationToken cancellationToken)
+    {
+        await service.DeleteSessionCommentAsync(sessionId, commentId, cancellationToken);
+        return NoContent();
+    }
+
+    [Authorize(Roles = RoleNames.Teacher)]
     [HttpDelete("sessions/{sessionId:guid}")]
     [ProducesResponseType(typeof(DeleteSessionResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
