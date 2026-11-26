@@ -40,6 +40,11 @@ public interface IScheduleService
         Guid? classId = null,
         CancellationToken cancellationToken = default);
 
+    Task<TeacherSessionStatsDto> GetTeacherSessionStatsAsync(
+        DateTime startDate,
+        DateTime endDate,
+        CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<ClassItemDto>> GetMyClassesAsync(
         CancellationToken cancellationToken = default);
 

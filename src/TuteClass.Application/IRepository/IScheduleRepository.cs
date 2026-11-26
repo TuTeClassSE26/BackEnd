@@ -45,6 +45,19 @@ public interface IScheduleRepository
         Guid userId,
         CancellationToken cancellationToken = default);
 
+    /// <summary>All classes taught by the user, any class status, with their subject.</summary>
+    Task<List<ClassEntity>> GetTeacherOwnedClassesAsync(
+        Guid teacherUserId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Non-deleted session counts per class, status, ended-before-now and starts-in-range.</summary>
+    Task<List<SessionStatusCountRow>> GetSessionStatusCountsAsync(
+        IReadOnlyCollection<Guid> classIds,
+        DateTime nowUtc,
+        DateTime rangeStart,
+        DateTime rangeEnd,
+        CancellationToken cancellationToken = default);
+
     Task<List<ClassSession>> GetSessionsForCalendarAsync(
         List<Guid> classIds,
         DateTime startDate,

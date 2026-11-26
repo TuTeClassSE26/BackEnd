@@ -60,6 +60,21 @@ public sealed class SchedulesController(IScheduleService service) : ControllerBa
         return Ok(result);
     }
 
+    [Authorize(Roles = RoleNames.Teacher)]
+    [HttpGet("teacher-stats")]
+    [ProducesResponseType(typeof(TeacherSessionStatsDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    public async Task<ActionResult<TeacherSessionStatsDto>> GetTeacherSessionStats(
+        [FromQuery] DateTime startDate,
+        [FromQuery] DateTime endDate,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.GetTeacherSessionStatsAsync(startDate, endDate, cancellationToken);
+        return Ok(result);
+    }
+
     [HttpGet("my-classes")]
     [ProducesResponseType(typeof(IReadOnlyList<ClassItemDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]

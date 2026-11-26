@@ -2877,6 +2877,126 @@ public sealed class ScheduleServiceTests
     private static DateTime Utc(int year, int month, int day, int hour, int minute)
         => new(year, month, day, hour, minute, 0, DateTimeKind.Utc);
 
+    #region Thống kê buổi học của giáo viên
+
+    [Fact]
+    public async Task GetTeacherSessionStats_ClassifiesSessions_AndCourseProgressIgnoresRange()
+    {
+        var userId = Guid.NewGuid();
+        var math = StatsClass("Toán 9A", ClassStatus.Active);
+        var rangeStart = Utc(2026, 9, 1, 0, 0);
+        var rangeEnd = Utc(2026, 10, 1, 0, 0);
+        var (sut, schedules) = CreateStatsSut(userId, [math],
+        [
+            new SessionStatusCountRow(math.ClassId, "Completed", true, true, 2),
+            new SessionStatusCountRow(math.ClassId, "Scheduled", true, true, 3), // ended, not marked: still taught
+            new SessionStatusCountRow(math.ClassId, "Scheduled", false, true, 4),
+            new SessionStatusCountRow(math.ClassId, "Cancelled", true, true, 1),
+            new SessionStatusCountRow(math.ClassId, "Completed", true, false, 5), // before the range
+            new SessionStatusCountRow(math.ClassId, "Scheduled", false, false, 6), // after the range
+            new SessionStatusCountRow(math.ClassId, "Cancelled", false, false, 7),
+        ]);
+
+        var result = await sut.GetTeacherSessionStatsAsync(rangeStart, rangeEnd);
+
+        var row = result.Classes.Should().ContainSingle().Subject;
+        row.RangeTaught.Should().Be(5);
+        row.RangeUpcoming.Should().Be(4);
+        row.RangeCancelled.Should().Be(1);
+        row.RangeTotal.Should().Be(9);
+        row.CourseTaught.Should().Be(10);
+        row.CourseTotal.Should().Be(20);
+        result.Summary.RangeTotal.Should().Be(9);
+        result.Summary.RangeTaught.Should().Be(5);
+        result.Summary.RangeUpcoming.Should().Be(4);
+        result.Summary.RangeCancelled.Should().Be(1);
+        result.DateRange.StartDate.Should().Be(rangeStart);
+        schedules.Verify(x => x.GetSessionStatusCountsAsync(
+            It.Is<IReadOnlyCollection<Guid>>(ids => ids.Single() == math.ClassId),
+            It.IsAny<DateTime>(),
+            rangeStart,
+            rangeEnd,
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task GetTeacherSessionStats_ListsClassesWithoutSessions_AndCountsClassStatuses()
+    {
+        var userId = Guid.NewGuid();
+        var done = StatsClass("A - đã xong", ClassStatus.Completed);
+        var active = StatsClass("Z - đang dạy", ClassStatus.Active);
+        var draft = StatsClass("B - nháp", ClassStatus.Draft);
+        var (sut, _) = CreateStatsSut(userId, [done, active, draft], []);
+
+        var result = await sut.GetTeacherSessionStatsAsync(Utc(2026, 9, 1, 0, 0), Utc(2026, 9, 8, 0, 0));
+
+        result.Classes.Select(x => x.ClassName).Should().Equal("Z - đang dạy", "A - đã xong", "B - nháp");
+        result.Classes.Should().OnlyContain(x => x.CourseTotal == 0 && x.RangeTotal == 0 && x.RangeCancelled == 0);
+        result.Classes[0].SubjectName.Should().Be("Toán");
+        result.Summary.ClassCount.Should().Be(3);
+        result.Summary.ActiveClassCount.Should().Be(1);
+        result.Summary.CompletedClassCount.Should().Be(1);
+        result.Summary.DraftClassCount.Should().Be(1);
+        result.Summary.ArchivedClassCount.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task GetTeacherSessionStats_EndNotAfterStart_ThrowsBadRequest()
+    {
+        var (sut, _) = CreateStatsSut(Guid.NewGuid(), [], []);
+
+        var act = () => sut.GetTeacherSessionStatsAsync(Utc(2026, 9, 8, 0, 0), Utc(2026, 9, 8, 0, 0));
+
+        await act.Should().ThrowAsync<BadRequestException>();
+    }
+
+    [Fact]
+    public async Task GetTeacherSessionStats_Anonymous_ThrowsUnauthorized()
+    {
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            Mock.Of<IUserRepository>(),
+            MockCurrentUser.CreateAnonymous().Object);
+
+        var act = () => sut.GetTeacherSessionStatsAsync(Utc(2026, 9, 1, 0, 0), Utc(2026, 9, 8, 0, 0));
+
+        await act.Should().ThrowAsync<UnauthorizedException>();
+    }
+
+    private static ClassEntity StatsClass(string name, ClassStatus status)
+        => new()
+        {
+            ClassId = Guid.NewGuid(),
+            ClassName = name,
+            Status = status.ToString(),
+            Subject = new Subject { SubjectName = "Toán" },
+        };
+
+    private static (ScheduleService Sut, Mock<IScheduleRepository> Schedules) CreateStatsSut(
+        Guid userId,
+        List<ClassEntity> classes,
+        List<SessionStatusCountRow> counts)
+    {
+        var schedules = new Mock<IScheduleRepository>();
+        schedules.Setup(x => x.GetTeacherOwnedClassesAsync(userId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(classes);
+        schedules.Setup(x => x.GetSessionStatusCountsAsync(
+                It.IsAny<IReadOnlyCollection<Guid>>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<DateTime>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(counts);
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            Mock.Of<IUserRepository>(),
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object);
+        return (sut, schedules);
+    }
+
+    #endregion
+
     private static ScheduleService CreateSut(
         IClassRepository classes,
         IUserRepository users,
