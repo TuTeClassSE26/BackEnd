@@ -5,7 +5,23 @@ public sealed record GetClassStudentsInput(
     string? Q,
     string? Status,
     int Page,
-    int PageSize);
+    int PageSize,
+    string? AcademicLevel = null,
+    string? SortBy = null,
+    string? SortDirection = null);
+
+/// <summary>Values accepted by the student list's academic level filter and sort.</summary>
+public static class ClassStudentListQueryValues
+{
+    /// <summary>Students without an average score yet.</summary>
+    public const string NoAcademicLevel = "None";
+
+    public const string SortByName = "name";
+    public const string SortByAverageScore = "averageScore";
+    public const string SortByJoinedAt = "joinedAt";
+    public const string Ascending = "asc";
+    public const string Descending = "desc";
+}
 
 public sealed record ClassStudentsListDto(
     Guid ClassId,

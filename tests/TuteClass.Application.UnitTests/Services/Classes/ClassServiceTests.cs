@@ -75,7 +75,10 @@ public sealed class ClassServiceTests
 
     private readonly UpdateClassSettingsInputValidator _updateClassSettingsValidator = new();
 
-    private ClassService CreateSut(ICurrentUser currentUser, ICommunicationService? communication = null)
+    private ClassService CreateSut(
+        ICurrentUser currentUser,
+        ICommunicationService? communication = null,
+        TuteClass.Application.Services.Analytics.IStudentAssessmentService? studentAssessmentService = null)
     {
         return new ClassService(
             _classRepositoryMock.Object,
@@ -100,7 +103,8 @@ public sealed class ClassServiceTests
             _dateTimeMock.Object,
             _loggerMock.Object,
             Mock.Of<INotificationOutboxWriter>(),
-            communication ?? CreateChatMock().Object);
+            communication ?? CreateChatMock().Object,
+            studentAssessmentService: studentAssessmentService);
     }
 
     [Fact]
@@ -1386,6 +1390,138 @@ public sealed class ClassServiceTests
             .GetClassStudentsAsync(new GetClassStudentsInput(classId, null, "Paused", 1, 20));
 
         await act.Should().ThrowAsync<BadRequestException>();
+    }
+
+    private (Guid ClassId, Guid UserId, Dictionary<string, Guid> Students, Mock<TuteClass.Application.Services.Analytics.IStudentAssessmentService> Assessment)
+        SetupScoredClass()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        // Repository order is by name; scores and levels are computed by the assessment service.
+        var scores = new (string Name, decimal? Score, string? Level)[]
+        {
+            ("An", 7.5m, "Fair"),
+            ("Bình", null, null),
+            ("Chi", 8.3m, "Good"),
+            ("Dũng", 5.3m, "Average"),
+            ("Giang", 7.5m, "Fair"),
+        };
+        var students = scores.ToDictionary(s => s.Name, _ => Guid.NewGuid());
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = teacherId, ClassName = "A" });
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentCountsForClassAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((5, 5, 0));
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentsForClassAsync(
+                classId, null, null, null, 0, int.MaxValue, null, null, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((
+                scores.Select(s => CreateClassStudentMembership(
+                    classId, students[s.Name], s.Name, $"{s.Name}@test.com", ClassStudentStatus.Active)).ToList(),
+                scores.Length));
+        _classRepositoryMock
+            .Setup(x => x.GetAttendanceFactsAsync(
+                classId, It.IsAny<IReadOnlyCollection<Guid>>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassAttendanceFactsDto([], []));
+
+        var assessment = new Mock<TuteClass.Application.Services.Analytics.IStudentAssessmentService>();
+        assessment
+            .Setup(x => x.GetListFieldsForStudentsAsync(
+                classId,
+                It.IsAny<IReadOnlyCollection<Guid>>(),
+                It.IsAny<IReadOnlyDictionary<Guid, (int Present, int Completed)>?>(),
+                It.IsAny<CancellationToken>()))
+            .ReturnsAsync(scores.ToDictionary(
+                s => students[s.Name],
+                s => new TuteClass.Application.Services.Analytics.StudentListAssessmentFields(s.Score, s.Level, [], false)));
+
+        return (classId, userId, students, assessment);
+    }
+
+    [Fact]
+    public async Task GetClassStudents_SortByAverageScore_PagesAfterSortingAndPutsUnscoredLast()
+    {
+        var (classId, userId, _, assessment) = SetupScoredClass();
+        var sut = CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object, studentAssessmentService: assessment.Object);
+
+        var first = await sut.GetClassStudentsAsync(
+            new GetClassStudentsInput(classId, null, null, 1, 3, SortBy: "averageScore", SortDirection: "desc"));
+        var second = await sut.GetClassStudentsAsync(
+            new GetClassStudentsInput(classId, null, null, 2, 3, SortBy: "averageScore", SortDirection: "desc"));
+        var ascending = await sut.GetClassStudentsAsync(
+            new GetClassStudentsInput(classId, null, null, 1, 5, SortBy: "AverageScore", SortDirection: "ASC"));
+
+        first.TotalCount.Should().Be(5);
+        first.Items.Select(i => i.FullName).Should().Equal("Chi", "An", "Giang");
+        second.Items.Select(i => i.FullName).Should().Equal("Dũng", "Bình");
+        ascending.Items.Select(i => i.FullName).Should().Equal("Dũng", "An", "Giang", "Chi", "Bình");
+    }
+
+    [Theory]
+    [InlineData("fair", new[] { "An", "Giang" })]
+    [InlineData("Good", new[] { "Chi" })]
+    [InlineData("None", new[] { "Bình" })]
+    [InlineData("Weak", new string[0])]
+    public async Task GetClassStudents_AcademicLevelFilter_CountsOnlyMatchingStudents(string level, string[] expected)
+    {
+        var (classId, userId, _, assessment) = SetupScoredClass();
+
+        var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object, studentAssessmentService: assessment.Object)
+            .GetClassStudentsAsync(new GetClassStudentsInput(classId, null, null, 1, 20, AcademicLevel: level));
+
+        result.TotalCount.Should().Be(expected.Length);
+        result.Items.Select(i => i.FullName).Should().Equal(expected);
+        result.Summary.TotalStudents.Should().Be(5);
+    }
+
+    [Fact]
+    public async Task GetClassStudents_SortByNameDescending_PagesInTheRepository()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = teacherId, ClassName = "A" });
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentCountsForClassAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((0, 0, 0));
+        _classRepositoryMock
+            .Setup(x => x.GetEnrollmentsForClassAsync(
+                classId, null, null, null, 20, 20, "name", "desc", It.IsAny<CancellationToken>()))
+            .ReturnsAsync((new List<ClassStudent>(), 0));
+
+        await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .GetClassStudentsAsync(new GetClassStudentsInput(classId, null, null, 2, 20, SortBy: "name", SortDirection: "desc"));
+
+        _classRepositoryMock.Verify(x => x.GetEnrollmentsForClassAsync(
+            classId, null, null, null, 20, 20, "name", "desc", It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Theory]
+    [InlineData("Brilliant", null, null, "ClassStudent.InvalidAcademicLevel")]
+    [InlineData(null, "attendance", null, "ClassStudent.InvalidSort")]
+    [InlineData(null, "name", "down", "ClassStudent.InvalidSortDirection")]
+    public async Task GetClassStudents_InvalidLevelOrSort_ThrowsBadRequest(
+        string? level, string? sortBy, string? direction, string code)
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = teacherId, ClassName = "A" });
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .GetClassStudentsAsync(new GetClassStudentsInput(classId, null, null, 1, 20, level, sortBy, direction));
+
+        (await act.Should().ThrowAsync<BadRequestException>()).Which.Code.Should().Be(code);
     }
 
     [Fact]

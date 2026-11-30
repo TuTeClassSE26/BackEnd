@@ -479,6 +479,22 @@ Role Teacher, lớp phải thuộc giáo viên đang đăng nhập. Phạm vi m�
 
 `needsAttention` = điểm TB &lt; 5,0.
 
+#### Danh sách học viên của lớp (giáo viên)
+
+```http
+GET /api/classes/{classId}/students?q=&status=&academicLevel=&sortBy=&sortDirection=&page=1&pageSize=20
+```
+
+| Tham số | Giá trị | Ghi chú |
+| :--- | :--- | :--- |
+| `status` | `Active` / `Left` / `Removed` / … | Bỏ trống = tất cả |
+| `academicLevel` | `Excellent` / `Good` / `Fair` / `Average` / `Weak` / `None` | `None` = chưa có điểm TB. Bỏ trống = tất cả |
+| `sortBy` | `name` (mặc định) / `averageScore` / `joinedAt` | Theo `averageScore` thì học viên chưa có điểm luôn ở cuối |
+| `sortDirection` | `asc` (mặc định) / `desc` | |
+| `pageSize` | 1–100, mặc định 20 | |
+
+`totalCount` là số học viên khớp bộ lọc. Giá trị sai trả 400 với mã `ClassStudent.InvalidAcademicLevel`, `ClassStudent.InvalidSort` hoặc `ClassStudent.InvalidSortDirection`.
+
 #### Summary danh sách lớp
 
 ```http

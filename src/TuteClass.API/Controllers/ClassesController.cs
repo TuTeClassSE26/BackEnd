@@ -135,10 +135,13 @@ public sealed class ClassesController(IClassService service) : ControllerBase
         [FromQuery] string? status,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 20,
+        [FromQuery] string? academicLevel = null,
+        [FromQuery] string? sortBy = null,
+        [FromQuery] string? sortDirection = null,
         CancellationToken cancellationToken = default)
     {
         var result = await service.GetClassStudentsAsync(
-            new GetClassStudentsInput(classId, q, status, page, pageSize),
+            new GetClassStudentsInput(classId, q, status, page, pageSize, academicLevel, sortBy, sortDirection),
             cancellationToken);
         return Ok(result);
     }
