@@ -542,6 +542,8 @@ public sealed class ClassService(
         var classEntity = await EnsureTeacherOwnsClassAsync(input.ClassId, cancellationToken);
 
         var statusFilter = NormalizeEnrollmentStatusFilter(input.Status);
+        var academicLevelFilter = NormalizeAcademicLevelFilter(input.AcademicLevel);
+        var (sortBy, descending) = NormalizeStudentSort(input.SortBy, input.SortDirection);
         var page = input.Page < 1 ? 1 : input.Page;
         var pageSize = input.PageSize < 1
             ? DefaultStudentPageSize
@@ -552,15 +554,25 @@ public sealed class ClassService(
             input.ClassId,
             cancellationToken);
 
+        // Academic level and average score are computed, not stored, so filtering or sorting by them
+        // loads every matching enrollment (a class is small) and pages in memory.
+        var usesComputedFields = academicLevelFilter is not null
+            || sortBy == ClassStudentListQueryValues.SortByAverageScore;
+        var repositorySortBy = usesComputedFields || (sortBy == ClassStudentListQueryValues.SortByName && !descending)
+            ? null
+            : sortBy;
+
         var (items, totalCount) = await classRepository.GetEnrollmentsForClassAsync(
             input.ClassId,
             statusFilter,
             statuses: null,
             input.Q,
-            skip,
-            pageSize,
-            sortBy: null,
-            sortDirection: null,
+            usesComputedFields ? 0 : skip,
+            usesComputedFields ? int.MaxValue : pageSize,
+            sortBy: repositorySortBy,
+            sortDirection: repositorySortBy is null ? null : descending
+                ? ClassStudentListQueryValues.Descending
+                : ClassStudentListQueryValues.Ascending,
             cancellationToken);
 
         var attendanceCounts = items.Count == 0
@@ -579,13 +591,21 @@ public sealed class ClassService(
                     kv => (kv.Value.PresentSessions, kv.Value.CompletedSessions)),
                 cancellationToken)).ToDictionary(kv => kv.Key, kv => kv.Value);
 
+        if (usesComputedFields)
+        {
+            var matching = FilterAndSortByAssessment(items, assessmentFields, academicLevelFilter, sortBy, descending);
+            totalCount = matching.Count;
+            items = matching.Skip(skip).Take(pageSize).ToList();
+        }
+
         var unavailable = new AvailabilityStubDto(Available: false);
 
         logger.LogInformation(
             "Class student list loaded; RequestedByUserId={RequestedByUserId}, TeacherId={TeacherId}, " +
             "ClassId={ClassId}, Page={Page}, PageSize={PageSize}, TotalCount={TotalCount}, " +
             "ClassWideTotal={ClassWideTotal}, ActiveCount={ActiveCount}, InactiveCount={InactiveCount}, " +
-            "StatusFilter={StatusFilter}, HasQuery={HasQuery}",
+            "StatusFilter={StatusFilter}, AcademicLevelFilter={AcademicLevelFilter}, SortBy={SortBy}, " +
+            "SortDescending={SortDescending}, HasQuery={HasQuery}",
             currentUser.UserId,
             classEntity.TeacherId,
             classEntity.ClassId,
@@ -596,6 +616,9 @@ public sealed class ClassService(
             active,
             inactive,
             statusFilter,
+            academicLevelFilter,
+            sortBy,
+            descending,
             !string.IsNullOrWhiteSpace(input.Q));
 
         return new ClassStudentsListDto(
@@ -1260,6 +1283,110 @@ public sealed class ClassService(
         throw new BadRequestException(
             "Status must be Pending, Active, Rejected, Left, or Removed.",
             "ClassStudent.InvalidStatus");
+    }
+
+    private static readonly string[] AcademicLevelFilters =
+    [
+        Analytics.Models.StudentPopupCodes.Excellent,
+        Analytics.Models.StudentPopupCodes.Good,
+        Analytics.Models.StudentPopupCodes.Fair,
+        Analytics.Models.StudentPopupCodes.Average,
+        Analytics.Models.StudentPopupCodes.Weak,
+        ClassStudentListQueryValues.NoAcademicLevel
+    ];
+
+    private static readonly string[] StudentSortFields =
+    [
+        ClassStudentListQueryValues.SortByName,
+        ClassStudentListQueryValues.SortByAverageScore,
+        ClassStudentListQueryValues.SortByJoinedAt
+    ];
+
+    private static string? NormalizeAcademicLevelFilter(string? academicLevel)
+    {
+        if (string.IsNullOrWhiteSpace(academicLevel))
+        {
+            return null;
+        }
+
+        return AcademicLevelFilters.FirstOrDefault(level =>
+                string.Equals(level, academicLevel.Trim(), StringComparison.OrdinalIgnoreCase))
+            ?? throw new BadRequestException(
+                "Học lực phải là Excellent, Good, Fair, Average, Weak hoặc None.",
+                "ClassStudent.InvalidAcademicLevel");
+    }
+
+    private static (string SortBy, bool Descending) NormalizeStudentSort(string? sortBy, string? sortDirection)
+    {
+        var field = string.IsNullOrWhiteSpace(sortBy)
+            ? ClassStudentListQueryValues.SortByName
+            : StudentSortFields.FirstOrDefault(value =>
+                    string.Equals(value, sortBy.Trim(), StringComparison.OrdinalIgnoreCase))
+                ?? throw new BadRequestException(
+                    "Chỉ sắp xếp được theo name, averageScore hoặc joinedAt.",
+                    "ClassStudent.InvalidSort");
+
+        if (string.IsNullOrWhiteSpace(sortDirection)
+            || string.Equals(sortDirection.Trim(), ClassStudentListQueryValues.Ascending, StringComparison.OrdinalIgnoreCase))
+        {
+            return (field, false);
+        }
+
+        if (string.Equals(sortDirection.Trim(), ClassStudentListQueryValues.Descending, StringComparison.OrdinalIgnoreCase))
+        {
+            return (field, true);
+        }
+
+        throw new BadRequestException(
+            "Chiều sắp xếp phải là asc hoặc desc.",
+            "ClassStudent.InvalidSortDirection");
+    }
+
+    /// <summary>
+    /// Filters by academic level and orders by average score. Enrollments arrive ordered by name,
+    /// so equal scores keep that order; students without a score always go last.
+    /// </summary>
+    internal static List<ClassStudent> FilterAndSortByAssessment(
+        IReadOnlyList<ClassStudent> enrollments,
+        IReadOnlyDictionary<Guid, StudentListAssessmentFields> assessmentFields,
+        string? academicLevelFilter,
+        string sortBy,
+        bool descending)
+    {
+        StudentListAssessmentFields? FieldsOf(ClassStudent enrollment) =>
+            assessmentFields.TryGetValue(enrollment.StudentId, out var fields) ? fields : null;
+
+        IEnumerable<ClassStudent> result = enrollments;
+        if (academicLevelFilter is not null)
+        {
+            result = result.Where(enrollment =>
+            {
+                var level = FieldsOf(enrollment)?.AcademicLevel;
+                return academicLevelFilter == ClassStudentListQueryValues.NoAcademicLevel
+                    ? string.IsNullOrEmpty(level)
+                    : string.Equals(level, academicLevelFilter, StringComparison.Ordinal);
+            });
+        }
+
+        if (sortBy == ClassStudentListQueryValues.SortByAverageScore)
+        {
+            var withScoreFirst = result.OrderBy(enrollment => FieldsOf(enrollment)?.AverageScore is null);
+            result = descending
+                ? withScoreFirst.ThenByDescending(enrollment => FieldsOf(enrollment)?.AverageScore)
+                : withScoreFirst.ThenBy(enrollment => FieldsOf(enrollment)?.AverageScore);
+        }
+        else if (sortBy == ClassStudentListQueryValues.SortByJoinedAt)
+        {
+            result = descending
+                ? result.OrderByDescending(enrollment => enrollment.JoinedAt)
+                : result.OrderBy(enrollment => enrollment.JoinedAt);
+        }
+        else if (descending)
+        {
+            result = result.Reverse();
+        }
+
+        return result.ToList();
     }
 
     private static IReadOnlyCollection<string> GetDefaultJoinRequestStatusFilters()

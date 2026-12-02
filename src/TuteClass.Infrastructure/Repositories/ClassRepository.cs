@@ -150,11 +150,16 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
 
         var totalCount = await query.CountAsync(cancellationToken);
 
-        var orderedQuery = string.Equals(sortBy, "requestedAt", StringComparison.OrdinalIgnoreCase)
-            ? string.Equals(sortDirection, "desc", StringComparison.OrdinalIgnoreCase)
+        var descending = string.Equals(sortDirection, "desc", StringComparison.OrdinalIgnoreCase);
+        var byJoinedAt = string.Equals(sortBy, "requestedAt", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(sortBy, "joinedAt", StringComparison.OrdinalIgnoreCase);
+        var orderedQuery = byJoinedAt
+            ? descending
                 ? query.OrderByDescending(cs => cs.JoinedAt).ThenBy(cs => cs.Student.User.FullName)
                 : query.OrderBy(cs => cs.JoinedAt).ThenBy(cs => cs.Student.User.FullName)
-            : query.OrderBy(cs => cs.Student.User.FullName).ThenBy(cs => cs.JoinedAt);
+            : string.Equals(sortBy, "name", StringComparison.OrdinalIgnoreCase) && descending
+                ? query.OrderByDescending(cs => cs.Student.User.FullName).ThenBy(cs => cs.JoinedAt)
+                : query.OrderBy(cs => cs.Student.User.FullName).ThenBy(cs => cs.JoinedAt);
 
         var items = await orderedQuery
             .Include(cs => cs.Student)

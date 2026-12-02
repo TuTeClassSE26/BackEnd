@@ -50,6 +50,8 @@ public sealed class CreateScheduleInputValidator : AbstractValidator<CreateSched
         RuleFor(x => x.MeetingLink)
             .MaximumLength(500)
             .WithMessage("MeetingLink must not exceed 500 characters.")
+            .Must(BeValidHttpUrl)
+            .WithMessage("MeetingLink must be a valid HTTP or HTTPS URL.")
             .When(x => !string.IsNullOrEmpty(x.MeetingLink));
 
         When(x => x.IsRecurring, () =>
@@ -80,6 +82,17 @@ public sealed class CreateScheduleInputValidator : AbstractValidator<CreateSched
                     .WithMessage("EndDate must not exceed 6 months from StartDate.");
             });
         });
+    }
+
+    private static bool BeValidHttpUrl(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return true;
+        }
+
+        return Uri.TryCreate(value, UriKind.Absolute, out var uri) &&
+               (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
     }
 
     private static bool IsEndTimeAfterStartTime(string startTime, string endTime)

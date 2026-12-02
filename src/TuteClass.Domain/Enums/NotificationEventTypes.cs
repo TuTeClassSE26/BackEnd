@@ -20,6 +20,7 @@ public static class NotificationEventTypes
     public const string AssignmentGraded = "assignment.graded";
     public const string SubmissionSubmitted = "submission.submitted";
     public const string ChatMentioned = "chat.mentioned";
+    public const string SessionCommentCreated = "session.comment.created";
     public const string AttendanceAbsenceWarning = "attendance.absence_warning";
     public const string AttendanceAbsenceExceeded = "attendance.absence_exceeded";
 }

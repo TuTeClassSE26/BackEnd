@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Schedules.Models;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Enums;
@@ -161,6 +162,49 @@ public sealed partial class ScheduleRepository(ApplicationDbContext context,
                         _context.Set<LessonAttendanceStudent>().Any(r => r.Lesson.Session.ClassId == c.ClassId && r.Student.UserId == userId))
             .OrderBy(c => c.ClassName)
             .ToListAsync(cancellationToken);
+    }
+
+    public async Task<List<ClassEntity>> GetTeacherOwnedClassesAsync(
+        Guid teacherUserId,
+        CancellationToken cancellationToken = default)
+    {
+        return await _context.Classes
+            .AsNoTracking()
+            .Include(c => c.Subject)
+            .Where(c => c.Teacher.UserId == teacherUserId && !c.IsDeleted)
+            .OrderBy(c => c.ClassName)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<List<SessionStatusCountRow>> GetSessionStatusCountsAsync(
+        IReadOnlyCollection<Guid> classIds,
+        DateTime nowUtc,
+        DateTime rangeStart,
+        DateTime rangeEnd,
+        CancellationToken cancellationToken = default)
+    {
+        if (classIds.Count == 0)
+        {
+            return [];
+        }
+
+        var ids = classIds.ToList();
+        var groups = await _context.ClassSessions
+            .AsNoTracking()
+            .Where(s => ids.Contains(s.ClassId) && !s.IsDeleted)
+            .GroupBy(s => new
+            {
+                s.ClassId,
+                s.Status,
+                IsPast = s.EndDateTime <= nowUtc,
+                InRange = s.StartDateTime >= rangeStart && s.StartDateTime < rangeEnd,
+            })
+            .Select(g => new { g.Key.ClassId, g.Key.Status, g.Key.IsPast, g.Key.InRange, Count = g.Count() })
+            .ToListAsync(cancellationToken);
+
+        return groups
+            .Select(g => new SessionStatusCountRow(g.ClassId, g.Status, g.IsPast, g.InRange, g.Count))
+            .ToList();
     }
 
     public async Task<List<ClassSession>> GetSessionsForCalendarAsync(

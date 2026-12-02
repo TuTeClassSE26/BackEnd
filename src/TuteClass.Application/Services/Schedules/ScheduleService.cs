@@ -35,7 +35,10 @@ public sealed partial class ScheduleService(
     IValidator<CreateScheduleInput> createScheduleValidator,
     ILogger<ScheduleService> logger,
     INotificationOutboxWriter notificationOutboxWriter,
-    IValidator<SaveAttendanceInput>? saveAttendanceInputValidator = null) : IScheduleService
+    IValidator<SaveAttendanceInput>? saveAttendanceInputValidator = null,
+    IValidator<UpdateSessionLessonInput>? updateSessionLessonInputValidator = null,
+    IValidator<CreateSessionCommentInput>? createSessionCommentInputValidator = null,
+    IValidator<UpdateSessionCommentInput>? updateSessionCommentInputValidator = null) : IScheduleService
 {
     private const string InvalidSessionIdCode = "Schedule.Session.SessionIdRequired";
     private const string InvalidPatternIdCode = "Schedule.Pattern.PatternIdRequired";
@@ -2109,7 +2112,8 @@ public sealed partial class ScheduleService(
                     session.Lesson.LessonId,
                     session.Lesson.Title,
                     session.Lesson.ContentSummary,
-                    session.Lesson.TeacherNote),
+                    // Every caller sets includeAssignmentProgress only for the class teacher; the note is private to them.
+                    includeAssignmentProgress ? session.Lesson.TeacherNote : null),
             assignmentProgress.Assignments.Select(assignment => new SessionAssignmentSummaryDto(
                 AssignmentId: assignment.AssignmentId,
                 Title: assignment.Title,
