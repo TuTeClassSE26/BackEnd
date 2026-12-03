@@ -28,7 +28,8 @@ TuteClass.Domain/
   Entities/LearningPaths/LearningPathSession.cs     # 1 buổi, có ngày cụ thể
   Entities/LearningPaths/LearningPathActivity.cs    # 1 hoạt động + tiến độ của học sinh
   Entities/LearningPaths/LearningFlashcardReview.cs # trạng thái Leitner của từng thẻ
-  Entities/LearningPaths/LearningKnowledgeCard.cs   # thẻ kiến thức của GV (kho thẻ), dùng cho flashcard / nối / điền ô trống
+  Entities/LearningPaths/LearningKnowledgeCard.cs   # thẻ kiến thức (kho thẻ) dùng cho flashcard / nối / điền ô trống; TeacherId null = kho chung
+  Entities/LearningPaths/LearningSharedQuestion.cs  # câu hỏi của kho chung (không thuộc GV nào), dùng cùng câu trong bài tập của GV
   Entities/Assignments/AssignmentQuestion.cs        # + MatchingText: đáp án ngắn cho trò nối (chỉ đặt từ lộ trình)
   Enums/LearningPathConstants.cs                    # status, goal, tier, strategy, kind, source
   Enums/NotificationEventTypes.cs                   # learning_path.published / needs_support / completed

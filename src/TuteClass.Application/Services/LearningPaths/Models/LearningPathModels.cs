@@ -157,7 +157,8 @@ public sealed record SubmitActivityResultDto(
     Guid? NextActivityId,
     string PathStatus,
     object? RevealedContent,
-    IReadOnlyList<string> PlanChanges);
+    IReadOnlyList<string> PlanChanges,
+    bool IsPractice = false);
 
 public sealed record FlashcardReviewItemDto(
     Guid CardId,
@@ -204,7 +205,8 @@ public sealed record BankQuestionPickDto(
     IReadOnlyList<BankOptionDto> Options,
     bool InActivity,
     bool UsedElsewhereInPath,
-    bool SeenByStudent);
+    bool SeenByStudent,
+    bool IsShared = false);
 
 /// <param name="Wanted">Questions per level the activity should hold (planned blueprint scaled to its size).</param>
 /// <param name="Current">Questions per level it holds now.</param>
@@ -269,7 +271,8 @@ public sealed record KnowledgeCardDto(
     string Source,
     bool IsApproved,
     DateTime CreatedAt,
-    DateTime? UpdatedAt);
+    DateTime? UpdatedAt,
+    bool IsShared = false);
 
 public sealed record KnowledgeCardNodeDto(
     Guid KnowledgeNodeId,

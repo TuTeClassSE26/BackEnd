@@ -43,6 +43,14 @@ public class Assignment : AuditableEntity
 
     public Guid? SourceBankItemId { get; set; }
 
+    /// <summary>
+    /// Set on a copy given again from the assignment bank: the original (root) assignment, never another copy.
+    /// Copies stay out of the bank; figures and published visuals are read through the original's import job.
+    /// </summary>
+    public Guid? SourceAssignmentId { get; set; }
+
+    public Assignment? SourceAssignment { get; set; }
+
     public string Status { get; set; } = string.Empty;
 
     public ClassEntity Class { get; set; } = null!;

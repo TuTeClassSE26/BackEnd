@@ -49,6 +49,14 @@ public class AssignmentConfiguration : IEntityTypeConfiguration<Assignment>
             .HasForeignKey(a => a.SessionId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        builder.HasOne(a => a.SourceAssignment)
+            .WithMany()
+            .HasForeignKey(a => a.SourceAssignmentId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(a => a.SourceAssignmentId)
+            .HasDatabaseName("IX_Assignments_SourceAssignmentId")
+            .HasFilter("\"SourceAssignmentId\" IS NOT NULL");
+
         builder.HasOne(a => a.SourceBankItem)
             .WithMany(q => q.SourceAssignments)
             .HasForeignKey(a => a.SourceBankItemId)

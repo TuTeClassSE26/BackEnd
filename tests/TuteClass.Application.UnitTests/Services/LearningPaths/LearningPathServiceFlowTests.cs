@@ -392,9 +392,15 @@ public sealed class LearningPathServiceFlowTests
         reportB.DeltaFromPreTest.Should().Be(100m);
         reportB.RemedialCount.Should().Be(1);
 
-        // Finished paths reject more work.
-        await FluentActions.Awaiting(() => AsStudent(s => s.SubmitActivityAsync(current.ActivityId, Answer(current.ActivityId, _ => true))))
-            .Should().ThrowAsync<BadRequestException>();
+        // A finished path can be redone as practice: graded with answers, but progress and the report do not move.
+        var practice = await AsStudent(s => s.SubmitActivityAsync(current.ActivityId, Answer(current.ActivityId, _ => false)));
+        practice.IsPractice.Should().BeTrue();
+        practice.ScorePercent.Should().Be(0m);
+        practice.RevealedContent.Should().NotBeNull();
+        practice.PathStatus.Should().Be(LearningPathStatuses.Completed);
+        var after = await AsStudent(s => s.GetReportAsync(pathId));
+        after.FinalTestPercent.Should().Be(100m);
+        StoredActivity(current.ActivityId).AttemptCount.Should().Be(1);
     }
 
     private ActivitySubmission MatchAll(Guid activityId)
@@ -1002,6 +1008,58 @@ public sealed class LearningPathServiceFlowTests
         (await AsCardTeacher(s => s.ApproveAsync([card.CardId]))).Should().Be(1);
         (await AsCardTeacher(s => s.GetLessonAsync(_lessonA.CurriculumNodeId))).Knowledge.SelectMany(k => k.Cards)
             .Should().ContainSingle().Which.IsApproved.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task Shared_bank_cards_and_questions_are_used_by_every_teacher_but_edited_by_none()
+    {
+        var sharedCardId = Guid.NewGuid();
+        var sharedQuestionId = Guid.NewGuid();
+        await using (var db = Db())
+        {
+            db.LearningKnowledgeCards.Add(new LearningKnowledgeCard
+            {
+                CardId = sharedCardId, TeacherId = null, KnowledgeNodeId = _knowledgeA[2].CurriculumNodeId,
+                Term = "Thẻ chung", Definition = "Định nghĩa chung", IsApproved = true
+            });
+            db.LearningSharedQuestions.Add(new LearningSharedQuestion
+            {
+                QuestionId = sharedQuestionId, KnowledgeNodeId = _knowledgeA[0].CurriculumNodeId,
+                CognitiveLevel = CognitiveLevel.Recognize, QuestionType = "MCQ", Content = "Câu kho chung",
+                Options =
+                [
+                    new LearningSharedQuestionOption { Content = "Đúng", IsCorrect = true, OrderIndex = 1 },
+                    new LearningSharedQuestionOption { Content = "Sai", IsCorrect = false, OrderIndex = 2 }
+                ]
+            });
+            await db.SaveChangesAsync();
+        }
+
+        // Own cards come first, shared ones after; the shared card is marked and read-only.
+        await AsCardTeacher(s => s.CreateAsync(Card(_knowledgeA[2], "Thẻ riêng", "Định nghĩa riêng")));
+        var cards = (await AsCardTeacher(s => s.GetLessonAsync(_lessonA.CurriculumNodeId)))
+            .Knowledge.Single(k => k.KnowledgeNodeId == _knowledgeA[2].CurriculumNodeId).Cards;
+        cards.Select(c => c.Term).Should().Equal("Thẻ riêng", "Thẻ chung");
+        cards.Single(c => c.CardId == sharedCardId).IsShared.Should().BeTrue();
+        await FluentActions.Awaiting(() => AsCardTeacher(s => s.UpdateAsync(sharedCardId, Card(_knowledgeA[2], "x", "y"))))
+            .Should().ThrowAsync<BadRequestException>();
+        await FluentActions.Awaiting(() => AsCardTeacher(async s => { await s.DeleteAsync(sharedCardId); return 0; }))
+            .Should().ThrowAsync<BadRequestException>();
+
+        _actingUserId = _otherTeacherUserId;
+        var (other, otherDb) = CardService();
+        await using (otherDb)
+            (await other.GetLessonAsync(_lessonA.CurriculumNodeId)).Knowledge.SelectMany(k => k.Cards)
+                .Should().ContainSingle().Which.CardId.Should().Be(sharedCardId, "another teacher sees the shared card, not the private one");
+
+        // The path builder and the activity bank picker see the shared question next to the teacher's own.
+        var created = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input(preTest: false)));
+        var quiz = All(created).First(a => a.Kind == LearningActivityKinds.Quiz
+                                           && created.Stages.Single(st => st.Sessions.Any(x => x.Activities.Any(y => y.ActivityId == a.ActivityId)))
+                                               .CurriculumNodeId == _lessonA.CurriculumNodeId);
+        var bank = await AsTeacher(s => s.GetActivityBankAsync(quiz.ActivityId));
+        bank.Questions.Should().Contain(q => q.BankQuestionId == sharedQuestionId && q.IsShared);
+        bank.Questions.Where(q => q.BankQuestionId != sharedQuestionId).Should().OnlyContain(q => !q.IsShared);
     }
 
     [Fact]

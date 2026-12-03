@@ -688,7 +688,7 @@ public sealed partial class AssignmentService
 
         await EnsureTeacherOwnsAssignmentClassAsync(teacher.TeacherId, assignment, cancellationToken);
 
-        var importJob = await examImportJobRepository.GetByAssignmentIdAsync(assignment.AssignmentId, cancellationToken);
+        var importJob = await examImportJobRepository.GetByAssignmentIdAsync(FigureSourceId(assignment), cancellationToken);
         var questions = assignment.Questions.OrderBy(question => question.OrderIndex).ToList();
         var questionDtos = questions.Select(MapTeacherGradingQuestion).ToList();
         if (stemVisualService is not null)

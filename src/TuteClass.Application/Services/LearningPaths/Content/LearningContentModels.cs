@@ -56,7 +56,8 @@ public sealed record BankQuestionCandidate(
     string Content,
     IReadOnlyList<QuizOption> Options,
     bool SeenByStudent,
-    string? MatchText = null);
+    string? MatchText = null,
+    bool IsShared = false);
 
 /// <summary>An approved knowledge card of the teacher (LearningKnowledgeCard), ready to build games from.</summary>
 public sealed record KnowledgeCardCandidate(

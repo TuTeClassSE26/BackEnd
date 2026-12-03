@@ -10,6 +10,9 @@ public class AssignmentQuestion : SoftDeletableEntity
 
     public Guid AssignmentId { get; set; }
 
+    /// <summary>On a copy given again from the bank: the question of the original assignment (published visual binding).</summary>
+    public Guid? SourceQuestionId { get; set; }
+
     public string QuestionType { get; set; } = string.Empty;
 
     public string Content { get; set; } = string.Empty;

@@ -13,4 +13,7 @@ public sealed record RenameAssignmentFolderRequest([Required, StringLength(255)]
 public sealed record MoveAssignmentFolderRequest([property: JsonRequired] Guid? ParentFolderId, Guid ExpectedVersion);
 
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public sealed record ReuseBankAssignmentRequest(Guid SessionId, DateTime Deadline, int? DurationMinutes, [StringLength(255)] string? Title);
+
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record MoveBankAssignmentRequest([property: JsonRequired] Guid? FolderId, Guid ExpectedVersion);

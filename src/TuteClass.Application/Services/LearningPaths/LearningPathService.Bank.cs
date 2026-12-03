@@ -8,7 +8,8 @@ namespace TuteClass.Application.Services.LearningPaths;
 
 /// <summary>
 /// Question bank for an activity. The bank is every MCQ / TRUE_FALSE question of the teacher's published assignments
-/// that is tagged with a knowledge node of the lesson (tests: of every lesson in the path).
+/// that is tagged with a knowledge node of the lesson (tests: of every lesson in the path), plus the shared bank
+/// ("Kho chung", <c>LearningSharedQuestions</c>) on the same nodes.
 /// <list type="bullet">
 /// <item>Auto-fill: only the missing slots, level by level following the activity blueprint, never a question already in
 /// the path, preferring questions the student has not seen (see <see cref="LearningContentBuilder.PickQuestions"/>).</item>
@@ -41,7 +42,8 @@ public sealed partial class LearningPathService
                 c.Options.Select(o => new BankOptionDto(o.Id, o.Content, o.IsCorrect)).ToList(),
                 inActivity.Contains(c.QuestionId),
                 !inActivity.Contains(c.QuestionId) && context.Used.Contains(c.QuestionId),
-                c.SeenByStudent))
+                c.SeenByStudent,
+                c.IsShared))
             .OrderBy(q => q.InActivity ? 1 : 0)
             .ThenBy(q => q.UsedElsewhereInPath ? 1 : 0)
             .ThenBy(q => q.SeenByStudent ? 1 : 0)

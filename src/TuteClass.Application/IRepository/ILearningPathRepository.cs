@@ -45,7 +45,8 @@ public interface ILearningPathRepository
 
     /// <summary>
     /// Tag-confirmed MCQ / TRUE_FALSE questions on <paramref name="knowledgeNodeIds"/> from non-draft assignments
-    /// created by <paramref name="teacherId"/>. <c>SeenByStudent</c> = the student already answered it.
+    /// created by <paramref name="teacherId"/>, then the shared bank (<c>LearningSharedQuestions</c>, <c>IsShared</c>).
+    /// <c>SeenByStudent</c> = the student already answered it.
     /// </summary>
     Task<IReadOnlyList<BankQuestionCandidate>> GetBankQuestionCandidatesAsync(
         Guid teacherId,
@@ -59,11 +60,14 @@ public interface ILearningPathRepository
 
     // ── Knowledge cards ─────────────────────────────────────────────────────
 
-    /// <summary>Approved cards of the teacher on <paramref name="knowledgeNodeIds"/>, oldest first (stable order).</summary>
+    /// <summary>
+    /// Approved cards on <paramref name="knowledgeNodeIds"/>: the teacher's own, then the shared bank (TeacherId null);
+    /// oldest first inside each group (stable order).
+    /// </summary>
     Task<IReadOnlyList<KnowledgeCardCandidate>> GetApprovedKnowledgeCardsAsync(
         Guid teacherId, IReadOnlyCollection<Guid> knowledgeNodeIds, CancellationToken cancellationToken = default);
 
-    /// <summary>No tracking: every card (approved or not) of the teacher on the nodes, oldest first.</summary>
+    /// <summary>No tracking: every card (approved or not) of the teacher on the nodes, then the approved shared cards.</summary>
     Task<IReadOnlyList<LearningKnowledgeCard>> ListKnowledgeCardsAsync(
         Guid teacherId, IReadOnlyCollection<Guid> knowledgeNodeIds, CancellationToken cancellationToken = default);
 

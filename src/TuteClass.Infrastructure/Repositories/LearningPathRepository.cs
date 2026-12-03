@@ -137,7 +137,7 @@ public sealed class LearningPathRepository(ApplicationDbContext context) : ILear
                 .ToListAsync(cancellationToken))
             .ToHashSet();
 
-        return rows.Select(r => new BankQuestionCandidate(
+        var own = rows.Select(r => new BankQuestionCandidate(
                 r.QuestionId,
                 r.NodeId,
                 r.Level,
@@ -146,6 +146,50 @@ public sealed class LearningPathRepository(ApplicationDbContext context) : ILear
                 r.Options.Select(o => new QuizOption(o.OptionId, o.Content, o.IsCorrect)).ToList(),
                 seen.Contains(r.QuestionId),
                 r.MatchingText))
+            .ToList();
+
+        // Shared bank: same shape, never answered in an assignment, so never "seen". Own questions win on an id clash.
+        var ownIds = own.Select(c => c.QuestionId).ToHashSet();
+        var shared = (await GetSharedQuestionCandidatesAsync(ids, cancellationToken))
+            .Where(c => !ownIds.Contains(c.QuestionId));
+        return own.Concat(shared).ToList();
+    }
+
+    private async Task<IReadOnlyList<BankQuestionCandidate>> GetSharedQuestionCandidatesAsync(
+        List<Guid> knowledgeNodeIds, CancellationToken cancellationToken)
+    {
+        var rows = await context.LearningSharedQuestions
+            .AsNoTracking()
+            .Where(q => knowledgeNodeIds.Contains(q.KnowledgeNodeId)
+                        && (q.QuestionType == "MCQ" || q.QuestionType == "TRUE_FALSE"))
+            .OrderBy(q => q.QuestionId)
+            .Take(MaxBankCandidates)
+            .Select(q => new
+            {
+                q.QuestionId,
+                q.KnowledgeNodeId,
+                q.CognitiveLevel,
+                q.QuestionType,
+                q.Content,
+                q.MatchingText,
+                Options = q.Options
+                    .Where(o => !o.IsDeleted)
+                    .OrderBy(o => o.OrderIndex)
+                    .Select(o => new { o.OptionId, o.Content, o.IsCorrect })
+                    .ToList()
+            })
+            .ToListAsync(cancellationToken);
+
+        return rows.Select(r => new BankQuestionCandidate(
+                r.QuestionId,
+                r.KnowledgeNodeId,
+                r.CognitiveLevel,
+                r.QuestionType,
+                r.Content,
+                r.Options.Select(o => new QuizOption(o.OptionId, o.Content, o.IsCorrect)).ToList(),
+                false,
+                r.MatchingText,
+                IsShared: true))
             .ToList();
     }
 
@@ -166,8 +210,10 @@ public sealed class LearningPathRepository(ApplicationDbContext context) : ILear
         var ids = knowledgeNodeIds.ToList();
         return await context.LearningKnowledgeCards
             .AsNoTracking()
-            .Where(c => c.TeacherId == teacherId && c.IsApproved && ids.Contains(c.KnowledgeNodeId))
-            .OrderBy(c => c.CreatedAt)
+            .Where(c => (c.TeacherId == teacherId || c.TeacherId == null) && c.IsApproved && ids.Contains(c.KnowledgeNodeId))
+            // The teacher's own cards first, then the shared bank.
+            .OrderBy(c => c.TeacherId == null ? 1 : 0)
+            .ThenBy(c => c.CreatedAt)
             .ThenBy(c => c.CardId)
             .Select(c => new KnowledgeCardCandidate(
                 c.CardId, c.KnowledgeNodeId, c.Term, c.Definition, c.MatchText, c.BlankKeyword,
@@ -183,8 +229,9 @@ public sealed class LearningPathRepository(ApplicationDbContext context) : ILear
         var ids = knowledgeNodeIds.ToList();
         return await context.LearningKnowledgeCards
             .AsNoTracking()
-            .Where(c => c.TeacherId == teacherId && ids.Contains(c.KnowledgeNodeId))
-            .OrderBy(c => c.CreatedAt)
+            .Where(c => (c.TeacherId == teacherId || (c.TeacherId == null && c.IsApproved)) && ids.Contains(c.KnowledgeNodeId))
+            .OrderBy(c => c.TeacherId == null ? 1 : 0)
+            .ThenBy(c => c.CreatedAt)
             .ThenBy(c => c.CardId)
             .ToListAsync(cancellationToken);
     }

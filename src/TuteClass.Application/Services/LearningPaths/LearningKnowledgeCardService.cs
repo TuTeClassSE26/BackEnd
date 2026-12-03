@@ -13,7 +13,8 @@ namespace TuteClass.Application.Services.LearningPaths;
 /// <summary>
 /// The teacher's knowledge cards ("Kho thẻ kiến thức"): one card per concept of a knowledge node, reused by every
 /// learning path for flashcards, matching and fill-in-the-blank. AI only drafts cards; a draft reaches a path once
-/// the teacher approves it.
+/// the teacher approves it. Lessons also list the approved cards of the shared bank (<c>TeacherId</c> null,
+/// <c>IsShared</c>), which every teacher uses and nobody edits here.
 /// </summary>
 public interface ILearningKnowledgeCardService
 {
@@ -232,7 +233,7 @@ public sealed class LearningKnowledgeCardService(
 
     public static KnowledgeCardDto ToDto(LearningKnowledgeCard c) =>
         new(c.CardId, c.KnowledgeNodeId, c.Term, c.Definition, c.MatchText, c.BlankKeyword, c.Example, c.CommonMistake,
-            c.Hint, c.Source, c.IsApproved, c.CreatedAt, c.UpdatedAt);
+            c.Hint, c.Source, c.IsApproved, c.CreatedAt, c.UpdatedAt, c.IsShared);
 
     private async Task<KnowledgeCardLessonDto> BuildLessonAsync(
         Guid teacherId, CurriculumNode lesson, CurriculumNode? chapter, IReadOnlyList<CurriculumNode> knowledge,
@@ -277,6 +278,8 @@ public sealed class LearningKnowledgeCardService(
     {
         var teacherId = await RequireTeacherIdAsync(cancellationToken);
         var card = await repository.GetKnowledgeCardAsync(cardId, cancellationToken);
+        if (card is { IsShared: true })
+            throw new BadRequestException("Thẻ của kho chung chỉ để dùng, không sửa / xoá được. Hãy thêm thẻ riêng nếu cần.");
         // Another teacher's card is reported as missing, not forbidden.
         if (card is null || card.TeacherId != teacherId)
             throw new NotFoundException("LearningKnowledgeCard", cardId);

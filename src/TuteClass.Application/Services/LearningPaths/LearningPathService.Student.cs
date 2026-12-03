@@ -32,19 +32,22 @@ public sealed partial class LearningPathService
         var pathId = await learningPathRepository.GetPathIdOfActivityAsync(activityId, cancellationToken)
                      ?? throw new NotFoundException("LearningPathActivity", activityId);
         var path = await LoadForStudentAsync(pathId, cancellationToken);
-        if (path.Status != LearningPathStatuses.Published)
-            throw new BadRequestException("Lộ trình đã kết thúc.");
-
         var activity = LearningProgressEngine.OrderedActivities(path).FirstOrDefault(a => a.ActivityId == activityId)
                        ?? throw new NotFoundException("LearningPathActivity", activityId);
-        if (activity.Status != LearningActivityStatuses.Available)
-            throw new BadRequestException("Hoạt động này chưa mở hoặc đã hoàn thành.");
+        if (activity.Status == LearningActivityStatuses.Locked)
+            throw new BadRequestException("Hoạt động này chưa mở.");
 
         if (LearningActivityKinds.UsesQuestions(activity.Kind)
             && (LearningContentJson.Deserialize<QuizContent>(activity.ContentJson)?.Questions.Count ?? 0) == 0)
             throw new BadRequestException("Nhiệm vụ này chưa có câu hỏi. Em báo thầy/cô bổ sung rồi làm sau nhé.");
 
         var grade = LearningActivityGrader.Grade(activity.Kind, activity.ContentJson, submission);
+
+        // A finished activity (or any activity of a finished path) is redone as practice: graded and shown with its
+        // answers, but the recorded progress, scores, adaptation and the teacher's report stay as they were.
+        if (path.Status != LearningPathStatuses.Published || LearningProgressEngine.IsFinished(activity))
+            return PracticeResult(path, activity, grade);
+
         var now = DateTime.UtcNow;
         var existingIds = TreeIds(path);
         LearningProgressEngine.RecordAttempt(path, activity, grade.ScorePercent, LearningContentJson.Serialize(grade), now);
@@ -94,6 +97,24 @@ public sealed partial class LearningPathService
             path.Status,
             finished ? LearningPathMapping.ProjectContent(activity, forStudent: false) : null,
             changes);
+    }
+
+    private static SubmitActivityResultDto PracticeResult(LearningPath path, LearningPathActivity activity, GradeResult grade)
+    {
+        var gated = activity.PassThresholdPercent > 0m;
+        return new SubmitActivityResultDto(
+            activity.ActivityId,
+            grade.ScorePercent,
+            gated ? grade.ScorePercent >= activity.PassThresholdPercent : null,
+            activity.Status,
+            activity.AttemptCount,
+            0,
+            grade.Items.Select(i => new SubmitActivityItemResultDto(i.ItemId, i.Correct, i.Earned)).ToList(),
+            null,
+            path.Status,
+            LearningPathMapping.ProjectContent(activity, forStudent: false),
+            [],
+            IsPractice: true);
     }
 
     public async Task<IReadOnlyList<CheckedItem>> CheckActivityAsync(

@@ -21,6 +21,10 @@ public interface IAssignmentService
     Task<AssignmentFolderDto> RenameAssignmentFolderAsync(Guid folderId, string name, Guid expectedVersion, CancellationToken cancellationToken = default);
     Task<AssignmentFolderDto> MoveAssignmentFolderAsync(Guid folderId, Guid? parentFolderId, Guid expectedVersion, CancellationToken cancellationToken = default);
     Task<BankAssignmentDto> MoveBankAssignmentAsync(Guid assignmentId, Guid? folderId, Guid expectedVersion, CancellationToken cancellationToken = default);
+    Task<BankAssignmentDetailDto> GetBankAssignmentDetailAsync(Guid assignmentId, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<BankReuseTargetDto>> GetBankReuseTargetsAsync(Guid assignmentId, CancellationToken cancellationToken = default);
+    Task<ReusedAssignmentDto> ReuseBankAssignmentAsync(Guid assignmentId, ReuseBankAssignmentInput input, CancellationToken cancellationToken = default);
+    Task<BankAssignmentDto> RemoveBankAssignmentAsync(Guid assignmentId, Guid expectedVersion, CancellationToken cancellationToken = default);
     Task<DeleteAssignmentFolderResult> DeleteAssignmentFolderAsync(Guid folderId, string mode, Guid expectedVersion, CancellationToken cancellationToken = default);
     Task<AntiCheatPage<TeacherAntiCheatAttemptDto>> GetAntiCheatReportAsync(Guid assignmentId, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);
     Task<AntiCheatPage<TeacherViolationDto>> GetAttemptViolationsAsync(Guid assignmentId, Guid attemptId, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);

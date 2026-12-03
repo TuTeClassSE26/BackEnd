@@ -363,7 +363,7 @@ public sealed partial class AssignmentService
             .ToList();
 
         var figureMaps = await PresignAttemptFigureUrlsAsync(
-            attempt.AssignmentId,
+            FigureSourceId(attempt.Assignment),
             studentQuestions,
             durationMinutes,
             cancellationToken);

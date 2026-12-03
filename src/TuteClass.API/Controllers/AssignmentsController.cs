@@ -37,6 +37,29 @@ public sealed class AssignmentsController(IAssignmentService service) : Controll
     public async Task<ActionResult<BankAssignmentDto>> MoveBankAssignment(Guid assignmentId, [FromBody] MoveBankAssignmentRequest request, CancellationToken cancellationToken)
         => Ok(await service.MoveBankAssignmentAsync(assignmentId, request.FolderId, request.ExpectedVersion, cancellationToken));
 
+    /// <summary>A bank assignment with its questions and answers, and every time it was given again.</summary>
+    [HttpGet("{assignmentId:guid}/bank")]
+    public async Task<ActionResult<BankAssignmentDetailDto>> GetBankAssignment(Guid assignmentId, CancellationToken cancellationToken)
+        => Ok(await service.GetBankAssignmentDetailAsync(assignmentId, cancellationToken));
+
+    /// <summary>Classes of the teacher with the same subject and grade, and their upcoming scheduled sessions.</summary>
+    [HttpGet("{assignmentId:guid}/reuse-targets")]
+    public async Task<ActionResult<IReadOnlyList<BankReuseTargetDto>>> GetReuseTargets(Guid assignmentId, CancellationToken cancellationToken)
+        => Ok(await service.GetBankReuseTargetsAsync(assignmentId, cancellationToken));
+
+    /// <summary>Gives the bank assignment again: a published copy in the chosen session.</summary>
+    [HttpPost("{assignmentId:guid}/reuse")]
+    public async Task<ActionResult<ReusedAssignmentDto>> Reuse(Guid assignmentId, [FromBody] ReuseBankAssignmentRequest request,
+        CancellationToken cancellationToken)
+        => StatusCode(StatusCodes.Status201Created, await service.ReuseBankAssignmentAsync(assignmentId,
+            new ReuseBankAssignmentInput(request.SessionId, request.Deadline, request.DurationMinutes, request.Title), cancellationToken));
+
+    /// <summary>Takes the assignment out of the bank; it stays in its class with attempts and grades.</summary>
+    [HttpDelete("{assignmentId:guid}/bank")]
+    public async Task<ActionResult<BankAssignmentDto>> RemoveFromBank(Guid assignmentId, [FromQuery] Guid expectedVersion,
+        CancellationToken cancellationToken)
+        => Ok(await service.RemoveBankAssignmentAsync(assignmentId, expectedVersion, cancellationToken));
+
     [HttpDelete("folders/{folderId:guid}")]
     public async Task<ActionResult<DeleteAssignmentFolderResult>> DeleteFolder(Guid folderId,
         [FromQuery] string mode, [FromQuery] Guid expectedVersion, CancellationToken cancellationToken)

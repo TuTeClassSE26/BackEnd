@@ -31,6 +31,13 @@ public sealed partial class AssignmentService
                 "INVALID_ASSIGNMENT_STATUS");
         }
 
+        if (assignment.SourceAssignmentId is not null)
+        {
+            throw new BadRequestException(
+                "Bài này được giao lại từ kho nên không mở lại để sửa được. Hãy sửa bài gốc rồi giao lại.",
+                "ASSIGNMENT_IS_COPY");
+        }
+
         if (await assignmentRepository.HasAttemptsAsync(assignmentId, cancellationToken))
         {
             throw new ConflictException(

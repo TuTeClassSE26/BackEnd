@@ -12,7 +12,10 @@ public class LearningKnowledgeCard : SoftDeletableEntity
 {
     public Guid CardId { get; set; } = Guid.NewGuid();
 
-    public Guid TeacherId { get; set; }
+    /// <summary>Owner; null = a card of the shared bank ("Kho chung"), read by every teacher and edited by none.</summary>
+    public Guid? TeacherId { get; set; }
+
+    public bool IsShared => TeacherId is null;
 
     /// <summary>Knowledge node (CurriculumNodeType.Knowledge).</summary>
     public Guid KnowledgeNodeId { get; set; }

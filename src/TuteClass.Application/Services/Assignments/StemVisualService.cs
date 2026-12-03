@@ -872,7 +872,9 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         if (question.PublishedVisualOperationId is not { } id) return null;
         var op = await repository.GetPublishedOperationAsync(id, ct);
         var candidate = await repository.GetPublishedCandidateAsync(id, ct);
-        if (candidate.ApprovedByUserId is null || op.QuestionId != question.QuestionId || op.QuestionVersion != question.PublishedQuestionVersion
+        // A bank copy shows the visual published for the question it was copied from.
+        if (candidate.ApprovedByUserId is null || op.QuestionId != (question.SourceQuestionId ?? question.QuestionId)
+            || op.QuestionVersion != question.PublishedQuestionVersion
             || op.SnapshotHash != question.PublishedSnapshotHash) throw Conflict("Published visual binding không hợp lệ.");
         var reference = Parse<VisualArtifactRef>(candidate.OutputRefJson);
         await ReadCheckedAsync(reference, null, op, ct);

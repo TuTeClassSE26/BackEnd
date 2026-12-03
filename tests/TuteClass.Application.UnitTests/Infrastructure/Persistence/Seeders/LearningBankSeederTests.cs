@@ -4,8 +4,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using TuteClass.Application.Services.LearningPaths.Content;
 using TuteClass.Application.Services.LearningPaths.Planning;
+using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Entities.Classes;
 using TuteClass.Domain.Entities.Curriculum;
+using TuteClass.Domain.Entities.LearningPaths;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
 using TuteClass.Infrastructure.Persistence.Seeders;
@@ -19,7 +21,7 @@ public sealed class LearningBankSeederTests
         AppContext.BaseDirectory, "Persistence", "Seeders", "LearningBank", "data", "kntt-toan-9.json");
 
     [Fact]
-    public async Task SeedAsync_creates_closed_tagged_assignments_that_the_learning_path_bank_uses()
+    public async Task SeedAsync_fills_the_shared_bank_that_every_teachers_learning_paths_use()
     {
         File.Exists(DataPath).Should().BeTrue("the data file is copied to the output");
         using var file = JsonDocument.Parse(await File.ReadAllTextAsync(DataPath));
@@ -49,37 +51,69 @@ public sealed class LearningBankSeederTests
         }
         await db.SaveChangesAsync();
 
+        // What earlier versions seeded into the demo teacher's own bank: a closed assignment in a bank folder and a card.
+        var firstSource = sources[0];
+        var firstQuestion = firstSource.GetProperty("questions")[0];
+        var oldFolderId = LearningBankSeeder.Id("folder:kntt-toan-9");
+        var oldAssignmentId = LearningBankSeeder.Id($"assignment:{firstSource.GetProperty("code").GetString()}");
+        db.AssignmentFolders.Add(new AssignmentFolder
+        {
+            FolderId = oldFolderId, TeacherId = SeedConstants.TeacherProfileId, Name = "Kho lộ trình – Toán 9 KNTT", NormalizedName = "KHO"
+        });
+        db.Assignments.Add(new Assignment
+        {
+            AssignmentId = oldAssignmentId, ClassId = SeedConstants.ClassToan9Id, CreatedByTeacherId = SeedConstants.TeacherProfileId,
+            Title = "old", Status = AssignmentStatuses.Closed, FolderId = oldFolderId,
+            Questions =
+            [
+                new AssignmentQuestion
+                {
+                    QuestionId = LearningBankSeeder.Id($"question:{firstQuestion.GetProperty("key").GetString()}"),
+                    AssignmentId = oldAssignmentId, QuestionType = "MCQ", Content = "old",
+                    CurriculumNodeId = CurriculumSeeder.IdFromCode(firstQuestion.GetProperty("knowledgeCode").GetString()!),
+                    CognitiveLevel = CognitiveLevel.Recognize, TagConfirmed = true
+                }
+            ]
+        });
+        var oldCardId = LearningBankSeeder.Id($"card:{cardSpecs[0].GetProperty("key").GetString()}");
+        db.LearningKnowledgeCards.Add(new LearningKnowledgeCard
+        {
+            CardId = oldCardId, TeacherId = SeedConstants.TeacherProfileId, IsApproved = true, Term = "old", Definition = "old",
+            KnowledgeNodeId = CurriculumSeeder.IdFromCode(cardSpecs[0].GetProperty("knowledgeCode").GetString()!)
+        });
+        await db.SaveChangesAsync();
+
         var sut = new LearningBankSeeder(NullLogger<LearningBankSeeder>.Instance);
         await sut.SeedAsync(db, CancellationToken.None);
         await sut.SeedAsync(db, CancellationToken.None); // idempotent
 
-        var assignments = await db.Assignments.Include(a => a.Questions).ThenInclude(q => q.Options)
-            .Where(a => a.CreatedByTeacherId == SeedConstants.TeacherProfileId)
-            .ToListAsync();
-        assignments.Should().HaveCount(sources.Count);
-        assignments.Should().OnlyContain(a => a.Status == AssignmentStatuses.Closed && a.ClassId == SeedConstants.ClassToan9Id);
-        var seeded = assignments.SelectMany(a => a.Questions).Where(q => !q.IsDeleted).ToList();
+        // Nothing is left in the teacher's own bank.
+        (await db.Assignments.CountAsync(a => a.CreatedByTeacherId == SeedConstants.TeacherProfileId)).Should().Be(0);
+        (await db.AssignmentFolders.CountAsync()).Should().Be(0);
+        (await db.LearningKnowledgeCards.CountAsync(c => c.TeacherId != null)).Should().Be(0);
+
+        var seeded = await db.LearningSharedQuestions.Include(q => q.Options).ToListAsync();
         seeded.Should().HaveCount(questions.Count);
-        seeded.Should().OnlyContain(q => q.TagConfirmed && q.CurriculumNodeId.HasValue && q.CognitiveLevel.HasValue);
         seeded.Where(q => q.QuestionType == "MCQ").Should().OnlyContain(q => q.Options.Count(o => o.IsCorrect) == 1);
-        (await db.AssignmentFolders.CountAsync()).Should().Be(1);
 
-        // The learning-path bank sees every question, and every one is playable.
+        // Any teacher's learning-path bank sees every shared question, and every one is playable.
+        var otherTeacher = Guid.NewGuid();
         var candidates = await new LearningPathRepository(db).GetBankQuestionCandidatesAsync(
-            SeedConstants.TeacherProfileId, questionCodes.Select(CurriculumSeeder.IdFromCode).ToList(), Guid.NewGuid());
+            otherTeacher, questionCodes.Select(CurriculumSeeder.IdFromCode).ToList(), Guid.NewGuid());
         candidates.Should().HaveCount(questions.Count);
-        candidates.Should().OnlyContain(c => LearningContentBuilder.IsUsable(c));
+        candidates.Should().OnlyContain(c => c.IsShared && LearningContentBuilder.IsUsable(c));
+        candidates.Select(c => c.QuestionId).Should().Contain(seeded[0].QuestionId);
 
-        // Knowledge cards: approved, read back by the learning path, and they make flashcards, matching and blanks.
-        (await db.LearningKnowledgeCards.CountAsync(c => c.IsApproved && c.TeacherId == SeedConstants.TeacherProfileId))
-            .Should().Be(cardSpecs.Count);
+        // Knowledge cards: shared, approved (the old teacher card moved, same id), read back by any teacher's path.
+        (await db.LearningKnowledgeCards.CountAsync(c => c.IsApproved && c.TeacherId == null)).Should().Be(cardSpecs.Count);
+        (await db.LearningKnowledgeCards.SingleAsync(c => c.CardId == oldCardId)).Term.Should().NotBe("old");
 
         var lessonNodes = cardSpecs.Select(c => c.GetProperty("knowledgeCode").GetString()!)
             .Where(code => code.StartsWith("kntt.toan.9.ch01.b01.", StringComparison.Ordinal)).Distinct().ToList();
         var lesson = new PlannerLesson(Guid.NewGuid(), "Bài 1", "Chương 1",
             lessonNodes.Select(code => new PlannerKnowledge(CurriculumSeeder.IdFromCode(code), code, null)).ToList());
         var cards = await new LearningPathRepository(db).GetApprovedKnowledgeCardsAsync(
-            SeedConstants.TeacherProfileId, lesson.Knowledge.Select(k => k.NodeId).ToList());
+            otherTeacher, lesson.Knowledge.Select(k => k.NodeId).ToList());
         cards.Should().NotBeEmpty();
 
         var deck = LearningContentBuilder.BuildFlashcards(lesson, 6, cards);

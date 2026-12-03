@@ -255,9 +255,9 @@ public sealed partial class AssignmentService
         return result;
     }
 
-    private static bool IsBankVisible(Assignment a) => !a.IsDeleted && !a.IsRemovedFromBank
+    private static bool IsBankVisible(Assignment a) => !a.IsDeleted && !a.IsRemovedFromBank && a.SourceAssignmentId is null
         && a.Status is AssignmentStatuses.Published or AssignmentStatuses.Closed;
     private static AssignmentFolderDto MapBankFolder(AssignmentFolder f) => new(f.FolderId, f.ParentFolderId, f.Name, f.ConcurrencyToken);
     private static BankAssignmentDto MapBankAssignment(Assignment a) => new(a.AssignmentId, a.Title, a.FolderId,
-        a.Status, a.ClassId, a.SessionId, a.LessonId, a.CreatedAt, a.ConcurrencyToken);
+        a.Status, a.ClassId, a.SessionId, a.LessonId, a.CreatedAt, a.ConcurrencyToken, IsExam: a.IsExam);
 }

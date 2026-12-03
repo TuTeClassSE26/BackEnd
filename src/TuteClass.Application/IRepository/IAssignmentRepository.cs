@@ -17,6 +17,13 @@ public interface IAssignmentRepository
     Task<AssignmentBankPage> GetBankPageAsync(Guid teacherId, Guid? folderId, string? search, int page, int pageSize, CancellationToken cancellationToken = default);
     Task<Dictionary<Guid, int>> GetBankFolderCountsAsync(Guid teacherId, CancellationToken cancellationToken = default);
     Task<List<Assignment>> GetAssignmentsInBankFoldersAsync(Guid teacherId, IReadOnlyCollection<Guid> folderIds, CancellationToken cancellationToken = default);
+    /// <summary>No tracking: the assignment with its live questions (options, topics) and attachments.</summary>
+    Task<Assignment?> GetBankSourceWithContentAsync(Guid assignmentId, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<BankReuseDto>> GetBankReusesAsync(Guid sourceAssignmentId, CancellationToken cancellationToken = default);
+    /// <summary>Not-deleted classes of the teacher on the subject and grade, with their scheduled sessions starting in the window.</summary>
+    Task<IReadOnlyList<BankReuseTargetDto>> GetBankReuseTargetsAsync(Guid teacherId, Guid subjectId, string gradeLevel,
+        Guid originalClassId, DateTime fromUtc, DateTime toUtc, CancellationToken cancellationToken = default);
+    Task<(string? ClassName, Guid SubjectId, string GradeLevel)?> GetClassFactsAsync(Guid classId, CancellationToken cancellationToken = default);
     Task<AntiCheatPage<TeacherAntiCheatAttemptDto>> GetAntiCheatReportAsync(Guid assignmentId, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);
     Task<AntiCheatPage<TeacherViolationDto>> GetAttemptViolationsAsync(Guid assignmentId, Guid attemptId, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);
     Task LockAttemptAsync(Guid attemptId, CancellationToken cancellationToken = default);

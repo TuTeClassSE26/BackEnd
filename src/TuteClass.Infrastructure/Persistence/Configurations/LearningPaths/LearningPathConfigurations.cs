@@ -117,6 +117,7 @@ public class LearningKnowledgeCardConfiguration : IEntityTypeConfiguration<Learn
         builder.ToTable("LearningKnowledgeCards");
         builder.HasKey(c => c.CardId);
         builder.Property(c => c.CardId).ValueGeneratedNever();
+        builder.Ignore(c => c.IsShared);
 
         builder.Property(c => c.Term).HasMaxLength(300).IsRequired();
         builder.Property(c => c.Definition).HasMaxLength(600).IsRequired();
@@ -138,6 +139,47 @@ public class LearningKnowledgeCardConfiguration : IEntityTypeConfiguration<Learn
             .WithMany()
             .HasForeignKey(c => c.KnowledgeNodeId)
             .OnDelete(DeleteBehavior.Restrict);
+    }
+}
+
+public class LearningSharedQuestionConfiguration : IEntityTypeConfiguration<LearningSharedQuestion>
+{
+    public void Configure(EntityTypeBuilder<LearningSharedQuestion> builder)
+    {
+        builder.ToTable("LearningSharedQuestions");
+        builder.HasKey(q => q.QuestionId);
+        builder.Property(q => q.QuestionId).ValueGeneratedNever();
+
+        builder.Property(q => q.CognitiveLevel).HasConversion<string>().HasMaxLength(20).IsRequired();
+        builder.Property(q => q.QuestionType).HasMaxLength(30).IsRequired();
+        builder.Property(q => q.Content).IsRequired();
+        builder.Property(q => q.MatchingText).HasMaxLength(200);
+        builder.Property(q => q.SourceTitle).HasMaxLength(300);
+        builder.Property(q => q.SourceUrl).HasMaxLength(500);
+
+        builder.HasIndex(q => q.KnowledgeNodeId)
+            .HasDatabaseName("IX_LearningSharedQuestions_KnowledgeNodeId");
+
+        builder.HasOne<CurriculumNode>()
+            .WithMany()
+            .HasForeignKey(q => q.KnowledgeNodeId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasMany(q => q.Options)
+            .WithOne(o => o.Question)
+            .HasForeignKey(o => o.QuestionId)
+            .OnDelete(DeleteBehavior.Cascade);
+    }
+}
+
+public class LearningSharedQuestionOptionConfiguration : IEntityTypeConfiguration<LearningSharedQuestionOption>
+{
+    public void Configure(EntityTypeBuilder<LearningSharedQuestionOption> builder)
+    {
+        builder.ToTable("LearningSharedQuestionOptions");
+        builder.HasKey(o => o.OptionId);
+        builder.Property(o => o.OptionId).ValueGeneratedNever();
+        builder.Property(o => o.Content).IsRequired();
+        builder.HasIndex(o => o.QuestionId).HasDatabaseName("IX_LearningSharedQuestionOptions_QuestionId");
     }
 }
 

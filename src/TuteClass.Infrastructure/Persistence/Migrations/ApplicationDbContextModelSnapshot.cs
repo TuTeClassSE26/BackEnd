@@ -739,6 +739,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("SessionId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("SourceAssignmentId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid?>("SourceBankItemId")
                         .HasColumnType("uuid");
 
@@ -771,6 +774,10 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.HasIndex("LessonId");
 
                     b.HasIndex("SessionId");
+
+                    b.HasIndex("SourceAssignmentId")
+                        .HasDatabaseName("IX_Assignments_SourceAssignmentId")
+                        .HasFilter("\"SourceAssignmentId\" IS NOT NULL");
 
                     b.HasIndex("SourceBankItemId")
                         .HasDatabaseName("IX_Assignments_SourceBankItemId")
@@ -1054,6 +1061,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<decimal>("Score")
                         .HasPrecision(5, 2)
                         .HasColumnType("numeric(5,2)");
+
+                    b.Property<Guid?>("SourceQuestionId")
+                        .HasColumnType("uuid");
 
                     b.Property<decimal?>("TagConfidence")
                         .HasPrecision(4, 3)
@@ -3587,7 +3597,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
 
-                    b.Property<Guid>("TeacherId")
+                    b.Property<Guid?>("TeacherId")
                         .HasColumnType("uuid");
 
                     b.Property<string>("Term")
@@ -3959,6 +3969,107 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("IX_LearningPathStages_PathId_Order");
 
                     b.ToTable("LearningPathStages", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningSharedQuestion", b =>
+                {
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CognitiveLevel")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("KnowledgeNodeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("MatchingText")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<int>("OrderIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("QuestionType")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("SourceTitle")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<string>("SourceUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("QuestionId");
+
+                    b.HasIndex("KnowledgeNodeId")
+                        .HasDatabaseName("IX_LearningSharedQuestions_KnowledgeNodeId");
+
+                    b.ToTable("LearningSharedQuestions", (string)null);
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningSharedQuestionOption", b =>
+                {
+                    b.Property<Guid>("OptionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DeletedByUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsCorrect")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("OrderIndex")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("QuestionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("OptionId");
+
+                    b.HasIndex("QuestionId")
+                        .HasDatabaseName("IX_LearningSharedQuestionOptions_QuestionId");
+
+                    b.ToTable("LearningSharedQuestionOptions", (string)null);
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Materials.LearningMaterial", b =>
@@ -6149,6 +6260,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .HasForeignKey("SessionId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("TuteClass.Domain.Entities.Assignments.Assignment", "SourceAssignment")
+                        .WithMany()
+                        .HasForeignKey("SourceAssignmentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("TuteClass.Domain.Entities.QuestionBank.QuestionBankItem", "SourceBankItem")
                         .WithMany("SourceAssignments")
                         .HasForeignKey("SourceBankItemId")
@@ -6163,6 +6279,8 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Navigation("Lesson");
 
                     b.Navigation("Session");
+
+                    b.Navigation("SourceAssignment");
 
                     b.Navigation("SourceBankItem");
                 });
@@ -6927,8 +7045,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.HasOne("TuteClass.Domain.Entities.Users.TeacherProfile", null)
                         .WithMany()
                         .HasForeignKey("TeacherId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPath", b =>
@@ -6977,6 +7094,26 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("LearningPath");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningSharedQuestion", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.Curriculum.CurriculumNode", null)
+                        .WithMany()
+                        .HasForeignKey("KnowledgeNodeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningSharedQuestionOption", b =>
+                {
+                    b.HasOne("TuteClass.Domain.Entities.LearningPaths.LearningSharedQuestion", "Question")
+                        .WithMany("Options")
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Question");
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.Materials.LearningMaterial", b =>
@@ -7518,6 +7655,11 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningPathStage", b =>
                 {
                     b.Navigation("Sessions");
+                });
+
+            modelBuilder.Entity("TuteClass.Domain.Entities.LearningPaths.LearningSharedQuestion", b =>
+                {
+                    b.Navigation("Options");
                 });
 
             modelBuilder.Entity("TuteClass.Domain.Entities.QuestionBank.QuestionBankItem", b =>
