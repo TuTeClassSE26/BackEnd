@@ -13,12 +13,17 @@ public static class MaterialFileRules
         _ => throw new BadRequestException("Nhóm tải lên không hợp lệ.")
     };
 
-    public static string Validate(string kind, string name, byte[] content)
+    public const string SupportedFormats = "Ảnh (JPG, PNG, WEBP), video (MP4, WEBM), PDF, Word, Excel, PowerPoint";
+
+    /// <summary>The group a file belongs to, decided by its extension: "media" for images and videos, "docs" otherwise.</summary>
+    public static string KindOf(string name)
     {
-        if (content.Length == 0 || content.Length > Limit(kind))
-            throw new BadRequestException("File rỗng hoặc vượt quá dung lượng cho phép.");
-        var ext = Path.GetExtension(name).ToLowerInvariant();
-        var mime = ext switch
+        var mime = MimeOf(name);
+        return mime.StartsWith("image/") || mime.StartsWith("video/") ? "media" : "docs";
+    }
+
+    private static string MimeOf(string name) =>
+        Path.GetExtension(name).ToLowerInvariant() switch
         {
             ".jpg" or ".jpeg" => "image/jpeg", ".png" => "image/png", ".webp" => "image/webp",
             ".mp4" => "video/mp4", ".webm" => "video/webm", ".pdf" => "application/pdf",
@@ -26,8 +31,15 @@ public static class MaterialFileRules
             ".docx" => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             ".xlsx" => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             ".pptx" => "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-            _ => throw new BadRequestException("Định dạng file không được hỗ trợ.")
+            _ => throw new BadRequestException($"Định dạng file không được hỗ trợ. Chỉ nhận {SupportedFormats}.")
         };
+
+    public static string Validate(string kind, string name, byte[] content)
+    {
+        if (content.Length == 0 || content.Length > Limit(kind))
+            throw new BadRequestException("File rỗng hoặc vượt quá dung lượng cho phép.");
+        var ext = Path.GetExtension(name).ToLowerInvariant();
+        var mime = MimeOf(name);
         if ((kind == "media") != (mime.StartsWith("image/") || mime.StartsWith("video/")))
             throw new BadRequestException("File không đúng nhóm đã chọn. PDF, Word, Excel và PowerPoint thuộc Tài liệu.");
         bool Starts(params byte[] bytes) => content.AsSpan().StartsWith(bytes);

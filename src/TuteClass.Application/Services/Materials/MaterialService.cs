@@ -72,11 +72,13 @@ public sealed partial class MaterialService(IMaterialRepository materials, ISche
             throw new ForbiddenException("Bạn không có quyền xem tài liệu của lớp học này.");
         return await materials.ListSharedWithStudentAsync(user.StudentProfile.StudentId, classId, ct);
     }
-    public async Task<MaterialDto> UploadAsync(string kind, string fileName, Stream file, Guid? sessionId, CancellationToken ct, Guid? folderId = null)
+    public async Task<MaterialDto> UploadAsync(string? kind, string fileName, Stream file, Guid? sessionId, CancellationToken ct, Guid? folderId = null)
     {
         var user = await TeacherAsync(ct);
         var session = sessionId.HasValue ? await SessionAsync(sessionId.Value, user, true, ct) : null;
         var name = await TitleAsync(Path.GetFileName(fileName.Replace('\\', '/')), ct);
+        // Teachers just upload; the file's own extension decides whether it is media or a document.
+        kind = string.IsNullOrWhiteSpace(kind) ? MaterialFileRules.KindOf(name) : kind;
         var limit = MaterialFileRules.Limit(kind);
         if (folderId.HasValue) RequireFolder(await materials.FoldersAsync(user.UserId, ct), folderId.Value);
         using var buffer = new MemoryStream();
