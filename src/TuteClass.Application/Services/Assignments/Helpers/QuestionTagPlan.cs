@@ -39,6 +39,7 @@ public static class QuestionTagPlan
         CognitiveLevel.Recognize => "easy",
         CognitiveLevel.Understand => "medium",
         CognitiveLevel.Apply => "hard",
+        CognitiveLevel.ApplyHigh => "hard",
         _ => "medium"
     };
 
@@ -72,6 +73,12 @@ public static class QuestionTagPlan
             case "vandung":
             case "van_dung":
                 level = CognitiveLevel.Apply;
+                return true;
+            case "very_hard":
+            case "vandungcao":
+            case "van_dung_cao":
+            case "apply_high":
+                level = CognitiveLevel.ApplyHigh;
                 return true;
             default:
                 level = default;

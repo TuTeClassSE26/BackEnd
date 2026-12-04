@@ -329,14 +329,23 @@ public sealed class LearningPathServiceFlowTests
         stageA.Sessions.SelectMany(s => s.Activities).Should().NotContain(a => a.Kind == LearningActivityKinds.Flashcard);
         stageB.Sessions.SelectMany(s => s.Activities).Should().Contain(a => a.Kind == LearningActivityKinds.Flashcard);
 
-        // Lesson A: pass the test-out checkpoint → the rest of A is skipped.
+        // Lesson A: pass the test-out checkpoint → the practice of A is skipped, its challenge sets are not.
         var testOut = Next(replanned);
         testOut.CanTestOut.Should().BeTrue();
+        stageA.Sessions.SelectMany(s => s.Activities).Should().Contain(a => a.IsChallenge && a.Title.StartsWith("Thử thách"));
         await AsStudent(s => s.SubmitActivityAsync(testOut.ActivityId, Answer(testOut.ActivityId, _ => true)));
         var afterTestOut = await AsTeacher(s => s.GetForTeacherAsync(pathId));
-        afterTestOut.Stages.Single(s => s.StageId == stageA.StageId).Sessions.SelectMany(s => s.Activities)
-            .Where(a => a.ActivityId != testOut.ActivityId)
-            .Should().OnlyContain(a => a.Status == LearningActivityStatuses.Skipped);
+        var restOfA = afterTestOut.Stages.Single(s => s.StageId == stageA.StageId).Sessions.SelectMany(s => s.Activities)
+            .Where(a => a.ActivityId != testOut.ActivityId).ToList();
+        restOfA.Where(a => !a.IsChallenge).Should().OnlyContain(a => a.Status == LearningActivityStatuses.Skipped);
+        restOfA.Where(a => a.IsChallenge).Should().OnlyContain(a => a.Status != LearningActivityStatuses.Skipped);
+        // The student goes straight to the challenges of A.
+        while (Next(afterTestOut) is { IsChallenge: true } challenge)
+        {
+            restOfA.Select(a => a.ActivityId).Should().Contain(challenge.ActivityId, "the challenge belongs to lesson A");
+            await AsStudent(s => s.SubmitActivityAsync(challenge.ActivityId, Answer(challenge.ActivityId, _ => true)));
+            afterTestOut = await AsTeacher(s => s.GetForTeacherAsync(pathId));
+        }
 
         // Lesson B: flashcards seed the review queue.
         var cards = Next(afterTestOut);

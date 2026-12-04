@@ -44,6 +44,9 @@ public class LearningPathActivity : SoftDeletableEntity
     /// <summary>When passed, the remaining activities of the same stage are skipped (EXTEND strategy).</summary>
     public bool CanTestOut { get; set; }
 
+    /// <summary>Hard Vận dụng set of an EXTEND lesson: a passed test-out skips the rest of the stage but not this.</summary>
+    public bool IsChallenge { get; set; }
+
     public int XpReward { get; set; }
 
     /// <summary>jsonb; shape depends on <see cref="Kind"/>. See LEARNING_PATH.md.</summary>

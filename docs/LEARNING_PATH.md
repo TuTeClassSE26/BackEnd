@@ -121,13 +121,18 @@ Mục tiêu GV: `REINFORCE` hạ EXTEND→CONSOLIDATE; `ADVANCE` nâng CONSOLIDA
 | Số lần làm checkpoint | 3 | 2 | 2 |
 | Gợi ý trong quiz | 3 | 1 | 0 |
 | Flashcard / kiến thức | 2 | 1 | 1 (không có buổi lý thuyết riêng) |
-| Ma trận checkpoint (NB/TH/VD) | 60/40/0 | 20/40/40 | 0/30/70 |
-| Test-out | không | không | **có**: checkpoint đầu chặng ≥ 85% → SKIP phần còn lại |
+| Ma trận checkpoint (NB/TH/VD/VDC) | 60/40/0/0 | 20/40/40/0 | 0/30/50/20 |
+| Test-out | không | không | **có**: checkpoint đầu chặng ≥ 85% → SKIP phần luyện tập + checkpoint cuối, **giữ Thử thách** |
+| Thử thách (`IsChallenge`) | không | không | mỗi buổi 1 bộ câu **Vận dụng cao** (6 phút/câu; kho thiếu thì lấy câu Vận dụng, rồi AI sinh `very_hard`): không gợi ý, không chặn, 40 XP |
 | Quiz trong buổi bổ sung | Nhận biết | Nhận biết | Thông hiểu |
 
 ### 4.5 Chia buổi, mẫu buổi, kiểm tra đầu vào
 - Tổng buổi = `Weeks × Weekdays.Count`. Buổi cuối = `FINAL_TEST`. Bắt buộc ≥ số bài + 1 (không đủ → 400).
 - **PRE_TEST** (mặc định bật, `includePreTest`): buổi đầu, cùng ma trận bài tổng kết (30/40/30), làm 1 lần, không gợi ý.
+- **Lộ trình nâng cao** (`LearningPath.AdvancedTests`): mục tiêu ADVANCE hoặc mọi bài đều EXTEND → bài đầu vào và tổng kết
+  dùng ma trận 10/30/40/20 có Vận dụng cao (`AdvancedTestMixPercent`) để tránh hiệu ứng trần; quyết định lúc tạo và giữ nguyên để hai bài so sánh được.
+- **Mức tư duy** có 4 giá trị (`CognitiveLevel.ApplyHigh` = Vận dụng cao). Trang Đánh giá học sinh vẫn báo 3 nhóm: Vận dụng cao
+  được tính vào nhóm Vận dụng (`ToAssessmentGroup`).
   Cần ≥ số bài + 2 buổi; thiếu thì **tự bỏ** (không lỗi), `HasPreTest = false`.
 - Mỗi bài ≥ 1 buổi, phần dư chia theo trọng số (largest remainder). Bài sắp theo thứ tự chương trình.
 - Mẫu buổi theo (chiến lược, vị trí Single/First/Middle/Last) — xem `Template()`. Phút hoạt động = % × phút buổi.
@@ -175,7 +180,7 @@ thiếu từ kho đề theo ma trận (như "Bổ sung từ kho"); (3) gọi AI 
 ## 7. Tiến độ, chấm điểm, ôn tập
 
 - Mở khoá tuần tự theo `OrderIndex`; hoạt động có ngưỡng xong khi đạt hoặc hết lượt (`Passed = false`, vẫn mở bước sau).
-- Test-out đạt → phần còn lại của chặng `SKIPPED`. Hết hoạt động → `COMPLETED`.
+- Test-out đạt → phần còn lại của chặng `SKIPPED`, trừ hoạt động `IsChallenge` (mở ngay Thử thách đầu tiên). Hết hoạt động → `COMPLETED`.
 - Chấm: MCQ đúng khi tập chọn = tập đúng; TRUE_FALSE từng mệnh đề; Nối từng cặp; Flashcard = tỉ lệ thẻ "đã nhớ" (không chặn).
 - `LastResultJson` (`GradeResult`) dùng cho điều chỉnh và báo cáo. Đáp án trả (`revealedContent`) khi hoạt động đã xong.
 - **Leitner** (`LearningFlashcardScheduler`): hộp 1–5, giãn cách 1/2/4/7/14 ngày. Thẻ "đã nhớ" lúc học → hộp 2, chưa nhớ → hộp 1.

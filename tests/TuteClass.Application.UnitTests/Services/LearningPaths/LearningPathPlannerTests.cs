@@ -198,6 +198,51 @@ public sealed class LearningPathPlannerTests
     }
 
     [Fact]
+    public void Extend_lessons_end_every_session_with_a_challenge_and_advanced_paths_use_harder_tests()
+    {
+        var a = Lesson("A");
+        var b = Lesson("B");
+        var strong = new Dictionary<Guid, LessonMastery>
+        {
+            [a.LessonNodeId] = Mastery(a.LessonNodeId, [(CognitiveLevel.Apply, 5, 100m)]),
+            [b.LessonNodeId] = Mastery(b.LessonNodeId, [(CognitiveLevel.Understand, 5, 90m)])
+        };
+
+        var plan = LearningPathPlanner.Build(Input([a, b], strong, average: 8.6m, weeks: 3, weekdays: [1, 3, 5]) with { IncludePreTest = true });
+        plan.AdvancedTests.Should().BeTrue("every lesson is EXTEND");
+        foreach (var stage in plan.Stages.Where(s => s.Strategy == StageStrategies.Extend))
+        {
+            var activities = stage.Sessions.SelectMany(s => s.Activities).ToList();
+            activities.First().CanTestOut.Should().BeTrue();
+            var challenges = activities.Where(x => x.IsChallenge).ToList();
+            challenges.Should().HaveCount(stage.Sessions.Count, "one challenge per session");
+            challenges.Should().OnlyContain(x => x.Kind == LearningActivityKinds.Quiz && x.Level == CognitiveLevel.ApplyHigh
+                                                 && x.HintsAllowed == 0 && x.PassThresholdPercent == 0m
+                                                 && x.Title.StartsWith("Thử thách"));
+        }
+
+        // Pre-test and final test share the harder blueprint, so both stay comparable.
+        var pre = plan.Stages.First().Sessions[0].Activities[0];
+        var final = plan.Stages.Last().Sessions[0].Activities[0];
+        pre.Kind.Should().Be(LearningActivityKinds.PreTest);
+        pre.LevelCounts.Should().BeEquivalentTo(final.LevelCounts);
+        final.LevelCounts[CognitiveLevel.Apply].Should().BeGreaterThan(final.LevelCounts[CognitiveLevel.Understand]);
+        final.LevelCounts.Should().ContainKey(CognitiveLevel.ApplyHigh, "advanced tests include Vận dụng cao");
+        LearningPathPlanner.LevelLabel(CognitiveLevel.ApplyHigh).Should().Be("Vận dụng cao");
+        CognitiveLevel.ApplyHigh.ToAssessmentGroup().Should().Be(CognitiveLevel.Apply, "dashboards keep three groups");
+        plan.Rationale.Should().Contain("ma trận khó hơn");
+
+        // A mixed path keeps the standard blueprint unless the teacher asks for the advanced goal.
+        var weak = new Dictionary<Guid, LessonMastery>(strong)
+        {
+            [b.LessonNodeId] = Mastery(b.LessonNodeId, [(CognitiveLevel.Recognize, 5, 20m)])
+        };
+        LearningPathPlanner.Build(Input([a, b], weak, weeks: 3)).AdvancedTests.Should().BeFalse();
+        LearningPathPlanner.Build(Input([a, b], weak, weeks: 3, goal: LearningPathGoals.Advance)).AdvancedTests.Should().BeTrue();
+        LearningPathPlanner.IsAdvanced(LearningPathGoals.Auto, []).Should().BeFalse();
+    }
+
+    [Fact]
     public void Build_rejects_schedule_that_cannot_hold_lessons()
     {
         var lessons = new[] { Lesson("A"), Lesson("B"), Lesson("C") };

@@ -105,7 +105,7 @@ public sealed class AssessmentRawDataLoader(
             IsExcluded: false,
             question.CurriculumNodeId,
             question.TagConfirmed,
-            question.CognitiveLevel?.ToString(),
+            question.CognitiveLevel?.ToAssessmentGroup().ToString(),
             steps);
     }
 

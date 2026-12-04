@@ -38,6 +38,10 @@ python -I -X utf8 collect_vietjack_quiz.py build     # raw + decisions.json → 
 python -I -X utf8 collect_vietjack_quiz.py cards     # cards.json → data/kntt-toan-9-cards.json (kiểm tra giới hạn)
 ```
 
+Trang VietJack chỉ chia Nhận biết / Thông hiểu / Vận dụng. Khoá `level` trong `decisions.json` nâng những câu đã soát là
+**Vận dụng cao** (`ApplyHigh`: nhiều bước hoặc cách giải không theo mẫu — đặt ẩn phụ, bất đẳng thức, tham số, Viète với biểu
+thức không đối xứng, chứng minh hình nhiều bước). Hiện có 10 câu.
+
 `decisions.json` là phần **đã soát tay**: gán câu → yêu cầu cần đạt, sửa đáp án VietJack ghi sai (đối chiếu lời giải và
 tự tính lại), bỏ câu thiếu hình / lỗi đề / nhiều đáp án đúng, sửa chữ trong đề. Mọi câu trong `raw/` phải được gán hoặc bỏ,
 nếu không `build` báo lỗi.

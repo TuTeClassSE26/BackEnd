@@ -473,7 +473,7 @@
             },
             {
               "name": "Hệ thống được các nội dung đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }
@@ -584,7 +584,7 @@
             },
             {
               "name": "Hệ thống được các nội dung đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }

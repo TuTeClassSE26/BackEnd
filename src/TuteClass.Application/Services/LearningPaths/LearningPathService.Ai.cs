@@ -192,7 +192,7 @@ public sealed partial class LearningPathService
                 continue;
             var content = LearningContentJson.Deserialize<QuizContent>(activity.ContentJson) ?? new QuizContent([]);
             var whole = true;
-            foreach (var (level, count) in LearningPathAdaptation.MissingByLevel(activity, stage.Strategy, content))
+            foreach (var (level, count) in LearningPathAdaptation.MissingByLevel(activity, stage.Strategy, content, path.AdvancedTests))
             {
                 var take = Math.Min(Math.Min(count, budget), MaxAiTargetsPerSlot);
                 if (take <= 0 || slots.Count >= MaxAiSlotsPerCall)

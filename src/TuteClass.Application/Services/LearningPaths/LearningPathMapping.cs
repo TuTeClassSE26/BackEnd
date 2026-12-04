@@ -39,7 +39,8 @@ internal static class LearningPathMapping
             path.AiEnriched,
             path.HasPreTest,
             path.CreatedAt,
-            path.PublishedAt);
+            path.PublishedAt,
+            path.AdvancedTests);
     }
 
     /// <summary>Teacher list row: summary + current position + schedule lag, computed from the loaded tree.</summary>
@@ -149,7 +150,8 @@ internal static class LearningPathMapping
             a.LastScorePercent,
             a.Passed,
             a.CompletedAt,
-            ProjectContent(a, forStudent));
+            ProjectContent(a, forStudent),
+            a.IsChallenge);
 
     /// <summary>Teacher: full content. Student: nothing while locked, no answers until the activity is finished.</summary>
     public static object ProjectContent(LearningPathActivity activity, bool forStudent)

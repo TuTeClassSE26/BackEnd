@@ -51,6 +51,9 @@ public class LearningPath : AuditableEntity
     /// <summary>True when the first stage is a PRE_TEST (same blueprint as the final test).</summary>
     public bool HasPreTest { get; set; }
 
+    /// <summary>Pre-test and final test use LearningPathPlanner.AdvancedTestMixPercent (advanced path).</summary>
+    public bool AdvancedTests { get; set; }
+
     public DateTime? PublishedAt { get; set; }
     public DateTime? CompletedAt { get; set; }
 

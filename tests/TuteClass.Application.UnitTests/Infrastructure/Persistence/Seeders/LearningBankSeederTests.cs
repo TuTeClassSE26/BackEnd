@@ -95,6 +95,8 @@ public sealed class LearningBankSeederTests
         var seeded = await db.LearningSharedQuestions.Include(q => q.Options).ToListAsync();
         seeded.Should().HaveCount(questions.Count);
         seeded.Where(q => q.QuestionType == "MCQ").Should().OnlyContain(q => q.Options.Count(o => o.IsCorrect) == 1);
+        // Reviewed Vận dụng cao questions (decisions.json "level") reach the bank with their level.
+        seeded.Count(q => q.CognitiveLevel == CognitiveLevel.ApplyHigh).Should().Be(10);
 
         // Any teacher's learning-path bank sees every shared question, and every one is playable.
         var otherTeacher = Guid.NewGuid();

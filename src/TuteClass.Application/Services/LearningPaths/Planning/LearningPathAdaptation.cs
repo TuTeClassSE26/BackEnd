@@ -63,23 +63,24 @@ public static class LearningPathAdaptation
     }
 
     /// <summary>Planned level counts of a question activity (same formula as the planner).</summary>
-    public static IReadOnlyDictionary<CognitiveLevel, int> PlannedLevelCounts(LearningPathActivity activity, string stageStrategy)
+    public static IReadOnlyDictionary<CognitiveLevel, int> PlannedLevelCounts(
+        LearningPathActivity activity, string stageStrategy, bool advancedTests = false)
     {
         if (activity.TargetLevel is CognitiveLevel level)
             return new Dictionary<CognitiveLevel, int> { [level] = activity.RequestedItemCount };
 
         var mix = activity.Kind is LearningActivityKinds.FinalTest or LearningActivityKinds.PreTest
                   || !LearningPathPlanner.Profiles.TryGetValue(stageStrategy, out var profile)
-            ? LearningPathPlanner.FinalTestMixPercent
+            ? LearningPathPlanner.TestMix(advancedTests)
             : profile.CheckpointMixPercent;
         return LearningPathPlanner.MixCounts(activity.EstimatedMinutes, mix);
     }
 
     /// <summary>How many questions per level are still missing, capped by <see cref="LearningPathActivity.MissingItemCount"/>.</summary>
     public static IReadOnlyDictionary<CognitiveLevel, int> MissingByLevel(
-        LearningPathActivity activity, string stageStrategy, QuizContent content)
+        LearningPathActivity activity, string stageStrategy, QuizContent content, bool advancedTests = false)
     {
-        var planned = PlannedLevelCounts(activity, stageStrategy);
+        var planned = PlannedLevelCounts(activity, stageStrategy, advancedTests);
         var have = content.Questions.GroupBy(q => q.Level).ToDictionary(g => g.Key, g => g.Count());
         var budget = Math.Max(0, activity.RequestedItemCount - content.Questions.Count);
         var result = new Dictionary<CognitiveLevel, int>();

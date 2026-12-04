@@ -327,7 +327,7 @@
             },
             {
               "name": "Vận dụng được khái niệm nguyên hàm, tích phân vào giải quyết một số bài toán từ thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }
@@ -486,7 +486,7 @@
             },
             {
               "name": "Vận dụng các công thức xác suất đã học để giải quyết bài toán xác suất liên quan đến thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }

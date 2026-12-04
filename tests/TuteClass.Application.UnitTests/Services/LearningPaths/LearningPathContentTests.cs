@@ -212,4 +212,25 @@ public sealed class LearningPathContentTests
         a[2].Status.Should().Be(LearningActivityStatuses.Skipped);
         path.Status.Should().Be(LearningPathStatuses.Completed);
     }
+
+    [Fact]
+    public void Passing_a_test_out_checkpoint_keeps_the_challenge_sets_and_opens_the_first_one()
+    {
+        var (path, a) = PathWith(
+            new LearningPathActivity { OrderIndex = 1, Kind = LearningActivityKinds.Checkpoint, PassThresholdPercent = 85m, MaxAttempts = 2, CanTestOut = true },
+            new LearningPathActivity { OrderIndex = 2, Kind = LearningActivityKinds.Quiz },
+            new LearningPathActivity { OrderIndex = 3, Kind = LearningActivityKinds.Quiz, IsChallenge = true },
+            new LearningPathActivity { OrderIndex = 4, Kind = LearningActivityKinds.Checkpoint, PassThresholdPercent = 85m });
+
+        LearningProgressEngine.RecordAttempt(path, a[0], 90m, "{}", DateTime.UtcNow);
+
+        a[1].Status.Should().Be(LearningActivityStatuses.Skipped);
+        a[2].Status.Should().Be(LearningActivityStatuses.Available, "the challenge is what the strong student moves on to");
+        a[3].Status.Should().Be(LearningActivityStatuses.Skipped);
+        path.Status.Should().NotBe(LearningPathStatuses.Completed);
+
+        LearningProgressEngine.RecordAttempt(path, a[2], 40m, "{}", DateTime.UtcNow);
+        a[2].Status.Should().Be(LearningActivityStatuses.Completed, "a challenge is not gated");
+        path.Status.Should().Be(LearningPathStatuses.Completed);
+    }
 }

@@ -3623,6 +3623,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("LearningPathId")
                         .HasColumnType("uuid");
 
+                    b.Property<bool>("AdvancedTests")
+                        .HasColumnType("boolean");
+
                     b.Property<bool>("AiEnriched")
                         .HasColumnType("boolean");
 
@@ -3775,6 +3778,9 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                     b.Property<string>("Instructions")
                         .HasMaxLength(2000)
                         .HasColumnType("character varying(2000)");
+
+                    b.Property<bool>("IsChallenge")
+                        .HasColumnType("boolean");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");

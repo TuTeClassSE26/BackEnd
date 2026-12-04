@@ -83,7 +83,8 @@ public sealed record LearningPathSummaryDto(
     bool AiEnriched,
     bool HasPreTest,
     DateTime CreatedAt,
-    DateTime? PublishedAt);
+    DateTime? PublishedAt,
+    bool AdvancedTests = false);
 
 public sealed record LearningActivityDto(
     Guid ActivityId,
@@ -107,7 +108,8 @@ public sealed record LearningActivityDto(
     decimal? LastScorePercent,
     bool? Passed,
     DateTime? CompletedAt,
-    object Content);
+    object Content,
+    bool IsChallenge = false);
 
 public sealed record LearningSessionDto(
     Guid SessionId,

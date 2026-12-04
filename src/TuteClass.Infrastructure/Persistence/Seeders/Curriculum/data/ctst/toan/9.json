@@ -515,7 +515,7 @@
             },
             {
               "name": "Vận dụng được phương trình bậc hai vào giải quyết bài toán thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }
@@ -838,7 +838,7 @@
             },
             {
               "name": "Vận dụng kiến thức về tính diện tích xung quanh và thể tích các hình khối vào giải quyết một số vấn đề thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }

@@ -64,7 +64,7 @@
           "knowledge": [
             {
               "name": "Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }
@@ -339,7 +339,7 @@
             },
             {
               "name": "Vận dụng hệ thức lượng trong tam giác vuông để giải quyết một số vấn đề thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }
@@ -460,7 +460,7 @@
             },
             {
               "name": "Ôn tập kĩ năng sử dụng các kiến thức đã học ở chương V để giải các bài toán hình học.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }
@@ -615,7 +615,7 @@
             },
             {
               "name": "Vận dụng phương trình bậc hai một ẩn và định lí Viète giải quyết một số vấn đề thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }
@@ -955,7 +955,7 @@
             },
             {
               "name": "Vận dụng các kiến thức về hình trụ, hình nón và hình cầu để giải quyết một số vấn đề thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }
@@ -1014,7 +1014,7 @@
             },
             {
               "name": "Vận dụng được các kiến thức đã học trong năm học để giải quyết một số vấn đề thực tiễn.",
-              "cognitiveLevel": "Apply"
+              "cognitiveLevel": "ApplyHigh"
             }
           ]
         }

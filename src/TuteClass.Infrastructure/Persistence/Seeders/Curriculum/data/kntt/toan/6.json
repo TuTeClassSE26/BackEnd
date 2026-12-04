@@ -752,7 +752,7 @@
           "knowledge": [
             {
               "name": "Hệ thống được các nội dung đã học trong chương trình và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức trong các bài học khác nhau",
-              "cognitiveLevel": "Apply",
+              "cognitiveLevel": "ApplyHigh",
               "index": 2
             }
           ]

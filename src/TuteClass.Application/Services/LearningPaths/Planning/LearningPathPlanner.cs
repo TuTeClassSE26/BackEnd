@@ -32,12 +32,14 @@ public static class LearningPathPlanner
 
     private const decimal FlashcardMinutesPerCard = 1.0m;
 
+
     public static readonly IReadOnlyDictionary<CognitiveLevel, decimal> MinutesPerQuestion =
         new Dictionary<CognitiveLevel, decimal>
         {
             [CognitiveLevel.Recognize] = 1.5m,
             [CognitiveLevel.Understand] = 2.5m,
-            [CognitiveLevel.Apply] = 4.0m
+            [CognitiveLevel.Apply] = 4.0m,
+            [CognitiveLevel.ApplyHigh] = 6.0m
         };
 
     public static readonly IReadOnlyDictionary<string, StrategyProfile> Profiles =
@@ -54,12 +56,27 @@ public static class LearningPathPlanner
             [StageStrategies.Extend] = new(
                 StageStrategies.Extend, SessionWeight: 1, PassThresholdPercent: 85m, MaxAttempts: 2,
                 HintsAllowed: 0, FlashcardsPerKnowledge: 1,
-                Mix(recognize: 0, understand: 30, apply: 70))
+                Mix(recognize: 0, understand: 30, apply: 50, applyHigh: 20))
         };
 
     /// <summary>Same blueprint for every student so that two final tests can be compared.</summary>
     public static readonly IReadOnlyDictionary<CognitiveLevel, int> FinalTestMixPercent =
         Mix(recognize: 30, understand: 40, apply: 30);
+
+    /// <summary>
+    /// Pre-test / final test of an advanced path: strong students score ~100% on the standard blueprint both times
+    /// (ceiling effect), so their tests lean on Vận dụng to show progress. Both tests of a path use the same one.
+    /// </summary>
+    public static readonly IReadOnlyDictionary<CognitiveLevel, int> AdvancedTestMixPercent =
+        Mix(recognize: 10, understand: 30, apply: 40, applyHigh: 20);
+
+    public static IReadOnlyDictionary<CognitiveLevel, int> TestMix(bool advanced) =>
+        advanced ? AdvancedTestMixPercent : FinalTestMixPercent;
+
+    /// <summary>A path is advanced when the teacher asks for it, or when every lesson is EXTEND.</summary>
+    public static bool IsAdvanced(string goal, IReadOnlyCollection<string> lessonStrategies) =>
+        goal == LearningPathGoals.Advance
+        || (lessonStrategies.Count > 0 && lessonStrategies.All(s => s == StageStrategies.Extend));
 
     // ── Classification ──────────────────────────────────────────────────────
 
@@ -147,6 +164,7 @@ public static class LearningPathPlanner
             })
             .ToList();
 
+        var advanced = IsAdvanced(input.Goal, classified.Select(c => c.Class.Strategy).ToList());
         var dates = ScheduleDates(input.StartDate, input.Weekdays, input.Weeks * input.Weekdays.Count);
         // The pre-test needs its own session; silently dropped when the schedule is too short for it.
         var hasPreTest = input.IncludePreTest && dates.Count >= classified.Count + 2;
@@ -168,7 +186,9 @@ public static class LearningPathPlanner
                 StageStrategies.PreTest,
                 null,
                 0,
-                "Cùng ma trận với bài tổng kết; kết quả dùng để điều chỉnh chiến lược từng bài",
+                advanced
+                    ? "Cùng ma trận nâng cao với bài tổng kết; kết quả dùng để điều chỉnh chiến lược từng bài"
+                    : "Cùng ma trận với bài tổng kết; kết quả dùng để điều chỉnh chiến lược từng bài",
                 [
                     new PlannedSession(
                         1,
@@ -177,7 +197,7 @@ public static class LearningPathPlanner
                         input.SessionMinutes,
                         "Buổi 1: Kiểm tra đầu vào",
                         "Làm bài kiểm tra ngắn để lộ trình vừa sức với em",
-                        [BuildPreTest(input.SessionMinutes)])
+                        [BuildPreTest(input.SessionMinutes, advanced)])
                 ]));
         }
 
@@ -231,11 +251,12 @@ public static class LearningPathPlanner
                     input.SessionMinutes,
                     $"Buổi {sessionCursor + 1}: Kiểm tra tổng kết",
                     "Làm bài kiểm tra tổng hợp các bài đã học trong lộ trình",
-                    [BuildFinalTest(input.SessionMinutes)])
+                    [BuildFinalTest(input.SessionMinutes, advanced)])
             ]));
 
         return new PlannedPath(
-            tier, BuildRationale(tier, input, classified.Select(c => c.Class).ToList(), hasPreTest), stages, hasPreTest);
+            tier, BuildRationale(tier, input, classified.Select(c => c.Class).ToList(), hasPreTest, advanced), stages, hasPreTest,
+            advanced);
     }
 
     public static void Validate(PlannerInput input)
@@ -311,7 +332,13 @@ public static class LearningPathPlanner
 
     private enum SessionPosition { Single, First, Middle, Last }
 
-    private sealed record Slot(string Kind, CognitiveLevel? Level, int SharePercent, bool TestOut = false);
+    private sealed record Slot(string Kind, CognitiveLevel? Level, int SharePercent, bool TestOut = false, bool Challenge = false);
+
+    /// <summary>
+    /// Vận dụng cao set of an EXTEND lesson, kept when the student tests out of the practice. When the bank has too few
+    /// Vận dụng cao questions, picking falls back to Vận dụng (adjacent level), then the AI fills the rest.
+    /// </summary>
+    private static Slot ChallengeSlot(int share) => new(LearningActivityKinds.Quiz, CognitiveLevel.ApplyHigh, share, Challenge: true);
 
     private static IReadOnlyList<Slot> Template(string strategy, SessionPosition position, bool canMatch)
     {
@@ -366,23 +393,28 @@ public static class LearningPathPlanner
                 new(LearningActivityKinds.Quiz, CognitiveLevel.Apply, 50),
                 new(LearningActivityKinds.Checkpoint, null, 50)
             ],
+            // EXTEND = curriculum compacting: a test-out first; passing it skips the practice and the closing checkpoint
+            // (the student already masters them) but never the challenge sets, which are what an advanced path adds.
             (StageStrategies.Extend, SessionPosition.Single) =>
             [
-                new(LearningActivityKinds.Checkpoint, null, 40, TestOut: true),
-                new(LearningActivityKinds.Quiz, CognitiveLevel.Apply, 60)
+                new(LearningActivityKinds.Checkpoint, null, 35, TestOut: true),
+                new(LearningActivityKinds.Quiz, CognitiveLevel.Apply, 30),
+                ChallengeSlot(35)
             ],
             (StageStrategies.Extend, SessionPosition.First) =>
             [
-                new(LearningActivityKinds.Checkpoint, null, 40, TestOut: true),
-                new(LearningActivityKinds.Quiz, CognitiveLevel.Apply, 60)
+                new(LearningActivityKinds.Checkpoint, null, 35, TestOut: true),
+                new(LearningActivityKinds.Quiz, CognitiveLevel.Apply, 35),
+                ChallengeSlot(30)
             ],
             (StageStrategies.Extend, SessionPosition.Middle) =>
             [
-                new(LearningActivityKinds.Quiz, CognitiveLevel.Apply, 100)
+                new(LearningActivityKinds.Quiz, CognitiveLevel.Apply, 40),
+                ChallengeSlot(60)
             ],
             (StageStrategies.Extend, SessionPosition.Last) =>
             [
-                new(LearningActivityKinds.Quiz, CognitiveLevel.Apply, 40),
+                ChallengeSlot(40),
                 new(LearningActivityKinds.Checkpoint, null, 60)
             ],
             _ => throw new ArgumentOutOfRangeException(nameof(strategy), strategy, "Unknown strategy")
@@ -431,6 +463,17 @@ public static class LearningPathPlanner
                     "Nối mỗi kiến thức với yêu cầu/định nghĩa tương ứng.",
                     null, minutes, pairs, noLevels, 0m, profile.MaxAttempts, 0, false, 15);
             }
+            case LearningActivityKinds.Quiz when slot.Challenge:
+            {
+                var level = slot.Level!.Value;
+                var count = QuestionCount(minutes, MinutesPerQuestion[level]);
+                return new PlannedActivity(
+                    slot.Kind,
+                    $"Thử thách: {lesson.Name}",
+                    $"{count} câu {LevelLabel(level)}: nhiều bước, không theo mẫu, không có gợi ý. Không bắt buộc đạt, nhưng mỗi câu đúng là một bước vượt chuẩn của bài.",
+                    level, minutes, count, new Dictionary<CognitiveLevel, int> { [level] = count },
+                    0m, profile.MaxAttempts, 0, false, 40, IsChallenge: true);
+            }
             case LearningActivityKinds.Quiz:
             {
                 var level = slot.Level!.Value;
@@ -450,7 +493,7 @@ public static class LearningPathPlanner
                     ? $"Kiểm tra trước: {lesson.Name}"
                     : $"Kiểm tra chặng: {lesson.Name}";
                 var instructions = slot.TestOut
-                    ? $"Đạt từ {Fmt(profile.PassThresholdPercent)}% thì được bỏ qua phần còn lại của chặng."
+                    ? $"Đạt từ {Fmt(profile.PassThresholdPercent)}% thì bỏ qua phần luyện tập, vào thẳng phần Thử thách."
                     : $"Cần đạt {Fmt(profile.PassThresholdPercent)}% để mở chặng tiếp theo. Tối đa {profile.MaxAttempts} lần làm.";
                 return new PlannedActivity(
                     slot.Kind, title, instructions, null, minutes, count, levelCounts,
@@ -481,9 +524,9 @@ public static class LearningPathPlanner
         ];
     }
 
-    public static PlannedActivity BuildPreTest(int minutes)
+    public static PlannedActivity BuildPreTest(int minutes, bool advanced = false)
     {
-        var levelCounts = MixCounts(minutes, FinalTestMixPercent);
+        var levelCounts = MixCounts(minutes, TestMix(advanced));
         var count = levelCounts.Values.Sum();
         return new PlannedActivity(
             LearningActivityKinds.PreTest,
@@ -492,9 +535,9 @@ public static class LearningPathPlanner
             null, minutes, count, levelCounts, 0m, 1, 0, false, 50);
     }
 
-    private static PlannedActivity BuildFinalTest(int minutes)
+    private static PlannedActivity BuildFinalTest(int minutes, bool advanced)
     {
-        var levelCounts = MixCounts(minutes, FinalTestMixPercent);
+        var levelCounts = MixCounts(minutes, TestMix(advanced));
         var count = levelCounts.Values.Sum();
         return new PlannedActivity(
             LearningActivityKinds.FinalTest,
@@ -547,6 +590,7 @@ public static class LearningPathPlanner
         CognitiveLevel.Recognize => "Nhận biết",
         CognitiveLevel.Understand => "Thông hiểu",
         CognitiveLevel.Apply => "Vận dụng",
+        CognitiveLevel.ApplyHigh => "Vận dụng cao",
         _ => level.ToString()
     };
 
@@ -582,7 +626,7 @@ public static class LearningPathPlanner
     };
 
     private static string BuildRationale(
-        string tier, PlannerInput input, IReadOnlyList<LessonClassification> classes, bool hasPreTest)
+        string tier, PlannerInput input, IReadOnlyList<LessonClassification> classes, bool hasPreTest, bool advanced)
     {
         var average = input.AverageScoreOn10 is { } avg
             ? $"điểm TB {Fmt(avg)}/10 trên {input.GradedAssignmentCount} bài"
@@ -595,16 +639,23 @@ public static class LearningPathPlanner
                + "Bài lấp lỗ hổng được nhiều buổi hơn; buổi cuối là bài kiểm tra tổng kết để so sánh với dữ liệu đầu vào."
                + (hasPreTest
                    ? " Buổi đầu có bài kiểm tra đầu vào cùng ma trận với bài tổng kết; hệ thống sẽ điều chỉnh chiến lược theo kết quả này."
+                   : string.Empty)
+               + (CountOf(StageStrategies.Extend) > 0
+                   ? " Bài nâng cao bắt đầu bằng bài kiểm tra trước: đạt thì bỏ qua phần luyện tập và vào thẳng phần Thử thách."
+                   : string.Empty)
+               + (advanced
+                   ? " Lộ trình nâng cao: bài đầu vào và tổng kết dùng ma trận khó hơn (10% Nhận biết, 30% Thông hiểu, 40% Vận dụng, 20% Vận dụng cao) để thấy được tiến bộ của học sinh khá giỏi."
                    : string.Empty);
     }
 
     private static string Fmt(decimal value) => value.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
 
-    private static IReadOnlyDictionary<CognitiveLevel, int> Mix(int recognize, int understand, int apply) =>
+    private static IReadOnlyDictionary<CognitiveLevel, int> Mix(int recognize, int understand, int apply, int applyHigh = 0) =>
         new Dictionary<CognitiveLevel, int>
         {
             [CognitiveLevel.Recognize] = recognize,
             [CognitiveLevel.Understand] = understand,
-            [CognitiveLevel.Apply] = apply
+            [CognitiveLevel.Apply] = apply,
+            [CognitiveLevel.ApplyHigh] = applyHigh
         };
 }

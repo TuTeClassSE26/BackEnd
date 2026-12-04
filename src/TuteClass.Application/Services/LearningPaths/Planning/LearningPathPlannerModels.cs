@@ -57,7 +57,8 @@ public sealed record PlannedActivity(
     int MaxAttempts,
     int HintsAllowed,
     bool CanTestOut,
-    int XpReward);
+    int XpReward,
+    bool IsChallenge = false);
 
 public sealed record PlannedSession(
     int OrderIndex,
@@ -83,7 +84,8 @@ public sealed record PlannedPath(
     string LearnerTier,
     string Rationale,
     IReadOnlyList<PlannedStage> Stages,
-    bool HasPreTest = false);
+    bool HasPreTest = false,
+    bool AdvancedTests = false);
 
 /// <summary>Knobs per strategy. This table is the "recipe" that makes weak / average / strong paths differ.</summary>
 public sealed record StrategyProfile(

@@ -528,7 +528,7 @@ public sealed class StudentAssessmentService(
             question.QuestionId, question.AssignmentId, question.Score, earned, attempted, includeInMastery,
             includeInMastery ? question.CurriculumNodeId : null, knowledgeName,
             lessonId, lessonName, chapterId, chapterName,
-            includeInMastery ? question.CognitiveLevel : null,
+            includeInMastery ? question.CognitiveLevel?.ToAssessmentGroup() : null,
             firstStep, firstKind, lowConfidence, hasStep);
     }
 

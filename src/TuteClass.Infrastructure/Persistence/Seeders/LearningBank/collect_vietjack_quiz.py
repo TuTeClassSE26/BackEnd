@@ -542,6 +542,9 @@ def build() -> None:
             if str(n) in decision.get("tf", {}):
                 for o in options:
                     o["correct"] = o["label"] in decision["tf"][str(n)]
+            level_fix = decision.get("level", {}).get(str(n))
+            if level_fix and level_fix not in ("Recognize", "Understand", "Apply", "ApplyHigh"):
+                errors.append(f"{code} q{n}: unknown level {level_fix}")
             if q["type"] == "MCQ" and sum(o["correct"] for o in options) != 1:
                 errors.append(f"{code} q{n}: MCQ must have one key")
             for text in [content] + [o["content"] for o in options]:
@@ -551,7 +554,8 @@ def build() -> None:
             questions.append({
                 "key": f"{code}.q{n}",
                 "knowledgeCode": node_of[n],
-                "level": q["level"],
+                # VietJack pages only have Nhận biết / Thông hiểu / Vận dụng: "level" raises reviewed ones to ApplyHigh.
+                "level": decision.get("level", {}).get(str(n), q["level"]),
                 "type": q["type"],
                 "content": content,
                 "options": [{"label": o["label"], "content": o["content"], "isCorrect": o["correct"]} for o in options],

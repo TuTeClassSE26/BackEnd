@@ -278,8 +278,35 @@ def _review_level(value: str, lesson: str) -> str:
     return RECOGNIZE
 
 
+MATH_REVIEW_LESSONS = ("bài tập cuối chương", "ôn tập chương", "ôn tập cuối năm", "bài tập ôn tập cuối năm", "ôn tập cuối")
+
+
+def _math_apply_high(value: str, lesson: str) -> bool:
+    """Toán: Vận dụng cao = solve with a whole chapter / year, or non-routine problems (CT 2018 "phức hợp, không quen
+    thuộc"). A single lesson applied to a standard real-life model stays Vận dụng; "(đơn giản…)" never goes up."""
+    if "đơn giản" in value:
+        return False
+    if "phức hợp" in value or "không quen thuộc" in value:
+        return True
+    if "tổng hợp, liên kết" in value or "nội dung tổng hợp" in value:
+        return True
+    if "kiến thức đã học" in value and any(w in value for w in ("trong năm", "cả năm", "ở chương", "trong chương"))             and any(w in value for w in ("giải quyết", "để giải", "giải các")):
+        return True
+    review = any(word in lesson for word in MATH_REVIEW_LESSONS)
+    return review and value.startswith("vận dụng") and "giải quyết" in value and ("thực tiễn" in value or "thực tế" in value)
+
+
 def classify_item(text: str | None, lesson_name: str | None = None, subject: str | None = None) -> str | None:
     """Opener rules first; then bare verbs, topic nouns and lesson context for real outcomes."""
+    level = _classify_item(text, lesson_name, subject)
+    # A "+ …" line is one skill listed under a review lesson, not the synthesis itself.
+    single_skill = (text or "").lstrip().startswith("+")
+    if subject == "toan" and level in (APPLY, UNDERSTAND) and not single_skill             and _math_apply_high(_clean(text or ""), _clean(lesson_name or "")):
+        return APPLY_HIGH
+    return level
+
+
+def _classify_item(text: str | None, lesson_name: str | None = None, subject: str | None = None) -> str | None:
     level = classify_requirement(text)
     if level == RECOGNIZE and _clean(text or "").startswith(("ôn tập", "củng cố")):
         return _review_level(_clean(text or ""), _clean(lesson_name or ""))
@@ -360,6 +387,15 @@ CHECKS = {
 
 # (text, lesson name, subject) -> level for the second pass.
 ITEM_CHECKS = {
+    # Vận dụng cao (Toán): whole chapter / year, or "phức hợp, không quen thuộc"; one lesson + standard model stays Apply.
+    ("Hệ thống các kiến thức đã học trong chương và cung cấp một số bài tập có nội dung tổng hợp, liên kết các kiến thức, kĩ năng đã học trong chương.", "Bài tập cuối chương 1", "toan"): APPLY_HIGH,
+    ("Vận dụng được các kiến thức đã học trong năm học để giải quyết một số vấn đề thực tiễn.", "Bài tập ôn tập cuối năm", "toan"): APPLY_HIGH,
+    ("Vận dụng phương trình bậc hai một ẩn và định lí Viète giải quyết một số vấn đề thực tiễn.", "Bài tập cuối chương 6", "toan"): APPLY_HIGH,
+    ("Giải quyết được một số vấn đề thực tiễn (phức hợp, không quen thuộc) gắn với tỉ số lượng giác.", "Bài 12", "toan"): APPLY_HIGH,
+    ("Giải quyết một số vấn đề thực tiễn gắn với hàm số y = ax 2 (a ≠ 0).", "Bài 18: Hàm số y = ax 2 (a ≠ 0)", "toan"): APPLY,
+    ("Giải quyết được một số vấn đề thực tiễn (đơn giản, quen thuộc) gắn với tỉ số lượng giác.", "Bài tập cuối chương 4", "toan"): APPLY,
+    ("Vận dụng các tính chất của góc nội tiếp để làm các bài toán hình học đơn giản.", "Bài tập cuối chương 9", "toan"): APPLY,
+    ("+ Vận dụng các phép tính lũy thừa với số mũ tự nhiên của số hữu tỉ trong tính toán và giải quyết một số vấn đề thực tiễn.", "Bài tập cuối chương 1", "toan"): APPLY,
     ("Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế và phương pháp cộng đại số.", "Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn", "toan"): APPLY,
     ("Luyện tập giải các phương trình quy về phương trình bậc nhất một ẩn.", "Luyện tập chung", "toan"): APPLY,
     ("Tìm nghiệm của hệ hai phương trình bậc nhất hai ẩn bằng MTCT.", "Bài 2", "toan"): APPLY,

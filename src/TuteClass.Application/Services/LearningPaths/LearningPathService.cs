@@ -167,6 +167,7 @@ public sealed partial class LearningPathService(
             Weekdays = string.Join(',', weekdays),
             SessionMinutes = input.SessionMinutes,
             HasPreTest = plan.HasPreTest,
+            AdvancedTests = plan.AdvancedTests,
             BaselineJson = JsonSerializer.Serialize(new
             {
                 averageScoreOn10 = signals.Profile.AverageScoreOn10,
@@ -397,6 +398,7 @@ public sealed partial class LearningPathService(
                 MaxAttempts = activity.MaxAttempts,
                 HintsAllowed = activity.HintsAllowed,
                 CanTestOut = activity.CanTestOut,
+                IsChallenge = activity.IsChallenge,
                 XpReward = activity.XpReward,
                 ContentJson = contentJson,
                 ContentSource = source,

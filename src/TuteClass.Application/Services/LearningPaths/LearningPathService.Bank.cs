@@ -205,11 +205,11 @@ public sealed partial class LearningPathService
                 var stage = StageOf(path, activity);
                 var mix = LearningPathPlanner.Profiles.TryGetValue(stage.Strategy, out var profile)
                     ? profile.CheckpointMixPercent
-                    : LearningPathPlanner.FinalTestMixPercent;
+                    : LearningPathPlanner.TestMix(path.AdvancedTests);
                 return LearningPathPlanner.Distribute(size, mix);
             }
             default:
-                return LearningPathPlanner.Distribute(size, LearningPathPlanner.FinalTestMixPercent);
+                return LearningPathPlanner.Distribute(size, LearningPathPlanner.TestMix(path.AdvancedTests));
         }
     }
 

@@ -7,7 +7,7 @@ namespace TuteClass.Application.Services.LearningPaths.Planning;
 /// <list type="bullet">
 /// <item>Activities unlock strictly in <see cref="LearningPathActivity.OrderIndex"/> order: the first unfinished one is AVAILABLE, later ones LOCKED.</item>
 /// <item>A gated activity (threshold &gt; 0) is finished when passed, or when its attempts run out (Passed = false, teacher sees it).</item>
-/// <item>A passed test-out checkpoint SKIPS the remaining activities of its stage.</item>
+/// <item>A passed test-out checkpoint SKIPS the remaining activities of its stage, except its challenge sets.</item>
 /// <item>When every activity is finished the path becomes COMPLETED.</item>
 /// </list>
 /// </summary>
@@ -76,7 +76,8 @@ public static class LearningProgressEngine
         var stage = path.Stages.First(s => s.Sessions.Any(x => x.SessionId == passed.SessionId));
         foreach (var other in stage.Sessions.SelectMany(x => x.Activities))
         {
-            if (other.ActivityId == passed.ActivityId || IsFinished(other) || other.OrderIndex < passed.OrderIndex)
+            if (other.ActivityId == passed.ActivityId || IsFinished(other) || other.OrderIndex < passed.OrderIndex
+                || other.IsChallenge)
                 continue;
             other.Status = LearningActivityStatuses.Skipped;
             other.CompletedAt = nowUtc;

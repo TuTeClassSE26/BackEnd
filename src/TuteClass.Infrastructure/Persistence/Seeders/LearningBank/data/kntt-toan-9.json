@@ -590,7 +590,7 @@
     {
      "key": "kntt.toan.9.ch01.b02.q10",
      "knowledgeCode": "kntt.toan.9.ch01.b02.k01",
-     "level": "Apply",
+     "level": "ApplyHigh",
      "type": "MCQ",
      "content": "Cho (x; y) là nghiệm của hệ phương trình $\\left\\{\\begin{array}{l}\\frac{3}{x}+\\frac{2}{y}=7\\\\\\frac{2}{x}-\\frac{5}{y}=-27\\end{array}\\right.$ và cùng với các khẳng định sau:\n(i) Hệ phương trình cho điều kiện xác định là $x\\ne 0$ và $y\\ne 0.$\n(ii) Hệ phương trình có nghiệm là (- 1; 5).\n(iii) Tổng bình phương của x và y lớn hơn 20.\nCó bao nhiêu khẳng định đúng trong các khẳng định trên?",
      "options": [
@@ -1882,7 +1882,7 @@
     {
      "key": "kntt.toan.9.ch02.b02.q10",
      "knowledgeCode": "kntt.toan.9.ch02.b02.k04",
-     "level": "Apply",
+     "level": "ApplyHigh",
      "type": "MCQ",
      "content": "Cho x + y > 1 Khẳng định nào sau đây là đúng?",
      "options": [
@@ -2558,7 +2558,7 @@
     {
      "key": "kntt.toan.9.ch02.review.q10",
      "knowledgeCode": "kntt.toan.9.ch02.b03.k01",
-     "level": "Apply",
+     "level": "ApplyHigh",
      "type": "MCQ",
      "content": "Cho phương trình $\\frac{1}{x+1}-\\frac{2{x}^{2}-m}{{x}^{3}+1}=\\frac{4}{{x}^{2}-x+1}.$ Biết x = 0 là một nghiệm của phương trình. Nghiệm còn lại là",
      "options": [
@@ -5578,7 +5578,7 @@
     {
      "key": "kntt.toan.9.ch05.b02.q10",
      "knowledgeCode": "kntt.toan.9.ch05.b02.k01",
-     "level": "Apply",
+     "level": "ApplyHigh",
      "type": "MCQ",
      "content": "Cho đường tròn $\\left(O ;R\\right)$ có hai dây $AB,CD$ vuông góc với nhau tại M. Giả sử $AB=16\\text{ cm},CD=12\\text{ cm},MC=2\\text{ cm}.$ Kẻ $OH\\perp AB$ tại H, $OK\\perp CD$ tại K. Khi đó diện tích tứ giác $OHMK$ bằng",
      "options": [
@@ -6164,7 +6164,7 @@
     {
      "key": "kntt.toan.9.ch05.b05.q10",
      "knowledgeCode": "kntt.toan.9.ch05.b05.k03",
-     "level": "Apply",
+     "level": "ApplyHigh",
      "type": "MCQ",
      "content": "Cho đường tròn $\\left(O;R\\right)$ và điểm A nằm ngoài (O). Từ A kẻ hai tiếp tuyến AB, AC với đường tròn (O) (hai điểm B, C là các tiếp điểm). Gọi H là giao điểm của OA và BC. Lấy D đối xứng với B qua O. Gọi E là giao điểm của đoạn thẳng AD với đường tròn (O) (điểm Ekhác điểm D) . Tỉ số $\\frac{DE}{BE}$ bằng",
      "options": [
@@ -6502,7 +6502,7 @@
     {
      "key": "kntt.toan.9.ch05.b06.q10",
      "knowledgeCode": "kntt.toan.9.ch05.b06.k01",
-     "level": "Apply",
+     "level": "ApplyHigh",
      "type": "MCQ",
      "content": "Cho đường tròn $\\left(A;10\\text{ cm}\\right), \\left(B;15\\text{ cm}\\right), \\left(C;15\\text{ cm}\\right)$ tiếp xúc ngoài với nhau đôi một. Hai đường tròn $\\left(B\\right)$ và $\\left(C\\right)$ tiếp xúc nhau tại ${A}^{'}.$ Đường tròn $\\left(A\\right)$ tiếp xúc với đường tròn $\\left(B\\right)$ và $\\left(C\\right)$ lần lượt tại ${C}^{'},{B}^{'}.$ Cho các nhận định sau:\n(i) $A{A}^{'}$ là tiếp tuyến chung của hai đường tròn $\\left(B\\right)$ và $\\left(C\\right)$\n(ii) $A{A}^{'}=15\\text{ cm}.$\nKhẳng định nào sau đây là đúng nhất?",
      "options": [
@@ -7336,7 +7336,7 @@
     {
      "key": "kntt.toan.9.ch07.b02.q10",
      "knowledgeCode": "kntt.toan.9.ch07.b02.k04",
-     "level": "Apply",
+     "level": "ApplyHigh",
      "type": "MCQ",
      "content": "Tích các nghiệm của phương trình $\\left(x+2\\right)\\left(x+3\\right)\\left(x+5\\right)\\left(x+6\\right)=504$ là",
      "options": [
@@ -7990,7 +7990,7 @@
     {
      "key": "kntt.toan.9.ch07.review.q10",
      "knowledgeCode": "kntt.toan.9.ch07.b06.k04",
-     "level": "Apply",
+     "level": "ApplyHigh",
      "type": "MCQ",
      "content": "Cho phương trình ${x}^{2}-4mx+4{m}^{2}-2=0 \\left(1\\right)$ có hai nghiệm phân biệt là ${x}_{1}; {x}_{2}$. Giá trị của biểu thức $P={x}_{1}^{2}+4m{x}_{2}-12{m}^{2}-6$ là",
      "options": [
@@ -9914,7 +9914,7 @@
     {
      "key": "kntt.toan.9.ch10.b01.q10",
      "knowledgeCode": "kntt.toan.9.ch10.b01.k03",
-     "level": "Apply",
+     "level": "ApplyHigh",
      "type": "MCQ",
      "content": "Cho tam giác nhọn $ABC$ có ba đỉnh nằm trên đường tròn $\\left(O\\right)$. Hai đường cao $BD$ và $CE$ cắt nhau tại $H$. Vẽ đường kính $AF$ và gọi $M$ là trung điểm $BC$. Cho các khẳng định sau:\n(i) $OM\\perp BC$.\n(ii) $OM\\text{ // }AH$.\n(iii) $HM=\\frac{HF}{2}$.\nCó bao nhiêu khẳng định đúng trong các khẳng định trên?",
      "options": [
@@ -10500,7 +10500,7 @@
     {
      "key": "kntt.toan.9.ch10.b04.q10",
      "knowledgeCode": "kntt.toan.9.ch10.b04.k01",
-     "level": "Apply",
+     "level": "ApplyHigh",
      "type": "MCQ",
      "content": "Cho đường tròn $\\left(O\\right)$ đường kính $AB$. Gọi $H$ là điểm nằm giữa $O$ và $B$. Kẻ dây $CD$ vuông góc với $AB$ tại $H$. Trên cung nhỏ $AC$ lấy điểm $E$, kẻ $CK\\perp AE$ tại $K$. Đường thẳng $DE$ cắt $CK$ tại $F$. Tam giác $ACF$ là tam giác",
      "options": [
