@@ -30,7 +30,7 @@ public sealed class MaterialsController(IMaterialService service) : ControllerBa
     [HttpPost("upload")]
     [RequestSizeLimit(106 * 1024 * 1024)]
     [RequestFormLimits(MultipartBodyLengthLimit = 106 * 1024 * 1024)]
-    public async Task<MaterialDto> Upload([FromForm] IFormFile file, [FromForm] string kind, [FromForm] Guid? sessionId, [FromForm] Guid? folderId, CancellationToken ct)
+    public async Task<MaterialDto> Upload([FromForm] IFormFile file, [FromForm] string? kind, [FromForm] Guid? sessionId, [FromForm] Guid? folderId, CancellationToken ct)
     {
         await using var stream = file.OpenReadStream();
         return await service.UploadAsync(kind, file.FileName, stream, sessionId, ct, folderId);

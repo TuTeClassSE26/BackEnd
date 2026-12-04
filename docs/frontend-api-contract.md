@@ -1394,3 +1394,12 @@ N-session cycles enter Review for 48 hours, then issue automatically; monthly cy
 FE placement: teacher Overview tuition card displays price/session and progress, with Edit linking to `/classes/{classId}/settings#tuition-settings`. The existing tuition management screen retains payment actions and adds billing-date preview/edit. Student Overview card prioritizes issued outstanding debt; estimates appear inside View details while debt exists, and become the card amount after debt is settled. Modals stay within the viewport with internal scrolling. Notification/badge/Dashboard approval changes are deferred.
 <!-- Tuition compliance update: 2026-10-12 -->
 Tuition date preview now includes newly created, removed, and repartitioned unpublished periods using the same calculator as save. New invoice IDs in a preview are provisional; save requires the returned fingerprint and persists the recalculated plan. Preview does not persist changes. Class settings retain legacy pricing unless the teacher explicitly enables `tuitionPerSessionPricing`; editing only the class name does not enable it.
+
+## Learning materials upload — 2026-12-03
+
+`POST /api/materials/upload` (multipart): `file` (required), `sessionId` and `folderId` (optional), `kind` (optional, `media` | `docs`).
+
+- When `kind` is omitted the server decides it from the file extension: JPG/JPEG/PNG/WEBP/MP4/WEBM → `media` (max 100 MB); PDF/DOC(X)/XLS(X)/PPT(X) → `docs` (max 25 MB). Any other extension → 400 "Định dạng file không được hỗ trợ…".
+- When `kind` is sent it is still checked against the file (old clients keep working).
+- The file content must match its extension (magic bytes / Office package), otherwise 400.
+- The web app no longer sends `kind`: teachers pick or drop several files at once and each one is filed into its group; the group buttons only filter the list.
