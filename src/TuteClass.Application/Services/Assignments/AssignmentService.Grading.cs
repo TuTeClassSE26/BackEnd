@@ -1055,7 +1055,8 @@ public sealed partial class AssignmentService
             EssayMax: summary.EssayMax,
             PendingEssayCount: summary.PendingEssayCount,
             Version: attempt.ConcurrencyToken,
-            GradesPublishedAt: attempt.GradesPublishedAt);
+            GradesPublishedAt: attempt.GradesPublishedAt,
+            ViolationCount: attempt.ViolationCount);
     }
 
     private static IReadOnlyList<TeacherGradingAttachmentDto> MapTeacherGradingAttachments(

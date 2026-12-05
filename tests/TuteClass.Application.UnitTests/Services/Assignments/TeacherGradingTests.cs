@@ -74,6 +74,7 @@ public sealed class TeacherGradingTests
         result.Questions.SelectMany(question => question.Options).Should().Contain(option => option.IsCorrect);
         var student = result.Students.Should().ContainSingle().Subject;
         student.Name.Should().Be("Nguyễn Minh Anh");
+        student.ViolationCount.Should().Be(2);
         student.Answers.Should().Contain(answer => answer.QuestionId == _mcqId && answer.SelectedOptionLabel == "A" && answer.Score == 1);
         student.Answers.Should().Contain(answer =>
             answer.QuestionId == _essayId &&
@@ -254,6 +255,7 @@ public sealed class TeacherGradingTests
             AssignmentId = _assignmentId,
             StudentId = _studentId,
             Status = AttemptStatuses.Submitted,
+            ViolationCount = 2,
             SubmittedAt = DateTime.UtcNow,
             Assignment = assignment,
             Student = new StudentProfile
