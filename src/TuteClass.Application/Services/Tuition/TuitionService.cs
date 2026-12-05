@@ -78,6 +78,7 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                 return;
             }
             if (classroom.FeeType == "Free" || classroom.FeeAmount <= 0) return;
+            // Fee types are only Free, PerSession and Monthly (ClassFeeType).
             if (classroom.FeeType == "Monthly")
             {
                 var invoices = await repository.GetClassInvoicesAsync(classId, token);
@@ -85,95 +86,13 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                 await repository.RemoveDraftInvoicesAsync(result.Removed, token);
                 await repository.AddInvoicesAsync(result.Added, token);
                 await unitOfWork.SaveChangesAsync(token);
-                return;
             }
-            var memberships = classroom.ClassStudents.Where(s => s.Status == "Active").ToList();
-            if (memberships.Count == 0) return;
-            var months = classroom.ClassSettings?.TuitionCycleMonths ?? 1;
-            var anchor = classroom.ClassSettings?.TuitionStartMonth ?? 1;
-            var sessionsPerCycle = classroom.ClassSettings?.TuitionCycleSessions ?? 8;
-            if (months is < 1 or > 120 ||
-                sessionsPerCycle is < 1 or > 10000 || anchor is < 1 or > 12)
-                throw new BadRequestException("Chu kỳ học phí không hợp lệ.");
-            var existing = (await repository.GetClassInvoicesAsync(classId, token)).ToList();
-            var added = new List<TuitionInvoice>();
-
-            void Issue(DateTime start, DateTime end, int number, IReadOnlyCollection<ClassSession>? cycle = null)
-            {
-                foreach (var member in memberships.Where(s => s.JoinedAt < end && s.JoinedAt <= clock.UtcNow))
-                {
-                    if (existing.Concat(added).Any(i => i.StudentId == member.StudentId &&
-                        InvoiceStart(i) < end && InvoiceEnd(i) > start)) continue;
-                    var units = 0;
-                    if (classroom.FeeType == "PerSession")
-                        units = cycle!.Count(s => s.StartDateTime >= member.JoinedAt);
-                    else
-                    {
-                        var cursor = start.AddHours(7);
-                        for (var remaining = months; remaining > 0;)
-                        {
-                            var step = Math.Min(1, remaining);
-                            cursor = AdvanceMonths(cursor, step);
-                            if (cursor.AddHours(-7) > member.JoinedAt) units += step;
-                            remaining -= step;
-                        }
-                    }
-                    if (units <= 0) continue;
-                    var amount = decimal.Round(classroom.FeeAmount * units, 0, MidpointRounding.AwayFromZero);
-                    if (amount > 9999999999m) throw new BadRequestException("Số tiền học phí vượt giới hạn.");
-                    var localEnd = end.AddHours(7);
-                    var due = classroom.FeeType == "PerSession"
-                        ? DateTime.SpecifyKind(localEnd.Date.AddDays(8).AddHours(-7).AddTicks(-1), DateTimeKind.Utc)
-                        : end.AddTicks(-1);
-                    added.Add(new TuitionInvoice { ClassId = classId, StudentId = member.StudentId,
-                        Month = start.AddHours(7).Month, Year = start.AddHours(7).Year,
-                        PeriodMonths = classroom.FeeType == "PerSession" ? 0 : months,
-                        PeriodStart = start, PeriodEnd = end, PeriodNumber = number,
-                        CycleSessions = classroom.FeeType == "PerSession" ? sessionsPerCycle : 0,
-                        FeeType = classroom.FeeType, UnitAmount = classroom.FeeAmount, Units = units,
-                        Amount = amount, DueDate = due, Status = "Unpaid" });
-                }
-            }
-
-            if (classroom.FeeType == "PerSession")
-            {
-                var completed = classroom.ClassSessions.Where(s => IsCompletedSession(s, clock.UtcNow))
-                    .OrderBy(s => s.StartDateTime).ThenBy(s => s.SessionId).ToList();
-                for (var offset = 0; offset + sessionsPerCycle <= completed.Count; offset += sessionsPerCycle)
-                {
-                    var first = completed[offset];
-                    var last = completed.Skip(offset).Take(sessionsPerCycle).Max(s => s.EndDateTime);
-                    Issue(first.StartDateTime, last, offset / sessionsPerCycle + 1,
-                        completed.Skip(offset).Take(sessionsPerCycle).ToList());
-                }
-            }
-            else
-            {
-                var earliest = memberships.Min(s => s.JoinedAt).AddHours(7);
-                var origin = classroom.CreatedAt.AddHours(7);
-                // Stable class anchor, rather than shifting cycles when an older student leaves.
-                var year = Math.Max(2000, Math.Min(origin.Year, earliest.Year));
-                var start = new DateTime(year, anchor, 1);
-                if (start > earliest) start = start.AddYears(-1);
-                var number = 1;
-                for (; start.AddHours(-7) <= clock.UtcNow; number++)
-                {
-                    var end = AdvanceMonths(start, months);
-                    if (end > earliest) Issue(ToUtc(start), ToUtc(end), number);
-                    start = end;
-                }
-            }
-            if (added.Count == 0) return;
-            await repository.AddInvoicesAsync(added, token);
-            await unitOfWork.SaveChangesAsync(token);
         }, ct);
     }
 
     private static DateTime AdvanceMonths(DateTime start, int months) =>
         start.AddMonths(months);
     private static DateTime ToUtc(DateTime local) => DateTime.SpecifyKind(local.AddHours(-7), DateTimeKind.Utc);
-    private static DateTime InvoiceStart(TuitionInvoice invoice) => invoice.PeriodStart == default
-        ? ToUtc(new DateTime(invoice.Year, invoice.Month, 1)) : invoice.PeriodStart;
     private static DateTime InvoiceEnd(TuitionInvoice invoice) => invoice.PeriodEnd == default
         ? ToUtc(AdvanceMonths(new DateTime(invoice.Year, invoice.Month, 1), invoice.PeriodMonths)) : invoice.PeriodEnd;
 
@@ -206,11 +125,13 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
             final |= member.TuitionEndDate.HasValue && memberEnd <= LocalDate(now).AddDays(1);
 
             var periods = new List<(DateTime Start, DateTime End, List<ClassSession> Sessions)>();
-            var cycleIndex = 0;
-            for (var start = firstStart; start < memberEnd && start <= LocalDate(now);
-                 cycleIndex++, start = firstStart.AddMonths(cycleIndex * cycleMonths))
+            // The first period is the teacher's chosen range; every later period starts exactly where
+            // the previous one ended and lasts one cycle, so periods never leave gaps or overlap.
+            for (var cycleIndex = 0; ; cycleIndex++)
             {
-                var end = cycleIndex == 0 ? firstEnd : firstEnd.AddMonths(cycleIndex * cycleMonths);
+                var start = cycleIndex == 0 ? firstStart : firstEnd.AddMonths((cycleIndex - 1) * cycleMonths);
+                if (start >= memberEnd || start > LocalDate(now)) break;
+                var end = firstEnd.AddMonths(cycleIndex * cycleMonths);
                 var boundedStart = start > memberStart ? start : memberStart;
                 var boundedEnd = end < memberEnd ? end : memberEnd;
                 var sessions = classroom.ClassSessions.Where(s => IsCompletedSession(s, now)
