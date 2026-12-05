@@ -82,7 +82,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
                 row.Mcq,
                 row.TrueFalse,
                 row.Essay,
-                row.RequirementText)).ToList(),
+                row.RequirementText,
+                row.ApplyHigh)).ToList(),
             request.TotalScore);
 
         var result = await assignmentService.StartAssignmentAiGenerateAsync(input, cancellationToken);
