@@ -438,7 +438,8 @@ public sealed class EssayGradingEventService(
             FinalAnswer: item.FinalAnswer,
             StrategySteps: item.StrategySteps,
             CommonPitfalls: item.CommonPitfalls,
-            Methods: mappedMethods.Count > 0 ? mappedMethods : null);
+            Methods: mappedMethods.Count > 0 ? mappedMethods : null,
+            FinalAnswerSource: AiDraftRubricReview.AiSource);
     }
 
     private static List<RubricStepDto> MapCheckpointsToSteps(
