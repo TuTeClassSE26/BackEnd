@@ -133,3 +133,11 @@ public sealed record StudentClassNoteDto(
 public sealed record StudentClassNotesListDto(IReadOnlyList<StudentClassNoteDto> Items);
 
 public sealed record UpsertStudentClassNoteInput(string Title, string Content);
+
+/// <summary>One class session for the teacher popup: AttendanceStatus is Present, Absent or null (not finished yet).</summary>
+public sealed record StudentProgressSessionDto(
+    Guid SessionId,
+    DateTime StartDateTime,
+    DateTime EndDateTime,
+    string? AttendanceStatus,
+    string? LessonTitle);

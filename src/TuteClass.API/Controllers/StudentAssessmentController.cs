@@ -36,6 +36,15 @@ public sealed class StudentAssessmentController(IStudentAssessmentService assess
         Ok(await assessmentService.GetAssignmentAnalysisAsync(
             classId, studentId, assignmentId, cancellationToken));
 
+    [HttpGet("{classId:guid}/students/{studentId:guid}/sessions")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(IReadOnlyList<StudentProgressSessionDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<StudentProgressSessionDto>>> GetProgressSessions(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default) =>
+        Ok(await assessmentService.GetProgressSessionsAsync(classId, studentId, cancellationToken));
+
     [HttpGet("{classId:guid}/students/{studentId:guid}/notes")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(StudentClassNotesListDto), StatusCodes.Status200OK)]

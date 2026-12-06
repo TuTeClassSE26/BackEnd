@@ -212,6 +212,7 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
                 session.StartDateTime,
                 session.EndDateTime,
                 session.Status,
+                LessonTitle = session.Lesson == null ? null : session.Lesson.Title,
                 Statuses = session.Lesson!.Attendances
                     .Where(attendance => attendance.StudentId == studentId)
                     .Select(attendance => attendance.Status)
@@ -226,7 +227,8 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
                 session.EndDateTime,
                 session.Statuses.Contains("Present") ? "Present"
                     : session.Statuses.Contains("Absent") ? "Absent" : null,
-                session.Status))
+                session.Status,
+                string.IsNullOrWhiteSpace(session.LessonTitle) ? null : session.LessonTitle.Trim()))
             .ToList();
     }
 
