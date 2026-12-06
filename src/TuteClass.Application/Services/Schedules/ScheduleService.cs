@@ -1035,7 +1035,7 @@ public sealed partial class ScheduleService(
                 SubjectName: s.Class?.Subject?.SubjectName ?? string.Empty,
                 StartDateTime: s.StartDateTime,
                 EndDateTime: s.EndDateTime,
-                TimeDisplay: $"{s.StartDateTime:HH:mm} - {s.EndDateTime:HH:mm}",
+                TimeDisplay: $"{VietnamDateTime.ToLocalDateTime(s.StartDateTime):HH:mm} - {VietnamDateTime.ToLocalDateTime(s.EndDateTime):HH:mm}",
                 IsOnline: isOnline,
                 LocationDisplay: locationDisplay,
                 Location: s.Location,
@@ -1715,7 +1715,7 @@ public sealed partial class ScheduleService(
                         startDateTime,
                         endDateTime);
                     throw new BadRequestException(
-                        $"Buổi học bị trùng khung giờ! Đã có buổi học từ {startDateTime:HH:mm} đến {endDateTime:HH:mm} ngày {startDateTime:dd/MM/yyyy}.",
+                        BuildConflictMessage(startDateTime, endDateTime),
                         "ScheduleConflict");
                 }
 
@@ -1823,7 +1823,7 @@ public sealed partial class ScheduleService(
                             startDateTime,
                             endDateTime);
                         throw new BadRequestException(
-                            $"Buổi học bị trùng khung giờ! Đã có buổi học vào ngày {startDateTime:dd/MM/yyyy} từ {startDateTime:HH:mm} đến {endDateTime:HH:mm}.",
+                            BuildConflictMessage(startDateTime, endDateTime),
                             "ScheduleConflict");
                     }
 
@@ -2144,6 +2144,17 @@ public sealed partial class ScheduleService(
 
     private static string? NormalizeNullable(string? value)
         => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    /// <summary>
+    /// Describes the requested slot that collides with an existing session, in Vietnam time (the
+    /// teacher typed it in Vietnam time; the UTC instant would read 7 hours early).
+    /// </summary>
+    private static string BuildConflictMessage(DateTime startUtc, DateTime endUtc)
+    {
+        var start = VietnamDateTime.ToLocalDateTime(startUtc);
+        var end = VietnamDateTime.ToLocalDateTime(endUtc);
+        return $"Buổi học bị trùng khung giờ! Khung giờ {start:HH:mm} đến {end:HH:mm} ngày {start:dd/MM/yyyy} trùng với một buổi học đã có của lớp.";
+    }
 
     private static DateTime AsUtcDate(DateTime value)
         => DateTime.SpecifyKind(value.Date, DateTimeKind.Utc);
