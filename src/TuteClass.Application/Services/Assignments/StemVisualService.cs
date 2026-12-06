@@ -545,6 +545,12 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         };
     }
 
+    private static bool CarriesFigureData(ReviewQuestionRevision revision)
+    {
+        using var raw = JsonDocument.Parse(revision.RawQuestionJson);
+        return StemSnapshotProfile.CarriesFigureData(raw.RootElement);
+    }
+
     private static bool IsEligible(ReviewQuestionRevision revision)
     {
         if (revision.VerificationStatus == "passed") return true;
@@ -673,7 +679,9 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         var job = await repository.GetJobAsync(jobId, ct);
         var reviewable = job.Status is ExamImportStatus.ReviewRequired or ExamImportStatus.Verified;
         var verified = IsEligible(revision);
-        var issues = active?.Status is StemVisualStatus.Failed or StemVisualStatus.BlockedByQuestion or StemVisualStatus.Unsupported or StemVisualStatus.Stale
+        var unsupportedIsBlocking = Config.Policy == "required" || CarriesFigureData(revision);
+        var issues = active?.Status is StemVisualStatus.Failed or StemVisualStatus.BlockedByQuestion or StemVisualStatus.Stale
+                || active?.Status == StemVisualStatus.Unsupported && unsupportedIsBlocking
             ? new[] { new VisualIssueDto("VISUAL_" + active.Status, "Visual cần được xử lý trước khi phát hành.") } : [];
         var isFeatureEnabled = Config.Enabled && Config.ProfilesAccepted && Config.AcceptedTemplates.Count > 0;
         var canRegenerate = reviewable && verified && isFeatureEnabled;
@@ -819,8 +827,11 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
                 // An edited question (new version) has no visual operation of its own. It stays publishable as plain text
                 // as long as no earlier version of it required a visual.
                 var allOperations = await repository.GetOperationsForQuestionAsync(identity.QuestionId, ct);
+                // A figure that carries data the student needs is never optional. Any other question (plain
+                // algebra) stays publishable as text even if an earlier version asked for an image.
+                var carriesFigureData = CarriesFigureData(revision);
                 var noVisualNeeded = operations.Count == 0
-                    && allOperations.All(x => x.Policy != "required" && x.Necessity != "required");
+                    && (!carriesFigureData || allOperations.All(x => x.Policy != "required" && x.Necessity != "required"));
                 // The teacher deleted the image on purpose (the newest visual was rejected/removed by them): the question
                 // is published as plain text, even though that visual was generated with a "required" request.
                 var storedCandidates = await repository.GetCandidatesForOperationsAsync(allOperations.Select(o => o.OperationId).ToArray(), ct);
@@ -829,7 +840,11 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
                     && storedCandidates.Any(c => c.OperationId == newestOperation.OperationId
                         && (c.Status == StemVisualStatus.Rejected && c.RejectedByUserId != null
                             || c.Status == StemVisualStatus.Removed && c.RemovedByUserId != null));
-                if (!removalValid && !noVisualNeeded && !teacherRemoved && (latest is null || latest.Necessity != "optional" || latest.Policy == "required"
+                // The renderer has no template for this question (e.g. plain algebra): there is no image to
+                // approve, so the question is published as text instead of leaving the teacher stuck.
+                var rendererUnsupported = Config.Policy != "required" && !carriesFigureData && latest is not null
+                    && latest.Status == StemVisualStatus.Unsupported;
+                if (!removalValid && !noVisualNeeded && !teacherRemoved && !rendererUnsupported && (latest is null || latest.Necessity != "optional" || latest.Policy == "required"
                     || latest.Status is not (StemVisualStatus.NotRequired or StemVisualStatus.Disabled)))
                     throw new StemVisualValidationException("VISUAL_NOT_PUBLISHABLE", "Visual required/unresolved/stale/unapproved chặn publish.");
             }
