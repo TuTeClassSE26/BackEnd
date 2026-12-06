@@ -115,6 +115,18 @@ public sealed class StudentAssessmentController(IStudentAssessmentService assess
         CancellationToken cancellationToken = default) =>
         Ok(await assessmentService.ReviewAsync(classId, studentId, from, to, cancellationToken));
 
+    /// <summary>
+    /// "Nhận xét cả lớp": queues a background AI review for every active student whose data changed.
+    /// <c>queuedStudents = 0</c> (and not already running) means there is nothing new.
+    /// </summary>
+    [HttpPost("{classId:guid}/assessment/review")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(ClassReviewResult), StatusCodes.Status200OK)]
+    public async Task<ActionResult<ClassReviewResult>> ReviewClass(
+        Guid classId,
+        CancellationToken cancellationToken = default) =>
+        Ok(await assessmentService.ReviewClassAsync(classId, cancellationToken));
+
     [HttpPost("{classId:guid}/students/{studentId:guid}/assessment/insights")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(StructuredAIInsightsResult), StatusCodes.Status200OK)]

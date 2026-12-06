@@ -53,6 +53,12 @@ public interface IStudentAssessmentService
         CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Class-wide "Nhận xét cả lớp": checks every active student and queues a background review for
+    /// those whose data changed. Returns zero queued students when nothing changed.
+    /// </summary>
+    Task<ClassReviewResult> ReviewClassAsync(Guid classId, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Raw mastery signals for the learning-path planner (teacher only, whole history, legacy calculator rules).
     /// </summary>
     Task<LearningSignalSnapshot> GetLearningSignalsAsync(

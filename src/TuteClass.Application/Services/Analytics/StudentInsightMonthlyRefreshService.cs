@@ -20,7 +20,7 @@ public sealed class StudentInsightMonthlyRefreshService(
     /// <returns>Number of students whose review was regenerated.</returns>
     public async Task<int> RefreshDueAsync(DateTime utcNow, CancellationToken cancellationToken = default)
     {
-        var targets = await analyticsRepository.GetInsightRefreshTargetsAsync(cancellationToken);
+        var targets = await analyticsRepository.GetInsightRefreshTargetsAsync(null, cancellationToken);
         var refreshed = 0;
         foreach (var target in targets)
         {
@@ -67,6 +67,77 @@ public sealed class StudentInsightMonthlyRefreshService(
 
         var result = await assessmentV2.ReviewAsync(scope, analytics, assessment, cancellationToken);
         return result.Changed;
+    }
+
+    /// <summary>
+    /// Class-wide check (no AI call): how many active students would get a new review because their
+    /// data changed or they have none yet. Students without graded work are counted separately.
+    /// </summary>
+    public async Task<ClassReviewPreview> PreviewClassAsync(
+        Guid classId, DateTime utcNow, CancellationToken cancellationToken = default)
+    {
+        var targets = await analyticsRepository.GetInsightRefreshTargetsAsync(classId, cancellationToken);
+        var changed = new List<Guid>();
+        var noData = 0;
+        foreach (var target in targets)
+        {
+            var scope = BuildScope(target, utcNow);
+            var (analytics, assessment, _) = await assessmentV2.EvaluateAsync(scope, cancellationToken);
+            if (analytics.ScoreSeries.Count == 0)
+            {
+                noData++;
+                continue;
+            }
+
+            if (await assessmentV2.NeedsReviewAsync(scope, analytics, assessment, cancellationToken))
+            {
+                changed.Add(target.StudentId);
+            }
+        }
+
+        return new ClassReviewPreview(targets.Count, changed, noData);
+    }
+
+    /// <summary>Runs the "Nhận xét" action for the given students of a class (background job).</summary>
+    /// <returns>Number of students whose review was regenerated.</returns>
+    public async Task<int> ReviewClassAsync(
+        Guid classId, IReadOnlyCollection<Guid> studentIds, DateTime utcNow, CancellationToken cancellationToken = default)
+    {
+        var targets = (await analyticsRepository.GetInsightRefreshTargetsAsync(classId, cancellationToken))
+            .Where(t => studentIds.Contains(t.StudentId))
+            .ToList();
+        var refreshed = 0;
+        foreach (var target in targets)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            try
+            {
+                var scope = BuildScope(target, utcNow);
+                var (analytics, assessment, _) = await assessmentV2.EvaluateAsync(scope, cancellationToken);
+                if (analytics.ScoreSeries.Count == 0)
+                {
+                    continue;
+                }
+
+                var result = await assessmentV2.ReviewAsync(scope, analytics, assessment, cancellationToken);
+                if (result.Changed)
+                {
+                    refreshed++;
+                }
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex,
+                    "Class AI review failed class={ClassId} student={StudentId}",
+                    target.ClassId, target.StudentId);
+            }
+        }
+
+        return refreshed;
     }
 
     /// <summary>Same range the teacher popup uses: join date .. today (Vietnam dates).</summary>
