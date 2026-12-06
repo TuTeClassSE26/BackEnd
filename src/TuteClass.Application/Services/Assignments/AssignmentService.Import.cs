@@ -307,6 +307,8 @@ public sealed partial class AssignmentService
 
         var previewAvailable = !string.IsNullOrWhiteSpace(job.PreviewKey);
 
+        var classId = await ResolveJobClassIdAsync(job, cancellationToken);
+
         return new ExamImportJobStatusDto(
             JobId: job.JobId,
             Status: job.Status.ToApiValue(),
@@ -314,7 +316,21 @@ public sealed partial class AssignmentService
             CurrentStage: job.CurrentStage,
             PreviewAvailable: previewAvailable,
             CompletedAt: job.CompletedAt,
-            Error: errorDto);
+            Error: errorDto,
+            ClassId: classId);
+    }
+
+    // The publish step needs the class (its sessions, name, subject). Without it a teacher who
+    // opens the job link directly (no ?classId=) could not pick a session nor publish.
+    private async Task<Guid?> ResolveJobClassIdAsync(ExamImportJob job, CancellationToken cancellationToken)
+    {
+        if (job.SessionId == Guid.Empty)
+        {
+            return null;
+        }
+
+        var session = await scheduleRepository.GetSessionWithDetailsAsync(job.SessionId, asNoTracking: true, cancellationToken);
+        return session?.ClassId;
     }
 
     public async Task<IReadOnlyList<ExamImportDraftListItemDto>> GetDraftsByClassAsync(
