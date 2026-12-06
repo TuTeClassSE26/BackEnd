@@ -464,6 +464,42 @@ public sealed class ExamPublishServiceTests
         job.Status.Should().Be(ExamImportStatus.Published);
     }
 
+    // tuteclass.site: an unconfirmed AI rubric (final answer 3√3 instead of √3) was indexed as
+    // official on publish, and the AI then reused it for every rubric of that problem.
+    [Fact]
+    public async Task PublishExam_WithUnconfirmedAiRubric_DoesNotIndexItAsOfficial()
+    {
+        var jobId = Guid.NewGuid();
+        var sessionId = Guid.NewGuid();
+        var job = new ExamImportJob
+        {
+            JobId = jobId,
+            TeacherId = _teacherId,
+            ExamName = "Đề tự luận",
+            SessionId = sessionId,
+            ResultBucket = "result-bucket",
+            ResultKey = "result.json",
+            Status = ExamImportStatus.Verified
+        };
+        var questionId = Guid.NewGuid();
+        var aiDraft = EssayRubricCorrection(jobId, questionId);
+        aiDraft.Rubric = """{"isOfficial":false,"finalAnswerSource":"AI","finalAnswer":"A = 3\\sqrt{3}","steps":[{"description":"Rút gọn","score":10}]}""";
+        SetupVerifiedJobWithSession(
+            job,
+            ScheduledSession(sessionId, Guid.NewGuid(), _teacherId),
+            SampleAiResultWithEssayQuestion(questionId),
+            [aiDraft]);
+
+        await _service.PublishExamAsync(jobId, DefaultInput(sessionId));
+
+        job.Status.Should().Be(ExamImportStatus.Published);
+        _outboxRepositoryMock.Verify(
+            repository => repository.AddAsync(
+                It.Is<OutboxMessage>(message => message.EventType == OfficialRubricIngestAiContract.EventType),
+                It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
     [Fact]
     public async Task PublishExam_WithRubric_DoesNotFailPublishWhenAiIngestIsDeferredToOutbox()
     {
