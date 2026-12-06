@@ -175,6 +175,36 @@ public sealed class AnalyticsRepository(ApplicationDbContext context) : IAnalyti
     public void UpdateInsightCache(StudentAssessmentInsightCache cache) =>
         context.StudentAssessmentInsightCaches.Update(cache);
 
+    public Task<StudentAssessmentInsightCache?> GetLatestInsightCacheAsync(
+        Guid studentId,
+        Guid classId,
+        Guid subjectId,
+        string insightScope,
+        string? targetId,
+        CancellationToken cancellationToken = default) =>
+        context.StudentAssessmentInsightCaches
+            .AsNoTracking()
+            .Where(c => c.StudentId == studentId
+                        && c.ClassId == classId
+                        && c.SubjectId == subjectId
+                        && c.InsightScope == insightScope
+                        && c.TargetId == targetId)
+            .OrderByDescending(c => c.GeneratedAt)
+            .FirstOrDefaultAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<InsightRefreshTarget>> GetInsightRefreshTargetsAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var activeClass = ClassStatus.Active.ToString();
+        var activeStudent = ClassStudentStatus.Active.ToString();
+        return await context.ClassStudents
+            .AsNoTracking()
+            .Where(cs => cs.Status == activeStudent && cs.Class.Status == activeClass)
+            .Select(cs => new InsightRefreshTarget(
+                cs.ClassId, cs.StudentId, cs.Class.SubjectId, cs.Class.TeacherId, cs.JoinedAt))
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<IReadOnlyList<StudentClassNote>> GetStudentClassNotesAsync(
         Guid classId,
         Guid studentId,

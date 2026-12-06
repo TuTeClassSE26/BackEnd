@@ -100,6 +100,21 @@ public sealed class StudentAssessmentController(IStudentAssessmentService assess
         Ok(await assessmentService.GenerateCommentAsync(
             classId, studentId, from, to, force, cancellationToken));
 
+    /// <summary>
+    /// Single "Nhận xét" button: overview + strengths/weaknesses. Regenerates only when the
+    /// student's data changed; otherwise returns the saved review with <c>changed = false</c>.
+    /// </summary>
+    [HttpPost("{classId:guid}/students/{studentId:guid}/assessment/review")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(StudentReviewResult), StatusCodes.Status200OK)]
+    public async Task<ActionResult<StudentReviewResult>> Review(
+        Guid classId,
+        Guid studentId,
+        [FromQuery] string? from = null,
+        [FromQuery] string? to = null,
+        CancellationToken cancellationToken = default) =>
+        Ok(await assessmentService.ReviewAsync(classId, studentId, from, to, cancellationToken));
+
     [HttpPost("{classId:guid}/students/{studentId:guid}/assessment/insights")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(StructuredAIInsightsResult), StatusCodes.Status200OK)]

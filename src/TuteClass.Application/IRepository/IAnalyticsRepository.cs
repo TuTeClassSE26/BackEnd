@@ -57,6 +57,22 @@ public interface IAnalyticsRepository
 
     void UpdateInsightCache(StudentAssessmentInsightCache cache);
 
+    /// <summary>
+    /// Most recently generated insight row for a student/class/scope, regardless of date range or
+    /// data fingerprint. Used so a saved review stays visible after the popup is reopened.
+    /// </summary>
+    Task<StudentAssessmentInsightCache?> GetLatestInsightCacheAsync(
+        Guid studentId,
+        Guid classId,
+        Guid subjectId,
+        string insightScope,
+        string? targetId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Active students of active classes, for the monthly AI review refresh.</summary>
+    Task<IReadOnlyList<InsightRefreshTarget>> GetInsightRefreshTargetsAsync(
+        CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<StudentClassNote>> GetStudentClassNotesAsync(
         Guid classId,
         Guid studentId,
@@ -80,3 +96,6 @@ public interface IAnalyticsRepository
 
     void RemoveStudentClassNote(StudentClassNote note);
 }
+
+/// <summary>One active enrollment that the monthly AI review job may refresh.</summary>
+public sealed record InsightRefreshTarget(Guid ClassId, Guid StudentId, Guid SubjectId, Guid TeacherId, DateTime JoinedAt);
