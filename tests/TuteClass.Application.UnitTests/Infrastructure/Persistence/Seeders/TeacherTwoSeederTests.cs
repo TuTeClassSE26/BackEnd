@@ -17,22 +17,23 @@ public sealed class TeacherTwoSeederTests
     private static readonly Guid ToanSubjectId = Guid.NewGuid();
 
     [Fact]
-    public async Task SeedAsync_WithoutPassword_CreatesNothing()
+    public async Task SeedAsync_WithoutPassword_UsesDemoPassword()
     {
         await using var db = await CreateDbContextAsync();
 
         await CreateSut(password: null).SeedAsync(db, CancellationToken.None);
 
-        (await db.Users.CountAsync()).Should().Be(0);
-        (await db.Classes.CountAsync()).Should().Be(0);
+        (await db.Users.CountAsync()).Should().Be(21);
+        var hashes = await db.Users.Select(u => u.PasswordHash!).ToListAsync();
+        hashes.Should().OnlyContain(h => new PasswordHasher().Verify(SeedConstants.DemoPassword, h));
     }
 
     [Fact]
-    public async Task SeedAsync_WithDemoPassword_CreatesNothing()
+    public async Task SeedAsync_WithTooShortPassword_CreatesNothing()
     {
         await using var db = await CreateDbContextAsync();
 
-        await CreateSut(SeedConstants.DemoPassword).SeedAsync(db, CancellationToken.None);
+        await CreateSut("short").SeedAsync(db, CancellationToken.None);
 
         (await db.Users.CountAsync()).Should().Be(0);
     }

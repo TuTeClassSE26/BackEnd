@@ -10,7 +10,8 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 /// <summary>
 /// Tạo giáo viên 2, lớp Toán 9C và 20 học sinh với đúng id trong <see cref="TeacherTwoSeedData"/>.
 /// Idempotent: bản ghi nào đã có (theo id) thì bỏ qua. Mật khẩu lấy từ cấu hình
-/// <c>TeacherTwoSeed:Password</c> (env <c>TeacherTwoSeed__Password</c>); thiếu hoặc không hợp lệ thì không tạo gì.
+/// <c>TeacherTwoSeed:Password</c> (env <c>TeacherTwoSeed__Password</c>); chưa đặt thì dùng mật khẩu demo
+/// <see cref="SeedConstants.DemoPassword"/>. Mật khẩu chỉ áp dụng lúc tạo tài khoản.
 /// RoleId và SubjectId (môn Toán) đọc từ DB đang chạy, không dùng id seed local.
 /// </summary>
 public sealed class TeacherTwoSeeder(
@@ -25,19 +26,17 @@ public sealed class TeacherTwoSeeder(
 
     public async Task SeedAsync(ApplicationDbContext db, CancellationToken cancellationToken)
     {
+        // Tạm dùng mật khẩu demo chung khi chưa cấu hình mật khẩu riêng.
         var password = configuration[TeacherTwoSeedData.PasswordConfigKey];
         if (string.IsNullOrWhiteSpace(password))
         {
-            logger.LogInformation(
-                "TeacherTwoSeeder: {Key} is not set. Skipping teacher2 data.",
-                TeacherTwoSeedData.PasswordConfigKey);
-            return;
+            password = SeedConstants.DemoPassword;
         }
 
-        if (password.Length is < 8 or > 128 || password == SeedConstants.DemoPassword)
+        if (password.Length is < 8 or > 128)
         {
             logger.LogWarning(
-                "TeacherTwoSeeder: {Key} must be 8-128 characters and not the public demo password. Skipping.",
+                "TeacherTwoSeeder: {Key} must be 8-128 characters. Skipping.",
                 TeacherTwoSeedData.PasswordConfigKey);
             return;
         }
