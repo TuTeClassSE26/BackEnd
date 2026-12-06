@@ -36,7 +36,8 @@ public sealed class MaterialRepository(ApplicationDbContext db) : IMaterialRepos
             x.Material.CreatedAt,
             x.Session.ClassId,
             x.Session.Class.ClassName,
-            x.Material.MaterialType == "links" ? x.Material.FileUrl : null)).ToListAsync(ct);
+            x.Material.MaterialType == "links" ? x.Material.FileUrl : null,
+            x.Material.FileSize)).ToListAsync(ct);
         return rows
             .GroupBy(item => (item.MaterialId, item.ClassId))
             .Select(group => group.First())
