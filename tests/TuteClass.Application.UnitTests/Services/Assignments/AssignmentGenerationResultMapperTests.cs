@@ -135,9 +135,9 @@ public sealed class AssignmentGenerationResultMapperTests
         var result = AssignmentGenerationResultMapper.ToExamImportResult("Đề AI", questions);
 
         Assert.Single(result.Questions!);
-        Assert.Equal(2, result.Questions[0].ReviewIssues!.Count);
-        Assert.Contains(result.Questions[0].ReviewIssues!, issue => issue.Code == "llmVerifierConflict");
-        Assert.Contains(result.Questions[0].ReviewIssues!, issue => issue.Code == "noCompatibleChecker");
+        // Verifier conflicts are resolved by taking the verifier key, so they are not a teacher warning.
+        var issue = Assert.Single(result.Questions[0].ReviewIssues!);
+        Assert.Equal("noCompatibleChecker", issue.Code);
         Assert.All(result.Questions[0].ReviewIssues!, issue => Assert.Equal("warning", issue.Severity));
     }
 
@@ -207,6 +207,7 @@ public sealed class AssignmentGenerationResultMapperTests
         Assert.Single(mcq.Choices!, choice => choice.IsCorrect);
         Assert.Contains(mcq.Choices!, choice => choice is { Label: "A", IsCorrect: true });
         Assert.DoesNotContain(mcq.Choices!, choice => choice is { Label: "B", IsCorrect: true });
+        Assert.Empty(mcq.ReviewIssues!);
     }
 
     [Fact]
