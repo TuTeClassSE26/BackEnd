@@ -72,6 +72,22 @@ public sealed record StudentReviewResult(
     StructuredAIInsightsResult? Overview,
     StructuredAIInsightsResult? Highlights);
 
+/// <summary>Class-wide pre-check: which active students would get a new review.</summary>
+public sealed record ClassReviewPreview(
+    int TotalStudents,
+    IReadOnlyList<Guid> ChangedStudentIds,
+    int NoDataStudents);
+
+/// <summary>
+/// Result of the class-wide "Nhận xét cả lớp" button. <c>QueuedStudents = 0</c> and
+/// <c>AlreadyRunning = false</c> means nothing changed since the last reviews.
+/// </summary>
+public sealed record ClassReviewResult(
+    int TotalStudents,
+    int QueuedStudents,
+    int NoDataStudents,
+    bool AlreadyRunning);
+
 public sealed record AssignmentAnalysisDto(
     Guid AssignmentId,
     string Title,

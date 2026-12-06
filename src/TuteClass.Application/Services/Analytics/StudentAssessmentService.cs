@@ -25,7 +25,9 @@ public sealed class StudentAssessmentService(
     AiInputProjector aiInputProjector,
     IOptions<AssessmentPipelineOptions> pipelineOptions,
     ILogger<StudentAssessmentService> logger,
-    TuteClass.Application.Services.AiCredits.IAiCreditService? aiCredits = null) : IStudentAssessmentService
+    TuteClass.Application.Services.AiCredits.IAiCreditService? aiCredits = null,
+    StudentInsightMonthlyRefreshService? insightRefresh = null,
+    IClassInsightReviewQueue? classReviewQueue = null) : IStudentAssessmentService
 {
     private AssessmentPipelineOptions Options => pipelineOptions.Value;
 
@@ -348,6 +350,35 @@ public sealed class StudentAssessmentService(
         }
 
         return await assessmentV2.ReviewAsync(scope, analytics, assessment, cancellationToken);
+    }
+
+    public async Task<ClassReviewResult> ReviewClassAsync(
+        Guid classId, CancellationToken cancellationToken = default)
+    {
+        await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+        if (insightRefresh is null || classReviewQueue is null)
+        {
+            throw new BadRequestException(
+                "Chức năng nhận xét cả lớp chưa được bật.", "StudentAssessment.ReviewClass.Unavailable");
+        }
+
+        if (classReviewQueue.IsRunning(classId))
+        {
+            return new ClassReviewResult(0, 0, 0, AlreadyRunning: true);
+        }
+
+        var preview = await insightRefresh.PreviewClassAsync(classId, DateTime.UtcNow, cancellationToken);
+        if (preview.ChangedStudentIds.Count == 0)
+        {
+            return new ClassReviewResult(preview.TotalStudents, 0, preview.NoDataStudents, AlreadyRunning: false);
+        }
+
+        var queued = classReviewQueue.TryEnqueue(classId, preview.ChangedStudentIds);
+        return new ClassReviewResult(
+            preview.TotalStudents,
+            queued ? preview.ChangedStudentIds.Count : 0,
+            preview.NoDataStudents,
+            AlreadyRunning: !queued);
     }
 
     private async Task MaybeShadowCompareAsync(

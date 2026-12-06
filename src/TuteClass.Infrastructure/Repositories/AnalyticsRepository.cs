@@ -193,6 +193,7 @@ public sealed class AnalyticsRepository(ApplicationDbContext context) : IAnalyti
             .FirstOrDefaultAsync(cancellationToken);
 
     public async Task<IReadOnlyList<InsightRefreshTarget>> GetInsightRefreshTargetsAsync(
+        Guid? classId = null,
         CancellationToken cancellationToken = default)
     {
         var activeClass = ClassStatus.Active.ToString();
@@ -200,6 +201,7 @@ public sealed class AnalyticsRepository(ApplicationDbContext context) : IAnalyti
         return await context.ClassStudents
             .AsNoTracking()
             .Where(cs => cs.Status == activeStudent && cs.Class.Status == activeClass)
+            .Where(cs => classId == null || cs.ClassId == classId)
             .Select(cs => new InsightRefreshTarget(
                 cs.ClassId, cs.StudentId, cs.Class.SubjectId, cs.Class.TeacherId, cs.JoinedAt))
             .ToListAsync(cancellationToken);

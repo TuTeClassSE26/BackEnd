@@ -72,6 +72,20 @@ public sealed class StudentReviewTests
     }
 
     [Fact]
+    public async Task NeedsReview_FalseWhenSavedMatches_TrueWhenMissing()
+    {
+        var (assessment, analytics) = Build(null);
+        var service = CreateService();
+        Assert.True(await service.NeedsReviewAsync(assessment.Scope, analytics, assessment));
+
+        SetupLatest(AIInsightScope.OVERVIEW, Hash(assessment, analytics, AIInsightScope.OVERVIEW));
+        SetupLatest(AIInsightScope.HIGHLIGHTS, Hash(assessment, analytics, AIInsightScope.HIGHLIGHTS));
+        Assert.False(await service.NeedsReviewAsync(assessment.Scope, analytics, assessment));
+        _ai.Verify(a => a.GenerateInsightsAsync(It.IsAny<ScopedInsightRequest>(), It.IsAny<CancellationToken>()),
+            Times.Never);
+    }
+
+    [Fact]
     public async Task Review_NoSavedReview_GeneratesBoth()
     {
         var (assessment, analytics) = Build(null);

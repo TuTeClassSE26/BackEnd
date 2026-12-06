@@ -69,8 +69,12 @@ public interface IAnalyticsRepository
         string? targetId,
         CancellationToken cancellationToken = default);
 
-    /// <summary>Active students of active classes, for the monthly AI review refresh.</summary>
+    /// <summary>
+    /// Active students of active classes (or of one class when <paramref name="classId"/> is set),
+    /// for the monthly / class-wide AI review.
+    /// </summary>
     Task<IReadOnlyList<InsightRefreshTarget>> GetInsightRefreshTargetsAsync(
+        Guid? classId = null,
         CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<StudentClassNote>> GetStudentClassNotesAsync(

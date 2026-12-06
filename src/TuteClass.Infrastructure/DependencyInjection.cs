@@ -58,6 +58,10 @@ public static class DependencyInjection
         services.AddHostedService<BackgroundJobs.SubscriptionPaymentReconciliationWorker>();
         services.AddHostedService<BackgroundJobs.TuitionBillingWorker>();
         services.AddHostedService<BackgroundJobs.StudentInsightMonthlyRefreshWorker>();
+        services.AddSingleton<BackgroundJobs.ClassInsightReviewQueue>();
+        services.AddSingleton<TuteClass.Application.Common.Interfaces.IClassInsightReviewQueue>(
+            sp => sp.GetRequiredService<BackgroundJobs.ClassInsightReviewQueue>());
+        services.AddHostedService<BackgroundJobs.ClassInsightReviewWorker>();
         services.AddScoped<IDataSeeder, ServicePlanSeeder>();
         services.AddScoped<IDataSeeder, TeacherSubscriptionSeeder>();
         services.Configure<AiServiceOptions>(configuration.GetSection(AiServiceOptions.SectionName));

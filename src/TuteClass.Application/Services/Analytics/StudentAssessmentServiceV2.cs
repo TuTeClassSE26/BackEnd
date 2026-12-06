@@ -86,16 +86,8 @@ public sealed class StudentAssessmentServiceV2(
         StudentAssessmentProfileV2 assessment,
         CancellationToken ct = default)
     {
-        var overviewHash = aiProjector.ComputeCanonicalHash(
-            aiProjector.BuildRequest(assessment, analytics, AIInsightScope.OVERVIEW));
-        var highlightHash = aiProjector.ComputeCanonicalHash(
-            aiProjector.BuildRequest(assessment, analytics, AIInsightScope.HIGHLIGHTS));
-        var latestOverview = await TryGetLatestInsightsAsync(scope, AIInsightScope.OVERVIEW, ct);
-        var latestHighlights = await TryGetLatestInsightsAsync(scope, AIInsightScope.HIGHLIGHTS, ct);
-        var hasHighlights = assessment.Strengths.Count > 0 || assessment.Weaknesses.Count > 0;
-
-        var overviewChanged = !IsUsable(latestOverview, overviewHash);
-        var highlightsChanged = hasHighlights && !IsUsable(latestHighlights, highlightHash);
+        var (overviewChanged, highlightsChanged, hasHighlights, latestOverview, latestHighlights) =
+            await GetReviewStateAsync(scope, analytics, assessment, ct);
         if (!overviewChanged && !highlightsChanged)
         {
             return new StudentReviewResult(false, latestOverview, hasHighlights ? latestHighlights : null);
@@ -110,6 +102,40 @@ public sealed class StudentAssessmentServiceV2(
                 scope, analytics, assessment, AIInsightScope.HIGHLIGHTS, null, force: true, ct)
             : hasHighlights ? latestHighlights : null;
         return new StudentReviewResult(true, overview, highlights);
+    }
+
+    /// <summary>True when the "Nhận xét" action would regenerate anything (data changed or no review yet).</summary>
+    public async Task<bool> NeedsReviewAsync(
+        AssessmentScope scope,
+        StudentAnalyticalProfile analytics,
+        StudentAssessmentProfileV2 assessment,
+        CancellationToken ct = default)
+    {
+        var state = await GetReviewStateAsync(scope, analytics, assessment, ct);
+        return state.OverviewChanged || state.HighlightsChanged;
+    }
+
+    private async Task<(bool OverviewChanged, bool HighlightsChanged, bool HasHighlights,
+        StructuredAIInsightsResult? LatestOverview, StructuredAIInsightsResult? LatestHighlights)>
+        GetReviewStateAsync(
+            AssessmentScope scope,
+            StudentAnalyticalProfile analytics,
+            StudentAssessmentProfileV2 assessment,
+            CancellationToken ct)
+    {
+        var overviewHash = aiProjector.ComputeCanonicalHash(
+            aiProjector.BuildRequest(assessment, analytics, AIInsightScope.OVERVIEW));
+        var highlightHash = aiProjector.ComputeCanonicalHash(
+            aiProjector.BuildRequest(assessment, analytics, AIInsightScope.HIGHLIGHTS));
+        var latestOverview = await TryGetLatestInsightsAsync(scope, AIInsightScope.OVERVIEW, ct);
+        var latestHighlights = await TryGetLatestInsightsAsync(scope, AIInsightScope.HIGHLIGHTS, ct);
+        var hasHighlights = assessment.Strengths.Count > 0 || assessment.Weaknesses.Count > 0;
+        return (
+            !IsUsable(latestOverview, overviewHash),
+            hasHighlights && !IsUsable(latestHighlights, highlightHash),
+            hasHighlights,
+            latestOverview,
+            latestHighlights);
     }
 
     private static bool IsUsable(StructuredAIInsightsResult? saved, string currentHash) =>
