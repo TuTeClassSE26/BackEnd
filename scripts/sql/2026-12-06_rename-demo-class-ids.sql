@@ -14,9 +14,9 @@
 -- Chạy lại lần 2 là vô hại (id cũ không còn thì bỏ qua).
 --
 -- Script làm gì:
---   1. Tìm mọi khoá ngoại trỏ (trực tiếp hoặc dây chuyền) tới "Classes"."ClassId",
+--   1. Tạm tắt trigger nghiệp vụ; tìm mọi khoá ngoại trỏ (trực tiếp hoặc dây chuyền) tới "Classes"."ClassId",
 --      tạm drop, đổi giá trị, rồi tạo lại đúng định nghĩa cũ.
---   2. Đổi các cột uuid tên *ClassId không có khoá ngoại.
+--   2. Đổi các cột uuid khác không có khoá ngoại (vd Notifications.RelatedEntityId).
 --   3. Thay chuỗi id cũ trong mọi cột text/varchar/json/jsonb (payload thông báo,
 --      outbox, cache phân tích...).
 -- =============================================================================
@@ -81,6 +81,19 @@ BEGIN
         EXECUTE format('ALTER TABLE %s DROP CONSTRAINT %I', fk.tbl, fk.conname);
     END LOOP;
 
+    -- Tạm tắt trigger nghiệp vụ (vd attendance_schedule_guard chặn đổi ClassId của buổi
+    -- đã điểm danh). Ở đây chỉ đổi tên id của cùng một lớp, không phải chuyển lớp.
+    CREATE TEMP TABLE user_triggers ON COMMIT DROP AS
+    SELECT t.tgrelid::regclass AS tbl, t.tgname
+    FROM pg_trigger t
+    JOIN pg_class c ON c.oid = t.tgrelid
+    JOIN pg_namespace ns ON ns.oid = c.relnamespace
+    WHERE NOT t.tgisinternal AND t.tgenabled <> 'D' AND ns.nspname = 'public';
+
+    FOR col IN SELECT * FROM user_triggers LOOP
+        EXECUTE format('ALTER TABLE %s DISABLE TRIGGER %I', col.tbl, col.tgname);
+    END LOOP;
+
     FOR m IN SELECT * FROM class_id_map LOOP
         UPDATE "Classes" SET "ClassId" = m.new_id WHERE "ClassId" = m.old_id;
 
@@ -93,7 +106,8 @@ BEGIN
             END IF;
         END LOOP;
 
-        -- Cột uuid tên *ClassId nhưng không có khoá ngoại.
+        -- Mọi cột uuid khác không có khoá ngoại (vd *ClassId, Notifications.RelatedEntityId).
+        -- Id cũ là GUID riêng của lớp nên giá trị trùng chắc chắn là tham chiếu tới lớp đó.
         FOR col IN
             SELECT format('%I.%I', c.table_schema, c.table_name) AS tbl, c.column_name
             FROM information_schema.columns c
@@ -101,7 +115,6 @@ BEGIN
               ON t.table_schema = c.table_schema AND t.table_name = c.table_name AND t.table_type = 'BASE TABLE'
             WHERE c.table_schema = 'public'
               AND c.data_type = 'uuid'
-              AND c.column_name ILIKE '%ClassId'
               AND NOT (c.table_name = 'Classes' AND c.column_name = 'ClassId')
               AND NOT EXISTS (
                   SELECT 1 FROM fk_defs f
@@ -144,6 +157,10 @@ BEGIN
                 RAISE NOTICE '%.% (chuỗi) : % dòng', col.tbl, col.column_name, n;
             END IF;
         END LOOP;
+    END LOOP;
+
+    FOR col IN SELECT * FROM user_triggers LOOP
+        EXECUTE format('ALTER TABLE %s ENABLE TRIGGER %I', col.tbl, col.tgname);
     END LOOP;
 
     FOR fk IN SELECT * FROM fk_defs LOOP
