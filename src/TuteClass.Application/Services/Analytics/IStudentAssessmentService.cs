@@ -67,6 +67,15 @@ public interface IStudentAssessmentService
         string? toDate = null,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Per-session attendance and lesson title for one student (teacher popup "Quá trình học tập").
+    /// A finished session with no "Present" record counts as absent, matching the attendance summary.
+    /// </summary>
+    Task<IReadOnlyList<StudentProgressSessionDto>> GetProgressSessionsAsync(
+        Guid classId,
+        Guid studentId,
+        CancellationToken cancellationToken = default);
+
     Task<StudentClassNotesListDto> ListNotesAsync(
         Guid classId,
         Guid studentId,
