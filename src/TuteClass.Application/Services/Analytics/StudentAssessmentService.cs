@@ -93,6 +93,20 @@ public sealed class StudentAssessmentService(
             reviewScope, AIInsightScope.OVERVIEW, cancellationToken);
         var legacySavedHighlightInsights = await assessmentV2.TryGetLatestInsightsAsync(
             reviewScope, AIInsightScope.HIGHLIGHTS, cancellationToken);
+        // "Nhận xét" always saves V2 insights, fingerprinted with the V2 hash. Comparing them
+        // with the legacy hash said "Đã có dữ liệu mới" forever, so use the V2 hashes for them.
+        string? highlightInputHash = null;
+        if (legacySavedInsights is not null || legacySavedHighlightInsights is not null)
+        {
+            var (v2Analytics, v2Assessment, _) = await assessmentV2.EvaluateAsync(reviewScope, cancellationToken);
+            if (legacySavedInsights is not null)
+            {
+                aiInputHash = aiInputProjector.ComputeCanonicalHash(
+                    aiInputProjector.BuildRequest(v2Assessment, v2Analytics, AIInsightScope.OVERVIEW));
+            }
+            highlightInputHash = aiInputProjector.ComputeCanonicalHash(
+                aiInputProjector.BuildRequest(v2Assessment, v2Analytics, AIInsightScope.HIGHLIGHTS));
+        }
 
         return new StudentOverviewDto(
             profile.AverageScoreOn10,
@@ -105,7 +119,8 @@ public sealed class StudentAssessmentService(
             aiInputHash,
             legacySaved,
             SavedInsights: legacySavedInsights,
-            SavedHighlightInsights: legacySavedHighlightInsights);
+            SavedHighlightInsights: legacySavedHighlightInsights,
+            HighlightInputHash: highlightInputHash);
     }
 
     public async Task<AssignmentAnalysisDto> GetAssignmentAnalysisAsync(
