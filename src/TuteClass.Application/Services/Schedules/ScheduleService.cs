@@ -1762,8 +1762,8 @@ public sealed partial class ScheduleService(
             DaysOfWeek = string.Join(",", input.DailySchedules.Select(d => d.DayOfWeek.ToString())),
             StartTime = input.DailySchedules.FirstOrDefault()?.TimeSlots.FirstOrDefault()?.StartTime ?? "00:00",
             EndTime = input.DailySchedules.FirstOrDefault()?.TimeSlots.FirstOrDefault()?.EndTime ?? "00:00",
-            StartDate = input.StartDate.Date,
-            EndDate = input.EndDate?.Date,
+            StartDate = AsUtcDate(input.StartDate),
+            EndDate = AsUtcDate(input.EndDate),
             RepeatEndType = input.RepeatType ?? nameof(RepeatEndType.None),
             Occurrences = input.Occurrences
         };
