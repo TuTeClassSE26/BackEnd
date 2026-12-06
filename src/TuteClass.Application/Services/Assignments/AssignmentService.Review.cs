@@ -529,14 +529,7 @@ public sealed partial class AssignmentService
         {
             logger.LogInformation(
                 "Idempotent verify: JobId={JobId} already in VERIFIED state", jobId);
-            return new ExamImportJobStatusDto(
-                job.JobId,
-                job.Status.ToApiValue(),
-                job.Progress,
-                job.CurrentStage,
-                !string.IsNullOrWhiteSpace(job.PreviewKey),
-                job.CompletedAt,
-                null);
+            return await ToStatusDtoAsync(job, cancellationToken);
         }
 
         if (job.Status != ExamImportStatus.ReviewRequired)
@@ -573,7 +566,7 @@ public sealed partial class AssignmentService
                 cancellationToken);
             if (currentJob?.Status == ExamImportStatus.Verified)
             {
-                return ToStatusDto(currentJob);
+                return await ToStatusDtoAsync(currentJob, cancellationToken);
             }
 
             throw new ConflictException(
@@ -585,7 +578,7 @@ public sealed partial class AssignmentService
             "Job verified: JobId={JobId}, QuestionCount={QuestionCount}, CorrectionCount={CorrectionCount}, TeacherId={TeacherId}",
             jobId, mergedQuestions.Count, corrections?.Count ?? 0, teacher.TeacherId);
 
-        return ToStatusDto(job);
+        return await ToStatusDtoAsync(job, cancellationToken);
     }
 
     public async Task<ExamImportJobStatusDto> ReopenReviewAsync(
@@ -667,15 +660,20 @@ public sealed partial class AssignmentService
             jobId,
             teacher.TeacherId);
 
-        return ToStatusDto(job);
+        return await ToStatusDtoAsync(job, cancellationToken);
     }
 
-    private static ExamImportJobStatusDto ToStatusDto(ExamImportJob job) => new(
+    // Verify and reopen answer with the same status shape as GetJobStatusAsync, ClassId included,
+    // so the review screen keeps the class it needs for publishing after either action.
+    private async Task<ExamImportJobStatusDto> ToStatusDtoAsync(
+        ExamImportJob job,
+        CancellationToken cancellationToken) => new(
         job.JobId,
         job.Status.ToApiValue(),
         job.Progress,
         job.CurrentStage,
         !string.IsNullOrWhiteSpace(job.PreviewKey),
         job.CompletedAt,
-        null);
+        null,
+        await ResolveJobClassIdAsync(job, cancellationToken));
 }

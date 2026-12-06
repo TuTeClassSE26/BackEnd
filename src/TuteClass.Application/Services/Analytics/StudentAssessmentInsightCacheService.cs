@@ -57,6 +57,42 @@ public sealed class StudentAssessmentInsightCacheService(
         }
     }
 
+    public async Task<StructuredAIInsightsResult?> TryGetLatestAsync(
+        AssessmentScope scope,
+        AIInsightScope insightScope,
+        string? targetRef,
+        CancellationToken cancellationToken = default)
+    {
+        var row = await analyticsRepository.GetLatestInsightCacheAsync(
+            scope.StudentId,
+            scope.ClassId,
+            scope.SubjectId,
+            insightScope.ToString(),
+            targetRef,
+            cancellationToken);
+
+        if (row is null || string.IsNullOrWhiteSpace(row.OutputJson))
+        {
+            return null;
+        }
+
+        try
+        {
+            var result = JsonSerializer.Deserialize<StructuredAIInsightsResult>(row.OutputJson, JsonOptions);
+            return result is null
+                ? null
+                : result with
+                {
+                    InputHash = row.DataFingerprint,
+                    GeneratedAt = result.GeneratedAt ?? row.GeneratedAt
+                };
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
     public async Task SaveAsync(
         AssessmentScope scope,
         StructuredAIInsightsResult result,

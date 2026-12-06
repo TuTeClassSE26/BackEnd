@@ -459,7 +459,10 @@ public static class AssignmentGenerationResultMapper
             ["finalAnswer"] = finalAnswer,
             ["strategySteps"] = strategySteps,
             ["methods"] = new[] { methodElement },
-            ["commonPitfalls"] = pitfalls
+            ["commonPitfalls"] = pitfalls,
+            // Written by AI and not confirmed by the teacher yet (see AiDraftRubricReview).
+            ["isOfficial"] = false,
+            ["finalAnswerSource"] = AiDraftRubricReview.AiSource
         };
         return JsonSerializer.Serialize(payload, JsonOptions);
     }

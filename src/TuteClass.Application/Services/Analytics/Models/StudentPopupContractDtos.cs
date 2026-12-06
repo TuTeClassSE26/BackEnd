@@ -63,6 +63,15 @@ public sealed record StudentOverviewDto(
     StructuredAIInsightsResult? SavedHighlightInsights = null,
     string? HighlightInputHash = null);
 
+/// <summary>
+/// Result of the single "Nhận xét" action. <c>Changed = false</c> means no new data since the
+/// latest saved review, so nothing was regenerated and the saved review is returned.
+/// </summary>
+public sealed record StudentReviewResult(
+    bool Changed,
+    StructuredAIInsightsResult? Overview,
+    StructuredAIInsightsResult? Highlights);
+
 public sealed record AssignmentAnalysisDto(
     Guid AssignmentId,
     string Title,
