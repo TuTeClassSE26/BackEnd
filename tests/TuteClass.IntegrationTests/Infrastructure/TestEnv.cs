@@ -20,7 +20,7 @@ public static class TestEnv
     public const string Student2Email = "student2@tuteclass.local";
 
     /// <summary>Lớp mẫu Toán 9B của teacher@tuteclass.local.</summary>
-    public static readonly Guid Toan9BClassId = Guid.Parse("55555555-5555-5555-5555-555555555503");
+    public static readonly Guid Toan9BClassId = Guid.Parse("e2a78d5e-c0d9-40d2-86b3-fa31811a95f9");
 
     /// <summary>Hậu tố duy nhất cho mỗi lần chạy, để dữ liệu test không trùng nhau.</summary>
     public static readonly string RunId = DateTime.UtcNow.ToString("MMddHHmmss");

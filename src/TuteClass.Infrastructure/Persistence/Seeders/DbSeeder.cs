@@ -102,6 +102,7 @@ public sealed class DbSeeder(
             await seeder.SeedAsync(db, cancellationToken);
         foreach (var seeder in seeders.Where(s =>
                      s is UserSeeder
+                         or TeacherTwoSeeder
                          or CurriculumSeeder
                          or ClassSeeder
                          or AssignmentSeeder

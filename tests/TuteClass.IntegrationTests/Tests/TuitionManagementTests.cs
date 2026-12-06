@@ -21,7 +21,7 @@ public sealed class TuitionManagementTests : IAsyncLifetime
 
     public Task DisposeAsync() => Task.CompletedTask;
 
-    private static readonly Guid ClassToan9A = Guid.Parse("55555555-5555-5555-5555-555555555501");
+    private static readonly Guid ClassToan9A = Guid.Parse("a3b53a6f-749a-4dfe-9436-1e7225529ff1");
 
     private static async Task<JsonNode?> FindUnpaidInvoiceAsync(ApiClient client, string studentName)
     {

@@ -20,7 +20,7 @@ public sealed class AssignmentManagementTests
     private static readonly Guid Q1Correct = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee21");
     private static readonly Guid Q2Correct = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee32");
     private static readonly Guid Q3Wrong = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee41");
-    private static readonly Guid ClassToan9A = Guid.Parse("55555555-5555-5555-5555-555555555501");
+    private static readonly Guid ClassToan9A = Guid.Parse("a3b53a6f-749a-4dfe-9436-1e7225529ff1");
 
     // student4..9 dành cho integration test; student6 để lại cho system test.
     private static readonly string[] Candidates = ["student4", "student5", "student7", "student8", "student9"];
