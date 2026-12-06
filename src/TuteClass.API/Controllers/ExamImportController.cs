@@ -157,7 +157,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             CurrentStage: result.CurrentStage,
             PreviewAvailable: result.PreviewAvailable,
             CompletedAt: result.CompletedAt,
-            Error: errorResponse));
+            Error: errorResponse,
+            ClassId: result.ClassId));
     }
 
     [HttpGet("{jobId:guid}/review")]
@@ -382,7 +383,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             CurrentStage: result.CurrentStage,
             PreviewAvailable: result.PreviewAvailable,
             CompletedAt: result.CompletedAt,
-            Error: null));
+            Error: null,
+            ClassId: result.ClassId));
     }
 
     [HttpPost("{jobId:guid}/reopen-review")]
@@ -405,7 +407,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             CurrentStage: result.CurrentStage,
             PreviewAvailable: result.PreviewAvailable,
             CompletedAt: result.CompletedAt,
-            Error: null));
+            Error: null,
+            ClassId: result.ClassId));
     }
 
     [HttpPut("{jobId:guid}/draft")]
