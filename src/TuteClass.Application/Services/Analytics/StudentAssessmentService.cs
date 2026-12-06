@@ -369,6 +369,26 @@ public sealed class StudentAssessmentService(
         return new StudentClassNotesListDto(notes.Select(MapNote).ToList());
     }
 
+    public async Task<IReadOnlyList<StudentProgressSessionDto>> GetProgressSessionsAsync(
+        Guid classId, Guid studentId, CancellationToken cancellationToken = default)
+    {
+        await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+        await EnsureStudentInClassAsync(classId, studentId, cancellationToken);
+        var now = DateTime.UtcNow;
+        var sessions = await classRepository.GetStudentSessionAttendanceAsync(classId, studentId, cancellationToken);
+        return sessions
+            .Where(session => session.SessionStatus != "Cancelled")
+            .OrderByDescending(session => session.StartDateTime)
+            .Select(session => new StudentProgressSessionDto(
+                session.SessionId,
+                session.StartDateTime,
+                session.EndDateTime,
+                session.AttendanceStatus
+                    ?? (session.EndDateTime <= now ? "Absent" : null),
+                session.LessonTitle))
+            .ToList();
+    }
+
     public async Task<StudentClassNoteDto> CreateNoteAsync(
         Guid classId, Guid studentId, UpsertStudentClassNoteInput input, CancellationToken cancellationToken = default)
     {
