@@ -54,6 +54,48 @@ public sealed class ExamImportScoreRulesTests
         scores.Should().Equal(3.4m, 3.3m, 3.3m);
     }
 
+    // Found on tuteclass.site: "mỗi câu 2 điểm" + "Tự luận 6 điểm" came out as 2.1 / 2.0 / 5.9.
+    [Fact]
+    public void NormalizeScoresToTen_ScoresAlreadySummingToTen_AreKept()
+    {
+        var scores = ExamImportScoreRules.NormalizeScoresToTen(
+        [
+            (Guid.NewGuid(), 1, 2m),
+            (Guid.NewGuid(), 2, 2m),
+            (Guid.NewGuid(), 3, 6m)
+        ]);
+
+        scores.Should().Equal(2.0m, 2.0m, 6.0m);
+    }
+
+    [Fact]
+    public void NormalizeScoresToTen_ScalesProportionsToTen()
+    {
+        var scores = ExamImportScoreRules.NormalizeScoresToTen(
+        [
+            (Guid.NewGuid(), 1, 1m),
+            (Guid.NewGuid(), 2, 1m),
+            (Guid.NewGuid(), 3, 3m),
+            (Guid.NewGuid(), 4, 15m)
+        ]);
+
+        scores.Should().Equal(0.5m, 0.5m, 1.5m, 7.5m);
+    }
+
+    [Fact]
+    public void NormalizeScoresToTen_TinyWeight_StillGetsTheMinimum()
+    {
+        var scores = ExamImportScoreRules.NormalizeScoresToTen(
+        [
+            (Guid.NewGuid(), 1, 0.001m),
+            (Guid.NewGuid(), 2, 5m),
+            (Guid.NewGuid(), 3, 5m)
+        ]);
+
+        scores.Should().Equal(0.1m, 5.0m, 4.9m);
+        scores.Sum().Should().Be(10.0m);
+    }
+
     [Fact]
     public void NormalizeScoresToTen_OverCapacity_ThrowsExpectedCode()
     {

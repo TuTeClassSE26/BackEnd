@@ -102,17 +102,18 @@ public static class ExamImportScoreRules
             }
             else
             {
+                // Shares are taken of all 100 units, so points printed in the file (2 + 2 + 6)
+                // are kept exactly. Reserving 0.10 per question first and splitting only the rest
+                // turned 2 / 2 / 6 into 2.1 / 2.0 / 5.9.
                 var exactShares = positiveWeights
-                    .Select(weight => weight / weightSum * remainingUnits)
+                    .Select(weight => weight / weightSum * TotalScoreUnits)
                     .ToList();
 
                 for (var i = 0; i < n; i++)
                 {
-                    unitsBySortedIndex[i] += (int)decimal.Floor(exactShares[i]);
+                    unitsBySortedIndex[i] = Math.Max(1, (int)decimal.Floor(exactShares[i]));
                 }
 
-                var allocatedExtra = exactShares.Sum(exact => (int)decimal.Floor(exact));
-                var leftover = remainingUnits - allocatedExtra;
                 var remainderOrder = exactShares
                     .Select((exact, i) => (
                         Index: i,
@@ -123,9 +124,21 @@ public static class ExamImportScoreRules
                     .ThenBy(x => x.Index)
                     .ToList();
 
-                for (var r = 0; r < leftover; r++)
+                var leftover = TotalScoreUnits - unitsBySortedIndex.Sum();
+                for (var r = 0; leftover > 0; r = (r + 1) % n, leftover--)
                 {
                     unitsBySortedIndex[remainderOrder[r].Index]++;
+                }
+
+                // The 0.10 minimum may overshoot: take it back from the questions holding the most.
+                while (leftover < 0)
+                {
+                    var largest = Enumerable.Range(0, n)
+                        .OrderByDescending(i => unitsBySortedIndex[i])
+                        .ThenByDescending(i => indexed[i].OrderIndex)
+                        .First();
+                    unitsBySortedIndex[largest]--;
+                    leftover++;
                 }
             }
         }
