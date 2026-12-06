@@ -42,6 +42,17 @@ public interface IStudentAssessmentService
         CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Single "Nhận xét" action (overview + strengths/weaknesses). Only regenerates when the
+    /// student's data changed since the latest saved review.
+    /// </summary>
+    Task<StudentReviewResult> ReviewAsync(
+        Guid classId,
+        Guid studentId,
+        string? fromDate = null,
+        string? toDate = null,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Raw mastery signals for the learning-path planner (teacher only, whole history, legacy calculator rules).
     /// </summary>
     Task<LearningSignalSnapshot> GetLearningSignalsAsync(

@@ -60,6 +60,7 @@ public static class DependencyInjection
         services.AddScoped<IAssessmentRawDataLoader, AssessmentRawDataLoader>();
         services.AddScoped<StudentAssessmentServiceV2>();
         services.AddScoped<IStudentAssessmentInsightCache, StudentAssessmentInsightCacheService>();
+        services.AddScoped<StudentInsightMonthlyRefreshService>();
         services.AddScoped<ICommunicationService, CommunicationService>();
         services.AddScoped<INotificationService, NotificationService>();
         services.AddScoped<INotificationOutboxWriter, NotificationOutboxWriter>();

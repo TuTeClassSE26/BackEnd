@@ -57,6 +57,7 @@ public static class DependencyInjection
         services.AddHostedService<AiCreditReservationExpiryService>();
         services.AddHostedService<BackgroundJobs.SubscriptionPaymentReconciliationWorker>();
         services.AddHostedService<BackgroundJobs.TuitionBillingWorker>();
+        services.AddHostedService<BackgroundJobs.StudentInsightMonthlyRefreshWorker>();
         services.AddScoped<IDataSeeder, ServicePlanSeeder>();
         services.AddScoped<IDataSeeder, TeacherSubscriptionSeeder>();
         services.Configure<AiServiceOptions>(configuration.GetSection(AiServiceOptions.SectionName));
