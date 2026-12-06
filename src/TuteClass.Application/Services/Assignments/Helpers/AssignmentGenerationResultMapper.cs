@@ -314,8 +314,16 @@ public static class AssignmentGenerationResultMapper
     internal static IReadOnlyList<ExamImportReviewIssue> MapVerificationReviewIssues(JsonElement question)
     {
         var status = ReadString(question, "verificationStatus", "verification_status")?.Trim().ToLowerInvariant();
-        var reasons = ReadStringArray(question, "rejectReasons", "reject_reasons");
+        var rawReasons = ReadStringArray(question, "rejectReasons", "reject_reasons");
+        // The verifier's key is already the stored answer; a generator/verifier disagreement is not a teacher task.
+        var reasons = rawReasons
+            .Where(reason => !string.Equals(reason.Trim(), "llm_verifier_conflict", StringComparison.OrdinalIgnoreCase))
+            .ToList();
         var needsReview = status is "needs_review" or "needs-review";
+        if (reasons.Count == 0 && rawReasons.Count > 0)
+        {
+            return [];
+        }
         if (reasons.Count == 0 && !needsReview)
         {
             return [];
