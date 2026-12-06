@@ -17,7 +17,8 @@ public sealed record ExamImportAiMatrixRowRequest(
     int Mcq,
     int TrueFalse,
     int Essay,
-    string? RequirementText = null);
+    string? RequirementText = null,
+    int ApplyHigh = 0);
 
 public sealed record ExamImportAiGenerateResponse(
     Guid JobId,

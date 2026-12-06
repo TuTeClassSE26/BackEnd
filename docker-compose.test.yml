@@ -1,0 +1,165 @@
+# TuteClass - stack dùng cho Integration test và System test (E2E).
+#
+# Tách biệt hoàn toàn với stack dev (docker-compose.yml):
+#   - project name riêng, volume riêng, cổng riêng -> không đụng DB dev.
+#   - KHÔNG dùng .env: mọi giá trị là giá trị test, không có secret thật.
+#   - Email -> Mailpit (bắt thư, có API để test xác minh email / quên mật khẩu).
+#   - File   -> MinIO (thay cho AWS S3 thật).
+#   - PayOS và AI Service bị tắt (tính năng AI được test riêng trên bản deploy).
+#
+# Chạy:
+#   docker compose -f docker-compose.test.yml -p tuteclass-test up -d --build
+# Dọn (xoá luôn dữ liệu test):
+#   docker compose -f docker-compose.test.yml -p tuteclass-test down -v
+#
+# Cổng ra host:
+#   API      http://localhost:18080      FE (nginx)  http://localhost:18081
+#   Postgres localhost:15434             Mailpit UI  http://localhost:18025
+#   MinIO    http://localhost:19000      (console :19001)
+
+name: tuteclass-test
+
+x-test-db: &test-db
+  POSTGRES_USER: tuteclass_test
+  POSTGRES_PASSWORD: tuteclass_test
+  POSTGRES_DB: TuteClassTestDb
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "18080:8080"
+    environment:
+      # "Testing" để KHÔNG nạp appsettings.Development.json (chứa cấu hình thật).
+      ASPNETCORE_ENVIRONMENT: Testing
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=TuteClassTestDb;Username=tuteclass_test;Password=tuteclass_test"
+      ConnectionStrings__Redis: "redis:6379"
+      JwtSettings__SecretKey: "integration-test-only-secret-key-0123456789-abcdef"
+      JwtSettings__AccessTokenExpirationMinutes: "60"
+      JwtSettings__RefreshTokenExpirationDays: "7"
+      Database__ApplyMigrationsOnStartup: "true"
+      Database__SeedOnStartup: "true"
+      Database__AllowReseed: "false"
+      # Email -> Mailpit
+      Email__Host: mailpit
+      Email__Port: "1025"
+      Email__Username: ""
+      Email__Password: ""
+      Email__FromEmail: "no-reply@tuteclass.test"
+      Email__FromName: "TuteClass Test"
+      Email__UseSsl: "false"
+      AuthLinks__FrontendBaseUrl: "http://localhost:18081"
+      AuthLinks__EmailVerificationPath: "/verify-email"
+      AuthLinks__PasswordResetPath: "/reset-password"
+      AuthLinks__ClassInvitationPath: "/join"
+      GoogleOAuth__ClientId: ""
+      # File -> MinIO (host.docker.internal để URL ký sẵn mở được từ trình duyệt trên host)
+      OBJECT_STORAGE_BUCKET: tuteclass-test
+      OBJECT_STORAGE_REGION: us-east-1
+      OBJECT_STORAGE_ENDPOINT: "http://host.docker.internal:19000"
+      OBJECT_STORAGE_ACCESS_KEY: minioadmin
+      OBJECT_STORAGE_SECRET_KEY: minioadmin
+      OBJECT_STORAGE_FORCE_PATH_STYLE: "true"
+      ChatStorage__BucketName: tuteclass-test
+      ChatStorage__Region: us-east-1
+      # Tắt dịch vụ ngoài
+      PayOS__Enabled: "false"
+      AiService__BaseUrl: "http://ai-disabled.invalid:8000"
+      AiService__TimeoutSeconds: "5"
+      RabbitMQ__HostName: rabbitmq
+      RabbitMQ__Port: "5672"
+      RabbitMQ__UserName: guest
+      RabbitMQ__Password: guest
+      RabbitMQ__Enabled: "true"
+      InvitationExpiration__IntervalMinutes: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+      minio-createbucket:
+        condition: service_completed_successfully
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  frontend:
+    build:
+      context: ../FrontEnd
+      args:
+        VITE_API_BASE_URL: http://localhost:18080
+        VITE_SIGNALR_URL: http://localhost:18080
+        VITE_GOOGLE_CLIENT_ID: ""
+    ports:
+      - "18081:80"
+    depends_on:
+      - api
+
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment: *test-db
+    ports:
+      - "15434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tuteclass_test -d TuteClassTestDb"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq
+    volumes:
+      - rabbitdata:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "18025:8025"
+      - "11025:1025"
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "19000:9000"
+      - "19001:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  minio-createbucket:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >-
+      /bin/sh -c "mc alias set local http://minio:9000 minioadmin minioadmin
+      && mc mb --ignore-existing local/tuteclass-test"
+
+volumes:
+  pgdata:
+  rabbitdata:

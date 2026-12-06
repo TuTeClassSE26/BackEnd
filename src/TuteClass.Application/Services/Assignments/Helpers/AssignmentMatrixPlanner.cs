@@ -11,7 +11,8 @@ public sealed record AssignmentMatrixRow(
     int Mcq,
     int TrueFalse,
     int Essay,
-    string? RequirementText = null);
+    string? RequirementText = null,
+    int ApplyHigh = 0);
 
 public sealed record AssignmentQuestionSlot(
     string Topic,
@@ -55,13 +56,13 @@ public static class AssignmentMatrixPlanner
                 throw new BadRequestException("Mỗi nội dung kiến thức chỉ được xuất hiện một lần.", "INVALID_MATRIX");
             }
 
-            if (row.Recognize < 0 || row.Understand < 0 || row.Apply < 0
+            if (row.Recognize < 0 || row.Understand < 0 || row.Apply < 0 || row.ApplyHigh < 0
                 || row.Mcq < 0 || row.TrueFalse < 0 || row.Essay < 0)
             {
                 throw new BadRequestException("Số câu không được âm.", "INVALID_MATRIX");
             }
 
-            var levelCount = row.Recognize + row.Understand + row.Apply;
+            var levelCount = row.Recognize + row.Understand + row.Apply + row.ApplyHigh;
             var typeCount = row.Mcq + row.TrueFalse + row.Essay;
             if (levelCount == 0 && typeCount == 0)
             {
@@ -110,7 +111,8 @@ public static class AssignmentMatrixPlanner
                 .Concat(Repeat("essay", row.Essay));
             var levels = RepeatLevel(CognitiveLevel.Recognize, row.Recognize)
                 .Concat(RepeatLevel(CognitiveLevel.Understand, row.Understand))
-                .Concat(RepeatLevel(CognitiveLevel.Apply, row.Apply));
+                .Concat(RepeatLevel(CognitiveLevel.Apply, row.Apply))
+                .Concat(RepeatLevel(CognitiveLevel.ApplyHigh, row.ApplyHigh));
             foreach (var pair in types.Zip(levels))
             {
                 slots.Add(new AssignmentQuestionSlot(
@@ -127,6 +129,8 @@ public static class AssignmentMatrixPlanner
         var understand = rows.Sum(row => row.Understand);
         var easy = recognize / (double)total;
         var medium = understand / (double)total;
+        // The AI distribution knows easy / medium / hard: Vận dụng cao counts in hard; each planned slot says
+        // "very_hard" itself.
         var hard = 1d - easy - medium;
         if (hard < 0 && hard > -1e-9)
         {

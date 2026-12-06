@@ -39,7 +39,7 @@ public static class QuestionTagPlan
         CognitiveLevel.Recognize => "easy",
         CognitiveLevel.Understand => "medium",
         CognitiveLevel.Apply => "hard",
-        CognitiveLevel.ApplyHigh => "hard",
+        CognitiveLevel.ApplyHigh => "very_hard",
         _ => "medium"
     };
 

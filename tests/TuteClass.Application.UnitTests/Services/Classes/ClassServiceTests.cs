@@ -170,7 +170,7 @@ public sealed class ClassServiceTests
     {
         var userId = Guid.NewGuid();
         var teacherId = Guid.NewGuid();
-        var classId = Guid.Parse("55555555-5555-5555-5555-555555555501");
+        var classId = Guid.Parse("a3b53a6f-749a-4dfe-9436-1e7225529ff1");
         var currentUser = MockCurrentUser.CreateAuthenticated(userId).Object;
 
         _userRepositoryMock
@@ -1175,8 +1175,8 @@ public sealed class ClassServiceTests
     {
         var userId = Guid.NewGuid();
         var studentId = Guid.NewGuid();
-        var classA = Guid.Parse("55555555-5555-5555-5555-555555555501");
-        var classB = Guid.Parse("55555555-5555-5555-5555-555555555502");
+        var classA = Guid.Parse("a3b53a6f-749a-4dfe-9436-1e7225529ff1");
+        var classB = Guid.Parse("3c18dbbe-422d-4a50-85d7-1391f45d7b32");
         SetupStudentUser(userId, studentId);
 
         _classRepositoryMock
@@ -1264,7 +1264,7 @@ public sealed class ClassServiceTests
     {
         var userId = Guid.NewGuid();
         var teacherId = Guid.NewGuid();
-        var classId = Guid.Parse("55555555-5555-5555-5555-555555555501");
+        var classId = Guid.Parse("a3b53a6f-749a-4dfe-9436-1e7225529ff1");
         var student1 = Guid.Parse("22222222-2222-2222-2222-222222222202");
         var student2 = Guid.Parse("22222222-2222-2222-2222-222222222203");
 
@@ -1593,7 +1593,7 @@ public sealed class ClassServiceTests
     {
         var userId = Guid.NewGuid();
         var teacherId = Guid.NewGuid();
-        var classId = Guid.Parse("55555555-5555-5555-5555-555555555501");
+        var classId = Guid.Parse("a3b53a6f-749a-4dfe-9436-1e7225529ff1");
         var studentId = Guid.Parse("22222222-2222-2222-2222-222222222202");
 
         SetupTeacherUser(userId, teacherId);

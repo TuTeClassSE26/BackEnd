@@ -96,9 +96,9 @@ public static class SeedConstants
     public static readonly Guid TeacherSubjectToanId = Guid.Parse("44444444-4444-4444-4444-444444444401");
     public static readonly Guid TeacherSubjectAnhId = Guid.Parse("44444444-4444-4444-4444-444444444402");
 
-    public static readonly Guid ClassToan9Id = Guid.Parse("55555555-5555-5555-5555-555555555501");
-    public static readonly Guid ClassAnhUniversityId = Guid.Parse("55555555-5555-5555-5555-555555555502");
-    public static readonly Guid ClassToan9BId = Guid.Parse("55555555-5555-5555-5555-555555555503");
+    public static readonly Guid ClassToan9Id = Guid.Parse("a3b53a6f-749a-4dfe-9436-1e7225529ff1");
+    public static readonly Guid ClassAnhUniversityId = Guid.Parse("3c18dbbe-422d-4a50-85d7-1391f45d7b32");
+    public static readonly Guid ClassToan9BId = Guid.Parse("e2a78d5e-c0d9-40d2-86b3-fa31811a95f9");
 
     public static readonly Guid ClassStudentToanS1Id = Guid.Parse("66666666-6666-6666-6666-666666666601");
     public static readonly Guid ClassStudentToanS2Id = Guid.Parse("66666666-6666-6666-6666-666666666602");

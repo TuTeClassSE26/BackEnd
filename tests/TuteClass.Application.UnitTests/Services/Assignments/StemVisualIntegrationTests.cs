@@ -616,7 +616,6 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
     [Theory]
     [InlineData("NOT_REQUIRED")]
     [InlineData("DISABLED")]
-    [InlineData("UNSUPPORTED")]
     [InlineData("BLOCKED_BY_QUESTION")]
     [InlineData("STALE")]
     public async Task DecidedNullNecessityIsPreservedAndBlocksPublish(string status)
@@ -626,6 +625,42 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
         op.Status.Should().Be(status); op.Necessity.Should().BeNull();
         await Assert.ThrowsAsync<StemVisualValidationException>(() => service.ValidateAndPinPublicationAsync(job,
             new Assignment { Questions = [new AssignmentQuestion { QuestionId = op.QuestionId }] }, default));
+    }
+
+    /// <summary>
+    /// Test report AI #1: an algebra question has no visual template. The renderer answers
+    /// UNSUPPORTED, and that must not leave the teacher unable to publish (422 VISUAL_NOT_PUBLISHABLE).
+    /// </summary>
+    [Fact]
+    public async Task UnsupportedVisualDoesNotBlockPublish()
+    {
+        var op = await Generate();
+        await Send("decided", CopyBinding<VisualDecidedEvent>(Binding(op)) with { Status = "UNSUPPORTED", DecisionReason = "no template" });
+        op.Status.Should().Be("UNSUPPORTED");
+        var error = await Record.ExceptionAsync(() => service.ValidateAndPinPublicationAsync(job,
+            new Assignment { Questions = [new AssignmentQuestion { QuestionId = op.QuestionId }] }, default));
+        error.Should().NotBeOfType<StemVisualValidationException>();
+    }
+
+    /// <summary>A figure that carries data the student needs is never dropped, even when it cannot be drawn.</summary>
+    [Fact]
+    public async Task UnsupportedFigureWithStudentDataStillBlocksPublish()
+    {
+        var raw = JsonSerializer.SerializeToElement(new
+        {
+            sequence = 7, questionType = "mcq", stem = "Cho tam giác vuông như hình. Tính cạnh?", score = 1,
+            verificationStatus = "passed", rejectReasons = Array.Empty<string>(),
+            choices = new[] { new { label = "A", content = "3" }, new { label = "B", content = "4" } },
+            correctLabels = new[] { "B" }, modelAnswer = "A", solution = "Cạnh bằng 4.",
+            visualRole = StemSnapshotProfile.VisualRoleData, figureSource = "Tam giác ABC vuông tại A, AB = 3, AC = 4"
+        });
+        await service.PrepareGenerationAsync(job, [raw], default); await db.SaveChangesAsync();
+        var op = await db.Set<VisualOperation>().SingleAsync();
+        op.Policy.Should().Be("required");
+        await Send("decided", CopyBinding<VisualDecidedEvent>(Binding(op)) with { Status = "UNSUPPORTED", DecisionReason = "no template", Necessity = "required" });
+        var error = await Record.ExceptionAsync(() => service.ValidateAndPinPublicationAsync(job,
+            new Assignment { Questions = [new AssignmentQuestion { QuestionId = op.QuestionId }] }, default));
+        error.Should().BeOfType<StemVisualValidationException>();
     }
 
     [Fact]

@@ -36,7 +36,13 @@ python -I -X utf8 collect_vietjack_quiz.py raw       # tải + phân tích trang
 python -I -X utf8 collect_vietjack_quiz.py summary   # trang tổng hợp chương → raw/<mã chương>.review.json
 python -I -X utf8 collect_vietjack_quiz.py build     # raw + decisions.json → data/kntt-toan-9.json, in độ phủ < 3 câu
 python -I -X utf8 collect_vietjack_quiz.py cards     # cards.json → data/kntt-toan-9-cards.json (kiểm tra giới hạn)
+python -I -X utf8 collect_vietjack_quiz.py rubrics   # data/kntt-toan-9.json + lời giải raw → AI_Services/data/seed_rubrics/9/math
 ```
+
+`rubrics` đưa kho này vào **kho tri thức (RAG) của AI service**: mỗi câu là một tài liệu trắc nghiệm (đề, phương án, đáp án
+đã soát, lời giải VietJack, mức độ, chương / bài, yêu cầu cần đạt). AI service tự embed file mới khi khởi động; sinh đề và
+sinh barem Toán 9 dùng chúng làm ví dụ tham khảo. Câu đã sửa đáp án không mang lời giải VietJack (lời giải đó giải ra đáp án sai).
+Chạy lại sau mỗi lần `build`.
 
 Trang VietJack chỉ chia Nhận biết / Thông hiểu / Vận dụng. Khoá `level` trong `decisions.json` nâng những câu đã soát là
 **Vận dụng cao** (`ApplyHigh`: nhiều bước hoặc cách giải không theo mẫu — đặt ẩn phụ, bất đẳng thức, tham số, Viète với biểu

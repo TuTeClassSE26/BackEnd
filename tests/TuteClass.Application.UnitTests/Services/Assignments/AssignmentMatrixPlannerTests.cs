@@ -1,5 +1,6 @@
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Helpers;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.UnitTests.Services.Assignments;
 
@@ -63,6 +64,41 @@ public sealed class AssignmentMatrixPlannerTests
         });
 
         Assert.Equal("Giáo viên thêm: so sánh hai biểu thức.", plan.QuestionPlan[0].Topic);
+    }
+
+    [Fact]
+    public void Build_AsksForVeryHardQuestionsOnTheVanDungCaoColumn()
+    {
+        var nodeId = Guid.NewGuid();
+        var rows = AssignmentMatrixPlanner.ActiveRows(
+        [
+            new AssignmentMatrixRow(nodeId, Recognize: 1, Understand: 0, Apply: 1, Mcq: 2, TrueFalse: 0, Essay: 1, ApplyHigh: 1),
+        ]);
+
+        var plan = AssignmentMatrixPlanner.Build(rows, new Dictionary<Guid, string> { [nodeId] = "Phương trình bậc hai" });
+
+        Assert.Equal(3, plan.QuestionCount);
+        Assert.Equal(
+            [("mcq", "easy"), ("mcq", "hard"), ("essay", "very_hard")],
+            plan.QuestionPlan.Select(slot => (slot.QuestionType, slot.Difficulty)).ToArray());
+        Assert.Equal(CognitiveLevel.ApplyHigh, plan.QuestionPlan[2].CognitiveLevel);
+        // The AI distribution has three buckets: Vận dụng cao counts as hard.
+        Assert.Equal(2d / 3, plan.Hard, precision: 6);
+    }
+
+    [Fact]
+    public void ActiveRows_CountsVanDungCaoInTheLevelTotal()
+    {
+        var error = Assert.Throws<BadRequestException>(() => AssignmentMatrixPlanner.ActiveRows(
+        [
+            new AssignmentMatrixRow(Guid.NewGuid(), Recognize: 0, Understand: 0, Apply: 0, Mcq: 1, TrueFalse: 0, Essay: 0, ApplyHigh: 2),
+        ]));
+
+        Assert.Equal("INVALID_MATRIX", error.Code);
+        Assert.Throws<BadRequestException>(() => AssignmentMatrixPlanner.ActiveRows(
+        [
+            new AssignmentMatrixRow(Guid.NewGuid(), 1, 0, 0, 1, 0, 0, ApplyHigh: -1),
+        ]));
     }
 
     [Fact]
