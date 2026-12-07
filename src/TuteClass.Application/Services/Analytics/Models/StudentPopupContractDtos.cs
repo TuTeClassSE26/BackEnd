@@ -63,6 +63,31 @@ public sealed record StudentOverviewDto(
     StructuredAIInsightsResult? SavedHighlightInsights = null,
     string? HighlightInputHash = null);
 
+/// <summary>
+/// Result of the single "Nhận xét" action. <c>Changed = false</c> means no new data since the
+/// latest saved review, so nothing was regenerated and the saved review is returned.
+/// </summary>
+public sealed record StudentReviewResult(
+    bool Changed,
+    StructuredAIInsightsResult? Overview,
+    StructuredAIInsightsResult? Highlights);
+
+/// <summary>Class-wide pre-check: which active students would get a new review.</summary>
+public sealed record ClassReviewPreview(
+    int TotalStudents,
+    IReadOnlyList<Guid> ChangedStudentIds,
+    int NoDataStudents);
+
+/// <summary>
+/// Result of the class-wide "Nhận xét cả lớp" button. <c>QueuedStudents = 0</c> and
+/// <c>AlreadyRunning = false</c> means nothing changed since the last reviews.
+/// </summary>
+public sealed record ClassReviewResult(
+    int TotalStudents,
+    int QueuedStudents,
+    int NoDataStudents,
+    bool AlreadyRunning);
+
 public sealed record AssignmentAnalysisDto(
     Guid AssignmentId,
     string Title,
@@ -108,3 +133,11 @@ public sealed record StudentClassNoteDto(
 public sealed record StudentClassNotesListDto(IReadOnlyList<StudentClassNoteDto> Items);
 
 public sealed record UpsertStudentClassNoteInput(string Title, string Content);
+
+/// <summary>One class session for the teacher popup: AttendanceStatus is Present, Absent or null (not finished yet).</summary>
+public sealed record StudentProgressSessionDto(
+    Guid SessionId,
+    DateTime StartDateTime,
+    DateTime EndDateTime,
+    string? AttendanceStatus,
+    string? LessonTitle);

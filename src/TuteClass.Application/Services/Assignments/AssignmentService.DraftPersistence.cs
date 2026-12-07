@@ -53,7 +53,13 @@ public sealed partial class AssignmentService
         var topic = string.IsNullOrWhiteSpace(subject) ? "Tổng hợp" : subject;
         int? grade = int.TryParse(gradeId?.Replace("grade_", ""), out var parsedGrade) ? parsedGrade : null;
 
-        foreach (var question in assignment.Questions.Where(q => !q.IsDeleted && !string.IsNullOrWhiteSpace(q.Rubric)))
+        // An AI rubric the teacher never confirmed is not official knowledge. Indexing it made
+        // the AI reuse a wrong answer (A = 3√3 for √12 + √27 − √48) for every later rubric of
+        // the same problem. It is indexed when the teacher confirms it (confirm-and-regrade).
+        foreach (var question in assignment.Questions.Where(q =>
+                     !q.IsDeleted
+                     && !string.IsNullOrWhiteSpace(q.Rubric)
+                     && !Helpers.AiDraftRubricReview.IsDraft(q.Rubric)))
         {
             JsonElement rubricElement;
             string officialSolution = string.Empty;

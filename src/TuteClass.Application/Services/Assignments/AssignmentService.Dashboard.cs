@@ -1,5 +1,6 @@
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Models;
+using TuteClass.Application.Services.Classes.Models;
 using TuteClass.Domain.Entities.Assignments;
 using TuteClass.Domain.Enums;
 
@@ -48,7 +49,16 @@ public sealed partial class AssignmentService
                 completed.Count(session => session.AttendanceStatus == "Present"),
                 completed.Count,
                 inRange.Count(session => session.AttendanceStatus == "Absent"),
-                inRange.Count));
+                inRange.Count,
+                inRange
+                    .OrderByDescending(session => session.StartDateTime)
+                    .Select(session => new StudentDashboardSessionDto(
+                        session.SessionId,
+                        session.StartDateTime,
+                        session.EndDateTime,
+                        SessionAttendanceStatus(session, now),
+                        session.LessonTitle))
+                    .ToList()));
         }
 
         var scopeRows = classId is Guid selected
@@ -110,6 +120,14 @@ public sealed partial class AssignmentService
             AverageOf(visibleScores),
             normalizedRange == "all" ? PreviousMonthAverage(visibleScores) : AverageOf(previousScores),
             visibleScores.Count);
+    }
+
+    /// <summary>Present / Absent as marked; Cancelled; Upcoming before it ends; Unmarked when it ended without a record.</summary>
+    private static string SessionAttendanceStatus(StudentSessionAttendanceDto session, DateTime now)
+    {
+        if (session.AttendanceStatus is "Present" or "Absent") return session.AttendanceStatus;
+        if (session.SessionStatus == "Cancelled") return "Cancelled";
+        return session.EndDateTime > now ? "Upcoming" : "Unmarked";
     }
 
     private static StudentDashboardAttendanceDto SumAttendance(IReadOnlyList<StudentDashboardClassAttendanceDto> rows)

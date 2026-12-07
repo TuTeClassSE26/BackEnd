@@ -16,7 +16,8 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 /// <item>Questions go to <c>LearningSharedQuestions</c>; cards are <c>LearningKnowledgeCards</c> with no owner
 /// (<c>TeacherId</c> null).</item>
 /// <item>Data: <c>LearningBank/data/kntt-toan-9.json</c> (questions) and <c>kntt-toan-9-cards.json</c> (cards), built by
-/// <c>LearningBank/collect_vietjack_quiz.py</c>.</item>
+/// <c>LearningBank/collect_vietjack_quiz.py</c>; <c>kntt-toan-9-vdc.json</c> adds Vận dụng cao questions written for
+/// TuteClass (answers checked by <c>LearningBank/vdc_toan9.py</c>), which the VietJack pages hardly have.</item>
 /// <item>Earlier versions put this data in the demo teacher's account (closed assignments of Toán 9A in folder
 /// "Kho lộ trình – Toán 9 KNTT", cards owned by the teacher). Those assignments and the folder are soft-deleted and the
 /// cards moved to the shared bank (same ids), so nothing shows twice.</item>
@@ -30,12 +31,13 @@ public sealed class LearningBankSeeder(ILogger<LearningBankSeeder> logger) : IDa
 
     private const string DataFile = "kntt-toan-9.json";
     private const string CardsFile = "kntt-toan-9-cards.json";
+    private const string ApplyHighFile = "kntt-toan-9-vdc.json";
 
     private static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
 
     private sealed record BankFile(List<BankSource> Sources);
 
-    private sealed record BankSource(string Code, string Title, string Chapter, string Url, List<BankQuestion> Questions);
+    private sealed record BankSource(string Code, string Title, string Chapter, string? Url, List<BankQuestion> Questions);
 
     private sealed record BankQuestion(
         string Key, string KnowledgeCode, string Level, string Type, string Content, List<BankOption> Options);
@@ -55,6 +57,16 @@ public sealed class LearningBankSeeder(ILogger<LearningBankSeeder> logger) : IDa
                    ?? throw new InvalidOperationException($"Cannot read {path}.");
 
         await RemoveFromTeacherBankAsync(db, file, cancellationToken);
+
+        // Read after the clean-up above: those sources never had teacher assignments.
+        var applyHighPath = LocateDataFile(ApplyHighFile);
+        if (File.Exists(applyHighPath))
+        {
+            var applyHigh = JsonSerializer.Deserialize<BankFile>(
+                                await File.ReadAllTextAsync(applyHighPath, cancellationToken), Json)
+                            ?? throw new InvalidOperationException($"Cannot read {applyHighPath}.");
+            file = file with { Sources = [.. file.Sources, .. applyHigh.Sources] };
+        }
 
         var nodeIds = file.Sources.SelectMany(s => s.Questions).Select(q => CurriculumSeeder.IdFromCode(q.KnowledgeCode))
             .Distinct().ToList();

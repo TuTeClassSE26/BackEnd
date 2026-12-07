@@ -1185,6 +1185,11 @@ public sealed partial class CommunicationService(
         }
     }
 
+    /// <summary>
+    /// ContentParts is stored as jsonb, so PostgreSQL hands it back re-formatted (key order,
+    /// whitespace). Compare both sides in one canonical form, not as raw strings, or a client retry
+    /// of the very same message is rejected as a conflict.
+    /// </summary>
     private static bool SameContentParts(string? stored, string? incoming, string? text)
     {
         if (string.Equals(stored, incoming, StringComparison.Ordinal))
@@ -1192,13 +1197,25 @@ public sealed partial class CommunicationService(
             return true;
         }
 
-        if (stored is null && incoming is not null && !string.IsNullOrWhiteSpace(text))
-        {
-            return string.Equals(incoming, ChatContentParts.Serialize(
-                [new ChatContentPartDto(ChatContentParts.TextType, text, null)]), StringComparison.Ordinal);
-        }
+        var storedCanonical = stored is null
+            ? string.IsNullOrWhiteSpace(text)
+                ? null
+                : ChatContentParts.Serialize([new ChatContentPartDto(ChatContentParts.TextType, text, null)])
+            : Canonicalize(stored);
+        var incomingCanonical = incoming is null ? null : Canonicalize(incoming);
+        return string.Equals(storedCanonical, incomingCanonical, StringComparison.Ordinal);
 
-        return false;
+        static string? Canonicalize(string json)
+        {
+            try
+            {
+                return ChatContentParts.Serialize(ChatContentParts.Deserialize(json));
+            }
+            catch (System.Text.Json.JsonException)
+            {
+                return json;
+            }
+        }
     }
 
     private async Task EnsureMentionsAllowedAsync(

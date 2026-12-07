@@ -25,7 +25,9 @@ public sealed class StudentAssessmentService(
     AiInputProjector aiInputProjector,
     IOptions<AssessmentPipelineOptions> pipelineOptions,
     ILogger<StudentAssessmentService> logger,
-    TuteClass.Application.Services.AiCredits.IAiCreditService? aiCredits = null) : IStudentAssessmentService
+    TuteClass.Application.Services.AiCredits.IAiCreditService? aiCredits = null,
+    StudentInsightMonthlyRefreshService? insightRefresh = null,
+    IClassInsightReviewQueue? classReviewQueue = null) : IStudentAssessmentService
 {
     private AssessmentPipelineOptions Options => pipelineOptions.Value;
 
@@ -64,10 +66,12 @@ public sealed class StudentAssessmentService(
                     comment.InputHash,
                     comment.GeneratedAt,
                     DeserializeOutput(comment.OutputJson));
-            var savedInsights = await assessmentV2.TryGetCachedInsightsAsync(
-                scope, analytics, assessment, AIInsightScope.OVERVIEW, null, cancellationToken);
-            var savedHighlightInsights = await assessmentV2.TryGetCachedInsightsAsync(
-                scope, analytics, assessment, AIInsightScope.HIGHLIGHTS, null, cancellationToken);
+            // Latest saved review regardless of date range, so it survives closing/reopening the
+            // popup and day changes. FE compares its InputHash with AiInputHash to flag "stale".
+            var savedInsights = await assessmentV2.TryGetLatestInsightsAsync(
+                scope, AIInsightScope.OVERVIEW, cancellationToken);
+            var savedHighlightInsights = await assessmentV2.TryGetLatestInsightsAsync(
+                scope, AIInsightScope.HIGHLIGHTS, cancellationToken);
             return AssessmentV2Projection.ToOverview(
                 analytics, assessment, hash, saved, savedInsights, savedHighlightInsights, highlightHash);
         }
@@ -84,6 +88,25 @@ public sealed class StudentAssessmentService(
                 legacyComment.InputHash,
                 legacyComment.GeneratedAt,
                 DeserializeOutput(legacyComment.OutputJson));
+        var reviewScope = new AssessmentScope(classId, studentId, classEntity.SubjectId, fromUtc, toExclusive);
+        var legacySavedInsights = await assessmentV2.TryGetLatestInsightsAsync(
+            reviewScope, AIInsightScope.OVERVIEW, cancellationToken);
+        var legacySavedHighlightInsights = await assessmentV2.TryGetLatestInsightsAsync(
+            reviewScope, AIInsightScope.HIGHLIGHTS, cancellationToken);
+        // "Nhận xét" always saves V2 insights, fingerprinted with the V2 hash. Comparing them
+        // with the legacy hash said "Đã có dữ liệu mới" forever, so use the V2 hashes for them.
+        string? highlightInputHash = null;
+        if (legacySavedInsights is not null || legacySavedHighlightInsights is not null)
+        {
+            var (v2Analytics, v2Assessment, _) = await assessmentV2.EvaluateAsync(reviewScope, cancellationToken);
+            if (legacySavedInsights is not null)
+            {
+                aiInputHash = aiInputProjector.ComputeCanonicalHash(
+                    aiInputProjector.BuildRequest(v2Assessment, v2Analytics, AIInsightScope.OVERVIEW));
+            }
+            highlightInputHash = aiInputProjector.ComputeCanonicalHash(
+                aiInputProjector.BuildRequest(v2Assessment, v2Analytics, AIInsightScope.HIGHLIGHTS));
+        }
 
         return new StudentOverviewDto(
             profile.AverageScoreOn10,
@@ -94,7 +117,10 @@ public sealed class StudentAssessmentService(
             profile.Weaknesses.Select(s => new TopicRateDto(s.Text, StudentAssessmentMapping.ToCorrectRate(s.RatioPercent))).ToList(),
             profile.ScoreSeries.Select(p => new OverviewPointDto(p.AssignmentId, p.Title, p.SubmittedAt, p.ScoreOn10)).ToList(),
             aiInputHash,
-            legacySaved);
+            legacySaved,
+            SavedInsights: legacySavedInsights,
+            SavedHighlightInsights: legacySavedHighlightInsights,
+            HighlightInputHash: highlightInputHash);
     }
 
     public async Task<AssignmentAnalysisDto> GetAssignmentAnalysisAsync(
@@ -318,6 +344,58 @@ public sealed class StudentAssessmentService(
             assessmentScope, insightScope, targetRef, force, cancellationToken);
     }
 
+    public async Task<StudentReviewResult> ReviewAsync(
+        Guid classId,
+        Guid studentId,
+        string? fromDate = null,
+        string? toDate = null,
+        CancellationToken cancellationToken = default)
+    {
+        var (classEntity, _) = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+        await EnsureStudentInClassAsync(classId, studentId, cancellationToken);
+        var (fromUtc, toExclusive) = StudentAssessmentMapping.ParseDateRange(fromDate, toDate);
+        var scope = new AssessmentScope(
+            classId, studentId, classEntity.SubjectId, fromUtc, toExclusive);
+        var (analytics, assessment, _) = await assessmentV2.EvaluateAsync(scope, cancellationToken);
+        if (analytics.ScoreSeries.Count == 0)
+        {
+            throw new BadRequestException(
+                "Học sinh chưa có bài đã chấm nên chưa thể nhận xét.",
+                "StudentAssessment.Review.NoGradedWork");
+        }
+
+        return await assessmentV2.ReviewAsync(scope, analytics, assessment, cancellationToken);
+    }
+
+    public async Task<ClassReviewResult> ReviewClassAsync(
+        Guid classId, CancellationToken cancellationToken = default)
+    {
+        await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+        if (insightRefresh is null || classReviewQueue is null)
+        {
+            throw new BadRequestException(
+                "Chức năng nhận xét cả lớp chưa được bật.", "StudentAssessment.ReviewClass.Unavailable");
+        }
+
+        if (classReviewQueue.IsRunning(classId))
+        {
+            return new ClassReviewResult(0, 0, 0, AlreadyRunning: true);
+        }
+
+        var preview = await insightRefresh.PreviewClassAsync(classId, DateTime.UtcNow, cancellationToken);
+        if (preview.ChangedStudentIds.Count == 0)
+        {
+            return new ClassReviewResult(preview.TotalStudents, 0, preview.NoDataStudents, AlreadyRunning: false);
+        }
+
+        var queued = classReviewQueue.TryEnqueue(classId, preview.ChangedStudentIds);
+        return new ClassReviewResult(
+            preview.TotalStudents,
+            queued ? preview.ChangedStudentIds.Count : 0,
+            preview.NoDataStudents,
+            AlreadyRunning: !queued);
+    }
+
     private async Task MaybeShadowCompareAsync(
         ClassEntity classEntity,
         Guid studentId,
@@ -367,6 +445,26 @@ public sealed class StudentAssessmentService(
 
         var notes = await analyticsRepository.GetStudentClassNotesAsync(classId, studentId, q, cancellationToken);
         return new StudentClassNotesListDto(notes.Select(MapNote).ToList());
+    }
+
+    public async Task<IReadOnlyList<StudentProgressSessionDto>> GetProgressSessionsAsync(
+        Guid classId, Guid studentId, CancellationToken cancellationToken = default)
+    {
+        await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
+        await EnsureStudentInClassAsync(classId, studentId, cancellationToken);
+        var now = DateTime.UtcNow;
+        var sessions = await classRepository.GetStudentSessionAttendanceAsync(classId, studentId, cancellationToken);
+        return sessions
+            .Where(session => session.SessionStatus != "Cancelled")
+            .OrderByDescending(session => session.StartDateTime)
+            .Select(session => new StudentProgressSessionDto(
+                session.SessionId,
+                session.StartDateTime,
+                session.EndDateTime,
+                session.AttendanceStatus
+                    ?? (session.EndDateTime <= now ? "Absent" : null),
+                session.LessonTitle))
+            .ToList();
     }
 
     public async Task<StudentClassNoteDto> CreateNoteAsync(

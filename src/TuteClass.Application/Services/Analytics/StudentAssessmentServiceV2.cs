@@ -65,6 +65,87 @@ public sealed class StudentAssessmentServiceV2(
         return cached with { InputHash = inputHash, Status = NormalizeCachedStatus(cached.Status) };
     }
 
+    /// <summary>Latest saved insight for the scope (any date range / fingerprint), or null.</summary>
+    public async Task<StructuredAIInsightsResult?> TryGetLatestInsightsAsync(
+        AssessmentScope scope,
+        AIInsightScope insightScope,
+        CancellationToken ct = default)
+    {
+        var latest = await insightCache.TryGetLatestAsync(scope, insightScope, null, ct);
+        return latest is null ? null : latest with { Status = NormalizeCachedStatus(latest.Status) };
+    }
+
+    /// <summary>
+    /// Single "Nhận xét" action: regenerates OVERVIEW and HIGHLIGHTS only when the student's data
+    /// changed since the latest saved review. Returns <c>Changed = false</c> (and the saved review)
+    /// when nothing new happened.
+    /// </summary>
+    public async Task<StudentReviewResult> ReviewAsync(
+        AssessmentScope scope,
+        StudentAnalyticalProfile analytics,
+        StudentAssessmentProfileV2 assessment,
+        CancellationToken ct = default)
+    {
+        var (overviewChanged, highlightsChanged, hasHighlights, latestOverview, latestHighlights) =
+            await GetReviewStateAsync(scope, analytics, assessment, ct);
+        if (!overviewChanged && !highlightsChanged)
+        {
+            return new StudentReviewResult(false, latestOverview, hasHighlights ? latestHighlights : null);
+        }
+
+        var overview = overviewChanged
+            ? await GenerateInsightsAsync(
+                scope, analytics, assessment, AIInsightScope.OVERVIEW, null, force: true, ct)
+            : latestOverview;
+        var highlights = highlightsChanged
+            ? await GenerateInsightsAsync(
+                scope, analytics, assessment, AIInsightScope.HIGHLIGHTS, null, force: true, ct)
+            : hasHighlights ? latestHighlights : null;
+        return new StudentReviewResult(true, overview, highlights);
+    }
+
+    /// <summary>True when the "Nhận xét" action would regenerate anything (data changed or no review yet).</summary>
+    public async Task<bool> NeedsReviewAsync(
+        AssessmentScope scope,
+        StudentAnalyticalProfile analytics,
+        StudentAssessmentProfileV2 assessment,
+        CancellationToken ct = default)
+    {
+        var state = await GetReviewStateAsync(scope, analytics, assessment, ct);
+        return state.OverviewChanged || state.HighlightsChanged;
+    }
+
+    private async Task<(bool OverviewChanged, bool HighlightsChanged, bool HasHighlights,
+        StructuredAIInsightsResult? LatestOverview, StructuredAIInsightsResult? LatestHighlights)>
+        GetReviewStateAsync(
+            AssessmentScope scope,
+            StudentAnalyticalProfile analytics,
+            StudentAssessmentProfileV2 assessment,
+            CancellationToken ct)
+    {
+        var overviewHash = aiProjector.ComputeCanonicalHash(
+            aiProjector.BuildRequest(assessment, analytics, AIInsightScope.OVERVIEW));
+        var highlightHash = aiProjector.ComputeCanonicalHash(
+            aiProjector.BuildRequest(assessment, analytics, AIInsightScope.HIGHLIGHTS));
+        var latestOverview = await TryGetLatestInsightsAsync(scope, AIInsightScope.OVERVIEW, ct);
+        var latestHighlights = await TryGetLatestInsightsAsync(scope, AIInsightScope.HIGHLIGHTS, ct);
+        var hasHighlights = assessment.Strengths.Count > 0 || assessment.Weaknesses.Count > 0;
+        return (
+            !IsUsable(latestOverview, overviewHash),
+            hasHighlights && !IsUsable(latestHighlights, highlightHash),
+            hasHighlights,
+            latestOverview,
+            latestHighlights);
+    }
+
+    private static bool IsUsable(StructuredAIInsightsResult? saved, string currentHash) =>
+        saved is not null
+        && string.Equals(saved.InputHash, currentHash, StringComparison.Ordinal)
+        && saved.Status is AIInsightStatus.READY
+            or AIInsightStatus.INSUFFICIENT_DATA
+            or AIInsightStatus.INSUFFICIENT_EVIDENCE
+            or AIInsightStatus.SAFE_FALLBACK;
+
     public async Task<StructuredAIInsightsResult> GenerateInsightsAsync(
         AssessmentScope scope,
         AIInsightScope insightScope,
@@ -170,6 +251,10 @@ public sealed class StudentAssessmentServiceV2(
         // Persist under BE lookup key (already includes model when InsightModelId is set).
         result = result with
         {
+            // Persist under the requested scope/target, never whatever the AI echoed back,
+            // so lookups by scope always find the row.
+            Scope = insightScope,
+            TargetRef = targetRef,
             InputHash = inputHash,
             GeneratedAt = result.GeneratedAt ?? DateTime.UtcNow,
             GenerationConfigVersion = request.GenerationConfigVersion

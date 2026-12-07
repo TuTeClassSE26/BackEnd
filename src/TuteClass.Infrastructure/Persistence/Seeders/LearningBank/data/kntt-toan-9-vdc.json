@@ -1,0 +1,2315 @@
+{
+ "series": "kntt",
+ "subject": "toan",
+ "grade": 9,
+ "sources": [
+  {
+   "code": "tuteclass.toan.9.vdc.ch01",
+   "title": "Vận dụng cao – Chương 1 (TuteClass biên soạn)",
+   "chapter": "Chương 1: Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+   "url": null,
+   "questions": [
+    {
+     "key": "tuteclass.toan.9.vdc.ch01.q01",
+     "knowledgeCode": "kntt.toan.9.ch01.b01.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Phương trình $3x + 5y = 52$ có bao nhiêu nghiệm $(x; y)$ với $x, y$ là các số nguyên dương?",
+     "options": [
+      {
+       "label": "A",
+       "content": "3",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "2",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "4",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "5",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$x = \\frac{52 - 5y}{3}$ nguyên dương nên $y < 10{,}4$ và $52 - 5y$ chia hết cho 3, tức $y \\in \\{2; 5; 8\\}$, cho các nghiệm $(14; 2), (9; 5), (4; 8)$. Có 3 nghiệm."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch01.q02",
+     "knowledgeCode": "kntt.toan.9.ch01.b02.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Với giá trị nào của $m$ thì hệ phương trình $\\left\\{\\begin{array}{l}mx + y = 3\\\\4x + my = 6\\end{array}\\right.$ có vô số nghiệm?",
+     "options": [
+      {
+       "label": "A",
+       "content": "$m = -2$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$m = 2$",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "$m = \\pm 2$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "Không có giá trị nào của $m$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Hệ không có nghiệm duy nhất khi $m^2 - 4 = 0$, tức $m = \\pm 2$. Với $m = 2$ hai phương trình là $2x + y = 3$ và $4x + 2y = 6$ (tương đương): vô số nghiệm. Với $m = -2$ ta có $-2x + y = 3$ và $-2x + y = -3$: vô nghiệm."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch01.q03",
+     "knowledgeCode": "kntt.toan.9.ch01.b02.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Biết hệ phương trình $\\left\\{\\begin{array}{l}2x + by = -4\\\\bx - ay = -5\\end{array}\\right.$ có nghiệm $(x; y) = (1; -2)$. Giá trị của $a + b$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$1$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$7$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$-1$",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "$-7$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Thay $x = 1, y = -2$: $2 - 2b = -4 \\Rightarrow b = 3$; $b + 2a = -5 \\Rightarrow 2a = -8 \\Rightarrow a = -4$. Vậy $a + b = -1$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch01.q04",
+     "knowledgeCode": "kntt.toan.9.ch01.b02.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Cho $(x; y)$ là nghiệm của hệ $\\left\\{\\begin{array}{l}\\frac{2}{x-1} + \\frac{3}{y+1} = 2\\\\\\frac{4}{x-1} - \\frac{3}{y+1} = 1\\end{array}\\right.$. Giá trị của $xy$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$5$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$3$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$\\frac{3}{2}$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$6$",
+       "isCorrect": true
+      }
+     ],
+     "solution": "Đặt $u = \\frac{1}{x-1}, v = \\frac{1}{y+1}$: $2u + 3v = 2$, $4u - 3v = 1$, nên $u = \\frac{1}{2}$, $v = \\frac{1}{3}$. Suy ra $x = 3$, $y = 2$ và $xy = 6$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch01.q05",
+     "knowledgeCode": "kntt.toan.9.ch01.b04.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Một số tự nhiên có hai chữ số, tổng hai chữ số bằng 11. Nếu đổi chỗ hai chữ số thì được số mới lớn hơn số ban đầu 27 đơn vị. Số ban đầu là",
+     "options": [
+      {
+       "label": "A",
+       "content": "47",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "74",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "38",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "56",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Gọi số là $\\overline{ab}$: $a + b = 11$ và $(10b + a) - (10a + b) = 27 \\Rightarrow b - a = 3$. Suy ra $a = 4, b = 7$: số 47."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch01.q06",
+     "knowledgeCode": "kntt.toan.9.ch01.b04.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Hai vòi nước cùng chảy vào một bể cạn thì sau 4 giờ 48 phút đầy bể. Nếu mở vòi thứ nhất trong 4 giờ và vòi thứ hai trong 3 giờ thì được $\\frac{3}{4}$ bể. Nếu chảy một mình, vòi thứ nhất chảy đầy bể trong bao lâu?",
+     "options": [
+      {
+       "label": "A",
+       "content": "12 giờ",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "8 giờ",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "10 giờ",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "6 giờ",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Mỗi giờ vòi 1 chảy $u$ bể, vòi 2 chảy $v$ bể: $u + v = \\frac{5}{24}$, $4u + 3v = \\frac{3}{4}$. Giải ra $u = \\frac{1}{8}$, $v = \\frac{1}{12}$: vòi 1 chảy một mình đầy bể trong 8 giờ."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch01.q07",
+     "knowledgeCode": "kntt.toan.9.ch01.b04.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Mua 3 kg táo và 2 kg cam hết 190 nghìn đồng. Khi giá táo tăng 10% và giá cam giảm 20% thì mua 3 kg táo và 2 kg cam hết 188 nghìn đồng. Giá 1 kg táo lúc đầu là",
+     "options": [
+      {
+       "label": "A",
+       "content": "35 nghìn đồng",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "45 nghìn đồng",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "40 nghìn đồng",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "30 nghìn đồng",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Gọi giá táo, cam là $x, y$ (nghìn đồng): $3x + 2y = 190$ và $3{,}3x + 1{,}6y = 188$. Giải ra $x = 40$, $y = 35$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch01.q08",
+     "knowledgeCode": "kntt.toan.9.ch01.b05.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Có bao nhiêu giá trị của $m$ để hệ $\\left\\{\\begin{array}{l}x + my = 1\\\\mx + y = 1\\end{array}\\right.$ có nghiệm duy nhất $(x; y)$ thỏa mãn $x + y = 1$?",
+     "options": [
+      {
+       "label": "A",
+       "content": "1 giá trị",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "2 giá trị",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "Vô số giá trị",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "Không có giá trị nào",
+       "isCorrect": true
+      }
+     ],
+     "solution": "Hệ có nghiệm duy nhất khi $m \\ne \\pm 1$, khi đó $x = y = \\frac{1}{m + 1}$. Điều kiện $x + y = 1$ cho $m = 1$, bị loại. Không có giá trị nào của $m$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch01.q09",
+     "knowledgeCode": "kntt.toan.9.ch01.b05.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Cho hệ $\\left\\{\\begin{array}{l}x + y = m + 1\\\\x - y = 3m - 1\\end{array}\\right.$ có nghiệm $(x; y)$. Giá trị của $m$ để $x^2 + y^2$ nhỏ nhất là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$m = \\frac{1}{5}$",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "$m = \\frac{1}{4}$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$m = -\\frac{1}{5}$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$m = 0$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Giải hệ: $x = 2m$, $y = 1 - m$. Khi đó $x^2 + y^2 = 5m^2 - 2m + 1 = 5\\left(m - \\frac{1}{5}\\right)^2 + \\frac{4}{5}$, nhỏ nhất khi $m = \\frac{1}{5}$."
+    }
+   ]
+  },
+  {
+   "code": "tuteclass.toan.9.vdc.ch02",
+   "title": "Vận dụng cao – Chương 2 (TuteClass biên soạn)",
+   "chapter": "Chương 2: Phương trình và bất phương trình bậc nhất một ẩn",
+   "url": null,
+   "questions": [
+    {
+     "key": "tuteclass.toan.9.vdc.ch02.q01",
+     "knowledgeCode": "kntt.toan.9.ch02.b01.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Tổng các nghiệm của phương trình $(2x - 1)^2 - (x + 3)^2 = 0$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$\\frac{14}{3}$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$\\frac{10}{3}$",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "$4$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$-\\frac{10}{3}$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$(2x - 1 - x - 3)(2x - 1 + x + 3) = 0 \\Leftrightarrow (x - 4)(3x + 2) = 0$, nghiệm $x = 4$, $x = -\\frac{2}{3}$. Tổng bằng $\\frac{10}{3}$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch02.q02",
+     "knowledgeCode": "kntt.toan.9.ch02.b01.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Số nghiệm của phương trình $\\frac{x + 2}{x - 2} - \\frac{1}{x} = \\frac{2}{x(x - 2)}$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "0",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "2",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "1",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "3",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Điều kiện $x \\ne 0, x \\ne 2$. Quy đồng: $x(x + 2) - (x - 2) = 2 \\Leftrightarrow x(x + 1) = 0$, nên $x = 0$ (loại) hoặc $x = -1$ (nhận). Phương trình có 1 nghiệm."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch02.q03",
+     "knowledgeCode": "kntt.toan.9.ch02.b01.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Với giá trị nào của $m$ thì phương trình $\\frac{x + m}{x - 1} = 2$ vô nghiệm?",
+     "options": [
+      {
+       "label": "A",
+       "content": "$m = 1$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$m = -2$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$m = 2$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$m = -1$",
+       "isCorrect": true
+      }
+     ],
+     "solution": "Điều kiện $x \\ne 1$. Phương trình tương đương $x = m + 2$; vô nghiệm khi $m + 2 = 1$, tức $m = -1$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch02.q04",
+     "knowledgeCode": "kntt.toan.9.ch02.b02.k04",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Cho hai số thực $a, b$ thỏa mãn $a + b = 2$. Giá trị nhỏ nhất của $a^2 + b^2$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$2$",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "$4$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$1$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$0$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$2(a^2 + b^2) - (a + b)^2 = (a - b)^2 \\ge 0$ nên $a^2 + b^2 \\ge \\frac{(a + b)^2}{2} = 2$, dấu bằng khi $a = b = 1$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch02.q05",
+     "knowledgeCode": "kntt.toan.9.ch02.b02.k04",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Với $x > 0$, giá trị nhỏ nhất của biểu thức $x + \\frac{4}{x}$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$2$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$4$",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "$5$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$8$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$x + \\frac{4}{x} - 4 = \\frac{(x - 2)^2}{x} \\ge 0$ nên $x + \\frac{4}{x} \\ge 4$, dấu bằng khi $x = 2$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch02.q06",
+     "knowledgeCode": "kntt.toan.9.ch02.b02.k04",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Cho $a > b$. Xét các khẳng định: (i) $-3a + 1 < -3b + 1$; (ii) $a^2 > b^2$; (iii) $2a - 5 > 2b - 7$; (iv) $\\frac{a}{-2} > \\frac{b}{-2}$. Số khẳng định luôn đúng là",
+     "options": [
+      {
+       "label": "A",
+       "content": "1",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "3",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "2",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "4",
+       "isCorrect": false
+      }
+     ],
+     "solution": "(i) đúng (nhân với $-3$ đổi chiều rồi cộng 1). (ii) sai, ví dụ $a = 1, b = -2$. (iii) đúng vì $2a - 5 > 2b - 5 > 2b - 7$. (iv) sai vì chia cho số âm phải đổi chiều. Có 2 khẳng định đúng."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch02.q07",
+     "knowledgeCode": "kntt.toan.9.ch02.b04.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Bất phương trình $\\frac{x - 1}{3} - \\frac{2x + 1}{2} \\ge -3$ có bao nhiêu nghiệm nguyên dương?",
+     "options": [
+      {
+       "label": "A",
+       "content": "4",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "2",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "5",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "3",
+       "isCorrect": true
+      }
+     ],
+     "solution": "Nhân hai vế với 6: $2x - 2 - 6x - 3 \\ge -18 \\Leftrightarrow -4x \\ge -13 \\Leftrightarrow x \\le \\frac{13}{4}$. Các nghiệm nguyên dương là 1, 2, 3."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch02.q08",
+     "knowledgeCode": "kntt.toan.9.ch02.b04.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Giá trị lớn nhất của $m$ để $x = 2$ là một nghiệm của bất phương trình $3x - m \\ge 2m - 3$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$m = 3$",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "$m = 1$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$m = 9$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$m = -3$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Thay $x = 2$: $6 - m \\ge 2m - 3 \\Leftrightarrow m \\le 3$. Giá trị lớn nhất là $m = 3$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch02.q09",
+     "knowledgeCode": "kntt.toan.9.ch02.b04.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Giá cước taxi: 12 nghìn đồng cho 1 km đầu tiên và 9 nghìn đồng cho mỗi km tiếp theo. Với 120 nghìn đồng, hành khách đi được nhiều nhất bao nhiêu ki-lô-mét (số nguyên)?",
+     "options": [
+      {
+       "label": "A",
+       "content": "12 km",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "13 km",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "14 km",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "11 km",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Đi $x$ km ($x \\ge 1$) hết $12 + 9(x - 1)$ nghìn đồng. $12 + 9(x - 1) \\le 120 \\Leftrightarrow x \\le 13$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch02.q10",
+     "knowledgeCode": "kntt.toan.9.ch02.b05.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Có bao nhiêu số nguyên $x$ thỏa mãn đồng thời $2x - 3 < x + 5$ và $3(x + 1) \\ge x - 7$?",
+     "options": [
+      {
+       "label": "A",
+       "content": "12",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "14",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "13",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "15",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$2x - 3 < x + 5 \\Leftrightarrow x < 8$; $3(x + 1) \\ge x - 7 \\Leftrightarrow x \\ge -5$. Các số nguyên từ $-5$ đến $7$: 13 số."
+    }
+   ]
+  },
+  {
+   "code": "tuteclass.toan.9.vdc.ch03",
+   "title": "Vận dụng cao – Chương 3 (TuteClass biên soạn)",
+   "chapter": "Chương 3: Căn bậc hai và căn bậc ba",
+   "url": null,
+   "questions": [
+    {
+     "key": "tuteclass.toan.9.vdc.ch03.q01",
+     "knowledgeCode": "kntt.toan.9.ch03.b01.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Với $x < 3$, biểu thức $\\sqrt{x^2 - 6x + 9} + x - 1$ bằng",
+     "options": [
+      {
+       "label": "A",
+       "content": "$2x - 4$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$-2$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$4 - 2x$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$2$",
+       "isCorrect": true
+      }
+     ],
+     "solution": "$\\sqrt{x^2 - 6x + 9} = |x - 3| = 3 - x$ khi $x < 3$, nên biểu thức bằng $3 - x + x - 1 = 2$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch03.q02",
+     "knowledgeCode": "kntt.toan.9.ch03.b01.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Có bao nhiêu số nguyên $x$ thỏa mãn $\\sqrt{(x - 1)^2} + \\sqrt{(x - 5)^2} = 4$?",
+     "options": [
+      {
+       "label": "A",
+       "content": "5",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "4",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "3",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "Vô số",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Phương trình là $|x - 1| + |x - 5| = 4$. Vì $|x - 1| + |5 - x| \\ge |x - 1 + 5 - x| = 4$, dấu bằng khi $1 \\le x \\le 5$. Có 5 số nguyên: 1, 2, 3, 4, 5."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch03.q03",
+     "knowledgeCode": "kntt.toan.9.ch03.b02.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Giá trị của biểu thức $\\sqrt{7 + 4\\sqrt{3}} - \\sqrt{7 - 4\\sqrt{3}}$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$4$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$2\\sqrt{3}$",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "$2$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$4\\sqrt{3}$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$7 \\pm 4\\sqrt{3} = (2 \\pm \\sqrt{3})^2$ nên biểu thức bằng $(2 + \\sqrt{3}) - (2 - \\sqrt{3}) = 2\\sqrt{3}$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch03.q04",
+     "knowledgeCode": "kntt.toan.9.ch03.b02.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Giá trị của biểu thức $\\sqrt{6 + 2\\sqrt{5}} \\cdot \\left(\\sqrt{5} - 1\\right)$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$6$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$2\\sqrt{5}$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$4$",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "$5$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$6 + 2\\sqrt{5} = (\\sqrt{5} + 1)^2$ nên biểu thức bằng $(\\sqrt{5} + 1)(\\sqrt{5} - 1) = 5 - 1 = 4$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch03.q05",
+     "knowledgeCode": "kntt.toan.9.ch03.b04.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Giá trị của tổng $S = \\frac{1}{\\sqrt{1} + \\sqrt{2}} + \\frac{1}{\\sqrt{2} + \\sqrt{3}} + \\ldots + \\frac{1}{\\sqrt{99} + \\sqrt{100}}$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$10$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$99$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$\\sqrt{99}$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$9$",
+       "isCorrect": true
+      }
+     ],
+     "solution": "Trục căn thức ở mẫu: $\\frac{1}{\\sqrt{k} + \\sqrt{k + 1}} = \\sqrt{k + 1} - \\sqrt{k}$. Cộng lại: $S = \\sqrt{100} - \\sqrt{1} = 9$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch03.q06",
+     "knowledgeCode": "kntt.toan.9.ch03.b04.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Cho $P = \\left(\\frac{\\sqrt{x}}{\\sqrt{x} - 1} - \\frac{1}{x - \\sqrt{x}}\\right) : \\left(\\frac{1}{\\sqrt{x} + 1} + \\frac{2}{x - 1}\\right)$ với $x > 0, x \\ne 1$. Giá trị của $P$ khi $x = 4$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$\\frac{3}{2}$",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "$3$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$\\frac{5}{2}$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$2$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Ngoặc thứ nhất bằng $\\frac{x - 1}{\\sqrt{x}(\\sqrt{x} - 1)} = \\frac{\\sqrt{x} + 1}{\\sqrt{x}}$, ngoặc thứ hai bằng $\\frac{\\sqrt{x} + 1}{x - 1} = \\frac{1}{\\sqrt{x} - 1}$. Vậy $P = \\frac{x - 1}{\\sqrt{x}}$; với $x = 4$, $P = \\frac{3}{2}$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch03.q07",
+     "knowledgeCode": "kntt.toan.9.ch03.b04.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Có bao nhiêu số nguyên $x$ để biểu thức $A = \\frac{\\sqrt{x} + 3}{\\sqrt{x} - 2}$ có giá trị nguyên?",
+     "options": [
+      {
+       "label": "A",
+       "content": "4",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "3",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "2",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "6",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$A = 1 + \\frac{5}{\\sqrt{x} - 2}$. Nếu $\\sqrt{x}$ vô tỉ thì $A$ vô tỉ, nên $\\sqrt{x} = n$ nguyên và $n - 2 \\in \\{\\pm 1; \\pm 5\\}$, $n \\ge 0$: $n \\in \\{1; 3; 7\\}$, tức $x \\in \\{1; 9; 49\\}$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch03.q08",
+     "knowledgeCode": "kntt.toan.9.ch03.b05.k04",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Giá trị của biểu thức $\\sqrt[3]{2 + \\sqrt{5}} + \\sqrt[3]{2 - \\sqrt{5}}$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$2$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$\\sqrt[3]{4}$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$1$",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "$0$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Đặt $s$ là giá trị cần tìm, $a = \\sqrt[3]{2 + \\sqrt{5}}$, $b = \\sqrt[3]{2 - \\sqrt{5}}$: $a^3 + b^3 = 4$, $ab = \\sqrt[3]{4 - 5} = -1$. Từ $s^3 = a^3 + b^3 + 3abs$ có $s^3 + 3s - 4 = 0 \\Leftrightarrow (s - 1)(s^2 + s + 4) = 0$, nên $s = 1$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch03.q09",
+     "knowledgeCode": "kntt.toan.9.ch03.b05.k04",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Số nghiệm của phương trình $\\sqrt[3]{x + 1} = x + 1$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "2",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "1",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "0",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "3",
+       "isCorrect": true
+      }
+     ],
+     "solution": "Đặt $t = \\sqrt[3]{x + 1}$: $t = t^3 \\Leftrightarrow t(t - 1)(t + 1) = 0$, nên $x + 1 \\in \\{0; 1; -1\\}$, tức $x \\in \\{-1; 0; -2\\}$: 3 nghiệm."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch03.q10",
+     "knowledgeCode": "kntt.toan.9.ch03.b07.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Cho $x = \\sqrt{3 + 2\\sqrt{2}} - \\sqrt{3 - 2\\sqrt{2}}$. Giá trị của $x^2 + 2x$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$8$",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "$4$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$6$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$2$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$3 \\pm 2\\sqrt{2} = (\\sqrt{2} \\pm 1)^2$ nên $x = (\\sqrt{2} + 1) - (\\sqrt{2} - 1) = 2$ và $x^2 + 2x = 8$."
+    }
+   ]
+  },
+  {
+   "code": "tuteclass.toan.9.vdc.ch04",
+   "title": "Vận dụng cao – Chương 4 (TuteClass biên soạn)",
+   "chapter": "Chương 4: Hệ thức lượng trong tam giác vuông",
+   "url": null,
+   "questions": [
+    {
+     "key": "tuteclass.toan.9.vdc.ch04.q01",
+     "knowledgeCode": "kntt.toan.9.ch04.b01.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Giá trị của $A = \\sin^2 10^\\circ + \\sin^2 20^\\circ + \\sin^2 30^\\circ + \\ldots + \\sin^2 80^\\circ$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$8$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$4$",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "$\\frac{9}{2}$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$\\frac{7}{2}$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$\\sin(90^\\circ - \\alpha) = \\cos\\alpha$ nên ghép $\\sin^2 10^\\circ + \\sin^2 80^\\circ = \\sin^2 10^\\circ + \\cos^2 10^\\circ = 1$, tương tự các cặp $(20^\\circ, 70^\\circ), (30^\\circ, 60^\\circ), (40^\\circ, 50^\\circ)$. Vậy $A = 4$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch04.q02",
+     "knowledgeCode": "kntt.toan.9.ch04.b01.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Cho góc nhọn $\\alpha$ có $\\tan\\alpha = 2$. Giá trị của $\\frac{\\sin\\alpha + \\cos\\alpha}{\\sin\\alpha - \\cos\\alpha}$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$\\frac{1}{3}$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$-3$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$3$",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "$2$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Chia tử và mẫu cho $\\cos\\alpha > 0$: $\\frac{\\tan\\alpha + 1}{\\tan\\alpha - 1} = \\frac{3}{1} = 3$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch04.q03",
+     "knowledgeCode": "kntt.toan.9.ch04.b02.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Hai bạn đứng cùng phía của một tòa nhà, trên cùng một đường thẳng đi qua chân tòa nhà, cách nhau 20 m. Bạn ở xa nhìn đỉnh tòa nhà dưới góc $30^\\circ$, bạn ở gần nhìn dưới góc $45^\\circ$ so với phương ngang (bỏ qua chiều cao của mắt). Chiều cao của tòa nhà xấp xỉ",
+     "options": [
+      {
+       "label": "A",
+       "content": "20,0 m",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "34,6 m",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "14,6 m",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "27,3 m",
+       "isCorrect": true
+      }
+     ],
+     "solution": "Gọi chiều cao là $h$: khoảng cách đến chân nhà là $\\frac{h}{\\tan 30^\\circ} = h\\sqrt{3}$ và $\\frac{h}{\\tan 45^\\circ} = h$. Do đó $h\\sqrt{3} - h = 20$, $h = \\frac{20}{\\sqrt{3} - 1} = 10(\\sqrt{3} + 1) \\approx 27{,}3$ m."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch04.q04",
+     "knowledgeCode": "kntt.toan.9.ch04.b02.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Một chiếc thang dài 4 m được coi là an toàn khi góc giữa thang và mặt đất từ $60^\\circ$ đến $70^\\circ$. Khoảng cách nào sau đây từ chân thang đến chân tường là an toàn?",
+     "options": [
+      {
+       "label": "A",
+       "content": "1,5 m",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "1,2 m",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "2,2 m",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "2,5 m",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Khoảng cách là $4\\cos\\alpha$ với $60^\\circ \\le \\alpha \\le 70^\\circ$, tức từ $4\\cos 70^\\circ \\approx 1{,}37$ m đến $4\\cos 60^\\circ = 2$ m. Chỉ 1,5 m nằm trong khoảng này."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch04.q05",
+     "knowledgeCode": "kntt.toan.9.ch04.b04.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$ với $BH = 4$ cm, $CH = 9$ cm. Giá trị của $\\tan B$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$\\frac{2}{3}$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$\\frac{3}{2}$",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "$\\frac{6}{13}$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$\\frac{4}{9}$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$\\widehat{BAH} = \\widehat{C}$ (cùng phụ $\\widehat{B}$) nên $\\tan B = \\frac{AH}{BH}$ và $\\tan C = \\frac{AH}{CH}$; $\\tan B \\cdot \\tan C = 1$ cho $AH^2 = BH \\cdot CH = 36$, $AH = 6$. Vậy $\\tan B = \\frac{6}{4} = \\frac{3}{2}$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch04.q06",
+     "knowledgeCode": "kntt.toan.9.ch04.b04.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Cho tam giác $ABC$ có $AB = 6$ cm, $\\widehat{B} = 60^\\circ$, $\\widehat{C} = 45^\\circ$. Độ dài cạnh $AC$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$3\\sqrt{2}$ cm",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$6\\sqrt{2}$ cm",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$3\\sqrt{6}$ cm",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "$2\\sqrt{6}$ cm",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Kẻ đường cao $AH$: $AH = AB\\sin 60^\\circ = 3\\sqrt{3}$ cm. Trong tam giác $AHC$ vuông tại $H$: $AC = \\frac{AH}{\\sin 45^\\circ} = 3\\sqrt{3} \\cdot \\sqrt{2} = 3\\sqrt{6}$ cm."
+    }
+   ]
+  },
+  {
+   "code": "tuteclass.toan.9.vdc.ch05",
+   "title": "Vận dụng cao – Chương 5 (TuteClass biên soạn)",
+   "chapter": "Chương 5: Đường tròn",
+   "url": null,
+   "questions": [
+    {
+     "key": "tuteclass.toan.9.vdc.ch05.q01",
+     "knowledgeCode": "kntt.toan.9.ch05.b03.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Đường tròn $(O; 6\\text{ cm})$ có dây $AB = 6\\sqrt{3}$ cm. Độ dài cung nhỏ $AB$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$2\\pi$ cm",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$8\\pi$ cm",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$6\\pi$ cm",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$4\\pi$ cm",
+       "isCorrect": true
+      }
+     ],
+     "solution": "Gọi $H$ là trung điểm $AB$: $\\sin\\widehat{AOH} = \\frac{3\\sqrt{3}}{6} = \\frac{\\sqrt{3}}{2}$, nên $\\widehat{AOB} = 120^\\circ$. Độ dài cung nhỏ $AB$ là $\\frac{\\pi \\cdot 6 \\cdot 120}{180} = 4\\pi$ cm."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch05.q02",
+     "knowledgeCode": "kntt.toan.9.ch05.b03.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Cho hai đường tròn đồng tâm. Một dây của đường tròn lớn tiếp xúc với đường tròn nhỏ và có độ dài 10 cm. Diện tích hình vành khuyên giới hạn bởi hai đường tròn là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$25\\pi$ cm²",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "$100\\pi$ cm²",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$50\\pi$ cm²",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$10\\pi$ cm²",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Bán kính nhỏ $r$ vuông góc với dây tại trung điểm, nên $R^2 = r^2 + 5^2$. Diện tích vành khuyên $\\pi(R^2 - r^2) = 25\\pi$ cm², không phụ thuộc $r$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch05.q03",
+     "knowledgeCode": "kntt.toan.9.ch05.b03.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Một hình quạt tròn có bán kính 12 cm và diện tích $24\\pi$ cm². Độ dài cung của hình quạt đó là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$2\\pi$ cm",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$4\\pi$ cm",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "$6\\pi$ cm",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$8\\pi$ cm",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$S = \\frac{\\pi R^2 n}{360} = 24\\pi$ cho $n = 60^\\circ$; độ dài cung $l = \\frac{\\pi R n}{180} = 4\\pi$ cm (hoặc dùng $S = \\frac{lR}{2}$)."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch05.q04",
+     "knowledgeCode": "kntt.toan.9.ch05.b05.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Từ điểm $A$ nằm ngoài đường tròn $(O; 3\\text{ cm})$ với $OA = 5$ cm, kẻ hai tiếp tuyến $AB, AC$ ($B, C$ là tiếp điểm). Độ dài $BC$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$\\frac{12}{5}$ cm",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "4 cm",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$\\frac{24}{5}$ cm",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "6 cm",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$AB = \\sqrt{5^2 - 3^2} = 4$ cm. $OA$ là trung trực của $BC$; gọi $H = OA \\cap BC$ thì $BH = \\frac{AB \\cdot OB}{OA} = \\frac{12}{5}$, nên $BC = \\frac{24}{5}$ cm."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch05.q05",
+     "knowledgeCode": "kntt.toan.9.ch05.b05.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Từ điểm $M$ nằm ngoài đường tròn $(O; 5\\text{ cm})$ kẻ hai tiếp tuyến $MA, MB$ với $\\widehat{AMB} = 60^\\circ$. Chu vi tam giác $MAB$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$10\\sqrt{3}$ cm",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "15 cm",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$5\\sqrt{3}$ cm",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$15\\sqrt{3}$ cm",
+       "isCorrect": true
+      }
+     ],
+     "solution": "$MA = MB$ và $\\widehat{AMB} = 60^\\circ$ nên tam giác $MAB$ đều. $MO$ là phân giác: $MA = \\frac{OA}{\\tan 30^\\circ} = 5\\sqrt{3}$ cm. Chu vi $15\\sqrt{3}$ cm."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch05.q06",
+     "knowledgeCode": "kntt.toan.9.ch05.b06.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Hai đường tròn $(O; 5\\text{ cm})$ và $(O'; 3\\text{ cm})$ cắt nhau tại $A$ và $B$ với $AB = 6$ cm. Độ dài $OO'$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "4 cm",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "8 cm",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "7 cm",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "5 cm",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$OO'$ là trung trực của $AB$, cắt $AB$ tại trung điểm $H$, $AH = 3$ cm. $OH = \\sqrt{25 - 9} = 4$ cm, $O'H = \\sqrt{9 - 9} = 0$ (tức $O' \\equiv H$). Vậy $OO' = 4$ cm."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch05.q07",
+     "knowledgeCode": "kntt.toan.9.ch05.b06.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Hai đường tròn $(O; 4\\text{ cm})$ và $(O'; 1\\text{ cm})$ tiếp xúc ngoài. Một tiếp tuyến chung ngoài tiếp xúc với hai đường tròn tại $A$ và $B$. Độ dài $AB$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "5 cm",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "4 cm",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "3 cm",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$2\\sqrt{5}$ cm",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$OO' = 4 + 1 = 5$ cm. $OA$ và $O'B$ cùng vuông góc với $AB$ nên $AB^2 = OO'^2 - (OA - O'B)^2 = 25 - 9 = 16$, $AB = 4$ cm."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch05.q08",
+     "knowledgeCode": "kntt.toan.9.ch05.b08.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Cho tam giác đều cạnh 6 cm nội tiếp một đường tròn. Diện tích phần hình tròn nằm ngoài tam giác là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$12\\pi - 18\\sqrt{3}$ cm²",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$36\\pi - 9\\sqrt{3}$ cm²",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$12\\pi - 9\\sqrt{3}$ cm²",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "$9\\pi - 9\\sqrt{3}$ cm²",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Bán kính đường tròn ngoại tiếp tam giác đều cạnh $a$ là $\\frac{a\\sqrt{3}}{3} = 2\\sqrt{3}$ cm, diện tích hình tròn $12\\pi$ cm². Diện tích tam giác $\\frac{36\\sqrt{3}}{4} = 9\\sqrt{3}$ cm². Phần cần tìm: $12\\pi - 9\\sqrt{3}$ cm²."
+    }
+   ]
+  },
+  {
+   "code": "tuteclass.toan.9.vdc.ch07",
+   "title": "Vận dụng cao – Chương 6 (TuteClass biên soạn)",
+   "chapter": "Chương 6: Hàm số y = ax 2 (a ≠ 0). Phương trình bậc hai một ẩn",
+   "url": null,
+   "questions": [
+    {
+     "key": "tuteclass.toan.9.vdc.ch07.q01",
+     "knowledgeCode": "kntt.toan.9.ch07.b01.k04",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Quãng đường rơi tự do của một vật được tính bởi $s = 5t^2$ ($s$ tính bằng mét, $t$ tính bằng giây). Thả một vật từ độ cao 180 m. Trong giây cuối cùng trước khi chạm đất, vật rơi được",
+     "options": [
+      {
+       "label": "A",
+       "content": "45 m",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "5 m",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "125 m",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "55 m",
+       "isCorrect": true
+      }
+     ],
+     "solution": "$5t^2 = 180 \\Rightarrow t = 6$ s. Sau 5 s vật rơi được $5 \\cdot 25 = 125$ m, nên trong giây cuối vật rơi $180 - 125 = 55$ m."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch07.q02",
+     "knowledgeCode": "kntt.toan.9.ch07.b01.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Đường thẳng $y = 2x + 3$ cắt parabol $y = x^2$ tại hai điểm $A$ và $B$. Diện tích tam giác $OAB$ ($O$ là gốc tọa độ) là",
+     "options": [
+      {
+       "label": "A",
+       "content": "6",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "12",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "3",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "8",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$x^2 = 2x + 3 \\Leftrightarrow x = -1$ hoặc $x = 3$, nên $A(-1; 1)$, $B(3; 9)$. Đường thẳng cắt $Oy$ tại $(0; 3)$, nên $S = \\frac{1}{2} \\cdot 3 \\cdot (1 + 3) = 6$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch07.q03",
+     "knowledgeCode": "kntt.toan.9.ch07.b02.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Biết phương trình $x^2 - 2(m + 1)x + m^2 + 3 = 0$ có nghiệm kép. Nghiệm kép đó bằng",
+     "options": [
+      {
+       "label": "A",
+       "content": "$1$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$2$",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "$-2$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$4$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$\\Delta' = (m + 1)^2 - (m^2 + 3) = 2m - 2 = 0 \\Leftrightarrow m = 1$. Nghiệm kép $x = m + 1 = 2$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch07.q04",
+     "knowledgeCode": "kntt.toan.9.ch07.b02.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Số nghiệm của phương trình $(x^2 - 2x)^2 - 2(x^2 - 2x) - 3 = 0$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "4",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "2",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "3",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "1",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Đặt $t = x^2 - 2x$: $t^2 - 2t - 3 = 0 \\Leftrightarrow t = 3$ hoặc $t = -1$. $x^2 - 2x = 3$ cho $x = 3$, $x = -1$; $x^2 - 2x = -1$ cho $x = 1$. Có 3 nghiệm."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch07.q05",
+     "knowledgeCode": "kntt.toan.9.ch07.b02.k04",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Một mảnh đất hình chữ nhật có diện tích 360 m². Nếu tăng chiều rộng 2 m và giảm chiều dài 6 m thì diện tích không đổi. Chu vi mảnh đất là",
+     "options": [
+      {
+       "label": "A",
+       "content": "76 m",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "84 m",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "100 m",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "92 m",
+       "isCorrect": true
+      }
+     ],
+     "solution": "Gọi chiều rộng $x$, chiều dài $\\frac{360}{x}$: $(x + 2)\\left(\\frac{360}{x} - 6\\right) = 360 \\Leftrightarrow x^2 + 2x - 120 = 0$, $x = 10$. Chiều dài 36 m, chu vi $2(10 + 36) = 92$ m."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch07.q06",
+     "knowledgeCode": "kntt.toan.9.ch07.b04.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Gọi $x_1, x_2$ là hai nghiệm của phương trình $x^2 - 5x + 3 = 0$. Giá trị của $x_1^3 + x_2^3$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "80",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "125",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "98",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "35",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Theo định lí Viète: $x_1 + x_2 = 5$, $x_1x_2 = 3$. $x_1^3 + x_2^3 = (x_1 + x_2)^3 - 3x_1x_2(x_1 + x_2) = 125 - 45 = 80$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch07.q07",
+     "knowledgeCode": "kntt.toan.9.ch07.b04.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Giá trị của $m$ để phương trình $x^2 - 2x + m - 1 = 0$ có hai nghiệm $x_1, x_2$ thỏa mãn $x_1^2 + x_2^2 = 10$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$m = 2$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$m = -2$",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "$m = -3$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$m = 3$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Cần $\\Delta' = 2 - m \\ge 0$. Viète: $x_1 + x_2 = 2$, $x_1x_2 = m - 1$, nên $4 - 2(m - 1) = 10 \\Leftrightarrow m = -2$ (thỏa mãn)."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch07.q08",
+     "knowledgeCode": "kntt.toan.9.ch07.b04.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Tổng các giá trị của $m$ để phương trình $x^2 - (m + 2)x + m + 1 = 0$ có hai nghiệm phân biệt $x_1, x_2$ thỏa mãn $x_1 = 2x_2$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$1$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$-\\frac{1}{2}$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$\\frac{1}{2}$",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "$\\frac{3}{2}$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$a + b + c = 0$ nên hai nghiệm là $1$ và $m + 1$, phân biệt khi $m \\ne 0$. $1 = 2(m + 1)$ cho $m = -\\frac{1}{2}$; $m + 1 = 2$ cho $m = 1$. Tổng $\\frac{1}{2}$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch07.q09",
+     "knowledgeCode": "kntt.toan.9.ch07.b05.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Một ô tô đi quãng đường 120 km với vận tốc dự định. Đi được nửa quãng đường, xe nghỉ 12 phút; để đến đúng giờ, xe tăng vận tốc thêm 10 km/h trên nửa quãng đường còn lại. Vận tốc dự định là",
+     "options": [
+      {
+       "label": "A",
+       "content": "60 km/h",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "40 km/h",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "45 km/h",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "50 km/h",
+       "isCorrect": true
+      }
+     ],
+     "solution": "$\\frac{60}{v} - \\frac{60}{v + 10} = \\frac{1}{5} \\Leftrightarrow v^2 + 10v - 3000 = 0$, nghiệm dương $v = 50$ km/h."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch07.q10",
+     "knowledgeCode": "kntt.toan.9.ch07.b05.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Một nhóm bạn dự định chia đều 360 cuốn vở. Do có 4 bạn vắng nên mỗi bạn có mặt nhận thêm 3 cuốn. Số bạn trong nhóm lúc đầu là",
+     "options": [
+      {
+       "label": "A",
+       "content": "24",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "20",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "30",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "28",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$\\frac{360}{n - 4} - \\frac{360}{n} = 3 \\Leftrightarrow n^2 - 4n - 480 = 0$, nghiệm dương $n = 24$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch07.q11",
+     "knowledgeCode": "kntt.toan.9.ch07.b07.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Đường thẳng $y = mx + 1$ cắt parabol $y = x^2$ tại hai điểm có hoành độ $x_1, x_2$ thỏa mãn $|x_1 - x_2| = 2\\sqrt{2}$ khi",
+     "options": [
+      {
+       "label": "A",
+       "content": "$m = 2$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$m = \\pm 2$",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "$m = 4$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$m = \\pm 4$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$x^2 - mx - 1 = 0$ luôn có hai nghiệm ($ac < 0$). $(x_1 - x_2)^2 = (x_1 + x_2)^2 - 4x_1x_2 = m^2 + 4 = 8$, nên $m = \\pm 2$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch07.q12",
+     "knowledgeCode": "kntt.toan.9.ch07.b07.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Gọi $x_1, x_2$ là hai nghiệm của phương trình $x^2 - mx + m - 2 = 0$. Giá trị nhỏ nhất của $x_1^2 + x_2^2$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$4$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$2$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$3$",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "$0$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$\\Delta = m^2 - 4m + 8 = (m - 2)^2 + 4 > 0$ với mọi $m$. $x_1^2 + x_2^2 = m^2 - 2(m - 2) = (m - 1)^2 + 3 \\ge 3$, dấu bằng khi $m = 1$."
+    }
+   ]
+  },
+  {
+   "code": "tuteclass.toan.9.vdc.ch08",
+   "title": "Vận dụng cao – Chương 7 (TuteClass biên soạn)",
+   "chapter": "Chương 7: Tần số và tần số tương đối",
+   "url": null,
+   "questions": [
+    {
+     "key": "tuteclass.toan.9.vdc.ch08.q01",
+     "knowledgeCode": "kntt.toan.9.ch08.b02.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Khảo sát 40 học sinh về số anh chị em ruột, tần số tương đối của các giá trị 0, 1, 2, 3 lần lượt là 15%, 45%, 30%, 10%. Khảo sát thêm 10 học sinh, ai cũng có đúng 1 anh chị em. Tần số tương đối của giá trị 1 trong cả 50 học sinh là",
+     "options": [
+      {
+       "label": "A",
+       "content": "55%",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "45%",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "50%",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "56%",
+       "isCorrect": true
+      }
+     ],
+     "solution": "Lúc đầu có $40 \\cdot 45\\% = 18$ học sinh có 1 anh chị em; sau khi thêm là $28$ trên $50$ học sinh, tức $\\frac{28}{50} = 56\\%$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch08.q02",
+     "knowledgeCode": "kntt.toan.9.ch08.b04.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Thời gian tự học (phút) của một nhóm học sinh được ghép nhóm: $[0; 10)$ có 5 bạn, $[10; 20)$ có 13 bạn, $[20; 30)$ có $x$ bạn, $[30; 40)$ có 7 bạn. Biết tần số tương đối của nhóm $[20; 30)$ là 37,5%. Giá trị của $x$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "15",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "10",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "12",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "9",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$\\frac{x}{25 + x} = \\frac{3}{8} \\Leftrightarrow 8x = 75 + 3x \\Leftrightarrow x = 15$."
+    }
+   ]
+  },
+  {
+   "code": "tuteclass.toan.9.vdc.ch09",
+   "title": "Vận dụng cao – Chương 8 (TuteClass biên soạn)",
+   "chapter": "Chương 8: Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+   "url": null,
+   "questions": [
+    {
+     "key": "tuteclass.toan.9.vdc.ch09.q01",
+     "knowledgeCode": "kntt.toan.9.ch09.b02.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Gieo đồng thời hai con xúc xắc cân đối. Xác suất để tổng số chấm xuất hiện là một số nguyên tố là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$\\frac{1}{3}$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$\\frac{5}{12}$",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "$\\frac{7}{18}$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$\\frac{1}{2}$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Có 36 kết quả. Tổng là 2, 3, 5, 7, 11 lần lượt có 1, 2, 4, 6, 2 kết quả: 15 kết quả thuận lợi. Xác suất $\\frac{15}{36} = \\frac{5}{12}$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch09.q02",
+     "knowledgeCode": "kntt.toan.9.ch09.b02.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Chọn ngẫu nhiên một số tự nhiên có hai chữ số. Xác suất để số đó chia hết cho 3 nhưng không chia hết cho 9 là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$\\frac{1}{3}$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$\\frac{1}{9}$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$\\frac{2}{9}$",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "$\\frac{1}{4}$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Có 90 số. Số chia hết cho 3: 30 số (12 đến 99); chia hết cho 9: 10 số. Thuận lợi: 20 số, xác suất $\\frac{20}{90} = \\frac{2}{9}$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch09.q03",
+     "knowledgeCode": "kntt.toan.9.ch09.b04.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Một hộp có 3 viên bi đỏ và 2 viên bi xanh. Lấy lần lượt hai viên bi, không hoàn lại. Xác suất để hai viên bi lấy ra khác màu là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$\\frac{2}{5}$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$\\frac{6}{25}$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$\\frac{12}{25}$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$\\frac{3}{5}$",
+       "isCorrect": true
+      }
+     ],
+     "solution": "Không gian mẫu có $5 \\cdot 4 = 20$ kết quả. Khác màu: đỏ trước xanh sau $3 \\cdot 2 = 6$, xanh trước đỏ sau $2 \\cdot 3 = 6$, tổng 12. Xác suất $\\frac{12}{20} = \\frac{3}{5}$."
+    }
+   ]
+  },
+  {
+   "code": "tuteclass.toan.9.vdc.ch10",
+   "title": "Vận dụng cao – Chương 9 (TuteClass biên soạn)",
+   "chapter": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+   "url": null,
+   "questions": [
+    {
+     "key": "tuteclass.toan.9.vdc.ch10.q01",
+     "knowledgeCode": "kntt.toan.9.ch10.b01.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Tam giác $ABC$ nội tiếp đường tròn $(O)$ có $\\widehat{BAC} = 70^\\circ$. Số đo góc $\\widehat{OBC}$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$20^\\circ$",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "$30^\\circ$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$40^\\circ$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$10^\\circ$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Góc ở tâm $\\widehat{BOC} = 2\\widehat{BAC} = 140^\\circ$ (tam giác nhọn tại $A$). Tam giác $OBC$ cân tại $O$ nên $\\widehat{OBC} = \\frac{180^\\circ - 140^\\circ}{2} = 20^\\circ$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch10.q02",
+     "knowledgeCode": "kntt.toan.9.ch10.b01.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Tam giác $ABC$ nội tiếp đường tròn $(O; 4\\text{ cm})$ có $\\widehat{BAC} = 30^\\circ$. Độ dài $BC$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$4\\sqrt{3}$ cm",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "4 cm",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "2 cm",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "8 cm",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$\\widehat{BOC} = 2 \\cdot 30^\\circ = 60^\\circ$, tam giác $OBC$ cân có góc $60^\\circ$ nên đều: $BC = OB = 4$ cm."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch10.q03",
+     "knowledgeCode": "kntt.toan.9.ch10.b02.k04",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Tam giác vuông có hai cạnh góc vuông 6 cm và 8 cm. Bán kính đường tròn nội tiếp tam giác là",
+     "options": [
+      {
+       "label": "A",
+       "content": "5 cm",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "3 cm",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "2 cm",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "4 cm",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Cạnh huyền 10 cm, diện tích 24 cm², nửa chu vi 12 cm. $S = p \\cdot r$ cho $r = \\frac{24}{12} = 2$ cm."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch10.q04",
+     "knowledgeCode": "kntt.toan.9.ch10.b02.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Một tam giác đều có bán kính đường tròn ngoại tiếp bằng 4 cm. Diện tích tam giác đó là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$48\\sqrt{3}$ cm²",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$6\\sqrt{3}$ cm²",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$24\\sqrt{3}$ cm²",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$12\\sqrt{3}$ cm²",
+       "isCorrect": true
+      }
+     ],
+     "solution": "$R = \\frac{a\\sqrt{3}}{3} = 4$ cho $a = 4\\sqrt{3}$ cm. Diện tích $\\frac{a^2\\sqrt{3}}{4} = \\frac{48\\sqrt{3}}{4} = 12\\sqrt{3}$ cm²."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch10.q05",
+     "knowledgeCode": "kntt.toan.9.ch10.b04.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Tứ giác $ABCD$ nội tiếp đường tròn có $\\widehat{A} - \\widehat{C} = 40^\\circ$ và $\\widehat{B} = 2\\widehat{D}$. Số đo góc $\\widehat{A}$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$110^\\circ$",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "$70^\\circ$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$120^\\circ$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$100^\\circ$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Tứ giác nội tiếp: $\\widehat{A} + \\widehat{C} = 180^\\circ$, kết hợp $\\widehat{A} - \\widehat{C} = 40^\\circ$ cho $\\widehat{A} = 110^\\circ$ (và $\\widehat{B} = 120^\\circ$, $\\widehat{D} = 60^\\circ$)."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch10.q06",
+     "knowledgeCode": "kntt.toan.9.ch10.b04.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Cho tam giác nhọn $ABC$, các đường cao $BD$ và $CE$ cắt nhau tại $H$. Trong sáu điểm $A, B, C, D, E, H$ có bao nhiêu bộ bốn điểm là bốn đỉnh của một tứ giác nội tiếp?",
+     "options": [
+      {
+       "label": "A",
+       "content": "1",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "2",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "3",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "4",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$ADHE$ nội tiếp vì $\\widehat{ADH} + \\widehat{AEH} = 180^\\circ$; $BCDE$ nội tiếp vì $D, E$ cùng nhìn $BC$ dưới góc vuông. Các bộ còn lại hoặc có ba điểm thẳng hàng ($A, E, B$; $A, D, C$; $B, H, D$; $C, H, E$) hoặc không cùng nằm trên một đường tròn ($H$ nằm trong tam giác $ABC$)."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch10.q07",
+     "knowledgeCode": "kntt.toan.9.ch10.b05.k01",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Một đa giác đều có 20 đường chéo. Số đo mỗi góc trong của đa giác đó là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$120^\\circ$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$140^\\circ$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$135^\\circ$",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "$144^\\circ$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Đa giác $n$ cạnh có $\\frac{n(n - 3)}{2}$ đường chéo: $n(n - 3) = 40 \\Rightarrow n = 8$. Mỗi góc trong $\\frac{(8 - 2) \\cdot 180^\\circ}{8} = 135^\\circ$."
+    }
+   ]
+  },
+  {
+   "code": "tuteclass.toan.9.vdc.ch11",
+   "title": "Vận dụng cao – Chương 10 (TuteClass biên soạn)",
+   "chapter": "Chương 10: Một số hình khối trong thực tiễn",
+   "url": null,
+   "questions": [
+    {
+     "key": "tuteclass.toan.9.vdc.ch11.q01",
+     "knowledgeCode": "kntt.toan.9.ch11.b01.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Một hình nón có bán kính đáy 3 cm và diện tích xung quanh $15\\pi$ cm². Thể tích hình nón là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$15\\pi$ cm³",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$36\\pi$ cm³",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$45\\pi$ cm³",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$12\\pi$ cm³",
+       "isCorrect": true
+      }
+     ],
+     "solution": "$S_{xq} = \\pi r l = 15\\pi$ cho $l = 5$ cm, chiều cao $h = \\sqrt{25 - 9} = 4$ cm. $V = \\frac{1}{3}\\pi r^2 h = 12\\pi$ cm³."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch11.q02",
+     "knowledgeCode": "kntt.toan.9.ch11.b01.k04",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Quay tam giác vuông có hai cạnh góc vuông 3 cm và 4 cm một vòng quanh cạnh huyền. Thể tích hình tạo thành là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$\\frac{48\\pi}{5}$ cm³",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "$12\\pi$ cm³",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$16\\pi$ cm³",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$\\frac{96\\pi}{5}$ cm³",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Hình tạo thành gồm hai hình nón chung đáy, bán kính đáy là đường cao ứng với cạnh huyền $r = \\frac{3 \\cdot 4}{5} = \\frac{12}{5}$ cm, tổng hai chiều cao bằng cạnh huyền 5 cm. $V = \\frac{1}{3}\\pi r^2 \\cdot 5 = \\frac{48\\pi}{5}$ cm³."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch11.q03",
+     "knowledgeCode": "kntt.toan.9.ch11.b04.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Một cốc hình trụ có bán kính đáy 3 cm, chiều cao 12 cm, đang chứa nước cao 8 cm. Thả vào cốc 4 viên bi sắt hình cầu bán kính 1,5 cm (chìm hoàn toàn). Mực nước trong cốc lúc này cao",
+     "options": [
+      {
+       "label": "A",
+       "content": "9 cm",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "10 cm",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "12 cm",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "11 cm",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Thể tích 4 viên bi: $4 \\cdot \\frac{4}{3}\\pi \\cdot 1{,}5^3 = 18\\pi$ cm³. Nước dâng thêm $\\frac{18\\pi}{\\pi \\cdot 3^2} = 2$ cm, mực nước cao 10 cm (chưa tràn cốc)."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch11.q04",
+     "knowledgeCode": "kntt.toan.9.ch11.b02.k04",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Một quả bóng hình cầu đặt vừa khít trong một hộp hình lập phương cạnh 20 cm. Tỉ số giữa thể tích quả bóng và thể tích hộp là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$\\frac{\\pi}{4}$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$\\frac{\\pi}{3}$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$\\frac{\\pi}{6}$",
+       "isCorrect": true
+      },
+      {
+       "label": "D",
+       "content": "$\\frac{2\\pi}{3}$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Bán kính bóng bằng nửa cạnh hộp, $R = 10$ cm. $\\frac{\\frac{4}{3}\\pi \\cdot 10^3}{20^3} = \\frac{\\pi}{6}$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch11.q05",
+     "knowledgeCode": "kntt.toan.9.ch11.b02.k03",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Một hình cầu nằm vừa khít trong một hình trụ (tiếp xúc hai đáy và mặt xung quanh). Tỉ số giữa diện tích mặt cầu và diện tích xung quanh của hình trụ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$\\frac{2}{3}$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$\\frac{1}{2}$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$\\frac{3}{2}$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$1$",
+       "isCorrect": true
+      }
+     ],
+     "solution": "Hình trụ có bán kính đáy $R$ và chiều cao $2R$: $S_{xq} = 2\\pi R \\cdot 2R = 4\\pi R^2$, bằng diện tích mặt cầu. Tỉ số bằng 1."
+    }
+   ]
+  },
+  {
+   "code": "tuteclass.toan.9.vdc.ch13",
+   "title": "Vận dụng cao – Bài tập ôn tập cuối năm (TuteClass biên soạn)",
+   "chapter": "Bài tập ôn tập cuối năm",
+   "url": null,
+   "questions": [
+    {
+     "key": "tuteclass.toan.9.vdc.ch13.q01",
+     "knowledgeCode": "kntt.toan.9.ch13.b01.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Cho hai số dương $x, y$ thỏa mãn $x + y = 1$. Giá trị nhỏ nhất của $\\left(1 + \\frac{1}{x}\\right)\\left(1 + \\frac{1}{y}\\right)$ là",
+     "options": [
+      {
+       "label": "A",
+       "content": "$9$",
+       "isCorrect": true
+      },
+      {
+       "label": "B",
+       "content": "$8$",
+       "isCorrect": false
+      },
+      {
+       "label": "C",
+       "content": "$4$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$5$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "Khai triển: $1 + \\frac{x + y}{xy} + \\frac{1}{xy} = 1 + \\frac{2}{xy}$. Vì $xy \\le \\frac{(x + y)^2}{4} = \\frac{1}{4}$ nên biểu thức $\\ge 1 + 8 = 9$, dấu bằng khi $x = y = \\frac{1}{2}$."
+    },
+    {
+     "key": "tuteclass.toan.9.vdc.ch13.q02",
+     "knowledgeCode": "kntt.toan.9.ch13.b01.k02",
+     "level": "ApplyHigh",
+     "type": "MCQ",
+     "content": "Trên parabol $y = x^2$ lấy hai điểm $A, B$ có hoành độ lần lượt là $-1$ và $2$. Điểm $C(0; c)$ thẳng hàng với $A$ và $B$ khi",
+     "options": [
+      {
+       "label": "A",
+       "content": "$c = 1$",
+       "isCorrect": false
+      },
+      {
+       "label": "B",
+       "content": "$c = 2$",
+       "isCorrect": true
+      },
+      {
+       "label": "C",
+       "content": "$c = 3$",
+       "isCorrect": false
+      },
+      {
+       "label": "D",
+       "content": "$c = -2$",
+       "isCorrect": false
+      }
+     ],
+     "solution": "$A(-1; 1)$, $B(2; 4)$. Đường thẳng $AB$: $y = ax + b$ với $-a + b = 1$, $2a + b = 4$, nên $a = 1, b = 2$. $C$ thuộc $AB$ khi $c = 2$."
+    }
+   ]
+  }
+ ]
+}

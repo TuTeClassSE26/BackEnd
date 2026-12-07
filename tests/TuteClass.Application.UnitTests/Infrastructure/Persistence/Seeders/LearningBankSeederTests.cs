@@ -26,7 +26,10 @@ public sealed class LearningBankSeederTests
         File.Exists(DataPath).Should().BeTrue("the data file is copied to the output");
         using var file = JsonDocument.Parse(await File.ReadAllTextAsync(DataPath));
         var sources = file.RootElement.GetProperty("sources").EnumerateArray().ToList();
-        var questions = sources.SelectMany(s => s.GetProperty("questions").EnumerateArray()).ToList();
+        using var applyHighFile = JsonDocument.Parse(await File.ReadAllTextAsync(ApplyHighPath));
+        var applyHighQuestions = applyHighFile.RootElement.GetProperty("sources").EnumerateArray()
+            .SelectMany(s => s.GetProperty("questions").EnumerateArray()).ToList();
+        var questions = sources.SelectMany(s => s.GetProperty("questions").EnumerateArray()).Concat(applyHighQuestions).ToList();
         var questionCodes = questions.Select(q => q.GetProperty("knowledgeCode").GetString()!).Distinct().ToList();
         using var cardFile = JsonDocument.Parse(await File.ReadAllTextAsync(CardsPath));
         var cardSpecs = cardFile.RootElement.GetProperty("cards").EnumerateArray().ToList();
@@ -95,8 +98,11 @@ public sealed class LearningBankSeederTests
         var seeded = await db.LearningSharedQuestions.Include(q => q.Options).ToListAsync();
         seeded.Should().HaveCount(questions.Count);
         seeded.Where(q => q.QuestionType == "MCQ").Should().OnlyContain(q => q.Options.Count(o => o.IsCorrect) == 1);
-        // Reviewed Vận dụng cao questions (decisions.json "level") reach the bank with their level.
-        seeded.Count(q => q.CognitiveLevel == CognitiveLevel.ApplyHigh).Should().Be(10);
+        // Vận dụng cao: the reviewed VietJack ones (decisions.json "level") and the ones written for TuteClass.
+        applyHighQuestions.Should().HaveCountGreaterThanOrEqualTo(60);
+        seeded.Count(q => q.CognitiveLevel == CognitiveLevel.ApplyHigh).Should().Be(10 + applyHighQuestions.Count);
+        seeded.Where(q => q.SourceTitle!.StartsWith("Vận dụng cao", StringComparison.Ordinal))
+            .Should().HaveCount(applyHighQuestions.Count).And.OnlyContain(q => q.SourceUrl == null);
 
         // Any teacher's learning-path bank sees every shared question, and every one is playable.
         var otherTeacher = Guid.NewGuid();
@@ -123,6 +129,9 @@ public sealed class LearningBankSeederTests
         deck.Cards.Should().OnlyContain(c => c.SourceCardId.HasValue && c.Keyword != null);
         LearningContentBuilder.BuildMatching(lesson, 6, cards).Pairs.Should().HaveCountGreaterThanOrEqualTo(4);
     }
+
+    private static readonly string ApplyHighPath = Path.Combine(
+        AppContext.BaseDirectory, "Persistence", "Seeders", "LearningBank", "data", "kntt-toan-9-vdc.json");
 
     private static readonly string CardsPath = Path.Combine(
         AppContext.BaseDirectory, "Persistence", "Seeders", "LearningBank", "data", "kntt-toan-9-cards.json");

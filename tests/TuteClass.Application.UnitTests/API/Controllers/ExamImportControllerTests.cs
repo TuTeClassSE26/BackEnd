@@ -160,4 +160,33 @@ public sealed class ExamImportControllerTests
         response.PreviewAvailable.Should().BeTrue();
         response.Error.Should().BeNull();
     }
+
+    // The publish step needs the class; the service found it but the response used to drop it.
+    [Fact]
+    public async Task Status_Responses_Carry_The_Jobs_Class()
+    {
+        var jobId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var statusDto = new ExamImportJobStatusDto(
+            jobId, "VERIFIED", 100, "verified", true, DateTime.UtcNow, null, classId);
+        _assignmentServiceMock.Setup(s => s.GetJobStatusAsync(jobId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(statusDto);
+        _assignmentServiceMock.Setup(s => s.VerifyImportAsync(jobId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(statusDto);
+        _assignmentServiceMock.Setup(s => s.ReopenReviewAsync(jobId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(statusDto with { Status = "REVIEW_REQUIRED" });
+
+        var results = new[]
+        {
+            (await _controller.GetJobStatus(jobId, CancellationToken.None)).Result,
+            (await _controller.VerifyImport(jobId, CancellationToken.None)).Result,
+            (await _controller.ReopenReview(jobId, CancellationToken.None)).Result,
+        };
+
+        foreach (var result in results)
+        {
+            var ok = result.Should().BeOfType<OkObjectResult>().Subject;
+            ok.Value.Should().BeOfType<ExamImportJobStatusResponse>().Which.ClassId.Should().Be(classId);
+        }
+    }
 }

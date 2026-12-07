@@ -79,7 +79,8 @@ public sealed class AiInputProjector(IOptions<AssessmentPipelineOptions>? pipeli
                 request.Context.StudentId,
                 request.Context.SubjectId,
                 request.Context.FromUtc,
-                request.Context.ToUtcExclusive,
+                // ToUtcExclusive is "today" for the popup, so it is left out on purpose: the
+                // fingerprint must only change when the student's data changes, not every day.
                 request.Context.Locale
             },
             assessments = request.Assessments

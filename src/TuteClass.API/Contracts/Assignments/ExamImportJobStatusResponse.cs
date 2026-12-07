@@ -7,7 +7,8 @@ public sealed record ExamImportJobStatusResponse(
     string? CurrentStage,
     bool PreviewAvailable,
     DateTime? CompletedAt,
-    ExamImportJobErrorResponse? Error);
+    ExamImportJobErrorResponse? Error,
+    Guid? ClassId = null);
 
 public sealed record ExamImportJobErrorResponse(
     string Code,

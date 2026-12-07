@@ -11,4 +11,5 @@ public sealed record StudentSessionAttendanceDto(
     DateTime StartDateTime,
     DateTime EndDateTime,
     string? AttendanceStatus,
-    string SessionStatus = "Scheduled");
+    string SessionStatus = "Scheduled",
+    string? LessonTitle = null);

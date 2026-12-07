@@ -636,12 +636,94 @@ def build_cards() -> None:
             print(f"  no card: {node} {lesson[:30]} | {name[:70]}")
 
 
+# ── Knowledge base for the AI service (RAG) ───────────────────────────────────
+
+# Seed rubrics of AI_Services (same layout as data/seed_rubrics/10/phys); the API embeds new files at startup.
+RUBRICS_OUT = HERE.parents[5] / "AI_Services" / "data" / "seed_rubrics" / "9" / "math" / "kntt_trac_nghiem"
+LEVEL_VI = {"Recognize": "Nhận biết", "Understand": "Thông hiểu", "Apply": "Vận dụng", "ApplyHigh": "Vận dụng cao"}
+
+
+def _lesson_title(name: str) -> str:
+    """'Luyện tập chung: Nhận biết …' → the knowledge text only (raw knowledge names carry the lesson as prefix)."""
+    return name.split(": ", 1)[1] if ": " in name and len(name.split(": ", 1)[0]) < 40 else name
+
+
+def rubrics(out_dir: Path) -> None:
+    """data/kntt-toan-9.json (reviewed questions) + raw explanations → AI seed rubrics, one file per source page.
+
+    Every question becomes a "mcq" knowledge document (true/false items keep their four statements as options a–d):
+    problem, options, reviewed answer, VietJack solution, level, chapter / lesson and the "yêu cầu cần đạt" it tests.
+    A question whose key was corrected keeps no VietJack solution: it explains the wrong answer.
+    """
+    data = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    total = 0
+    for source in data["sources"]:
+        raw = json.loads((RAW / f"{source['code']}.json").read_text(encoding="utf-8"))
+        by_number = {q["number"]: q for q in raw["questions"]}
+        knowledge = {k["code"]: _lesson_title(k["name"]) for k in raw["knowledge"]}
+        lesson = raw["name"].replace("Trắc nghiệm tổng hợp ", "")
+        if source["code"].endswith(".review"):
+            lesson = f"Ôn tập {raw['chapter'].split(':')[0]}"
+        items = []
+        for q in source["questions"]:
+            number = int(q["key"].rsplit(".q", 1)[1])
+            original = by_number[number]
+            requirement = knowledge.get(q["knowledgeCode"]) or lesson
+            options = {o["label"]: o["content"] for o in q["options"]}
+            if q["type"] == "TRUE_FALSE":
+                answer = "; ".join(f"{o['label']}) {'Đúng' if o['isCorrect'] else 'Sai'}" for o in q["options"])
+                correct = None
+            else:
+                right = next(o for o in q["options"] if o["isCorrect"])
+                answer = f"Đáp án {right['label']}: {right['content']}"
+                correct = right["label"]
+            solution = "" if q.get("corrected") else (original.get("explanation") or "").strip()
+            # "Đáp án đúng là: B" heads every VietJack solution; the explanation is what follows.
+            explanation = re.sub(r"^Đáp án(?: đúng)?(?: là)?\s*:[^\n]*\n?", "", solution).strip() or None
+            items.append({
+                "$schema_version": "1.1.0",
+                "id": f"TOAN_9_KNTT_TN_{source['code'].split('.', 3)[3].upper().replace('.', '_')}_Q{number:03d}",
+                "metadata": {
+                    "subject": "Toán",
+                    "grade": 9,
+                    "topic": source["chapter"],
+                    "sub_topic": lesson,
+                    "difficulty_level": LEVEL_VI[q["level"]],
+                    "question_type": "mcq",
+                    "source_type": "TN",
+                    "source_url": source["url"],
+                    "source_provider": "VietJack",
+                },
+                "search_context": {
+                    "keywords": [requirement, lesson.split(": ", 1)[-1]],
+                    "embedding_text": f"Môn: Toán 9. {lesson}. {requirement}",
+                },
+                "raw_data": {"raw_problem": q["content"], "options": options, "official_solution": solution},
+                "distilled_rubric": {
+                    "core_concept": requirement,
+                    "final_answer": answer,
+                    "correct_option": correct,
+                    "explanation": explanation,
+                    "common_pitfalls": [],
+                },
+            })
+        target = out_dir / f"{source['code'].split('.', 3)[3].replace('.', '_')}.json"
+        target.write_text(json.dumps(items, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        total += len(items)
+    print(f"{out_dir}: {len(data['sources'])} files, {total} documents")
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["raw", "summary", "build", "cards"])
+    parser.add_argument("command", choices=["raw", "summary", "build", "cards", "rubrics"])
     parser.add_argument("--only", default=None)
+    parser.add_argument("--out", default=None, help="rubrics: output folder (default: AI_Services seed rubrics)")
     args = parser.parse_args()
+    if args.command == "rubrics":
+        rubrics(Path(args.out) if args.out else RUBRICS_OUT)
+        return
 
     RAW.mkdir(exist_ok=True)
     if args.command == "summary":

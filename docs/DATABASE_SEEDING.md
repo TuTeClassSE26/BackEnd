@@ -470,14 +470,14 @@ FE smoke:
 
 ```text
 Login: teacher@tuteclass.local / Password123!
-List: /teacher/assignments?classId=55555555-5555-5555-5555-555555555501
+List: /teacher/assignments?classId=a3b53a6f-749a-4dfe-9436-1e7225529ff1
 Click draft → /teacher/assignments/imports/ffffffff-ffff-ffff-ffff-ffffffffff01?classId=...&step=editor
 ```
 
 Fallback URL trực tiếp (không cần click list):
 
 ```text
-http://localhost:8081/teacher/assignments/imports/ffffffff-ffff-ffff-ffff-ffffffffff01?step=editor&classId=55555555-5555-5555-5555-555555555501
+http://localhost:8081/teacher/assignments/imports/ffffffff-ffff-ffff-ffff-ffffffffff01?step=editor&classId=a3b53a6f-749a-4dfe-9436-1e7225529ff1
 ```
 
 ### 6.13 ServicePlans — Gói dịch vụ giáo viên
