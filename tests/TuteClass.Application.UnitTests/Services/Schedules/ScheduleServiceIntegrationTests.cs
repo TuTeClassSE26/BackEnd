@@ -140,6 +140,123 @@ public sealed class ScheduleServiceIntegrationTests
         backward.DeletedCount.Should().Be(0);
     }
 
+    [Fact]
+    public async Task UpdatePattern_RepeatedWeekdayEdits_KeepOneSeriesWithoutExtraOrConflictingSessions()
+    {
+        await using var db = CreateDbContext();
+        var data = CreateData();
+        var pattern = new SchedulePattern
+        {
+            PatternId = Guid.NewGuid(),
+            ClassId = data.Class.ClassId,
+            Class = data.Class,
+            DaysOfWeek = "Monday,Wednesday",
+            StartTime = "08:00",
+            EndTime = "09:30",
+            StartDate = new DateTime(2026, 9, 7, 0, 0, 0, DateTimeKind.Utc),
+            RepeatEndType = "Occurrences",
+            Occurrences = 4
+        };
+        var sessions = new[] { 7, 9, 14, 16 }
+            .Select(day => CreateSession(data.Class, Utc(2026, 9, day, 1, 0), $"Buổi {day}"))
+            .ToList();
+        sessions.ForEach(session => session.PatternId = pattern.PatternId);
+        db.AddRange(data.Role, data.User, data.Teacher, data.Subject, data.Class, data.Settings, pattern);
+        db.AddRange(sessions);
+        await db.SaveChangesAsync();
+        var sut = CreateService(db, data.User.UserId);
+
+        // Sửa T2 -> T3 rồi T3 -> T2 (từ buổi đầu tiên).
+        await EditSeriesFrom(db, sut, 7, DayOfWeek.Tuesday, DayOfWeek.Wednesday);
+        (await ActiveDays(db)).Should().Equal(8, 9, 15, 16);
+        await EditSeriesFrom(db, sut, 8, DayOfWeek.Monday, DayOfWeek.Wednesday);
+        (await ActiveDays(db)).Should().Equal(7, 9, 14, 16);
+
+        // Sửa từ buổi thứ 4 (9/9): T4 -> T3. Buổi T2 cùng tuần giữ nguyên, không sinh buổi dư.
+        await EditSeriesFrom(db, sut, 9, DayOfWeek.Monday, DayOfWeek.Tuesday);
+        (await ActiveDays(db)).Should().Equal(7, 8, 14, 15);
+
+        // Sửa ngược T3 -> T4 không được báo trùng với chính buổi T2 của lớp.
+        await EditSeriesFrom(db, sut, 8, DayOfWeek.Monday, DayOfWeek.Wednesday);
+        (await ActiveDays(db)).Should().Equal(7, 9, 14, 16);
+
+        // Toàn bộ buổi tương lai vẫn thuộc một pattern, nên sửa từ buổi đầu áp dụng cho cả chuỗi.
+        db.ChangeTracker.Clear();
+        (await db.ClassSessions.Where(session => !session.IsDeleted).Select(session => session.PatternId).Distinct().CountAsync())
+            .Should().Be(1);
+        await EditSeriesFrom(db, sut, 7, DayOfWeek.Tuesday, DayOfWeek.Wednesday);
+        (await ActiveDays(db)).Should().Equal(8, 9, 15, 16);
+    }
+
+    [Fact]
+    public async Task PreviewPatternUpdate_MatchesSavedResultAndDoesNotPersist()
+    {
+        await using var db = CreateDbContext();
+        var data = CreateData();
+        var pattern = new SchedulePattern
+        {
+            PatternId = Guid.NewGuid(),
+            ClassId = data.Class.ClassId,
+            Class = data.Class,
+            DaysOfWeek = "Monday,Wednesday",
+            StartTime = "08:00",
+            EndTime = "09:30",
+            StartDate = new DateTime(2026, 9, 7, 0, 0, 0, DateTimeKind.Utc),
+            RepeatEndType = "Occurrences",
+            Occurrences = 5
+        };
+        var sessions = new[] { 7, 9, 14, 16, 21 }
+            .Select(day => CreateSession(data.Class, Utc(2026, 9, day, 1, 0), $"Buổi {day}"))
+            .ToList();
+        sessions.ForEach(session => session.PatternId = pattern.PatternId);
+        db.AddRange(data.Role, data.User, data.Teacher, data.Subject, data.Class, data.Settings, pattern);
+        db.AddRange(sessions);
+        await db.SaveChangesAsync();
+        var sut = CreateService(db, data.User.UserId);
+        var input = SeriesInput(pattern, new DateTime(2026, 9, 7), DayOfWeek.Monday, DayOfWeek.Thursday);
+
+        var preview = await sut.PreviewPatternUpdateAsync(pattern.PatternId, input);
+
+        (await ActiveDays(db)).Should().Equal(7, 9, 14, 16, 21);
+        preview.Slots.Select(slot => slot.StartDateTime.Day).Should().Equal(7, 10, 14, 17, 21);
+        preview.CreatedCount.Should().Be(0);
+        preview.ConflictMessage.Should().BeNull();
+
+        db.ChangeTracker.Clear();
+        var result = await sut.UpdatePatternAsync(pattern.PatternId, input);
+
+        (await ActiveDays(db)).Should().Equal(preview.Slots.Select(slot => slot.StartDateTime.Day));
+        result.CreatedCount.Should().Be(preview.CreatedCount);
+        result.DeletedCount.Should().Be(preview.DeletedCount);
+    }
+
+    private static async Task EditSeriesFrom(
+        ApplicationDbContext db,
+        ScheduleService sut,
+        int day,
+        params DayOfWeek[] days)
+    {
+        db.ChangeTracker.Clear();
+        var target = new DateTime(2026, 9, day);
+        var session = (await db.ClassSessions.Where(item => !item.IsDeleted).ToListAsync())
+            .Single(item => item.StartDateTime.AddHours(7).Date == target);
+        var pattern = await db.SchedulePatterns.SingleAsync(item => item.PatternId == session.PatternId);
+        await sut.UpdatePatternAsync(pattern.PatternId, SeriesInput(pattern, target, days));
+    }
+
+    private static UpdatePatternInput SeriesInput(SchedulePattern pattern, DateTime effectiveFrom, params DayOfWeek[] days)
+        => new(days, "08:00", "09:30", pattern.RepeatEndType, pattern.Occurrences, null,
+            "Phòng 202", null, effectiveFrom, pattern.StartDate);
+
+    private static async Task<int[]> ActiveDays(ApplicationDbContext db)
+    {
+        db.ChangeTracker.Clear();
+        return (await db.ClassSessions.Where(session => !session.IsDeleted).ToListAsync())
+            .OrderBy(session => session.StartDateTime)
+            .Select(session => session.StartDateTime.AddHours(7).Day)
+            .ToArray();
+    }
+
     private static ScheduleService CreateService(ApplicationDbContext db, Guid userId)
     {
         var clock = Mock.Of<IDateTime>(value =>
