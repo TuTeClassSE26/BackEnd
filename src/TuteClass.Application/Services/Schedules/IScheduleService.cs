@@ -82,6 +82,11 @@ public interface IScheduleService
         UpdatePatternInput input,
         CancellationToken cancellationToken = default);
 
+    Task<PatternUpdatePreviewDto> PreviewPatternUpdateAsync(
+        Guid patternId,
+        UpdatePatternInput input,
+        CancellationToken cancellationToken = default);
+
     Task<ConvertToRecurringResultDto> ConvertToRecurringAsync(
         Guid sessionId,
         ConvertToRecurringInput input,
