@@ -276,6 +276,23 @@ public sealed class SchedulesController(IScheduleService service) : ControllerBa
     }
 
     [Authorize(Roles = RoleNames.Teacher)]
+    [HttpPost("patterns/{patternId:guid}/preview")]
+    [ProducesResponseType(typeof(PatternUpdatePreviewDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<PatternUpdatePreviewDto>> PreviewPatternUpdate(
+        Guid patternId,
+        [FromBody] UpdatePatternRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.PreviewPatternUpdateAsync(patternId, request.ToInput(), cancellationToken);
+        return Ok(result);
+    }
+
+    [Authorize(Roles = RoleNames.Teacher)]
     [HttpPut("patterns/{patternId:guid}")]
     [ProducesResponseType(typeof(UpdatePatternResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

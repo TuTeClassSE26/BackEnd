@@ -3145,10 +3145,11 @@ Không `UPDATE DaysOfWeek` tại chỗ (mất ngữ cảnh session cũ).
 
 1. `effectiveFrom` là cutoff chọn session nguồn được phép di chuyển; khi đổi weekday, slot đích bắt đầu từ tuần Việt Nam (Thứ Hai–Chủ nhật) chứa session movable đầu tiên và không được vượt ngược qua session được giữ gần nhất.
 2. Đóng pattern cũ tại ngày trước occurrence đích đầu tiên và tạo pattern mới từ ngày occurrence đó. Nếu occurrence đích sớm hơn `StartDate` pattern cũ thì đóng pattern cũ tại chính `StartDate` để bảo đảm `EndDate >= StartDate`.
-3. Session trước `effectiveFrom`, đã bắt đầu, `Completed` hoặc `Cancelled`: không đổi ngày; **`PatternId` vẫn là pattern cũ**.
+3. Session trước `effectiveFrom`, đã bắt đầu, `Completed` hoặc `Cancelled`: không đổi ngày. Session đã bắt đầu, `Completed` hoặc `Cancelled` giữ **`PatternId` cũ** (lịch sử). Session `Scheduled` tương lai nằm trước `effectiveFrom` cũng không đổi ngày nhưng **chuyển sang pattern mới**, để mọi buổi tương lai luôn thuộc một pattern duy nhất; sửa "Buổi này và các buổi sau" từ bất kỳ buổi nào vẫn áp dụng cho cả chuỗi còn lại.
 4. Mọi session `Scheduled` có `StartDateTime > UtcNow` từ `effectiveFrom` được ghép tuyến tính với occurrence mới và chuyển `PatternId` tại chỗ, không phụ thuộc việc đã có dữ liệu học tập.
-5. Chỉ tạo thêm hoặc soft-delete phần chênh lệch khi người dùng chủ động thay đổi số buổi / ngày kết thúc. Nếu số buổi không đổi thì `CreatedCount = 0`, `DeletedCount = 0`.
+5. Khi đổi thứ mà giữ nguyên điều kiện kết thúc: mỗi session movable được dời 1-1 (thứ giữ nguyên → cùng ngày; thứ bị bỏ → thứ thay thế trong cùng tuần). Chỉ tạo buổi mới cho thứ được **thêm thật sự** (không thay cho thứ nào) và trong khoảng tuần của các session đang có; thứ bị bỏ không có thứ thay thế → soft-delete. Không suy số buổi bằng "số tuần × số thứ" (đếm dư khi tuần đầu/cuối chỉ có một phần). Đổi 1 thứ lấy 1 thứ thì `CreatedCount = 0`, `DeletedCount = 0`.
 6. Với rule một buổi/tuần, đổi sang bất kỳ weekday nào rồi đổi lại phải giữ session trong cùng tuần tương ứng; không được đẩy cả chuỗi sang tuần kế tiếp.
+7. `POST /api/schedules/patterns/{patternId}/preview` nhận cùng body với `PUT` và chạy đúng logic trên nhưng không ghi DB. Trả về vị trí mới của từng buổi (`slots`, `sessionId = null` là buổi tạo mới), `affectedSessionIds` (buổi bị dời/xóa), số lượng theo loại và `conflictMessage` nếu trùng lịch giáo viên. FE dùng kết quả này để vẽ preview và đếm "Dự kiến ảnh hưởng", không tự tính.
 
 ### Trạng thái và soft delete của ClassSession
 

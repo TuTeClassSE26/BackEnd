@@ -28,7 +28,16 @@ public sealed record StudentDashboardClassAttendanceDto(
     int PresentSessions,
     int CompletedSessions,
     int AbsentSessions,
-    int TotalSessions);
+    int TotalSessions,
+    IReadOnlyList<StudentDashboardSessionDto> Sessions);
+
+/// <summary>One session of the class in the selected range. Status: Present | Absent | Upcoming | Unmarked | Cancelled.</summary>
+public sealed record StudentDashboardSessionDto(
+    Guid SessionId,
+    DateTime StartDateTime,
+    DateTime EndDateTime,
+    string Status,
+    string? LessonTitle);
 
 public sealed record StudentDashboardScoreMonthDto(string Label, decimal? AverageScore);
 
