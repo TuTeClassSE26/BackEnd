@@ -40,7 +40,7 @@ public sealed class SubjectServiceTests
         var result = await CreateSut().CreateSubjectAsync(new CreateSubjectInput("  Toán   Học ", null, null));
 
         result.SubjectName.Should().Be("Toán Học");
-        result.NormalizedName.Should().Be("toán học");
+        result.NormalizedName.Should().Be("toan hoc");
         result.Status.Should().Be(nameof(SubjectStatus.Active));
         added.Should().NotBeNull();
         _unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
@@ -49,13 +49,28 @@ public sealed class SubjectServiceTests
     [Fact]
     public async Task CreateSubject_DuplicateName_ThrowsConflict()
     {
-        _subjects.Setup(r => r.GetByNormalizedNameAsync("toán", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new Subject { SubjectId = Guid.NewGuid(), NormalizedName = "toán" });
+        _subjects.Setup(r => r.GetByNormalizedNameAsync("toan", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Subject { SubjectId = Guid.NewGuid(), NormalizedName = "toan" });
 
         var act = () => CreateSut().CreateSubjectAsync(new CreateSubjectInput("Toán", null, null));
 
         await act.Should().ThrowAsync<ConflictException>();
         _unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Theory]
+    [InlineData(" TOÁN ", "toan")]
+    [InlineData("Địa  Lý", "dia ly")]
+    [InlineData("Hóa học", "hoa hoc")]
+    public async Task CreateSubject_AccentedOrUpperCaseName_MatchesSeededNormalizedName(string input, string seeded)
+    {
+        _subjects.Setup(r => r.GetByNormalizedNameAsync(seeded, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Subject { SubjectId = Guid.NewGuid(), NormalizedName = seeded });
+
+        var act = () => CreateSut().CreateSubjectAsync(new CreateSubjectInput(input, null, null));
+
+        await act.Should().ThrowAsync<ConflictException>();
+        _subjects.Verify(r => r.Add(It.IsAny<Subject>()), Times.Never);
     }
 
     [Theory]
@@ -73,9 +88,9 @@ public sealed class SubjectServiceTests
     {
         var id = Guid.NewGuid();
         _subjects.Setup(r => r.GetByIdAsync(id, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new Subject { SubjectId = id, SubjectName = "Văn", NormalizedName = "văn" });
-        _subjects.Setup(r => r.GetByNormalizedNameAsync("toán", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new Subject { SubjectId = Guid.NewGuid(), NormalizedName = "toán" });
+            .ReturnsAsync(new Subject { SubjectId = id, SubjectName = "Văn", NormalizedName = "van" });
+        _subjects.Setup(r => r.GetByNormalizedNameAsync("toan", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Subject { SubjectId = Guid.NewGuid(), NormalizedName = "toan" });
 
         var act = () => CreateSut().UpdateSubjectAsync(id, new UpdateSubjectInput("Toán", null, "Active"));
 
@@ -124,7 +139,7 @@ public sealed class SubjectServiceTests
     {
         var teacher = new TeacherProfile { TeacherId = Guid.NewGuid(), User = new User { FullName = "T", Email = "t@x.vn" } };
         _users.Setup(r => r.GetTeacherProfileByUserIdAsync(_userId, It.IsAny<CancellationToken>())).ReturnsAsync(teacher);
-        _subjects.Setup(r => r.HasPendingSubjectRequestAsync(teacher.TeacherId, "toán", It.IsAny<CancellationToken>()))
+        _subjects.Setup(r => r.HasPendingSubjectRequestAsync(teacher.TeacherId, "toan", It.IsAny<CancellationToken>()))
             .ReturnsAsync(true);
 
         var act = () => CreateSut().CreateSubjectRequestAsync(new CreateSubjectRequestInput("Toán", null));
@@ -139,7 +154,7 @@ public sealed class SubjectServiceTests
         {
             SubjectRequestId = Guid.NewGuid(),
             SubjectName = "Tin học",
-            NormalizedName = "tin học",
+            NormalizedName = "tin hoc",
             Status = nameof(SubjectRequestStatus.Pending)
         };
         _subjects.Setup(r => r.GetSubjectRequestByIdAsync(request.SubjectRequestId, It.IsAny<CancellationToken>()))
@@ -160,16 +175,16 @@ public sealed class SubjectServiceTests
     [Fact]
     public async Task ApproveSubjectRequest_ExistingSubject_ReusesIt()
     {
-        var existing = new Subject { SubjectId = Guid.NewGuid(), NormalizedName = "tin học" };
+        var existing = new Subject { SubjectId = Guid.NewGuid(), NormalizedName = "tin hoc" };
         var request = new SubjectRequest
         {
             SubjectRequestId = Guid.NewGuid(),
-            NormalizedName = "tin học",
+            NormalizedName = "tin hoc",
             Status = nameof(SubjectRequestStatus.Pending)
         };
         _subjects.Setup(r => r.GetSubjectRequestByIdAsync(request.SubjectRequestId, It.IsAny<CancellationToken>()))
             .ReturnsAsync(request);
-        _subjects.Setup(r => r.GetByNormalizedNameAsync("tin học", It.IsAny<CancellationToken>())).ReturnsAsync(existing);
+        _subjects.Setup(r => r.GetByNormalizedNameAsync("tin hoc", It.IsAny<CancellationToken>())).ReturnsAsync(existing);
 
         await CreateSut().ApproveSubjectRequestAsync(request.SubjectRequestId);
 
