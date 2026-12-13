@@ -485,7 +485,8 @@ public sealed class ClassService(
             SubjectName: subject.SubjectName,
             GradeLevel: cls.GradeLevel,
             TeacherDisplayName: teacherUser.FullName,
-            EnrollmentStatus: ClassStudentStatus.Active.ToString());
+            EnrollmentStatus: ClassStudentStatus.Active.ToString(),
+            ClassStatus: cls.Status);
     }
 
     private static StudentClassOverviewDetailDto MapOverview(
