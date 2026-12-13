@@ -548,7 +548,7 @@ public sealed class ClassService(
         if (statusFilter is not null && !StudentListStatuses.Contains(statusFilter))
         {
             throw new BadRequestException(
-                "Status must be Active, Pending, Left, or Removed.",
+                "Status must be Active, Left, or Removed.",
                 "ClassStudent.InvalidStatus");
         }
 
@@ -1277,11 +1277,10 @@ public sealed class ClassService(
             todo.CreatedAt,
             todo.UpdatedAt);
 
-    // Danh sách học viên của giáo viên: học sinh chờ duyệt hiện cùng danh sách để duyệt ngay; yêu cầu bị từ chối thì không.
+    // Danh sách học viên chỉ gồm học sinh đã vào lớp; yêu cầu chờ duyệt / bị từ chối nằm ở trang duyệt.
     private static readonly string[] StudentListStatuses =
     [
         ClassStudentStatus.Active.ToString(),
-        ClassStudentStatus.Pending.ToString(),
         ClassStudentStatus.Left.ToString(),
         ClassStudentStatus.Removed.ToString()
     ];

@@ -1292,12 +1292,12 @@ public sealed class ClassServiceTests
     }
 
     [Fact]
-    public async Task GetClassStudents_NoStatusFilter_ListsPendingButNotRejectedEnrollments()
+    public async Task GetClassStudents_NoStatusFilter_ListsOnlyMembersNotJoinRequests()
     {
         var userId = Guid.NewGuid();
         var teacherId = Guid.NewGuid();
         var classId = Guid.NewGuid();
-        var pendingStudent = Guid.NewGuid();
+        var memberStudent = Guid.NewGuid();
         SetupTeacherUser(userId, teacherId);
         _classRepositoryMock
             .Setup(x => x.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
@@ -1310,9 +1310,9 @@ public sealed class ClassServiceTests
                 classId,
                 null,
                 It.Is<IReadOnlyCollection<string>>(statuses =>
-                    statuses.Count == 4
+                    statuses.Count == 3
                     && statuses.Contains(ClassStudentStatus.Active.ToString())
-                    && statuses.Contains(ClassStudentStatus.Pending.ToString())
+                    && !statuses.Contains(ClassStudentStatus.Pending.ToString())
                     && statuses.Contains(ClassStudentStatus.Left.ToString())
                     && statuses.Contains(ClassStudentStatus.Removed.ToString())
                     && !statuses.Contains(ClassStudentStatus.Rejected.ToString())),
@@ -1325,24 +1325,26 @@ public sealed class ClassServiceTests
             .ReturnsAsync((
                 new List<ClassStudent>
                 {
-                    CreateClassStudentMembership(classId, pendingStudent, "Minh Anh", "student1@test.com", ClassStudentStatus.Pending)
+                    CreateClassStudentMembership(classId, memberStudent, "Minh Anh", "student1@test.com", ClassStudentStatus.Active)
                 },
                 1));
         _classRepositoryMock
             .Setup(x => x.GetAttendanceFactsAsync(
                 classId, It.IsAny<IReadOnlyCollection<Guid>>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync(AttendanceFacts(pendingStudent, 0, 0));
+            .ReturnsAsync(AttendanceFacts(memberStudent, 0, 0));
 
         var result = await CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
             .GetClassStudentsAsync(new GetClassStudentsInput(classId, null, null, 1, 20));
 
         result.Items.Should().ContainSingle();
-        result.Items[0].EnrollmentStatus.Should().Be(ClassStudentStatus.Pending.ToString());
+        result.Items[0].EnrollmentStatus.Should().Be(ClassStudentStatus.Active.ToString());
         result.Summary.InactiveCount.Should().Be(0);
     }
 
-    [Fact]
-    public async Task GetClassStudents_RejectedStatusFilter_ThrowsBadRequest()
+    [Theory]
+    [InlineData("Rejected")]
+    [InlineData("Pending")]
+    public async Task GetClassStudents_JoinRequestStatusFilter_ThrowsBadRequest(string status)
     {
         var userId = Guid.NewGuid();
         var teacherId = Guid.NewGuid();
@@ -1353,7 +1355,7 @@ public sealed class ClassServiceTests
             .ReturnsAsync(new ClassEntity { ClassId = classId, TeacherId = teacherId, ClassName = "Toán 11" });
 
         var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
-            .GetClassStudentsAsync(new GetClassStudentsInput(classId, null, "Rejected", 1, 20));
+            .GetClassStudentsAsync(new GetClassStudentsInput(classId, null, status, 1, 20));
 
         await act.Should().ThrowAsync<BadRequestException>();
     }
