@@ -2311,7 +2311,18 @@ public sealed class ClassService(
         classEntity.Description = string.IsNullOrWhiteSpace(input.Description) ? null : input.Description.Trim();
         classEntity.FeeType = input.FeeType.Trim();
         classEntity.FeeAmount = input.FeeAmount;
+        var completedStatus = ClassStatus.Completed.ToString();
+        var becameCompleted = !string.Equals(classEntity.Status, completedStatus, StringComparison.Ordinal)
+            && string.Equals(input.Status.Trim(), completedStatus, StringComparison.Ordinal);
         classEntity.Status = input.Status.Trim();
+        if (becameCompleted)
+        {
+            // Báo cho học sinh đang học trong lớp qua chuông thông báo; giáo viên không nhận.
+            var studentUserIds = await classRepository.GetActiveStudentUserIdsForClassAsync(classId, cancellationToken);
+            await notificationOutboxWriter.EnqueueAsync(
+                NotificationEvents.ClassCompleted(classId, trimmedClassName, dateTime.UtcNow, studentUserIds ?? []),
+                cancellationToken);
+        }
 
         if (classEntity.ClassSettings is null)
         {

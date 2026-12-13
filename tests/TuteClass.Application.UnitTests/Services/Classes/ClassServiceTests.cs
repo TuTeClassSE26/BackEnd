@@ -78,7 +78,8 @@ public sealed class ClassServiceTests
     private ClassService CreateSut(
         ICurrentUser currentUser,
         ICommunicationService? communication = null,
-        TuteClass.Application.Services.Analytics.IStudentAssessmentService? studentAssessmentService = null)
+        TuteClass.Application.Services.Analytics.IStudentAssessmentService? studentAssessmentService = null,
+        INotificationOutboxWriter? notificationOutboxWriter = null)
     {
         return new ClassService(
             _classRepositoryMock.Object,
@@ -102,7 +103,7 @@ public sealed class ClassServiceTests
             _authLinkBuilderMock.Object,
             _dateTimeMock.Object,
             _loggerMock.Object,
-            Mock.Of<INotificationOutboxWriter>(),
+            notificationOutboxWriter ?? Mock.Of<INotificationOutboxWriter>(),
             communication ?? CreateChatMock().Object,
             studentAssessmentService: studentAssessmentService);
     }
@@ -2150,6 +2151,83 @@ public sealed class ClassServiceTests
         _classRepositoryMock.Verify(
             x => x.AddEnrollmentAsync(It.IsAny<ClassStudent>(), It.IsAny<CancellationToken>()),
             Times.Never);
+    }
+
+    [Theory]
+    [InlineData("Active", "Completed", true)]
+    [InlineData("Completed", "Completed", false)]
+    [InlineData("Completed", "Active", false)]
+    [InlineData("Active", "Active", false)]
+    public async Task UpdateClassSettings_NotifiesActiveStudentsOnlyWhenClassBecomesCompleted(
+        string currentStatus,
+        string requestedStatus,
+        bool shouldNotify)
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+        var classId = Guid.NewGuid();
+        var studentUserIds = new List<Guid> { Guid.NewGuid(), Guid.NewGuid() };
+        var now = new DateTime(2026, 12, 13, 5, 0, 0, DateTimeKind.Utc);
+        SetupTeacherUser(userId, teacherId);
+        _dateTimeMock.Setup(x => x.UtcNow).Returns(now);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdWithDetailsAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = classId,
+                TeacherId = teacherId,
+                SubjectId = subjectId,
+                ClassName = "Toán 9A",
+                NormalizedClassName = ClassNameNormalizer.Normalize("Toán 9A"),
+                GradeLevel = ClassGradeLevels.Grade9,
+                FeeType = ClassFeeType.Monthly.ToString(),
+                FeeAmount = 500000m,
+                Status = currentStatus,
+                Subject = new Subject { SubjectId = subjectId, SubjectName = "Toán" },
+                ClassSettings = new ClassSettings { ClassId = classId }
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetActiveStudentUserIdsForClassAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(studentUserIds);
+        var outboxWriter = new Mock<INotificationOutboxWriter>();
+        var sut = CreateSut(
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            notificationOutboxWriter: outboxWriter.Object);
+
+        await sut.UpdateClassSettingsAsync(
+            classId,
+            new UpdateClassSettingsInput(
+                "Toán 9A",
+                null,
+                "Grade9",
+                null,
+                ClassFeeType.Monthly.ToString(),
+                500000m,
+                requestedStatus,
+                new ClassSettingsInput()));
+
+        if (shouldNotify)
+        {
+            outboxWriter.Verify(
+                x => x.EnqueueAsync(
+                    It.Is<NotificationOutboxEnqueueCommand>(command =>
+                        command.EventType == NotificationEventTypes.ClassCompleted
+                        && command.Title == "Lớp đã kết thúc"
+                        && command.Summary == "Lớp Toán 9A đã được giáo viên đánh dấu hoàn thành."
+                        && command.RelatedEntityType == "Class"
+                        && command.ClassId == classId
+                        && command.RecipientUserIds.SequenceEqual(studentUserIds)
+                        && !command.RecipientUserIds.Contains(userId)),
+                    It.IsAny<CancellationToken>()),
+                Times.Once);
+        }
+        else
+        {
+            outboxWriter.Verify(
+                x => x.EnqueueAsync(It.IsAny<NotificationOutboxEnqueueCommand>(), It.IsAny<CancellationToken>()),
+                Times.Never);
+        }
     }
 
     private void SetupTeacherUser(Guid userId, Guid teacherId)
