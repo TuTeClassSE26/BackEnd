@@ -1207,6 +1207,37 @@ public sealed class ClassServiceTests
     }
 
     [Fact]
+    public async Task GetStudentClassOverview_NoClassId_PrefersActiveClassOverCompleted()
+    {
+        var userId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var completedClass = Guid.NewGuid();
+        var activeClass = Guid.NewGuid();
+        SetupStudentUser(userId, studentId);
+        var completed = CreateEnrollment(completedClass, studentId, "Anh giao tiếp ĐH", "Anh", "University", "Nguyễn Lan", DateTime.UtcNow.AddDays(-30));
+        completed.Class!.Status = ClassStatus.Completed.ToString();
+
+        _classRepositoryMock
+            .Setup(x => x.GetActiveEnrollmentsForStudentAsync(studentId, null, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+            [
+                completed,
+                CreateEnrollment(activeClass, studentId, "Toán 9A", "Toán", "9", "Nguyễn Lan", DateTime.UtcNow.AddDays(-10))
+            ]);
+        _classRepositoryMock
+            .Setup(x => x.GetAttendanceFactsAsync(
+                It.IsAny<Guid>(), It.IsAny<IReadOnlyCollection<Guid>>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(AttendanceFacts(studentId, 0, 0));
+
+        var sut = CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object);
+
+        var result = await sut.GetStudentClassOverviewAsync(new GetStudentClassOverviewInput(null));
+
+        result.SelectedClassId.Should().Be(activeClass);
+        result.Classes.Should().HaveCount(2);
+    }
+
+    [Fact]
     public async Task GetStudentClassOverview_WithClassId_SelectsRequestedClass()
     {
         var userId = Guid.NewGuid();

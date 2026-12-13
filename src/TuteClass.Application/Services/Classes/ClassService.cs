@@ -443,7 +443,9 @@ public sealed class ClassService(
         }
         else
         {
-            selected = enrollments[0];
+            // Ưu tiên lớp đang hoạt động; chỉ chọn lớp đã hoàn thành khi không còn lớp nào hoạt động.
+            selected = enrollments.FirstOrDefault(e => e.Class?.Status == ClassStatus.Active.ToString())
+                ?? enrollments[0];
         }
 
         var classDtos = enrollments.Select(MapEnrollment).ToList();
