@@ -545,6 +545,13 @@ public sealed class ClassService(
         var classEntity = await EnsureTeacherOwnsClassAsync(input.ClassId, cancellationToken);
 
         var statusFilter = NormalizeEnrollmentStatusFilter(input.Status);
+        if (statusFilter is not null && !StudentListStatuses.Contains(statusFilter))
+        {
+            throw new BadRequestException(
+                "Status must be Active, Pending, Left, or Removed.",
+                "ClassStudent.InvalidStatus");
+        }
+
         var academicLevelFilter = NormalizeAcademicLevelFilter(input.AcademicLevel);
         var (sortBy, descending) = NormalizeStudentSort(input.SortBy, input.SortDirection);
         var page = input.Page < 1 ? 1 : input.Page;
@@ -568,7 +575,7 @@ public sealed class ClassService(
         var (items, totalCount) = await classRepository.GetEnrollmentsForClassAsync(
             input.ClassId,
             statusFilter,
-            statuses: null,
+            statuses: StudentListStatuses,
             input.Q,
             usesComputedFields ? 0 : skip,
             usesComputedFields ? int.MaxValue : pageSize,
@@ -1269,6 +1276,15 @@ public sealed class ClassService(
             todo.DueAt,
             todo.CreatedAt,
             todo.UpdatedAt);
+
+    // Danh sách học viên của giáo viên: học sinh chờ duyệt hiện cùng danh sách để duyệt ngay; yêu cầu bị từ chối thì không.
+    private static readonly string[] StudentListStatuses =
+    [
+        ClassStudentStatus.Active.ToString(),
+        ClassStudentStatus.Pending.ToString(),
+        ClassStudentStatus.Left.ToString(),
+        ClassStudentStatus.Removed.ToString()
+    ];
 
     private static string? NormalizeEnrollmentStatusFilter(string? status)
     {
