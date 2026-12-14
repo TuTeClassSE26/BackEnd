@@ -150,6 +150,26 @@ public sealed class ExamImportControllerReviewTests
         response.ProposedQuestion.Should().BeNull();
     }
 
+    /// <summary>The client needs both flags to draw the figure of an applied AI edit.</summary>
+    [Fact]
+    public async Task GetQuestionAiEdit_ReturnsTheFigureRequest()
+    {
+        var jobId = Guid.NewGuid();
+        var editId = Guid.NewGuid();
+        const string figure = "Cho tam giác ABC vuông tại A có AB = 6 cm, AC = 8 cm.";
+        _assignmentServiceMock
+            .Setup(s => s.GetQuestionAiEditAsync(jobId, editId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ExamImportQuestionAiEditDto(editId, jobId, Guid.NewGuid(), "completed", null, null, null,
+                NeedsVisual: true, FigureSource: figure));
+
+        var result = await _controller.GetQuestionAiEdit(jobId, editId, CancellationToken.None);
+
+        var response = result.Result.Should().BeOfType<OkObjectResult>().Subject.Value
+            .Should().BeOfType<ExamImportQuestionAiEditResponse>().Subject;
+        response.NeedsVisual.Should().BeTrue();
+        response.FigureSource.Should().Be(figure);
+    }
+
     [Fact]
     public async Task VerifyImport_ReturnsOkWithStatusResponse()
     {

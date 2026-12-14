@@ -134,8 +134,8 @@ public sealed class EssayGradingServiceTests
         _userRepositoryMock.Setup(x => x.GetTeacherProfileByUserIdAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new TeacherProfile { TeacherId = Guid.Empty });
         _aiClientMock.Setup(x => x.IngestOfficialRubricAsync(It.IsAny<IngestOfficialRubricAiRequest>(), It.IsAny<CancellationToken>())).ReturnsAsync(true);
-        _assignmentServiceMock.Setup(x => x.BatchGradeClassWithAiAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync((Guid id, CancellationToken _) => {
+        _assignmentServiceMock.Setup(x => x.BatchGradeClassWithAiAsync(It.IsAny<Guid>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((Guid id, bool _, CancellationToken __) => {
                 var jobId = Guid.NewGuid();
                 EssayBatchJobTracker.Register(jobId, id, new() { [Guid.NewGuid()] = [Guid.NewGuid()] });
                 return new BatchClassAiGradingResultDto(id, 1, 1) { TrackingJobId = jobId };
@@ -177,6 +177,90 @@ public sealed class EssayGradingServiceTests
         result.Steps[1].Description.Should().Contain("Biến đổi đại số");
         result.Steps[2].Description.Should().Contain("Giải phương trình bậc hai");
         result.Steps[3].Description.Should().Contain("kết luận tập nghiệm");
+    }
+
+    [Fact]
+    public async Task GenerateRubricAsync_ScopesRagToSignedInTeacher()
+    {
+        var teacherId = Guid.NewGuid();
+        _userRepositoryMock.Setup(x => x.GetTeacherProfileByUserIdAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TeacherProfile { TeacherId = teacherId });
+        GenerateRubricAiRequest? sent = null;
+        _aiClientMock.Setup(x => x.GenerateRubricAsync(It.IsAny<GenerateRubricAiRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<GenerateRubricAiRequest, CancellationToken>((request, _) => sent = request)
+            .ThrowsAsync(new OperationCanceledException());
+
+        await FluentActions.Invoking(() => _sut.GenerateRubricAsync(new GenerateRubricInput("Giải phương trình", 1m, null)))
+            .Should().ThrowAsync<OperationCanceledException>();
+
+        sent!.OwnerTeacherId.Should().Be(teacherId.ToString());
+    }
+
+    [Fact]
+    public async Task GenerateRubricAsync_SendsAssignmentTotalAndUnknownGradeAsNull()
+    {
+        var assignment = SetupEssayAssignment();
+        assignment.Questions.Add(new AssignmentQuestion { QuestionId = Guid.NewGuid(), AssignmentId = assignment.AssignmentId,
+            QuestionType = "MCQ", Content = "Trắc nghiệm", Score = 10m });
+        assignment.Questions.Add(new AssignmentQuestion { QuestionId = Guid.NewGuid(), AssignmentId = assignment.AssignmentId,
+            QuestionType = "ESSAY", Content = "Đã xóa", Score = 5m, IsDeleted = true });
+        GenerateRubricAiRequest? sent = null;
+        _aiClientMock.Setup(x => x.GenerateRubricAsync(It.IsAny<GenerateRubricAiRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<GenerateRubricAiRequest, CancellationToken>((request, _) => sent = request)
+            .ThrowsAsync(new OperationCanceledException());
+
+        await FluentActions.Invoking(() => _sut.GenerateRubricAsync(new GenerateRubricInput(
+                "Giải phương trình", 10m, null, assignment.AssignmentId, assignment.Questions.First().QuestionId)))
+            .Should().ThrowAsync<OperationCanceledException>();
+
+        sent!.TotalScore.Should().Be(20m, "deleted questions do not count; MCQ questions do");
+        var sessionInfo = JsonSerializer.SerializeToElement(sent.SessionInfo);
+        sessionInfo.GetProperty("gradeLevel").ValueKind.Should().Be(JsonValueKind.Null);
+        sessionInfo.GetProperty("className").ValueKind.Should().Be(JsonValueKind.Null);
+    }
+
+    [Fact]
+    public async Task GenerateRubricAsync_SendsKnownGradeFromClass()
+    {
+        var assignment = SetupEssayAssignment();
+        assignment.Class = new TuteClass.Domain.Entities.Classes.ClassEntity { GradeLevel = "Grade11", ClassName = "11A" };
+        GenerateRubricAiRequest? sent = null;
+        _aiClientMock.Setup(x => x.GenerateRubricAsync(It.IsAny<GenerateRubricAiRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<GenerateRubricAiRequest, CancellationToken>((request, _) => sent = request)
+            .ThrowsAsync(new OperationCanceledException());
+
+        await FluentActions.Invoking(() => _sut.GenerateRubricAsync(new GenerateRubricInput(
+                "Giải phương trình", 10m, null, assignment.AssignmentId, assignment.Questions.Single().QuestionId)))
+            .Should().ThrowAsync<OperationCanceledException>();
+
+        JsonSerializer.SerializeToElement(sent!.SessionInfo).GetProperty("gradeLevel").GetInt32().Should().Be(11);
+    }
+
+    [Fact]
+    public async Task ConfirmAndRegradeAsync_TagsIndexedRubricWithConfirmingTeacher()
+    {
+        var teacherId = Guid.NewGuid();
+        _userRepositoryMock.Setup(x => x.GetTeacherProfileByUserIdAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TeacherProfile { TeacherId = teacherId });
+        var rubricId = Guid.NewGuid();
+        var assignmentId = Guid.NewGuid();
+        var question = new AssignmentQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            AssignmentId = assignmentId,
+            Rubric = $"{{\"rubricId\":\"{rubricId}\",\"isOfficial\":false,\"steps\":[]}}"
+        };
+        var assignment = new Assignment { AssignmentId = assignmentId, CreatedByTeacherId = teacherId, Questions = [question] };
+        _assignmentRepositoryMock.Setup(r => r.GetAssignmentByRubricIdAsync(rubricId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(assignment);
+        IngestOfficialRubricAiRequest? sent = null;
+        _aiClientMock.Setup(x => x.IngestOfficialRubricAsync(It.IsAny<IngestOfficialRubricAiRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<IngestOfficialRubricAiRequest, CancellationToken>((request, _) => sent = request)
+            .ReturnsAsync(true);
+
+        await _sut.ConfirmAndRegradeAsync(new ConfirmRubricInput(rubricId, ApplyRegrade: false));
+
+        sent!.OwnerTeacherId.Should().Be(teacherId.ToString());
     }
 
     [Fact]
@@ -381,6 +465,51 @@ public sealed class EssayGradingServiceTests
         result.BatchJobId.Should().NotBeNull();
         result.Message.Should().Contain("chấm lại");
         _unitOfWorkMock.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.AtLeastOnce);
+    }
+
+    [Theory]
+    [InlineData(null, "Tổng hợp", null)]
+    [InlineData("Chương 2: Điện học", "Chương 2: Điện học", "Định luật Ôm")]
+    public async Task ConfirmAndRegradeAsync_IndexesOfficialRubricUnderClassSubjectGradeAndChapter(
+        string? chapterTitle, string expectedTopic, string? lessonTitle)
+    {
+        var rubricId = Guid.NewGuid();
+        var assignmentId = Guid.NewGuid();
+        var questionId = Guid.NewGuid();
+        var sessionInfo = chapterTitle is null ? "null" : $"{{\"chapterTitle\":\"{chapterTitle}\",\"lessonTitle\":\"{lessonTitle}\"}}";
+        var question = new AssignmentQuestion
+        {
+            QuestionId = questionId,
+            AssignmentId = assignmentId,
+            Content = "Tính cường độ dòng điện",
+            Rubric = $"{{\"rubricId\":\"{rubricId}\",\"isOfficial\":false,\"sessionInfo\":{sessionInfo},\"steps\":[]}}"
+        };
+        var assignment = new Assignment
+        {
+            AssignmentId = assignmentId,
+            Questions = [question],
+            Class = new TuteClass.Domain.Entities.Classes.ClassEntity
+            {
+                GradeLevel = "Grade9",
+                Subject = new TuteClass.Domain.Entities.Subjects.Subject { SubjectName = "Vật lý" }
+            }
+        };
+        _assignmentRepositoryMock.Setup(r => r.GetAssignmentByRubricIdAsync(rubricId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(assignment);
+        _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(It.IsAny<Guid>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(assignment);
+        IngestOfficialRubricAiRequest? sent = null;
+        _aiClientMock.Setup(x => x.IngestOfficialRubricAsync(It.IsAny<IngestOfficialRubricAiRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<IngestOfficialRubricAiRequest, CancellationToken>((request, _) => sent = request)
+            .ReturnsAsync(true);
+
+        await _sut.ConfirmAndRegradeAsync(new ConfirmRubricInput(rubricId, ApplyRegrade: false));
+
+        sent.Should().NotBeNull();
+        sent!.Subject.Should().Be("Vật lý");
+        sent.Grade.Should().Be(9);
+        sent.Topic.Should().Be(expectedTopic);
+        sent.SubTopic.Should().Be(lessonTitle);
     }
 
     [Fact]
@@ -737,7 +866,7 @@ public sealed class EssayGradingServiceTests
         _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(It.IsAny<Guid>(), true, false, It.IsAny<CancellationToken>()))
             .ReturnsAsync((Assignment?)null);
 
-        _assignmentServiceMock.Setup(x => x.BatchGradeClassWithAiAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>())).ThrowsAsync(new NotFoundException("Missing"));
+        _assignmentServiceMock.Setup(x => x.BatchGradeClassWithAiAsync(It.IsAny<Guid>(), It.IsAny<bool>(), It.IsAny<CancellationToken>())).ThrowsAsync(new NotFoundException("Missing"));
         var act = () => _sut.StartBatchGradeJobAsync(new StartBatchGradeJobInput(Guid.NewGuid()));
 
         await act.Should().ThrowAsync<NotFoundException>();
@@ -850,6 +979,210 @@ public sealed class EssayGradingServiceTests
     }
 
     [Fact]
+    public async Task GenerateRubric_KeepsOptionalStepFlagFromAi()
+    {
+        _aiClientMock.Setup(x => x.GenerateRubricAsync(It.IsAny<GenerateRubricAiRequest>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new GenerateRubricAiResponse(null, null, null, null, "c", "$x = 1$",
+                new SolutionMethodAiDto("M01", "Chuẩn", true,
+                [
+                    new SemanticCheckpointAiDto(1, "Điều kiện", "$x \\ge 0$", IsMandatory: false),
+                    new SemanticCheckpointAiDto(2, "Giải", "$x = 1$"),
+                ])));
+
+        var result = await _sut.GenerateRubricAsync(new GenerateRubricInput("Giải $\\sqrt{x} = 1$", 1m, null));
+
+        result.Steps.Select(s => s.IsMandatory).Should().Equal(false, true);
+        result.Methods!.Single().Steps.Select(s => s.IsMandatory).Should().Equal(false, true);
+    }
+
+    [Fact]
+    public async Task SaveRubric_OptionalStepFlag_IsPersisted()
+    {
+        var assignment = SetupEssayAssignment();
+        var question = assignment.Questions.Single();
+
+        await _sut.SaveRubricAsync(new(null, assignment.AssignmentId, question.QuestionId, false, null,
+            [new(1, "Điều kiện", 2m, IsMandatory: false), new(2, "Giải", 8m)]));
+
+        var reread = await _sut.GetRubricAsync(assignment.AssignmentId, question.QuestionId);
+        reread!.Steps.Select(s => s.IsMandatory).Should().Equal(false, true);
+    }
+
+    [Fact]
+    public async Task SaveRubric_CommonPitfalls_AreCleanedAndPersisted()
+    {
+        var assignment = SetupEssayAssignment();
+        var question = assignment.Questions.Single();
+        string[] pitfalls = ["  Quên đổi chiều bất đẳng thức  ", "", "   ", "Quên ĐKXĐ", "c", "d", "e", "f"];
+
+        var saved = await _sut.SaveRubricAsync(new(null, assignment.AssignmentId, question.QuestionId, false, null,
+            [new(1, "Step", 10m)], CommonPitfalls: pitfalls));
+
+        saved.CommonPitfalls.Should().Equal("Quên đổi chiều bất đẳng thức", "Quên ĐKXĐ", "c", "d", "e");
+        var reread = await _sut.GetRubricAsync(assignment.AssignmentId, question.QuestionId);
+        reread!.CommonPitfalls.Should().Equal(saved.CommonPitfalls);
+    }
+
+    [Fact]
+    public async Task GenerateRubric_PassesReviewWarningsAndCapsPitfalls()
+    {
+        _aiClientMock.Setup(x => x.GenerateRubricAsync(It.IsAny<GenerateRubricAiRequest>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new GenerateRubricAiResponse(null, null, null, null, "c", "$5$",
+                new SolutionMethodAiDto("M01", "Chuẩn", true, [new SemanticCheckpointAiDto(1, "Kết quả", "$5$")]),
+                CommonPitfalls: ["a", "b", "c", "d", "e", "f"],
+                ReviewWarnings: ["Sai số học trong độ dài vectơ", "  "]));
+
+        var result = await _sut.GenerateRubricAsync(new GenerateRubricInput("Tính", 1m, null));
+
+        result.CommonPitfalls.Should().Equal("a", "b", "c", "d", "e");
+        result.ReviewWarnings.Should().Equal("Sai số học trong độ dài vectơ");
+    }
+
+    [Fact]
+    public async Task EvaluateSingle_UsesQuestionScoreAndSendsEveryRubricMethod()
+    {
+        var methods = new List<RubricMethodDto>
+        {
+            new("M01", "Chuẩn", true, [new(1, "Bước chuẩn", 4m)]),
+            new("M02", "Vi-ét", false, [new(1, "Bước Vi-ét", 4m)])
+        };
+        var assignment = SetupEssayAssignment(new RubricDto(Guid.NewGuid(), Guid.Empty, null, true, null,
+            [new(1, "Bước chuẩn", 4m)], 4m, DateTime.UtcNow, Methods: methods));
+        var question = assignment.Questions.Single();
+        SingleQuestionGradingRequest? sent = null;
+        _aiClientMock.Setup(x => x.EvaluateSingleQuestionAsync(It.IsAny<SingleQuestionGradingRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<SingleQuestionGradingRequest, CancellationToken>((r, _) => sent = r)
+            .ThrowsAsync(new InvalidOperationException("stop"));
+
+        await FluentActions.Invoking(() => _sut.EvaluateSingleQuestionAsync(
+                new EvaluateSingleQuestionInput(assignment.AssignmentId, question.QuestionId, "Q", StudentAnswerText: "x")))
+            .Should().ThrowAsync<Exception>();
+
+        sent.Should().NotBeNull();
+        sent!.MaxScore.Should().Be(10m, "the question is worth 10 even though the old rubric totals 4");
+        var reference = JsonSerializer.Serialize(sent.ReferenceMethod,
+            new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+        reference.Should().Contain("alternative_methods").And.Contain("Bước Vi-ét\",\"max_score\":10",
+            "the alternative method is rescaled to the question score too");
+    }
+
+    [Fact]
+    public async Task EvaluateSingle_WithoutRubric_StoresTheGeneratedDraftOnce()
+    {
+        var assignment = SetupEssayAssignment();
+        var question = assignment.Questions.Single();
+        var input = new EvaluateSingleQuestionInput(assignment.AssignmentId, question.QuestionId, "Q", StudentAnswerText: "x");
+
+        await _sut.EvaluateSingleQuestionAsync(input);
+        question.Rubric.Should().NotBeNull();
+        var stored = JsonSerializer.Deserialize<RubricDto>(question.Rubric!, JsonOpts)!;
+        stored.IsOfficial.Should().BeFalse();
+
+        await _sut.EvaluateSingleQuestionAsync(input);
+        _aiClientMock.Verify(x => x.GenerateRubricAsync(It.IsAny<GenerateRubricAiRequest>(), It.IsAny<CancellationToken>()), Times.Once);
+        JsonSerializer.Deserialize<RubricDto>(question.Rubric!, JsonOpts)!.RubricId.Should().Be(stored.RubricId);
+    }
+
+    [Fact]
+    public async Task ConfirmAndRegrade_RegradeFailure_StillReportsConfirmedRubric()
+    {
+        var rubric = new RubricDto(Guid.NewGuid(), Guid.Empty, null, false, null, [new(1, "Step", 10m)], 10m, DateTime.UtcNow);
+        var assignment = SetupEssayAssignment(rubric);
+        _assignmentRepositoryMock.Setup(r => r.GetAssignmentByRubricIdAsync(rubric.RubricId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(assignment);
+        _assignmentServiceMock.Setup(x => x.BatchGradeClassWithAiAsync(It.IsAny<Guid>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new ConflictException("Đang có đợt chấm khác chạy.", "BATCH_GRADING_IN_PROGRESS"));
+
+        var result = await _sut.ConfirmAndRegradeAsync(new ConfirmRubricInput(rubric.RubricId, ApplyRegrade: true));
+
+        result.IsOfficial.Should().BeTrue();
+        result.RegradeTriggered.Should().BeFalse();
+        result.BatchJobId.Should().BeNull();
+        result.Message.Should().Contain("Đang có đợt chấm khác chạy");
+        JsonSerializer.Deserialize<RubricDto>(assignment.Questions.Single().Rubric!, JsonOpts)!.IsOfficial.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task ConfirmAndRegrade_DeletedQuestionRubric_IsNotConfirmed()
+    {
+        var rubric = new RubricDto(Guid.NewGuid(), Guid.Empty, null, false, null, [new(1, "Step", 10m)], 10m, DateTime.UtcNow);
+        var assignment = SetupEssayAssignment(rubric);
+        assignment.Questions.Single().IsDeleted = true;
+        _assignmentRepositoryMock.Setup(r => r.GetAssignmentByRubricIdAsync(rubric.RubricId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(assignment);
+
+        await FluentActions.Invoking(() => _sut.ConfirmAndRegradeAsync(new ConfirmRubricInput(rubric.RubricId, ApplyRegrade: false)))
+            .Should().ThrowAsync<InvalidOperationException>();
+        _aiClientMock.Verify(x => x.IngestOfficialRubricAsync(It.IsAny<IngestOfficialRubricAiRequest>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task SaveRubric_UnchangedOfficialStaysOfficial_ChangedBecomesDraft()
+    {
+        var assignment = SetupEssayAssignment();
+        var question = assignment.Questions.Single();
+        var saved = await _sut.SaveRubricAsync(new(null, assignment.AssignmentId, question.QuestionId, false, null,
+            [new(1, "Step", 10m)], FinalAnswer: "x = 1"));
+        question.Rubric = JsonSerializer.Serialize(saved with { IsOfficial = true }, JsonOpts);
+
+        var same = await _sut.SaveRubricAsync(new(saved.RubricId, assignment.AssignmentId, question.QuestionId, false, null,
+            [new(1, "Step", 10m)], FinalAnswer: "x = 1"));
+        same.IsOfficial.Should().BeTrue("re-saving the confirmed rubric unchanged must not demote it");
+
+        var edited = await _sut.SaveRubricAsync(new(saved.RubricId, assignment.AssignmentId, question.QuestionId, true, null,
+            [new(1, "Step changed", 10m)], FinalAnswer: "x = 1"));
+        edited.IsOfficial.Should().BeFalse("a changed rubric is a draft until it is confirmed again");
+    }
+
+    [Fact]
+    public async Task SaveRubric_ReviewWarnings_StayUntilSentAgainOrConfirmed()
+    {
+        var assignment = SetupEssayAssignment();
+        var question = assignment.Questions.Single();
+
+        var saved = await _sut.SaveRubricAsync(new(null, assignment.AssignmentId, question.QuestionId, false, null,
+            [new(1, "Step", 10m)], ReviewWarnings: ["Đáp án lệch bước cuối"]));
+        saved.ReviewWarnings.Should().Equal("Đáp án lệch bước cuối");
+
+        // A save that does not send them (older client) keeps the stored ones.
+        var kept = await _sut.SaveRubricAsync(new(saved.RubricId, assignment.AssignmentId, question.QuestionId, false, null,
+            [new(1, "Step sửa", 10m)]));
+        kept.ReviewWarnings.Should().Equal("Đáp án lệch bước cuối");
+
+        // An editor that sends an empty list (e.g. after regenerating a clean draft) clears them.
+        var cleared = await _sut.SaveRubricAsync(new(saved.RubricId, assignment.AssignmentId, question.QuestionId, false, null,
+            [new(1, "Step sửa", 10m)], ReviewWarnings: []));
+        cleared.ReviewWarnings.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task ConfirmRubric_DropsReviewWarnings()
+    {
+        var rubricId = Guid.NewGuid();
+        var assignmentId = Guid.NewGuid();
+        var question = new AssignmentQuestion
+        {
+            QuestionId = Guid.NewGuid(),
+            AssignmentId = assignmentId,
+            Content = "Tính",
+            Rubric = $"{{\"rubricId\":\"{rubricId}\",\"isOfficial\":false,\"steps\":[{{\"stepNumber\":1,\"description\":\"a\",\"maxScore\":1}}],\"reviewWarnings\":[\"Nghi ngờ\"]}}"
+        };
+        var assignment = new Assignment { AssignmentId = assignmentId, Questions = [question] };
+        _assignmentRepositoryMock.Setup(r => r.GetAssignmentByRubricIdAsync(rubricId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(assignment);
+        _assignmentRepositoryMock.Setup(r => r.GetAssignmentByIdAsync(It.IsAny<Guid>(), It.IsAny<bool>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(assignment);
+        _aiClientMock.Setup(x => x.IngestOfficialRubricAsync(It.IsAny<IngestOfficialRubricAiRequest>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(true);
+
+        await _sut.ConfirmAndRegradeAsync(new ConfirmRubricInput(rubricId, ApplyRegrade: false));
+
+        var stored = JsonSerializer.Deserialize<RubricDto>(question.Rubric!, JsonOpts)!;
+        stored.IsOfficial.Should().BeTrue();
+        stored.ReviewWarnings.Should().BeNull();
+    }
+
+    [Fact]
     public async Task SaveRubric_MethodWithoutSteps_IsRejected()
     {
         var assignment = SetupEssayAssignment();
@@ -934,7 +1267,7 @@ public sealed class EssayGradingServiceTests
     }
 
     [Fact]
-    public async Task PublishGrades_SkipsSuggestionsAndRecordsConfirmedAttemptsIdempotently()
+    public async Task PublishGrades_AcceptsSuggestionsAndRecordsConfirmedAttemptsIdempotently()
     {
         var assignment = SetupEssayAssignment();
         var confirmed = new AssignmentAttempt { Status = AttemptStatuses.Graded, Score = 8m,
@@ -961,7 +1294,7 @@ public sealed class EssayGradingServiceTests
         // Unsubmitted students never block; AI-only suggestions are accepted as the teacher's confirmed grade.
         _assignmentRepositoryMock.Setup(x => x.GetAttemptsByAssignmentAsync(assignment.AssignmentId, true, It.IsAny<CancellationToken>()))
             .ReturnsAsync([confirmed, suggested, aiOnly, new AssignmentAttempt { Status = AttemptStatuses.InProgress }]);
-        (await _sut.PublishGradesAsync(new(assignment.AssignmentId))).PublishedCount.Should().Be(3);
+        (await _sut.PublishGradesAsync(new(assignment.AssignmentId))).PublishedCount.Should().Be(4);
         confirmed.GradesPublishedAt.Should().NotBeNull();
         suggested.GradesPublishedAt.Should().NotBeNull();
         suggested.StudentAnswers.Single().GradingStatus.Should().Be(GradingStatuses.TeacherConfirmed);
@@ -970,7 +1303,47 @@ public sealed class EssayGradingServiceTests
         aiOnly.Score.Should().Be(7m);
         aiOnly.StudentAnswers.Single().Score.Should().Be(7m);
         aiOnly.StudentAnswers.Single().GradedBy.Should().Be(GradedByTypes.AiAssistedApproved);
-        submission.Status.Should().Be("AI_SUGGESTED");
+        // A legacy submission scored by the AI is published too, as AI-only attempts are.
+        submission.Status.Should().Be("PUBLISHED");
         (await _sut.PublishGradesAsync(new(assignment.AssignmentId))).PublishedCount.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task PublishGrades_ReleasesTimedOutAttemptsToo()
+    {
+        var assignment = SetupEssayAssignment();
+        var essayId = assignment.Questions.Single().QuestionId;
+        var expired = new AssignmentAttempt { Status = AttemptStatuses.Expired, Score = 6m,
+            StudentAnswers = [new StudentAnswer { QuestionId = essayId, Score = 6m, GradingStatus = GradingStatuses.TeacherConfirmed }] };
+        _assignmentRepositoryMock.Setup(x => x.GetAttemptsByAssignmentAsync(assignment.AssignmentId, true, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([expired]);
+        _assignmentRepositoryMock.Setup(x => x.GetSubmissionsByAssignmentAsync(assignment.AssignmentId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([]);
+
+        (await _sut.PublishGradesAsync(new(assignment.AssignmentId))).PublishedCount.Should().Be(1);
+
+        expired.GradesPublishedAt.Should().NotBeNull("a timed-out attempt must reach the student like a graded one");
+        expired.Status.Should().Be(AttemptStatuses.Expired);
+        expired.Score.Should().Be(6m);
+        AttemptStatuses.HasFinalScore(expired.Status).Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task GradeSubmission_LegacySubmissionWithSeveralEssays_IsRefusedWithoutCallingAi()
+    {
+        var assignment = SetupEssayAssignment();
+        assignment.Questions.Add(new AssignmentQuestion { QuestionId = Guid.NewGuid(), AssignmentId = assignment.AssignmentId,
+            QuestionType = "essay", Content = "Câu 2", Score = 5m });
+        var submission = new AssignmentSubmission { SubmissionId = Guid.NewGuid(), AssignmentId = assignment.AssignmentId,
+            Content = "Toàn bộ bài làm", Status = "Submitted" };
+        _assignmentRepositoryMock.Setup(r => r.GetSubmissionByIdAsync(submission.SubmissionId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(submission);
+
+        var error = await Assert.ThrowsAsync<BadRequestException>(() =>
+            _sut.GradeSubmissionAsync(new GradeSubmissionInput(submission.SubmissionId)));
+
+        error.Code.Should().Be("LEGACY_SUBMISSION_NOT_SPLIT");
+        submission.Status.Should().Be("Submitted");
+        _aiClientMock.Verify(x => x.EvaluateSingleQuestionAsync(It.IsAny<SingleQuestionGradingRequest>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 }

@@ -395,6 +395,57 @@ public sealed class ExamImportReviewServiceTests
         review.Questions[0].Choices[1].IsCorrect.Should().BeTrue();
     }
 
+    /// <summary>
+    /// A correction without explanation falls back to the generated one when merged, so an emptied
+    /// solution (teacher, or an applied AI edit whose old solution no longer fits) is stored as "".
+    /// </summary>
+    [Theory]
+    [InlineData("Lời giải của đề cũ", "")]
+    [InlineData(null, null)]
+    public async Task UpdateQuestion_EmptiedExplanation_StaysEmpty(string? generated, string? stored)
+    {
+        var jobId = Guid.NewGuid();
+        var qId = Guid.NewGuid();
+        SetupJobAndStorage(CreateReviewRequiredJob(jobId, _teacherId), new ExamImportParsedResult("Exam", "Toán", "10", 45, 10,
+            [new ExamImportParsedQuestion(qId, 1, "MCQ", "Old content", 1, generated, [], [], null)], []));
+        var input = new UpdateExamImportQuestionInput(
+            Content: "Updated question content",
+            QuestionType: "MCQ",
+            Score: 1.0m,
+            OrderIndex: 1,
+            Explanation: null,
+            Choices:
+            [
+                new UpdateExamImportChoiceInput(Guid.NewGuid(), "Option 1", true, 1),
+                new UpdateExamImportChoiceInput(Guid.NewGuid(), "Option 2", false, 2)
+            ]);
+
+        await _service.UpdateQuestionAsync(jobId, qId, input);
+
+        _jobRepositoryMock.Verify(j => j.AddCorrectionAsync(It.Is<ExamImportQuestionCorrection>(c =>
+            c.Explanation == stored), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task GetReview_EmptiedExplanationCorrection_DoesNotBringBackTheGeneratedOne()
+    {
+        var jobId = Guid.NewGuid();
+        var qId = Guid.NewGuid();
+        SetupJobAndStorage(CreateReviewRequiredJob(jobId, _teacherId), new ExamImportParsedResult("Exam", "Toán", "10", 45, 10,
+            [new ExamImportParsedQuestion(qId, 1, "MCQ", "Old content", 1, "Lời giải của đề cũ", [], [], null)], []));
+        _jobRepositoryMock
+            .Setup(j => j.GetCorrectionsByJobIdAsync(jobId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync([new ExamImportQuestionCorrection
+            {
+                CorrectionId = Guid.NewGuid(), JobId = jobId, QuestionId = qId, Content = "Đề mới",
+                QuestionType = "MCQ", Score = 1, OrderIndex = 1, ChoicesJson = "[]", Explanation = "",
+            }]);
+
+        var review = await _service.GetReviewAsync(jobId);
+
+        review.Questions[0].Explanation.Should().BeEmpty();
+    }
+
     [Fact]
     public async Task UpdateQuestion_ValidMcq_PersistsCorrectionInDb()
     {

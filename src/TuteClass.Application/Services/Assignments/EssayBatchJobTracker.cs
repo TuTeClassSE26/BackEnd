@@ -38,8 +38,9 @@ public static class EssayBatchJobTracker
         if (!Jobs.TryGetValue(jobId, out var job)) return null;
         lock (job.Gate)
         {
-            if (job.Status.CompletedAt is null && job.Status.StartedAt < DateTime.UtcNow.AddMinutes(-30))
-                job.Status = job.Status with { Status = "FAILED", CompletedAt = DateTime.UtcNow };
+            // A stalled job reads as failed, but is not locked: results that still arrive keep updating it.
+            if (job.Status.CompletedAt is null && DateTime.UtcNow - job.Status.StartedAt > EssayBatchJobSnapshot.StallTimeout)
+                return job.Status with { Status = "FAILED", CompletedAt = DateTime.UtcNow };
             return job.Status;
         }
     }
@@ -60,11 +61,15 @@ public static class EssayBatchJobTracker
             received.UnionWith(questions);
             var complete = job.Expected.Count(p => !job.Failed.Contains(p.Key)
                 && job.Received.TryGetValue(p.Key, out var values) && p.Value.IsSubsetOf(values));
-            var terminal = complete + job.Failed.Count >= job.Expected.Count;
-            job.Status = job.Status with { CompletedCount = complete,
-                ProgressPercentage = job.Expected.Count == 0 ? 100 : (int)(100m * complete / job.Expected.Count),
-                Status = terminal ? job.Failed.Count > 0 ? "FAILED" : "COMPLETED" : "PROCESSING",
-                CompletedAt = terminal ? DateTime.UtcNow : null };
+            // A submission with a failed question still finished (its other answers were graded).
+            var fullyFailed = job.Failed.Count(id => !job.Received.TryGetValue(id, out var values) || values.Count == 0);
+            var finished = complete + job.Failed.Count;
+            var terminal = finished >= job.Expected.Count;
+            job.Status = job.Status with { CompletedCount = job.Expected.Count - fullyFailed - (job.Expected.Count - finished),
+                ProgressPercentage = job.Expected.Count == 0 ? 100 : (int)(100m * finished / job.Expected.Count),
+                // One student's failure must not fail the class: only a job where nothing was graded fails.
+                Status = terminal ? fullyFailed >= job.Expected.Count ? "FAILED" : "COMPLETED" : "PROCESSING",
+                CompletedAt = terminal ? DateTime.UtcNow : null, FailedCount = job.Failed.Count };
         }
     }
 }

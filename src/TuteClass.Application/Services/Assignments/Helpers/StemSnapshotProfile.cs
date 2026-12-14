@@ -16,6 +16,8 @@ public static class StemSnapshotProfile
     public const string Id = "stem-snapshot-draft-1";
     public const string VisualRoleData = "data";
     public const string VisualRoleNone = "none";
+    /// <summary>The stem states every datum (composite geometry problem); the figure only illustrates it.</summary>
+    public const string VisualRoleScaffold = "scaffold";
     public static string Hash(ReadOnlySpan<byte> bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     public static byte[] CanonicalBytes(JsonElement value)
     {
@@ -123,10 +125,10 @@ public static class StemSnapshotProfile
             if (String(q, "verificationStatus") is not ("passed" or "needs_review"))
                 throw new ExamImportEventContractException("Invalid question verification status.");
             if (q.TryGetProperty("visualRole", out var role) && role.ValueKind != JsonValueKind.Null
-                && String(q, "visualRole") is not (VisualRoleData or VisualRoleNone))
+                && String(q, "visualRole") is not (VisualRoleData or VisualRoleNone or VisualRoleScaffold))
                 throw new ExamImportEventContractException("Invalid question visualRole.");
-            if (String(q, "visualRole") == VisualRoleData && string.IsNullOrWhiteSpace(String(q, "figureSource")))
-                throw new ExamImportEventContractException("Question with visualRole data requires figureSource.");
+            if (String(q, "visualRole") is VisualRoleData or VisualRoleScaffold && string.IsNullOrWhiteSpace(String(q, "figureSource")))
+                throw new ExamImportEventContractException($"Question with visualRole {String(q, "visualRole")} requires figureSource.");
             if (!q.TryGetProperty("rejectReasons", out var reasons) || reasons.ValueKind != JsonValueKind.Array
                 || reasons.EnumerateArray().Any(r => r.ValueKind != JsonValueKind.String))
                 throw new ExamImportEventContractException("Generated question rejectReasons must be an array of strings.");
@@ -191,10 +193,10 @@ public static class StemSnapshotProfile
         foreach (var name in new[] { "choices", "correctLabels", "statements", "solutionMethod", "finalAnswer", "solution" })
             if (raw.TryGetProperty(name, out var property)) snapshot[name] = JsonNode.Parse(property.GetRawText());
         // Text-only questions keep the pre-figure snapshot shape so their hashes do not change.
-        if (CarriesFigureData(raw))
+        if (CarriesFigureData(raw) || DrawsScaffold(raw))
         {
             snapshot["figureSource"] = String(raw, "figureSource");
-            snapshot["visualRole"] = VisualRoleData;
+            snapshot["visualRole"] = String(raw, "visualRole");
         }
         if (teacherVerifiedByUserId is { } userId && teacherVerifiedAt is { } verifiedAt)
             snapshot["teacherVerification"] = new JsonObject
@@ -208,6 +210,10 @@ public static class StemSnapshotProfile
 
     public static bool CarriesFigureData(JsonElement raw) =>
         String(raw, "visualRole") == VisualRoleData && !string.IsNullOrWhiteSpace(String(raw, "figureSource"));
+
+    /// <summary>A figure is drawn from figureSource, but the question text alone is complete.</summary>
+    public static bool DrawsScaffold(JsonElement raw) =>
+        String(raw, "visualRole") == VisualRoleScaffold && !string.IsNullOrWhiteSpace(String(raw, "figureSource"));
 
     public static string? String(JsonElement value, string name) =>
         value.ValueKind == JsonValueKind.Object && value.TryGetProperty(name, out var p) && p.ValueKind == JsonValueKind.String ? p.GetString() : null;

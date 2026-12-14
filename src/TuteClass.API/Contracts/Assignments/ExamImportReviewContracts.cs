@@ -72,7 +72,9 @@ public sealed record UpdateExamImportQuestionRequest(
     Guid? CurriculumNodeId = null,
     string? CognitiveLevel = null,
     bool TagConfirmed = false,
-    string? ExpectedContentRevision = null);
+    string? ExpectedContentRevision = null,
+    bool DropFigure = false,
+    string? FigureSource = null);
 
 public sealed record UpdateExamImportChoiceRequest(
     Guid? OptionId,
@@ -122,7 +124,13 @@ public sealed record RequestExamImportQuestionAiEditRequest(
     string Content,
     string? QuestionType,
     string? Explanation,
-    IReadOnlyList<UpdateExamImportChoiceRequest>? Choices);
+    IReadOnlyList<UpdateExamImportChoiceRequest>? Choices,
+    ExamImportQuestionAiEditFigureRequest? Figure = null,
+    string? ChapterName = null,
+    string? LessonName = null,
+    string? CognitiveLevel = null);
+
+public sealed record ExamImportQuestionAiEditFigureRequest(string? FigureSource, bool HasFigure);
 
 public sealed record ExamImportQuestionAiEditAcceptedResponse(Guid EditId, string Status);
 
@@ -133,4 +141,10 @@ public sealed record ExamImportQuestionAiEditResponse(
     string Status,
     string? Warning,
     string? ErrorMessage,
-    ExamImportReviewQuestionResponse? ProposedQuestion);
+    ExamImportReviewQuestionResponse? ProposedQuestion,
+    // After applying the proposal the client draws a figure for the question, from FigureSource when present.
+    bool NeedsVisual = false,
+    string? FigureSource = null,
+    // none | keep | redraw | remove: what the client does with the figure when the proposal is applied.
+    string FigureAction = "none",
+    string? FigurePreviewUrl = null);

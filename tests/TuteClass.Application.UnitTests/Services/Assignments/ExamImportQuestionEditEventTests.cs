@@ -107,6 +107,50 @@ public sealed class ExamImportQuestionEditEventTests
     }
 
     [Fact]
+    public async Task HandleQuestionEditCompleted_CarriesNeedsVisualToTheTeacher()
+    {
+        var jobId = Guid.NewGuid();
+        var editId = Guid.NewGuid();
+        var questionId = Guid.NewGuid();
+        var command = new QuestionEditAiCommand(
+            1, editId, jobId, QuestionEditAiContract.JobType, null, DateTime.UtcNow, editId, questionId, "thêm hình minh họa",
+            new QuestionEditSnapshot("Đề", "ESSAY", null, 1, 1, []), [], null, null, "bucket");
+        var edit = new ExamImportQuestionAiEdit
+        {
+            EditId = editId,
+            JobId = jobId,
+            QuestionId = questionId,
+            Status = ExamImportQuestionAiEditStatuses.Queued,
+            RequestJson = QuestionEditAiContract.Serialize(command)
+        };
+        _jobs.Setup(j => j.GetQuestionAiEditAsync(jobId, editId, It.IsAny<CancellationToken>())).ReturnsAsync(edit);
+
+        await _service.HandleQuestionEditCompletedEventAsync(new QuestionEditCompletedEvent(
+            1, Guid.NewGuid(), jobId, editId, questionId, null, DateTime.UtcNow, "completed",
+            new QuestionEditResultJson("Cho đường tròn (O; 5 cm), dây AB = 8 cm. Kẻ OH vuông góc với AB tại H. Tính OH.",
+                "ESSAY", null, null, [], NeedsVisual: true)));
+
+        edit.Status.Should().Be(ExamImportQuestionAiEditStatuses.Completed);
+        AssignmentService.MapAiEdit(edit).NeedsVisual.Should().BeTrue();
+    }
+
+    [Fact]
+    public void MapAiEdit_ReadsResultsStoredBeforeNeedsVisualExisted()
+    {
+        var edit = new ExamImportQuestionAiEdit
+        {
+            EditId = Guid.NewGuid(),
+            JobId = Guid.NewGuid(),
+            QuestionId = Guid.NewGuid(),
+            Status = ExamImportQuestionAiEditStatuses.Queued,
+        };
+        edit.MarkCompleted("""{"content":"Đề","questionType":"ESSAY","explanation":null,"warning":null,"score":1,"orderIndex":1,"choices":[]}""");
+        var dto = AssignmentService.MapAiEdit(edit);
+        dto.ProposedQuestion.Should().NotBeNull();
+        dto.NeedsVisual.Should().BeFalse();
+    }
+
+    [Fact]
     public async Task HandleQuestionEditCompleted_InvalidMcq_MarksFailed()
     {
         var jobId = Guid.NewGuid();

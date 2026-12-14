@@ -89,7 +89,14 @@ public sealed record SubmissionGradingCompletedEvent(
     [property: JsonPropertyName("total_score")] decimal TotalScore,
     [property: JsonPropertyName("total_max_score")] decimal TotalMaxScore,
     [property: JsonPropertyName("overall_feedback")] string? OverallFeedback,
-    [property: JsonPropertyName("graded_questions")] IReadOnlyList<SubmissionGradedQuestionItem> GradedQuestions);
+    [property: JsonPropertyName("graded_questions")] IReadOnlyList<SubmissionGradedQuestionItem> GradedQuestions,
+    [property: JsonPropertyName("failed_questions")] IReadOnlyList<SubmissionFailedQuestionItem>? FailedQuestions = null);
+
+/// <summary>A question the AI could not grade while the rest of the submission succeeded.</summary>
+public sealed record SubmissionFailedQuestionItem(
+    [property: JsonPropertyName("question_id")] Guid QuestionId,
+    [property: JsonPropertyName("error_code")] string? ErrorCode,
+    [property: JsonPropertyName("error_message")] string? ErrorMessage);
 
 public sealed record SubmissionGradingFailedEvent(
     [property: JsonPropertyName("schema_version")] int? SchemaVersion,

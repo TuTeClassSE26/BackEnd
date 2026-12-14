@@ -27,7 +27,8 @@ public sealed record CurriculumKnowledgeDto(
     int SortOrder,
     string? RequirementLevel = null);
 
-public sealed record ResolvedCurriculumTopic(Guid NodeId, string Text);
+/// <summary>A selected knowledge node with the chapter and lesson it belongs to.</summary>
+public sealed record ResolvedCurriculumTopic(Guid NodeId, string Text, string? Chapter = null, string? Lesson = null);
 
 public sealed record ResolvedCurriculumSelection(
     string Chapter,

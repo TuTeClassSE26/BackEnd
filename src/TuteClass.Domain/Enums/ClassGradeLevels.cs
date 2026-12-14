@@ -96,6 +96,14 @@ public static class ClassGradeLevels
         _ => throw new ArgumentOutOfRangeException(nameof(level), level, "Unsupported grade level.")
     };
 
+    /// <summary>School grade 1–12 of a stored level ("Grade9" → 9); null for University/College/Other or unknown values.</summary>
+    public static int? ToSchoolGrade(string? storageValue)
+    {
+        if (string.IsNullOrWhiteSpace(storageValue)
+            || !storageValue.StartsWith("Grade", StringComparison.OrdinalIgnoreCase)) return null;
+        return int.TryParse(storageValue.AsSpan(5), out var grade) && grade is >= 1 and <= 12 ? grade : null;
+    }
+
     public static bool IsValid(string? storageValue)
         => !string.IsNullOrWhiteSpace(storageValue) && All.Contains(storageValue);
 

@@ -1,5 +1,6 @@
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Assignments.Models.AiContracts;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.Assignments.Helpers;
 
@@ -12,7 +13,8 @@ public static class QuestionEditCommandMapper
         RequestExamImportQuestionAiEditInput input,
         IReadOnlyList<string> imageKeys,
         Guid messageId,
-        DateTime requestedAtUtc)
+        DateTime requestedAtUtc,
+        QuestionFigureContext? figure = null)
     {
         ArgumentNullException.ThrowIfNull(job);
         ArgumentNullException.ThrowIfNull(edit);
@@ -49,10 +51,20 @@ public static class QuestionEditCommandMapper
                     Content: choice.Content,
                     IsCorrect: choice.IsCorrect,
                     OrderIndex: choice.OrderIndex > 0 ? choice.OrderIndex : index + 1,
-                    OptionId: choice.OptionId)).ToList()),
+                    OptionId: choice.OptionId)).ToList(),
+                FigureSource: figure?.FigureSource,
+                VisualRole: figure?.VisualRole,
+                HasFigure: figure?.HasFigure ?? false,
+                Grade: ClassGradeLevels.TryParse(job.GradeId, out var gradeLevel) ? (int)gradeLevel : null,
+                ChapterName: Clean(input.ChapterName),
+                LessonName: Clean(input.LessonName),
+                CognitiveLevel: Clean(input.CognitiveLevel)),
             ImageKeys: imageKeys,
             PreviewKey: job.PreviewKey ?? ExamImportStorageKeyHelper.BuildPreviewKey(job.JobId),
             PageNumber: original.PageNumber,
             Bucket: bucket);
     }
+
+    private static string? Clean(string? value)
+        => string.IsNullOrWhiteSpace(value) ? null : value.Trim()[..Math.Min(value.Trim().Length, 300)];
 }

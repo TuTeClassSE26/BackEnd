@@ -103,7 +103,8 @@ public sealed partial class AssignmentService
             input with { Prompt = prompt },
             imageKeys,
             edit.EditId,
-            DateTime.UtcNow);
+            DateTime.UtcNow,
+            await FigureContextAsync(jobId, questionId, input.Figure, cancellationToken));
         edit.RequestJson = QuestionEditAiContract.Serialize(command);
 
         var outboxMessage = new OutboxMessage
@@ -150,13 +151,48 @@ public sealed partial class AssignmentService
         var edit = await examImportJobRepository.GetQuestionAiEditAsync(jobId, editId, cancellationToken)
             ?? throw new NotFoundException("Không tìm thấy yêu cầu chỉnh câu bằng AI.");
 
-        return MapAiEdit(edit);
+        var dto = MapAiEdit(edit);
+        var previewKey = StoredPreviewKey(edit);
+        if (previewKey is null || dto.FigureAction != QuestionEditFigureActions.Redraw)
+            return dto;
+        var url = await objectStorageService.GetPresignedUrlAsync(
+            storageOptions.Value.BucketName, previewKey, TimeSpan.FromMinutes(30), cancellationToken);
+        return dto with { FigurePreviewUrl = url };
+    }
+
+    private static string? StoredPreviewKey(ExamImportQuestionAiEdit edit)
+    {
+        if (edit.Status != ExamImportQuestionAiEditStatuses.Completed || string.IsNullOrWhiteSpace(edit.ResultJson))
+            return null;
+        var stored = JsonSerializer.Deserialize<QuestionEditStoredResult>(edit.ResultJson, QuestionEditAiContract.JsonOptions);
+        var key = stored?.FigurePreviewKey;
+        // Only keys the AI service writes for this edit are signed.
+        return key is not null && key.StartsWith($"question-edits/{edit.JobId}/{edit.EditId}/", StringComparison.Ordinal)
+            ? key
+            : null;
+    }
+
+    // A follow-up prompt on an unapplied proposal edits that proposal, figure included; otherwise the saved figure.
+    private async Task<QuestionFigureContext?> FigureContextAsync(
+        Guid jobId, Guid questionId, QuestionFigureInput? proposed, CancellationToken cancellationToken)
+    {
+        var current = stemVisualService is null
+            ? null
+            : await stemVisualService.GetFigureContextAsync(jobId, questionId, cancellationToken);
+        if (proposed is null)
+            return current;
+        var source = string.IsNullOrWhiteSpace(proposed.FigureSource) ? null : proposed.FigureSource.Trim();
+        var role = source is not null && source != current?.FigureSource ? "scaffold" : current?.VisualRole;
+        return new QuestionFigureContext(source ?? (proposed.HasFigure ? current?.FigureSource : null), role, proposed.HasFigure);
     }
 
     internal static ExamImportQuestionAiEditDto MapAiEdit(ExamImportQuestionAiEdit edit)
     {
         ExamImportReviewQuestionDto? proposed = null;
         string? warning = null;
+        var needsVisual = false;
+        string? figureSource = null;
+        var figureAction = QuestionEditFigureActions.None;
         if (edit.Status == ExamImportQuestionAiEditStatuses.Completed &&
             !string.IsNullOrWhiteSpace(edit.ResultJson))
         {
@@ -166,6 +202,9 @@ public sealed partial class AssignmentService
             if (stored is not null)
             {
                 warning = string.IsNullOrWhiteSpace(stored.Warning) ? null : stored.Warning;
+                needsVisual = stored.NeedsVisual;
+                figureSource = stored.NeedsVisual && !string.IsNullOrWhiteSpace(stored.FigureSource) ? stored.FigureSource : null;
+                figureAction = QuestionEditFigureActions.Normalize(stored.FigureAction, stored.NeedsVisual);
                 proposed = new ExamImportReviewQuestionDto(
                     QuestionId: edit.QuestionId,
                     OrderIndex: stored.OrderIndex,
@@ -185,6 +224,9 @@ public sealed partial class AssignmentService
             Status: edit.Status,
             Warning: warning,
             ErrorMessage: edit.Status == ExamImportQuestionAiEditStatuses.Failed ? edit.ErrorMessage : null,
-            ProposedQuestion: proposed);
+            ProposedQuestion: proposed,
+            NeedsVisual: needsVisual,
+            FigureSource: figureSource,
+            FigureAction: figureAction);
     }
 }

@@ -17,4 +17,13 @@ public sealed class ProcessedEventRepository(ApplicationDbContext context) : IPr
     {
         await context.ProcessedEvents.AddAsync(processedEvent, cancellationToken);
     }
+
+    public async Task<IReadOnlyList<ProcessedEvent>> GetByJobIdsAsync(
+        IReadOnlyCollection<Guid> jobIds, CancellationToken cancellationToken = default)
+    {
+        if (jobIds.Count == 0) return [];
+        return await context.ProcessedEvents.AsNoTracking()
+            .Where(e => jobIds.Contains(e.JobId))
+            .ToListAsync(cancellationToken);
+    }
 }

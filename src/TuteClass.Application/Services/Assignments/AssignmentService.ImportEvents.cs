@@ -274,7 +274,11 @@ public sealed partial class AssignmentService
                 Warning: string.IsNullOrWhiteSpace(evt.ResultJson.Warning) ? null : evt.ResultJson.Warning.Trim(),
                 Score: score,
                 OrderIndex: orderIndex,
-                Choices: patch.Choices);
+                Choices: patch.Choices,
+                NeedsVisual: evt.ResultJson.NeedsVisual,
+                FigureSource: string.IsNullOrWhiteSpace(evt.ResultJson.FigureSource) ? null : evt.ResultJson.FigureSource.Trim(),
+                FigureAction: QuestionEditFigureActions.Normalize(evt.ResultJson.FigureAction, evt.ResultJson.NeedsVisual),
+                FigurePreviewKey: string.IsNullOrWhiteSpace(evt.ResultJson.FigurePreviewKey) ? null : evt.ResultJson.FigurePreviewKey.Trim());
             edit.MarkCompleted(JsonSerializer.Serialize(stored, QuestionEditAiContract.JsonOptions));
             return true;
         }
