@@ -369,7 +369,45 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
         var classroom = await TeacherClassAsync(classId, ct);
         var member = classroom.ClassStudents.SingleOrDefault(s => s.StudentId == studentId)
             ?? throw new NotFoundException("Không tìm thấy học sinh trong lớp.");
-        return new(member.TuitionStartDate ?? DateOnly.FromDateTime(LocalDate(member.JoinedAt)), member.TuitionEndDate);
+        var invoices = await repository.GetClassInvoicesAsync(classId, ct);
+        var cycle = CurrentCycle(classroom, member, invoices, clock.UtcNow);
+        var perSession = classroom.FeeType == "PerSession";
+        return new(member.TuitionStartDate ?? DateOnly.FromDateTime(LocalDate(member.JoinedAt)), member.TuitionEndDate,
+            cycle.StartDate, cycle.MinEndDate, cycle.Number, perSession,
+            perSession ? null : "Cần cấu hình học phí mỗi buổi trước khi sửa ngày tính tiền.");
+    }
+
+    private sealed record CycleInfo(DateOnly StartDate, DateOnly MinEndDate, int Number, bool IsOpen);
+
+    /// <summary>
+    /// The student's current billing cycle: the invoice still open to changes (Draft, or Review with time left),
+    /// otherwise the cycle that starts after the last published invoice.
+    /// </summary>
+    private static CycleInfo CurrentCycle(ClassEntity classroom, ClassStudent member, IEnumerable<TuitionInvoice> invoices, DateTime now)
+    {
+        var memberStart = member.TuitionStartDate ?? DateOnly.FromDateTime(LocalDate(member.JoinedAt));
+        var mine = invoices.Where(i => i.StudentId == member.StudentId).OrderBy(i => i.PeriodNumber).ToList();
+        var open = mine.LastOrDefault(i => TuitionInvoiceStatus.IsUnpublished(i.Status)
+            && !(i.Status == TuitionInvoiceStatus.Review && i.ReviewDeadline.HasValue && i.ReviewDeadline.Value <= now));
+        if (open is not null)
+        {
+            var start = DateOnly.FromDateTime(LocalDate(open.PeriodStart));
+            return new(start, start, open.PeriodNumber, true);
+        }
+
+        var published = mine.Where(i => !TuitionInvoiceStatus.IsUnpublished(i.Status)
+            || i.Status == TuitionInvoiceStatus.Review).ToList();
+        DateOnly? lastBilled = published.Count == 0 ? null : published
+            .Select(i => i.Sessions.Count > 0
+                ? DateOnly.FromDateTime(LocalDate(i.Sessions.Max(s => s.StartDateTime)))
+                : DateOnly.FromDateTime(LocalDate(i.PeriodEnd)))
+            .Max();
+        var after = lastBilled?.AddDays(1) ?? memberStart;
+        var next = classroom.ClassSessions.Where(s => s.Status != "Cancelled")
+            .Select(s => DateOnly.FromDateTime(LocalDate(s.StartDateTime)))
+            .Where(d => d >= after && d >= memberStart).DefaultIfEmpty(after).Min();
+        var number = published.Select(i => i.PeriodNumber).DefaultIfEmpty(0).Max() + 1;
+        return new(next, lastBilled ?? memberStart, number, false);
     }
 
     public async Task<TuitionDatesPreview> ChangeDatesAsync(Guid classId, Guid studentId, TuitionDatesInput input, bool preview, CancellationToken ct)
@@ -389,6 +427,14 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                 .Select(s => DateOnly.FromDateTime(LocalDate(s.StartDateTime))).DefaultIfEmpty(oldStart).Min();
             var invoices = (await repository.GetClassInvoicesAsync(classId, token)).Where(i => i.StudentId == studentId).ToList();
             var originals = invoices;
+            if (input.EndDate.HasValue)
+            {
+                var cycle = CurrentCycle(classroom, member, originals, clock.UtcNow);
+                if (input.EndDate.Value < cycle.MinEndDate)
+                    throw new BadRequestException(cycle.IsOpen
+                        ? $"Ngày học cuối không được trước ngày bắt đầu kỳ hiện tại ({cycle.MinEndDate:dd/MM/yyyy})."
+                        : $"Ngày học cuối không được trước buổi đã phát hành học phí ({cycle.MinEndDate:dd/MM/yyyy}).");
+            }
             invoices = originals.Select(CloneInvoice).ToList();
             var previous = originals.ToDictionary(i => i.InvoiceId, i => new { Amount = i.AdjustedAmount ?? i.Amount, Ids = i.Sessions.Select(s => s.SessionId).ToHashSet() });
             var firstInvoice = invoices.OrderBy(i => i.PeriodStart).FirstOrDefault();

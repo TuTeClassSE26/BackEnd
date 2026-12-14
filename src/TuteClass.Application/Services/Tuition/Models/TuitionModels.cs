@@ -11,7 +11,13 @@ public sealed record TuitionInvoiceDto(Guid InvoiceId, Guid ClassId, string Clas
     DateTime? ReviewDeadline = null, DateTime? PublishedAt = null, IReadOnlyList<TuitionSessionDto>? Sessions = null);
 public sealed record TuitionSessionDto(Guid SessionId, DateTime StartDateTime, decimal UnitAmount);
 public sealed record TuitionDatesInput(DateOnly StartDate, DateOnly? EndDate, string Reason, string? ExpectedFingerprint = null);
-public sealed record TuitionDatesDto(DateOnly StartDate, DateOnly? EndDate);
+/// <summary>
+/// StartDate/EndDate are the student's stored billing dates. CycleStartDate is where the current billing cycle
+/// begins (what the teacher sees as "start date"); MinEndDate is the earliest last-study date that does not cut
+/// into sessions of an already published invoice.
+/// </summary>
+public sealed record TuitionDatesDto(DateOnly StartDate, DateOnly? EndDate, DateOnly CycleStartDate,
+    DateOnly MinEndDate, int CycleNumber, bool Editable, string? LockedReason);
 public sealed record TuitionDateInvoicePreview(Guid InvoiceId, decimal Before, decimal After, int AddedSessions, int RemovedSessions);
 public sealed record TuitionDatesPreview(string Fingerprint, IReadOnlyList<TuitionDateInvoicePreview> Invoices);
 public sealed record TuitionSettingsPreviewInput(string FeeType, decimal FeeAmount, int CycleSessions);

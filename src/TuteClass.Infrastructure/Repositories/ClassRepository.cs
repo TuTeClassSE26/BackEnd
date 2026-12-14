@@ -51,7 +51,9 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
                 c.ClassStudents.Count(cs => cs.Status == active),
                 c.ClassStudents.Count(cs => cs.Status == pending),
                 c.ImageUrl,
-                c.Status))
+                c.Status,
+                c.SubjectId,
+                c.GradeLevel))
             .ToListAsync(cancellationToken);
     }
 

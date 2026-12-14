@@ -725,7 +725,8 @@ public sealed class ClassService(
         var sourceClass = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
         var targetClass = await EnsureTeacherOwnsClassAsync(input.TargetClassId, cancellationToken);
 
-        if (sourceClass.SubjectId != targetClass.SubjectId)
+        if (sourceClass.SubjectId != targetClass.SubjectId ||
+            !string.Equals(sourceClass.GradeLevel, targetClass.GradeLevel, StringComparison.Ordinal))
         {
             logger.LogWarning(
                 "Student class change rejected; different subject. RequestedByUserId={RequestedByUserId}, " +
@@ -738,7 +739,7 @@ public sealed class ClassService(
                 sourceClass.SubjectId,
                 targetClass.SubjectId);
             throw new ConflictException(
-                "Students can only be transferred between classes with the same subject.",
+                "Students can only be transferred between classes with the same subject and grade level.",
                 "ClassStudent.DifferentSubject");
         }
 
