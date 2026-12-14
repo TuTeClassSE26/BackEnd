@@ -1,4 +1,6 @@
-﻿using System.Text.RegularExpressions;
+﻿using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
@@ -216,10 +218,24 @@ public sealed partial class SubjectService(
         return true;
     }
 
+    // Must match the seeded NormalizedName values (lower case, Vietnamese accents removed, "đ" -> "d"),
+    // otherwise " TOÁN " is not detected as a duplicate of the seeded "toan".
     private static string NormalizeName(string text)
-        => string.IsNullOrWhiteSpace(text)
-            ? string.Empty
-            : WhitespaceRegex().Replace(text.Trim().ToLowerInvariant(), " ");
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return string.Empty;
+
+        var decomposed = text.Trim().ToLowerInvariant().Normalize(NormalizationForm.FormD);
+        var builder = new StringBuilder(decomposed.Length);
+        foreach (var c in decomposed)
+        {
+            if (CharUnicodeInfo.GetUnicodeCategory(c) == UnicodeCategory.NonSpacingMark)
+                continue;
+            builder.Append(c == 'đ' ? 'd' : c);
+        }
+
+        return WhitespaceRegex().Replace(builder.ToString().Normalize(NormalizationForm.FormC), " ");
+    }
 
     private static string RequireSubjectName(string? name)
     {

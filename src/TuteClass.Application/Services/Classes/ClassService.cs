@@ -443,7 +443,9 @@ public sealed class ClassService(
         }
         else
         {
-            selected = enrollments[0];
+            // Ưu tiên lớp đang hoạt động; chỉ chọn lớp đã hoàn thành khi không còn lớp nào hoạt động.
+            selected = enrollments.FirstOrDefault(e => e.Class?.Status == ClassStatus.Active.ToString())
+                ?? enrollments[0];
         }
 
         var classDtos = enrollments.Select(MapEnrollment).ToList();
@@ -485,7 +487,8 @@ public sealed class ClassService(
             SubjectName: subject.SubjectName,
             GradeLevel: cls.GradeLevel,
             TeacherDisplayName: teacherUser.FullName,
-            EnrollmentStatus: ClassStudentStatus.Active.ToString());
+            EnrollmentStatus: ClassStudentStatus.Active.ToString(),
+            ClassStatus: cls.Status);
     }
 
     private static StudentClassOverviewDetailDto MapOverview(
@@ -542,6 +545,13 @@ public sealed class ClassService(
         var classEntity = await EnsureTeacherOwnsClassAsync(input.ClassId, cancellationToken);
 
         var statusFilter = NormalizeEnrollmentStatusFilter(input.Status);
+        if (statusFilter is not null && !StudentListStatuses.Contains(statusFilter))
+        {
+            throw new BadRequestException(
+                "Status must be Active, Left, or Removed.",
+                "ClassStudent.InvalidStatus");
+        }
+
         var academicLevelFilter = NormalizeAcademicLevelFilter(input.AcademicLevel);
         var (sortBy, descending) = NormalizeStudentSort(input.SortBy, input.SortDirection);
         var page = input.Page < 1 ? 1 : input.Page;
@@ -565,7 +575,7 @@ public sealed class ClassService(
         var (items, totalCount) = await classRepository.GetEnrollmentsForClassAsync(
             input.ClassId,
             statusFilter,
-            statuses: null,
+            statuses: StudentListStatuses,
             input.Q,
             usesComputedFields ? 0 : skip,
             usesComputedFields ? int.MaxValue : pageSize,
@@ -1266,6 +1276,14 @@ public sealed class ClassService(
             todo.DueAt,
             todo.CreatedAt,
             todo.UpdatedAt);
+
+    // Danh sách học viên chỉ gồm học sinh đã vào lớp; yêu cầu chờ duyệt / bị từ chối nằm ở trang duyệt.
+    private static readonly string[] StudentListStatuses =
+    [
+        ClassStudentStatus.Active.ToString(),
+        ClassStudentStatus.Left.ToString(),
+        ClassStudentStatus.Removed.ToString()
+    ];
 
     private static string? NormalizeEnrollmentStatusFilter(string? status)
     {
@@ -2308,7 +2326,18 @@ public sealed class ClassService(
         classEntity.Description = string.IsNullOrWhiteSpace(input.Description) ? null : input.Description.Trim();
         classEntity.FeeType = input.FeeType.Trim();
         classEntity.FeeAmount = input.FeeAmount;
+        var completedStatus = ClassStatus.Completed.ToString();
+        var becameCompleted = !string.Equals(classEntity.Status, completedStatus, StringComparison.Ordinal)
+            && string.Equals(input.Status.Trim(), completedStatus, StringComparison.Ordinal);
         classEntity.Status = input.Status.Trim();
+        if (becameCompleted)
+        {
+            // Báo cho học sinh đang học trong lớp qua chuông thông báo; giáo viên không nhận.
+            var studentUserIds = await classRepository.GetActiveStudentUserIdsForClassAsync(classId, cancellationToken);
+            await notificationOutboxWriter.EnqueueAsync(
+                NotificationEvents.ClassCompleted(classId, trimmedClassName, dateTime.UtcNow, studentUserIds ?? []),
+                cancellationToken);
+        }
 
         if (classEntity.ClassSettings is null)
         {

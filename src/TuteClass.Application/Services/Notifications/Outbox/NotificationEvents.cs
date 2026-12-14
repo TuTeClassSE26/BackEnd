@@ -47,6 +47,24 @@ public static class NotificationEvents
             classId,
             [studentUserId]);
 
+    public static NotificationOutboxEnqueueCommand ClassCompleted(
+        Guid classId,
+        string className,
+        DateTime completedAtUtc,
+        IReadOnlyList<Guid> studentUserIds)
+        => new(
+            NotificationEventTypes.ClassCompleted,
+            $"class.completed:{classId:D}:{completedAtUtc.Ticks}",
+            NotificationCategory.Membership,
+            "Lớp đã kết thúc",
+            $"Lớp {className} đã được giáo viên đánh dấu hoàn thành.",
+            $"Giáo viên đã đánh dấu lớp {className} là hoàn thành. Bạn vẫn có thể xem lại thông tin của lớp.",
+            className,
+            "Class",
+            classId,
+            classId,
+            studentUserIds);
+
     public static NotificationOutboxEnqueueCommand ScheduleChanged(
         string eventType,
         string operationKey,
