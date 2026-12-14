@@ -128,7 +128,8 @@ public sealed record RequestExamImportQuestionAiEditRequest(
     ExamImportQuestionAiEditFigureRequest? Figure = null,
     string? ChapterName = null,
     string? LessonName = null,
-    string? CognitiveLevel = null);
+    string? CognitiveLevel = null,
+    string? KnowledgeName = null);
 
 public sealed record ExamImportQuestionAiEditFigureRequest(string? FigureSource, bool HasFigure);
 

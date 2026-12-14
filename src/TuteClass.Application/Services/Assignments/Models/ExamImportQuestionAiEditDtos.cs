@@ -11,7 +11,9 @@ public sealed record RequestExamImportQuestionAiEditInput(
     // Curriculum tags of the question: a harder figure only uses this chapter and earlier ones.
     string? ChapterName = null,
     string? LessonName = null,
-    string? CognitiveLevel = null);
+    string? CognitiveLevel = null,
+    // The learning requirement ("Yêu cầu cần đạt") the question tests.
+    string? KnowledgeName = null);
 
 public sealed record QuestionFigureInput(string? FigureSource, bool HasFigure);
 

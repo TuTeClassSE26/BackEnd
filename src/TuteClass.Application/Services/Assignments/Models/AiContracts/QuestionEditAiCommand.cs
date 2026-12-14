@@ -51,7 +51,8 @@ public sealed record QuestionEditSnapshot(
     [property: JsonPropertyName("grade")] int? Grade = null,
     [property: JsonPropertyName("chapterName")] string? ChapterName = null,
     [property: JsonPropertyName("lessonName")] string? LessonName = null,
-    [property: JsonPropertyName("cognitiveLevel")] string? CognitiveLevel = null);
+    [property: JsonPropertyName("cognitiveLevel")] string? CognitiveLevel = null,
+    [property: JsonPropertyName("knowledgeName")] string? KnowledgeName = null);
 
 public sealed record QuestionEditChoiceSnapshot(
     [property: JsonPropertyName("label")] string? Label,
