@@ -1195,7 +1195,8 @@ public sealed partial class ScheduleService(
                 c.ClassId,
                 c.ClassName,
                 c.Subject?.SubjectName ?? string.Empty,
-                IsFocused: false))
+                IsFocused: false,
+                ClassStatus: c.Status))
             .ToList();
     }
 

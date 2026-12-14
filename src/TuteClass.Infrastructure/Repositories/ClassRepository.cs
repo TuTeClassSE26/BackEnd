@@ -101,10 +101,17 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
         CancellationToken cancellationToken = default)
     {
         var activeStatus = ClassStudentStatus.Active.ToString();
+        // Chỉ đếm học viên đã vào lớp; yêu cầu chờ duyệt / bị từ chối không phải học viên đã nghỉ.
+        string[] memberStatuses =
+        [
+            activeStatus,
+            ClassStudentStatus.Left.ToString(),
+            ClassStudentStatus.Removed.ToString()
+        ];
 
         var total = await context.ClassStudents
             .AsNoTracking()
-            .CountAsync(cs => cs.ClassId == classId, cancellationToken);
+            .CountAsync(cs => cs.ClassId == classId && memberStatuses.Contains(cs.Status), cancellationToken);
 
         var active = await context.ClassStudents
             .AsNoTracking()

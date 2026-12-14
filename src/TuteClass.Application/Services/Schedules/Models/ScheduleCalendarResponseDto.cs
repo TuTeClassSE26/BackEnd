@@ -19,7 +19,8 @@ public sealed record ClassItemDto(
     Guid ClassId,
     string ClassName,
     string SubjectName,
-    bool IsFocused
+    bool IsFocused,
+    string? ClassStatus = null
 );
 
 public sealed record CalendarSessionDto(
