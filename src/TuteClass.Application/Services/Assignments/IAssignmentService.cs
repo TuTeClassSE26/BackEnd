@@ -160,6 +160,15 @@ public interface IAssignmentService
         Guid assignmentId,
         CancellationToken cancellationToken = default);
 
+    /// <param name="supersedeInFlight">
+    /// True for a regrade after a rubric change: replaces AI jobs still running. False (a plain "grade the class")
+    /// refuses while earlier jobs for the same submissions are still running, so a double click is not billed twice.
+    /// </param>
+    Task<BatchClassAiGradingResultDto> BatchGradeClassWithAiAsync(
+        Guid assignmentId,
+        bool supersedeInFlight,
+        CancellationToken cancellationToken = default);
+
     Task<StudentSavedAnswerDto> ConfirmGradeAnswerAsync(
         Guid attemptId,
         Guid questionId,

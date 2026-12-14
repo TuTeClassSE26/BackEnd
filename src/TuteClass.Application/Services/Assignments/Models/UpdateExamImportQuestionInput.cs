@@ -14,7 +14,12 @@ public sealed record UpdateExamImportQuestionInput(
     Guid? CurriculumNodeId = null,
     string? CognitiveLevel = null,
     bool TagConfirmed = false,
-    string? ExpectedContentRevision = null);
+    string? ExpectedContentRevision = null,
+    // The figure that carried the question data cannot be used: publish the item as text. The new
+    // content must state the figure data itself; the figure source and any approved image are dropped.
+    bool DropFigure = false,
+    // Construction of the figure for the edited question (from an applied AI edit); the next figure is drawn from it.
+    string? FigureSource = null);
 
 public sealed record UpdateExamImportChoiceInput(
     Guid? OptionId,

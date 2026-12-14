@@ -110,7 +110,8 @@ public sealed class TeacherGradingTests
             _attemptId,
             new SaveTeacherAttemptGradesInput(
                 "Làm tốt",
-                [new SaveTeacherQuestionGradeInput(_essayId, 4, "Rõ ý"), new SaveTeacherQuestionGradeInput(_mcqId, 99, "bỏ qua")]));
+                [new SaveTeacherQuestionGradeInput(_essayId, 4, "Rõ ý"), new SaveTeacherQuestionGradeInput(_mcqId, 99, "bỏ qua")],
+                ExpectedVersion: attempt.ConcurrencyToken));
 
         result.Status.Should().Be(AttemptStatuses.Graded);
         result.Score.Should().Be(5);
@@ -140,7 +141,8 @@ public sealed class TeacherGradingTests
             _attemptId,
             new SaveTeacherAttemptGradesInput(
                 "Làm tốt",
-                [new SaveTeacherQuestionGradeInput(_essayId, null, "chưa chấm")]));
+                [new SaveTeacherQuestionGradeInput(_essayId, null, "chưa chấm")],
+                ExpectedVersion: attempt.ConcurrencyToken));
 
         result.Status.Should().Be(AttemptStatuses.Submitted);
         result.Score.Should().BeNull();
@@ -165,7 +167,8 @@ public sealed class TeacherGradingTests
             _attemptId,
             new SaveTeacherAttemptGradesInput(
                 null,
-                [new SaveTeacherQuestionGradeInput(_essayId, 0, null)]));
+                [new SaveTeacherQuestionGradeInput(_essayId, 0, null)],
+                ExpectedVersion: attempt.ConcurrencyToken));
 
         result.Status.Should().Be(AttemptStatuses.Graded);
         result.Score.Should().Be(1);
@@ -207,9 +210,65 @@ public sealed class TeacherGradingTests
             _attemptId,
             new SaveTeacherAttemptGradesInput(
                 null,
-                [new SaveTeacherQuestionGradeInput(Guid.NewGuid(), 1, null)]));
+                [new SaveTeacherQuestionGradeInput(Guid.NewGuid(), 1, null)],
+                ExpectedVersion: attempt.ConcurrencyToken));
 
         await act.Should().ThrowAsync<BadRequestException>().Where(exception => exception.Code == "INVALID_QUESTION");
+    }
+
+    private async Task<(AssignmentAttempt Attempt, Func<SaveTeacherQuestionGradeInput, Task> Save)> GradingTargetAsync()
+    {
+        var assignment = CreateAssignment();
+        var attempt = assignment.Attempts.Single();
+        _assignments
+            .Setup(repository => repository.GetAttemptByIdAsync(_attemptId, true, false, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(attempt);
+        await Task.CompletedTask;
+        return (attempt, grade => _service.SaveTeacherAttemptGradesAsync(_assignmentId, _attemptId,
+            new SaveTeacherAttemptGradesInput(null, [grade], ExpectedVersion: attempt.ConcurrencyToken)));
+    }
+
+    [Fact]
+    public async Task SaveTeacherAttemptGrades_WithoutVersion_IsRejected()
+    {
+        var (attempt, _) = await GradingTargetAsync();
+        var act = () => _service.SaveTeacherAttemptGradesAsync(_assignmentId, _attemptId,
+            new SaveTeacherAttemptGradesInput(null, [new SaveTeacherQuestionGradeInput(_essayId, 4, null)]));
+        (await act.Should().ThrowAsync<BadRequestException>()).Which.Code.Should().Be("GRADE_VERSION_REQUIRED");
+        attempt.StudentAnswers.Single(a => a.QuestionId == _essayId).Score.Should().NotBe(4);
+    }
+
+    [Theory]
+    [InlineData("AI_SUGGESTED", null, 2.0, "INVALID_GRADING_STATUS")]
+    [InlineData(null, "ROBOT", 2.0, "INVALID_GRADED_BY")]
+    [InlineData(null, null, 9.0, "INVALID_AI_SUGGESTED_SCORE")]
+    public async Task SaveTeacherAttemptGrades_RejectsForgedAiFields(string? status, string? gradedBy, double aiScore, string code)
+    {
+        var (_, save) = await GradingTargetAsync();
+        var act = () => save(new SaveTeacherQuestionGradeInput(_essayId, 2, null, (decimal)aiScore, null, status, gradedBy));
+        (await act.Should().ThrowAsync<BadRequestException>()).Which.Code.Should().Be(code);
+    }
+
+    [Fact]
+    public async Task SaveTeacherAttemptGrades_ConfirmWithoutScore_IsRejected()
+    {
+        var (_, save) = await GradingTargetAsync();
+        var act = () => save(new SaveTeacherQuestionGradeInput(_essayId, null, null, GradingStatus: GradingStatuses.TeacherConfirmed));
+        (await act.Should().ThrowAsync<BadRequestException>()).Which.Code.Should().Be("INVALID_GRADING_STATUS");
+    }
+
+    [Fact]
+    public async Task SaveTeacherAttemptGrades_AfterPublish_AllowsManualScoreButNotNewAiResult()
+    {
+        var (attempt, save) = await GradingTargetAsync();
+        attempt.GradesPublishedAt = DateTime.UtcNow;
+
+        var forged = () => save(new SaveTeacherQuestionGradeInput(_essayId, 3, null, AiFeedbackJson: "{\"new\":true}"));
+        (await forged.Should().ThrowAsync<ConflictException>()).Which.Code.Should().Be("GRADES_PUBLISHED");
+
+        await save(new SaveTeacherQuestionGradeInput(_essayId, 3, "Sửa tay", GradingStatus: GradingStatuses.TeacherConfirmed,
+            GradedBy: GradedByTypes.TeacherManual));
+        attempt.StudentAnswers.Single(a => a.QuestionId == _essayId).Score.Should().Be(3);
     }
 
     private Assignment CreateAssignment()

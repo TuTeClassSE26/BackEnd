@@ -28,4 +28,5 @@ public sealed record OfficialRubricIngestCommand(
     [property: JsonPropertyName("subject")] string? Subject,
     [property: JsonPropertyName("grade")] int? Grade,
     [property: JsonPropertyName("topic")] string Topic,
-    [property: JsonPropertyName("rubric")] JsonElement Rubric);
+    [property: JsonPropertyName("rubric")] JsonElement Rubric,
+    [property: JsonPropertyName("ownerTeacherId")] string? OwnerTeacherId = null);

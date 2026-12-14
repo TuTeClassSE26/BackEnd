@@ -115,8 +115,11 @@ public sealed class EssayGradingRabbitMqConsumer(
 
         try
         {
-            await AiCreditEventSettlement.TrySettleAsync(serviceProvider, delivery, logger, stoppingToken);
             await processor.ProcessAsync(delivery.RoutingKey, delivery.Body, stoppingToken);
+            // Settle only once the result is stored: a message that ends in the DLQ leaves its hold
+            // unsettled, and the expiry job releases it instead of billing a result the teacher never got.
+            // Settlement is idempotent, so a redelivered (already processed) event settles at most once.
+            await AiCreditEventSettlement.TrySettleAsync(serviceProvider, delivery, logger, stoppingToken);
             consumerChannel.BasicAck(delivery.DeliveryTag, multiple: false);
         }
         catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)

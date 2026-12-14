@@ -37,7 +37,12 @@ public sealed record GenerateRubricAiRequest(
     [property: JsonPropertyName("teacher_feedback")] string? TeacherFeedback = null,
     [property: JsonPropertyName("current_rubric")] object? CurrentRubric = null,
     [property: JsonPropertyName("raw_solution")] string? RawSolution = null,
-    [property: JsonPropertyName("existing_solution_key")] string? ExistingSolutionKey = null);
+    [property: JsonPropertyName("existing_solution_key")] string? ExistingSolutionKey = null,
+    [property: JsonPropertyName("question_id"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? QuestionId = null,
+    // RAG scope: only this teacher's confirmed rubrics (plus shared knowledge) are used as references.
+    [property: JsonPropertyName("owner_teacher_id"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? OwnerTeacherId = null,
+    // Whole assignment's score: the AI service sizes the question by its share of it.
+    [property: JsonPropertyName("total_score"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] decimal? TotalScore = null);
 
 public sealed record StudentOcrAiRequest(
     [property: JsonPropertyName("image_url")] string? ImageUrl,
@@ -53,7 +58,9 @@ public sealed record IngestOfficialRubricAiRequest(
     [property: JsonPropertyName("grade")] int? Grade = null,
     [property: JsonPropertyName("topic")] string? Topic = null,
     [property: JsonPropertyName("sub_topic")] string? SubTopic = null,
-    [property: JsonPropertyName("rubric")] object? Rubric = null);
+    [property: JsonPropertyName("rubric")] object? Rubric = null,
+    // The indexed rubric is reused only for this teacher.
+    [property: JsonPropertyName("owner_teacher_id"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? OwnerTeacherId = null);
 
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -176,7 +183,8 @@ public sealed record GenerateRubricAiResponse(
     [property: JsonPropertyName("solutionMethod")] SolutionMethodAiDto? SolutionMethod,
     [property: JsonPropertyName("methods")] IReadOnlyList<SolutionMethodAiDto>? Methods = null,
     [property: JsonPropertyName("strategySteps")] IReadOnlyList<string>? StrategySteps = null,
-    [property: JsonPropertyName("commonPitfalls")] IReadOnlyList<string>? CommonPitfalls = null);
+    [property: JsonPropertyName("commonPitfalls")] IReadOnlyList<string>? CommonPitfalls = null,
+    [property: JsonPropertyName("reviewWarnings")] IReadOnlyList<string>? ReviewWarnings = null);
 
 public sealed record StudentOcrAiStepDto(
     [property: JsonPropertyName("stepIndex")] int StepIndex,

@@ -67,6 +67,36 @@ public sealed class AssignmentMatrixPlannerTests
     }
 
     [Fact]
+    public void Build_CarriesTheChapterAndLessonOfEachSlot()
+    {
+        var triangle = Guid.NewGuid();
+        var vecto = Guid.NewGuid();
+        var rows = AssignmentMatrixPlanner.ActiveRows(
+        [
+            new AssignmentMatrixRow(triangle, Recognize: 0, Understand: 0, Apply: 1, Mcq: 1, TrueFalse: 0, Essay: 0),
+            new AssignmentMatrixRow(vecto, Recognize: 1, Understand: 0, Apply: 0, Mcq: 1, TrueFalse: 0, Essay: 0),
+        ]);
+
+        var plan = AssignmentMatrixPlanner.Build(
+            rows,
+            new Dictionary<Guid, string>
+            {
+                [triangle] = "Định lí côsin",
+                [vecto] = "Tổng của hai vectơ",
+            },
+            new Dictionary<Guid, AssignmentKnowledgePlace>
+            {
+                [triangle] = new("Chương III. Hệ thức lượng trong tam giác", "Bài 6. Hệ thức lượng trong tam giác"),
+            });
+
+        Assert.Equal("Chương III. Hệ thức lượng trong tam giác", plan.QuestionPlan[0].Chapter);
+        Assert.Equal("Bài 6. Hệ thức lượng trong tam giác", plan.QuestionPlan[0].Lesson);
+        // A node without a known place keeps the request-wide chapter on the AI side.
+        Assert.Null(plan.QuestionPlan[1].Chapter);
+        Assert.Null(plan.QuestionPlan[1].Lesson);
+    }
+
+    [Fact]
     public void Build_AsksForVeryHardQuestionsOnTheVanDungCaoColumn()
     {
         var nodeId = Guid.NewGuid();

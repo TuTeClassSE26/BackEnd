@@ -1,3 +1,4 @@
+using TuteClass.Application.Services.EssayGrading;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -287,7 +288,14 @@ public static class AssignmentGenerationResultMapper
                 explanation = sampleFromBarem;
             }
 
-            rubric = BuildRubricJson(stem, finalAnswer, methodElement, pitfalls, strategySteps);
+            var alternatives = question.TryGetProperty("alternativeMethods", out var altElement)
+                || question.TryGetProperty("alternative_methods", out altElement)
+                ? altElement.ValueKind == JsonValueKind.Array
+                    ? altElement.EnumerateArray().Where(m => m.ValueKind == JsonValueKind.Object).ToList()
+                    : []
+                : new List<JsonElement>();
+            var reviewWarnings = ReadStringArray(question, "reviewWarnings", "review_warnings");
+            rubric = BuildRubricJson(stem, finalAnswer, methodElement, alternatives, pitfalls, strategySteps, reviewWarnings);
             if (string.IsNullOrWhiteSpace(explanation)
                 && methodElement.ValueKind == JsonValueKind.Object)
             {
@@ -378,6 +386,9 @@ public static class AssignmentGenerationResultMapper
             "stem does not ask a task" => "stemHasNoTask",
             "latex braces or dollar signs are unbalanced" => "invalidLatex",
             "options are incomplete or duplicated" => "optionsInvalid",
+            "figure_not_drawn" => "figureNotDrawn",
+            "figure_answer_mismatch" => "figureAnswerMismatch",
+            "figure_below_difficulty" => "figureBelowDifficulty",
             _ => "aiVerification:" + trimmed
         };
     }
@@ -402,6 +413,9 @@ public static class AssignmentGenerationResultMapper
             "stem does not ask a task" => "Stem chưa nêu rõ yêu cầu cho học sinh.",
             "latex braces or dollar signs are unbalanced" => "LaTeX chưa cân bằng dấu ngoặc hoặc $.",
             "options are incomplete or duplicated" => "Phương án thiếu hoặc bị trùng.",
+            "figure_not_drawn" => "Câu này được chọn để có hình nhưng AI chưa dựng được hình đúng; đề đã được viết lại đủ dữ kiện bằng lời. Có thể bấm tạo hình lại sau khi chỉnh đề.",
+            "figure_answer_mismatch" => "Đáp án AI đưa ra không khớp với số đo đo được trên hình đã dựng; câu đã được chuyển thành câu chữ. Cần kiểm tra lại đáp án trước khi xuất bản.",
+            "figure_below_difficulty" => "Hình AI dựng được còn đơn giản so với mức độ khó đã chọn (ít bước dựng hoặc thiếu yếu tố như tiếp tuyến, cát tuyến, đường cao). Nên nâng độ khó của đề hoặc hạ mức độ của câu.",
             _ => string.IsNullOrWhiteSpace(reason)
                 ? "Câu hỏi cần kiểm tra lại trước khi xuất bản."
                 : $"AI verification: {reason.Trim()}"
@@ -458,20 +472,26 @@ public static class AssignmentGenerationResultMapper
         string stem,
         string finalAnswer,
         JsonElement methodElement,
+        IReadOnlyList<JsonElement> alternativeMethods,
         IReadOnlyList<string> pitfalls,
-        IReadOnlyList<string> strategySteps)
+        IReadOnlyList<string> strategySteps,
+        IReadOnlyList<string> reviewWarnings)
     {
         var payload = new Dictionary<string, object?>
         {
             ["coreConcept"] = stem.Length > 120 ? stem[..120] : stem,
             ["finalAnswer"] = finalAnswer,
             ["strategySteps"] = strategySteps,
-            ["methods"] = new[] { methodElement },
+            // Primary method first; other accepted ways to solve it follow (graded by whichever the student used).
+            ["methods"] = new[] { methodElement }.Concat(alternativeMethods).ToArray(),
             ["commonPitfalls"] = pitfalls,
             // Written by AI and not confirmed by the teacher yet (see AiDraftRubricReview).
             ["isOfficial"] = false,
             ["finalAnswerSource"] = AiDraftRubricReview.AiSource
         };
+        // The AI's remaining self-check doubts, shown in the rubric editor until the teacher confirms.
+        var warnings = CommonPitfallRules.CleanReviewWarnings(reviewWarnings);
+        if (warnings is not null) payload["reviewWarnings"] = warnings;
         return JsonSerializer.Serialize(payload, JsonOptions);
     }
 

@@ -7,7 +7,9 @@ public sealed record RubricStepDto(
     string Description,
     decimal MaxScore,
     string? SolutionKey = null,
-    string? Criteria = null);
+    string? Criteria = null,
+    // false = supporting step: a student who skips it but gets the later steps right still earns it.
+    bool IsMandatory = true);
 
 public sealed record SessionInfoDto(
     string? ClassName = null,
@@ -38,7 +40,9 @@ public sealed record RubricDto(
     IReadOnlyList<string>? CommonPitfalls = null,
     IReadOnlyList<RubricMethodDto>? Methods = null,
     string? FinalAnswerSource = null,
-    string? SolutionMethodName = null);
+    string? SolutionMethodName = null,
+    // Doubts the AI self-check still had about a generated draft; cleared when the teacher saves.
+    IReadOnlyList<string>? ReviewWarnings = null);
 
 public sealed record GenerateRubricInput(
     string QuestionContent,
@@ -65,7 +69,8 @@ public sealed record SaveRubricInput(
     IReadOnlyList<string>? CommonPitfalls = null,
     IReadOnlyList<RubricMethodDto>? Methods = null,
     string? FinalAnswerSource = null,
-    string? SolutionMethodName = null);
+    string? SolutionMethodName = null,
+    IReadOnlyList<string>? ReviewWarnings = null);
 
 public sealed record ConfirmRubricInput(
     Guid RubricId,
@@ -168,7 +173,9 @@ public sealed record BatchGradeJobStatusDto(
     int TotalCount,
     int ProgressPercentage,
     DateTime StartedAt,
-    DateTime? CompletedAt);
+    DateTime? CompletedAt,
+    // Submissions with at least one question the AI could not grade (the job still completes).
+    int FailedCount = 0);
 
 public sealed record StudentSubmissionInput(
     Guid StudentId,

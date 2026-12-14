@@ -131,7 +131,10 @@ public sealed partial class AssignmentService
             cancellationToken);
         var plan = AssignmentMatrixPlanner.Build(
             activeRows,
-            selection.Items.ToDictionary(item => item.NodeId, item => item.Text));
+            selection.Items.ToDictionary(item => item.NodeId, item => item.Text),
+            selection.Items.ToDictionary(
+                item => item.NodeId,
+                item => new AssignmentKnowledgePlace(item.Chapter, item.Lesson)));
         var chapter = selection.Chapter;
 
         var bucket = storageOptions.Value.BucketName;
@@ -200,7 +203,12 @@ public sealed partial class AssignmentService
                 TotalScore: input.TotalScore,
                 Chapter: string.IsNullOrWhiteSpace(chapter) ? null : chapter,
                 QuestionPlan: plan.QuestionPlan
-                    .Select(slot => new AssignmentGenerateQuestionPlanItem(slot.Topic, slot.QuestionType, slot.Difficulty))
+                    .Select(slot => new AssignmentGenerateQuestionPlanItem(
+                        slot.Topic,
+                        slot.QuestionType,
+                        slot.Difficulty,
+                        slot.Chapter,
+                        slot.Lesson))
                     .ToList()));
 
         var outboxMessage = new OutboxMessage

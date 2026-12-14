@@ -74,7 +74,7 @@ public sealed partial class AssignmentService
         foreach (var assignment in assignments.Where(item => !item.IsDeleted && item.IsExam && item.Status == AssignmentStatuses.Published))
         {
             var latest = assignment.Attempts.OrderByDescending(attempt => attempt.StartedAt).FirstOrDefault();
-            if (latest is not { Status: AttemptStatuses.Graded, Score: decimal score })
+            if (latest is not { Score: decimal score } || !AttemptStatuses.HasFinalScore(latest.Status))
                 continue;
             if (assignment.TotalScore is not decimal total || total <= 0)
                 continue;

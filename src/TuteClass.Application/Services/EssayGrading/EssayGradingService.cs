@@ -44,7 +44,8 @@ public sealed partial class EssayGradingService(
     IValidator<UpdateTeacherReferenceInput>? updateTeacherReferenceInputValidator = null,
     IValidator<ApproveTeacherReferenceInput>? approveTeacherReferenceInputValidator = null,
     IValidator<ReferenceVersionInput>? referenceVersionInputValidator = null,
-    TuteClass.Application.Services.AiCredits.IAiCreditService? aiCredits = null) : IEssayGradingService
+    TuteClass.Application.Services.AiCredits.IAiCreditService? aiCredits = null,
+    IProcessedEventRepository? processedEventRepository = null) : IEssayGradingService
 {
 
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -64,13 +65,14 @@ public sealed partial class EssayGradingService(
         cancellationToken.ThrowIfCancellationRequested();
 
         string? storedSolution = null;
+        Assignment? referenceAssignment = null;
         AssignmentQuestion? referenceQuestion = null;
         if (input.AssignmentId.HasValue && input.AssignmentId != Guid.Empty)
         {
-            var assignment = await assignmentRepository.GetAssignmentByIdAsync(input.AssignmentId.Value, true, true, cancellationToken)
+            referenceAssignment = await assignmentRepository.GetAssignmentByIdAsync(input.AssignmentId.Value, true, true, cancellationToken)
                 ?? throw new NotFoundException("Assignment not found.");
-            await RequireOwnedAssignmentAsync(assignment, cancellationToken);
-            var activeQuestions = assignment.Questions.Where(q => !q.IsDeleted).ToList();
+            await RequireOwnedAssignmentAsync(referenceAssignment, cancellationToken);
+            var activeQuestions = referenceAssignment.Questions.Where(q => !q.IsDeleted).ToList();
             if (input.QuestionId.HasValue || activeQuestions.Count == 1)
             {
                 var question = input.QuestionId.HasValue ? activeQuestions.FirstOrDefault(q => q.QuestionId == input.QuestionId)
@@ -93,6 +95,7 @@ public sealed partial class EssayGradingService(
         var maxScore = input.MaxScore > 0 ? input.MaxScore : 10.0m;
         IReadOnlyList<RubricStepDto> steps;
         IReadOnlyList<RubricMethodDto>? methods = null;
+        IReadOnlyList<string>? reviewWarnings = null;
         string? coreConcept = null;
         string? finalAnswer = null;
         IReadOnlyList<string>? strategySteps = null;
@@ -100,29 +103,27 @@ public sealed partial class EssayGradingService(
 
         try
         {
-            // Sanitize SessionInfo to satisfy AI Service Pydantic validation (requires non-null subject string & integer gradeLevel)
-            int parsedGrade = 10;
-            if (!string.IsNullOrWhiteSpace(input.SessionInfo?.GradeLevel))
-            {
-                var digits = System.Text.RegularExpressions.Regex.Match(input.SessionInfo.GradeLevel, @"\d+");
-                if (digits.Success && int.TryParse(digits.Value, out var val))
-                {
-                    parsedGrade = val;
-                }
-            }
+            // Sanitize SessionInfo for the AI service: non-null subject; gradeLevel stays null when the class names no school grade.
+            var resolvedSubject = ResolveBatchSubject(
+                input.SessionInfo?.Subject,
+                referenceAssignment?.Class?.Subject?.SubjectName);
+            var parsedGrade = ResolveBatchGrade(
+                input.SessionInfo?.GradeLevel,
+                referenceAssignment?.Class?.GradeLevel);
 
             var safeSessionInfo = new
             {
-                subject = !string.IsNullOrWhiteSpace(input.SessionInfo?.Subject) ? input.SessionInfo.Subject : "Toán",
+                subject = resolvedSubject,
                 gradeLevel = parsedGrade,
                 grade_level = parsedGrade,
-                className = input.SessionInfo?.ClassName ?? "Lớp 10",
-                chapterTitle = input.SessionInfo?.ChapterTitle ?? "Toán học",
+                className = input.SessionInfo?.ClassName ?? referenceAssignment?.Class?.ClassName ?? (parsedGrade is int g ? $"Lớp {g}" : null),
+                chapterTitle = input.SessionInfo?.ChapterTitle ?? referenceAssignment?.Title ?? resolvedSubject,
                 lessonTitle = input.SessionInfo?.LessonTitle ?? "Bài tập tự luận",
                 learningObjectives = input.SessionInfo?.LearningObjectives ?? ""
             };
 
             // Call AI Service (FastAPI / RAG) directly
+            var ownerTeacherId = await RagOwnerTeacherIdAsync(cancellationToken);
             var aiRequest = new GenerateRubricAiRequest(
                 QuestionContent: input.QuestionContent ?? string.Empty,
                 MaxScore: maxScore,
@@ -130,19 +131,24 @@ public sealed partial class EssayGradingService(
                 TeacherFeedback: input.TeacherFeedback,
                 CurrentRubric: input.CurrentRubric,
                 RawSolution: referenceQuestion?.TeacherReferenceJson is not null ? storedSolution : input.RawSolution,
-                ExistingSolutionKey: referenceQuestion?.TeacherReferenceJson is not null ? null : input.ExistingSolutionKey);
+                ExistingSolutionKey: referenceQuestion?.TeacherReferenceJson is not null ? null : input.ExistingSolutionKey,
+                QuestionId: (input.QuestionId ?? referenceQuestion?.QuestionId)?.ToString(),
+                OwnerTeacherId: ownerTeacherId,
+                TotalScore: AssignmentTotalScore(referenceAssignment?.Questions.Where(q => !q.IsDeleted).Select(q => q.Score)));
 
             var aiResponse = await essayGradingAiClient.GenerateRubricAsync(aiRequest, cancellationToken);
             
-            // Extract methods (prefer methods list if provided, fallback to single solutionMethod)
-            var rawMethods = aiResponse.Methods ?? (aiResponse.SolutionMethod != null ? new[] { aiResponse.SolutionMethod } : Array.Empty<SolutionMethodAiDto>());
+            // Extract methods (prefer non-empty methods list if provided, fallback to single solutionMethod)
+            var rawMethods = aiResponse.Methods is { Count: > 0 }
+                ? aiResponse.Methods
+                : (aiResponse.SolutionMethod != null ? [aiResponse.SolutionMethod] : Array.Empty<SolutionMethodAiDto>());
             var mappedMethods = new List<RubricMethodDto>();
 
             foreach (var m in rawMethods)
             {
                 if (m.Checkpoints != null && m.Checkpoints.Count > 0)
                 {
-                    var methodSteps = MapCheckpointsToSteps(m.Checkpoints, maxScore);
+                    var methodSteps = RubricCheckpointMapper.ToSteps(m.Checkpoints, maxScore);
                     mappedMethods.Add(new RubricMethodDto(
                         MethodId: m.MethodId ?? $"M{mappedMethods.Count + 1:D2}",
                         MethodName: m.MethodName ?? (m.IsPrimary ? "Cách 1: Phương pháp chuẩn" : $"Cách {mappedMethods.Count + 1}"),
@@ -160,7 +166,8 @@ public sealed partial class EssayGradingService(
                 coreConcept = aiResponse.CoreConcept;
                 finalAnswer = aiResponse.FinalAnswer;
                 strategySteps = aiResponse.StrategySteps;
-                commonPitfalls = aiResponse.CommonPitfalls;
+                commonPitfalls = CommonPitfallRules.Clean(aiResponse.CommonPitfalls);
+                reviewWarnings = CommonPitfallRules.CleanReviewWarnings(aiResponse.ReviewWarnings);
 
                 logger.LogInformation("[GenerateRubric] Successfully generated {Count} steps ({MethodCount} methods) with Last-step Correction, TotalScore={Total}",
                     steps.Count, mappedMethods.Count, steps.Sum(s => s.MaxScore));
@@ -203,7 +210,8 @@ public sealed partial class EssayGradingService(
             FinalAnswer: finalAnswer,
             StrategySteps: strategySteps,
             CommonPitfalls: commonPitfalls,
-            Methods: methods);
+            Methods: methods,
+            ReviewWarnings: reviewWarnings);
 
         logger.LogInformation(
             "[GenerateRubric] DONE — RubricId={RubricId}, StepCount={StepCount}, TotalScore={TotalScore}, IsOfficial={IsOfficial}",
@@ -261,11 +269,19 @@ public sealed partial class EssayGradingService(
             : string.Equals(input.FinalAnswerSource, "AI", StringComparison.OrdinalIgnoreCase) ? "AI"
             : null;
         var totalScore = input.Steps.Sum(s => s.MaxScore);
+        var commonPitfalls = CommonPitfallRules.Clean(input.CommonPitfalls);
+        // Saving an official rubric unchanged (repeated save, re-sending it to get an id) keeps it official.
+        // A real change makes it a draft again: it must be confirmed (and re-ingested) to become official.
+        var keepOfficial = existing is { IsOfficial: true }
+            && SameRubricContent(existing, input.Steps, methods, input.CoreConcept, input.FinalAnswer,
+                input.StrategySteps, commonPitfalls, finalAnswerSource, input.SolutionMethodName);
+        if (existing is { IsOfficial: true } && !keepOfficial)
+            logger.LogWarning("[SaveRubric] Official rubric {RubricId} edited; it is a draft until confirmed again", rubricId);
         var rubric = new RubricDto(
             RubricId: rubricId,
             AssignmentId: input.AssignmentId,
             QuestionId: question.QuestionId,
-            IsOfficial: false,
+            IsOfficial: keepOfficial,
             SessionInfo: input.SessionInfo,
             Steps: input.Steps,
             TotalScore: totalScore,
@@ -273,10 +289,15 @@ public sealed partial class EssayGradingService(
             CoreConcept: input.CoreConcept,
             FinalAnswer: input.FinalAnswer,
             StrategySteps: input.StrategySteps,
-            CommonPitfalls: input.CommonPitfalls,
+            CommonPitfalls: commonPitfalls,
             Methods: methods,
             FinalAnswerSource: finalAnswerSource,
-            SolutionMethodName: input.SolutionMethodName);
+            SolutionMethodName: input.SolutionMethodName,
+            // The AI's doubts about a draft stay until the teacher confirms the rubric; a save that
+            // does not send them (older clients) keeps the stored ones.
+            ReviewWarnings: input.ReviewWarnings is not null
+                ? CommonPitfallRules.CleanReviewWarnings(input.ReviewWarnings)
+                : existing?.ReviewWarnings);
 
         question.Rubric = JsonSerializer.Serialize(rubric, JsonOptions);
 
@@ -288,6 +309,23 @@ public sealed partial class EssayGradingService(
             rubricId, input.AssignmentId, input.IsOfficial, totalScore);
 
         return rubric;
+    }
+
+    /// <summary>Whether a save carries exactly the stored rubric's grading content.</summary>
+    private static bool SameRubricContent(RubricDto existing, IReadOnlyList<RubricStepDto> steps,
+        IReadOnlyList<RubricMethodDto>? methods, string? coreConcept, string? finalAnswer,
+        IReadOnlyList<string>? strategySteps, IReadOnlyList<string>? commonPitfalls,
+        string? finalAnswerSource, string? solutionMethodName)
+    {
+        static string Canonical(object value) => JsonSerializer.Serialize(value, JsonOptions);
+        return Canonical(existing.Steps) == Canonical(steps)
+            && Canonical(existing.Methods ?? []) == Canonical(methods ?? [])
+            && (existing.CoreConcept ?? "") == (coreConcept ?? "")
+            && (existing.FinalAnswer ?? "") == (finalAnswer ?? "")
+            && Canonical(existing.StrategySteps ?? []) == Canonical(strategySteps ?? [])
+            && Canonical(existing.CommonPitfalls ?? []) == Canonical(commonPitfalls ?? [])
+            && (existing.FinalAnswerSource ?? "") == (finalAnswerSource ?? "")
+            && (existing.SolutionMethodName ?? "") == (solutionMethodName ?? "");
     }
 
     public async Task<RubricDto?> GetRubricAsync(Guid assignmentId, Guid? questionId = null, CancellationToken cancellationToken = default)
@@ -353,7 +391,8 @@ public sealed partial class EssayGradingService(
 
         if (assignment.Questions != null)
         {
-            foreach (var q in assignment.Questions)
+            // A deleted question keeps its rubric JSON: it must never be confirmed (nor sent to RAG).
+            foreach (var q in assignment.Questions.Where(q => !q.IsDeleted))
             {
                 if (!string.IsNullOrWhiteSpace(q.Rubric))
                 {
@@ -383,8 +422,20 @@ public sealed partial class EssayGradingService(
         var updatedRubric = existingRubric with
         {
             IsOfficial = true,
+            ReviewWarnings = null, // confirmed by the teacher: the AI's draft doubts are settled
             UpdatedAt = DateTime.UtcNow
         };
+
+        // RAG retrieval filters on exact Subject + Grade, so index the official rubric under the
+        // same subject/grade that rubric generation resolves for this class (see GenerateRubricAsync).
+        var ingestSubject = ResolveBatchSubject(
+            updatedRubric.SessionInfo?.Subject,
+            assignment.Class?.Subject?.SubjectName);
+        var ingestGrade = ResolveBatchGrade(
+            updatedRubric.SessionInfo?.GradeLevel,
+            assignment.Class?.GradeLevel);
+        var chapterTitle = updatedRubric.SessionInfo?.ChapterTitle?.Trim();
+        var lessonTitle = updatedRubric.SessionInfo?.LessonTitle?.Trim();
 
         var ingested = await essayGradingAiClient.IngestOfficialRubricAsync(
             new IngestOfficialRubricAiRequest(
@@ -393,34 +444,63 @@ public sealed partial class EssayGradingService(
                 IsOfficial: true,
                 // The AI service rejects null for these; mirror what publishing sends.
                 OfficialSolution: updatedRubric.FinalAnswer ?? string.Empty,
-                Subject: assignment.Class?.Subject?.SubjectName,
-                Topic: string.IsNullOrWhiteSpace(assignment.Class?.Subject?.SubjectName)
-                    ? "Tổng hợp"
-                    : assignment.Class!.Subject!.SubjectName,
-                Rubric: updatedRubric), cancellationToken);
+                Subject: ingestSubject,
+                Grade: ingestGrade,
+                // "Tổng hợp" lets the AI service infer the real chapter instead of indexing the subject name as topic.
+                Topic: string.IsNullOrWhiteSpace(chapterTitle) ? "Tổng hợp" : chapterTitle,
+                SubTopic: string.IsNullOrWhiteSpace(lessonTitle) ? null : lessonTitle,
+                Rubric: updatedRubric,
+                OwnerTeacherId: await RagOwnerTeacherIdAsync(cancellationToken)), cancellationToken);
         if (!ingested) throw new ServiceUnavailableException("Không thể đồng bộ rubric chính thức với AI.");
         targetQuestion.Rubric = JsonSerializer.Serialize(updatedRubric, JsonOptions);
 
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // RAG already holds the official copy; confirming again re-ingests the same question idempotently.
+            logger.LogError(ex, "Rubric {RubricId} was ingested as official but could not be saved; the teacher must confirm again",
+                input.RubricId);
+            throw;
+        }
 
+        // The rubric is official from here on. Starting the regrade is a separate step: its failure (a batch
+        // already running, no credits, OCR down) must not report the confirmation itself as failed.
         Guid? batchJobId = null;
+        string? regradeError = null;
         if (input.ApplyRegrade)
         {
-            var job = await StartBatchGradeJobAsync(new StartBatchGradeJobInput(assignment.AssignmentId, IsRegrade: true), cancellationToken);
-            batchJobId = job.JobId;
+            try
+            {
+                var job = await StartBatchGradeJobAsync(new StartBatchGradeJobInput(assignment.AssignmentId, IsRegrade: true), cancellationToken);
+                batchJobId = job.JobId;
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+            {
+                logger.LogWarning(ex, "Rubric {RubricId} confirmed but regrade could not start", input.RubricId);
+                regradeError = ex is ConflictException or BadRequestException or ForbiddenException or ServiceUnavailableException
+                    && !string.IsNullOrWhiteSpace(ex.Message)
+                    ? ex.Message.TrimEnd('.') + "."
+                    : "Dịch vụ chấm bài tạm thời không sẵn sàng.";
+            }
         }
 
         logger.LogInformation("Locked Rubric {RubricId} as official. ApplyRegrade={ApplyRegrade}, JobId={JobId}",
             input.RubricId, input.ApplyRegrade, batchJobId);
 
+        var regradeStarted = input.ApplyRegrade && regradeError is null;
         return new ConfirmRubricResultDto(
             RubricId: input.RubricId,
             IsOfficial: true,
-            RegradeTriggered: input.ApplyRegrade,
+            RegradeTriggered: regradeStarted,
             BatchJobId: batchJobId,
-            Message: input.ApplyRegrade
+            Message: regradeStarted
                 ? "Barem đã được chốt chính thức. Hệ thống đang tiến hành chấm lại bài nộp của cả lớp dưới nền."
-                : "Barem đã được chốt chính thức thành công.");
+                : regradeError is not null
+                    ? $"Barem đã được chốt chính thức, nhưng chưa thể chấm lại: {regradeError} Hãy chấm lại cả lớp sau."
+                    : "Barem đã được chốt chính thức thành công.");
     }
 
     public Task<OcrProcessResultDto> ProcessOcrAsync(OcrProcessInput input, CancellationToken cancellationToken = default)
@@ -674,24 +754,27 @@ public sealed partial class EssayGradingService(
             rubric = await GetRubricAsync(input.AssignmentId.Value, input.QuestionId, cancellationToken);
         }
 
-        // 1. Resolve Target MaxScore for this question
+        // 1. Resolve Target MaxScore for this question. The question's own score is authoritative: a rubric
+        // written before the score was changed must be rescaled to it, not grade on its old total.
+        AssignmentQuestion? storedQuestion = null;
+        if (input.AssignmentId.HasValue && input.QuestionId.HasValue)
+        {
+            var assignment = await assignmentRepository.GetAssignmentByIdAsync(input.AssignmentId.Value, includeQuestions: true, false, cancellationToken);
+            storedQuestion = assignment?.Questions?.FirstOrDefault(q => q.QuestionId == input.QuestionId.Value && !q.IsDeleted);
+            if (assignment is not null && storedQuestion is not null) await RequireOwnedAssignmentAsync(assignment, cancellationToken);
+        }
         decimal targetMaxScore = 10.0m;
         if (input.MaxScore.HasValue && input.MaxScore.Value > 0)
         {
             targetMaxScore = input.MaxScore.Value;
         }
+        else if (storedQuestion is { Score: > 0 })
+        {
+            targetMaxScore = storedQuestion.Score;
+        }
         else if (rubric is not null && rubric.TotalScore > 0)
         {
             targetMaxScore = rubric.TotalScore;
-        }
-        else if (input.AssignmentId.HasValue && input.QuestionId.HasValue)
-        {
-            var assignment = await assignmentRepository.GetAssignmentByIdAsync(input.AssignmentId.Value, includeQuestions: true, false, cancellationToken);
-            var question = assignment?.Questions?.FirstOrDefault(q => q.QuestionId == input.QuestionId.Value);
-            if (question != null && question.Score > 0)
-            {
-                targetMaxScore = question.Score;
-            }
         }
 
         bool hasOfficialRubric = rubric is { IsOfficial: true };
@@ -718,42 +801,50 @@ public sealed partial class EssayGradingService(
                 QuestionId = input.QuestionId
             };
 
+            // A real essay question without a rubric keeps this draft: otherwise every call (every student)
+            // would be graded against a different freshly generated rubric. The teacher reviews it like any draft.
+            if (storedQuestion is not null && string.IsNullOrWhiteSpace(storedQuestion.Rubric)
+                && string.Equals(storedQuestion.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase)
+                && rubric.Steps.Count > 0)
+            {
+                rubric = rubric with { IsOfficial = false, UpdatedAt = DateTime.UtcNow };
+                storedQuestion.Rubric = JsonSerializer.Serialize(rubric, JsonOptions);
+                await unitOfWork.SaveChangesAsync(cancellationToken);
+                logger.LogInformation("[EvaluateSingle] Stored generated draft rubric {RubricId} on question {QuestionId}",
+                    rubric.RubricId, storedQuestion.QuestionId);
+            }
+
             hasOfficialRubric = false;
             warning = $"Chưa có Barem chính thức. AI đang tạm dùng kiến thức từ [{lessonName}] để chấm";
         }
         else
         {
-            // Ensure existing rubric steps scale to targetMaxScore if needed with Last-step Correction
+            // Ensure existing rubric steps scale to targetMaxScore if needed
             var currentTotal = rubric.Steps.Sum(s => s.MaxScore);
-            if (currentTotal > 0 && Math.Abs(currentTotal - targetMaxScore) > 0.001m && rubric.Steps.Count > 0)
+            if (currentTotal > 0 && currentTotal != targetMaxScore && rubric.Steps.Count > 0)
             {
-                var ratio = targetMaxScore / currentTotal;
-                var scaledSteps = new List<RubricStepDto>();
-                decimal accumulatedScore = 0.0m;
-
-                for (int i = 0; i < rubric.Steps.Count; i++)
-                {
-                    var s = rubric.Steps[i];
-                    decimal stepScore;
-                    if (i == rubric.Steps.Count - 1)
-                    {
-                        stepScore = Math.Round(targetMaxScore - accumulatedScore, 2);
-                    }
-                    else
-                    {
-                        stepScore = Math.Round(s.MaxScore * ratio, 2);
-                        accumulatedScore += stepScore;
-                    }
-
-                    scaledSteps.Add(new RubricStepDto(
-                        StepNumber: s.StepNumber,
-                        Description: s.Description,
-                        MaxScore: stepScore,
-                        SolutionKey: s.SolutionKey,
-                        Criteria: s.Criteria));
-                }
+                var allocatedScores = EssayRubricScoreNormalizer.AllocateScores(
+                    rubric.Steps.Select(s => s.MaxScore).ToArray(),
+                    targetMaxScore);
+                var scaledSteps = rubric.Steps
+                    .Select((s, i) => s with { MaxScore = allocatedScores[i] })
+                    .ToList();
 
                 rubric = rubric with { Steps = scaledSteps, TotalScore = targetMaxScore };
+            }
+            // Every alternative method is worth the whole question too.
+            if (rubric.Methods is { Count: > 0 } rubricMethods)
+            {
+                rubric = rubric with
+                {
+                    Methods = rubricMethods.Select(method =>
+                    {
+                        var methodTotal = method.Steps.Sum(s => s.MaxScore);
+                        if (method.Steps.Count == 0 || methodTotal <= 0 || methodTotal == targetMaxScore) return method;
+                        var scores = EssayRubricScoreNormalizer.AllocateScores(method.Steps.Select(s => s.MaxScore).ToArray(), targetMaxScore);
+                        return method with { Steps = method.Steps.Select((s, i) => s with { MaxScore = scores[i] }).ToList() };
+                    }).ToList()
+                };
             }
 
             if (!rubric.IsOfficial)
@@ -783,7 +874,21 @@ public sealed partial class EssayGradingService(
 
         try
         {
-            var referenceMethodPayload = rubric != null && rubric.Steps.Count > 0
+            // Same reference as class grading: every method of the rubric (a student may follow method 2) and its pitfalls.
+            object? referenceMethodPayload = null;
+            if (rubric is { Steps.Count: > 0 })
+            {
+                try
+                {
+                    referenceMethodPayload = EssayRubricInput.Build(JsonSerializer.Serialize(rubric, JsonOptions),
+                        input.AssignmentId ?? Guid.Empty, input.QuestionId ?? Guid.Empty).ReferenceMethod;
+                }
+                catch (ServiceUnavailableException ex)
+                {
+                    logger.LogWarning(ex, "[EvaluateSingle] Rubric could not be converted with its methods; using its primary steps");
+                }
+            }
+            referenceMethodPayload ??= rubric != null && rubric.Steps.Count > 0
                 ? (object)new
                 {
                     checkpoints = rubric.Steps.Select(s => new
@@ -890,6 +995,8 @@ public sealed partial class EssayGradingService(
             OverallFeedback: evalResult?.OverallFeedback);
     }
 
+    private const string LegacySubmissionPublished = "PUBLISHED";
+
     public Task<SubmissionEvaluationResultDto> GradeSubmissionAsync(GradeSubmissionInput input, CancellationToken cancellationToken = default)
         => RunChargedAsync(AiFeatures.EssayQuestionGrading, 0, ct => GradeSubmissionCoreAsync(input, ct), cancellationToken);
 
@@ -913,12 +1020,23 @@ public sealed partial class EssayGradingService(
         }
 
         await RequireOwnedAssignmentAsync(assignment, cancellationToken);
+        // Grades already released to the student are final: an AI result would change the feedback they read.
+        if (attempt?.GradesPublishedAt is not null
+            || (attempt is null && string.Equals(submission?.Status, LegacySubmissionPublished, StringComparison.OrdinalIgnoreCase)))
+            throw new ConflictException("Bài này đã công bố điểm, không thể chấm lại bằng AI. Hãy sửa điểm thủ công.", "GRADES_PUBLISHED");
 
         // Find essay questions
         var essayQuestions = assignment.Questions
             .Where(q => !q.IsDeleted && string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
             .OrderBy(q => q.OrderIndex)
             .ToList();
+
+        // A legacy submission holds one answer for the whole assignment, not one per question: grading every
+        // question against the same text would award the same work several times over.
+        if (attempt is null && submission is not null && essayQuestions.Count > 1)
+            throw new BadRequestException(
+                "Bài nộp dạng cũ không tách theo từng câu nên không thể chấm AI cho đề có nhiều câu tự luận. Hãy chấm thủ công.",
+                "LEGACY_SUBMISSION_NOT_SPLIT");
 
         var evaluatedQuestions = new List<SingleQuestionEvaluationResultDto>();
         decimal totalScore = 0.0m;
@@ -971,7 +1089,7 @@ public sealed partial class EssayGradingService(
 
         if (submission is not null)
         {
-            submission.Status = "AI_SUGGESTED";
+            submission.Status = GradingStatuses.AiSuggested;
             submission.AIReview = JsonSerializer.Serialize(evaluatedQuestions, JsonOptions);
             submission.TeacherFeedback = $"AI đã chấm xong. Điểm đạt: {totalScore}/{maxScore}";
             assignmentRepository.UpdateSubmission(submission);
@@ -1000,14 +1118,28 @@ public sealed partial class EssayGradingService(
     {
         ArgumentNullException.ThrowIfNull(input);
         await (startBatchGradeJobInputValidator ?? new StartBatchGradeJobValidator()).ValidateAndThrowAppAsync(input, cancellationToken);
-        var result = await assignmentService.BatchGradeClassWithAiAsync(input.AssignmentId, cancellationToken);
+        var result = await assignmentService.BatchGradeClassWithAiAsync(input.AssignmentId, input.IsRegrade, cancellationToken);
         return EssayBatchJobTracker.Get(result.TrackingJobId)
             ?? throw new ServiceUnavailableException("Không thể khởi tạo theo dõi chấm bài.");
     }
 
     public async Task<BatchGradeJobStatusDto?> GetBatchJobStatusAsync(Guid jobId, CancellationToken cancellationToken = default)
     {
-        var status = EssayBatchJobTracker.Get(jobId);
+        // The durable snapshot works across restarts and instances; the in-memory tracker is the fallback
+        // for jobs that have none (nothing queued, or started before this snapshot existed).
+        var snapshot = EssayBatchJobSnapshot.Parse(await outboxRepository.GetByAggregateAsync(
+            EssayBatchJobSnapshot.OutboxEventType, jobId.ToString(), cancellationToken));
+        BatchGradeJobStatusDto? status;
+        if (snapshot is not null && processedEventRepository is not null)
+        {
+            var events = await processedEventRepository.GetByJobIdsAsync(
+                snapshot.Attempts.Select(a => a.JobId).ToArray(), cancellationToken);
+            status = snapshot.ComputeStatus(jobId, events, DateTime.UtcNow);
+        }
+        else
+        {
+            status = EssayBatchJobTracker.Get(jobId);
+        }
         if (status is null) return null;
         var assignment = await assignmentRepository.GetAssignmentByIdAsync(status.AssignmentId, true, true, cancellationToken)
             ?? throw new NotFoundException("Không tìm thấy bài tập.");
@@ -1033,9 +1165,10 @@ public sealed partial class EssayGradingService(
             .Select(q => q.QuestionId)
             .ToList();
         // Unsubmitted students never block; only attempts that were submitted and not yet published are in scope.
+        // A timed-out attempt (Expired) was submitted by the clock: its result is released like any other.
         var pendingAttempts = attempts
             .Where(a => !a.IsDeleted && a.GradesPublishedAt is null
-                && (a.Status == AttemptStatuses.Submitted || a.Status == AttemptStatuses.Graded))
+                && (a.Status == AttemptStatuses.Submitted || AttemptStatuses.HasFinalScore(a.Status)))
             .ToList();
 
         // An essay is ready when it already has a score, or the teacher accepts the AI suggestion by publishing.
@@ -1049,9 +1182,12 @@ public sealed partial class EssayGradingService(
 
         var publishedAt = DateTime.UtcNow;
         var count = 0;
-        foreach (var sub in submissions.Where(s => !s.IsDeleted && string.Equals(s.Status, "Graded", StringComparison.OrdinalIgnoreCase)))
+        // Legacy submissions: a graded one, or one the AI scored (publishing accepts the suggestion, as for attempts).
+        foreach (var sub in submissions.Where(s => !s.IsDeleted
+            && (string.Equals(s.Status, "Graded", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(s.Status, GradingStatuses.AiSuggested, StringComparison.OrdinalIgnoreCase))))
         {
-            sub.Status = "PUBLISHED";
+            sub.Status = LegacySubmissionPublished;
 
             assignmentRepository.UpdateSubmission(sub);
             count++;
@@ -1113,69 +1249,6 @@ public sealed partial class EssayGradingService(
 
     #region Private Helper Methods
 
-    private static List<RubricStepDto> MapCheckpointsToSteps(
-        IReadOnlyList<SemanticCheckpointAiDto> checkpoints,
-        decimal maxScore)
-    {
-        var generatedSteps = new List<RubricStepDto>();
-        if (checkpoints == null || checkpoints.Count == 0) return generatedSteps;
-
-        bool aiCalculatedScores = checkpoints.All(c => c.MaxScore.HasValue && c.MaxScore.Value > 0);
-
-        if (aiCalculatedScores)
-        {
-            for (int i = 0; i < checkpoints.Count; i++)
-            {
-                var c = checkpoints[i];
-                var stepName = !string.IsNullOrWhiteSpace(c.Name) ? c.Name : (!string.IsNullOrWhiteSpace(c.Description) ? c.Description : $"Bước {c.StepOrder}");
-                var solution = !string.IsNullOrWhiteSpace(c.ExpectedOutcome) ? c.ExpectedOutcome : c.SolutionKey;
-
-                generatedSteps.Add(new RubricStepDto(
-                    StepNumber: c.StepOrder > 0 ? c.StepOrder : i + 1,
-                    Description: stepName,
-                    MaxScore: c.MaxScore!.Value,
-                    SolutionKey: solution,
-                    Criteria: c.Criteria ?? stepName));
-            }
-
-            return generatedSteps;
-        }
-
-        var rawTotal = checkpoints.Sum(c => (c.RelativeWeight.HasValue && c.RelativeWeight.Value > 0) ? c.RelativeWeight.Value
-            : ((c.MaxScore.HasValue && c.MaxScore.Value > 0) ? c.MaxScore.Value : 1.0m));
-        var ratio = maxScore / (rawTotal > 0 ? rawTotal : checkpoints.Count);
-        decimal accumulatedScore = 0.0m;
-
-        for (int i = 0; i < checkpoints.Count; i++)
-        {
-            var c = checkpoints[i];
-            var stepName = !string.IsNullOrWhiteSpace(c.Name) ? c.Name : (!string.IsNullOrWhiteSpace(c.Description) ? c.Description : $"Bước {c.StepOrder}");
-            var solution = !string.IsNullOrWhiteSpace(c.ExpectedOutcome) ? c.ExpectedOutcome : c.SolutionKey;
-
-            decimal stepScore;
-            if (i == checkpoints.Count - 1)
-            {
-                stepScore = Math.Round(maxScore - accumulatedScore, 2);
-            }
-            else
-            {
-                var raw = (c.RelativeWeight.HasValue && c.RelativeWeight.Value > 0) ? c.RelativeWeight.Value
-                    : ((c.MaxScore.HasValue && c.MaxScore.Value > 0) ? c.MaxScore.Value : 1.0m);
-                stepScore = Math.Round(raw * ratio, 2);
-                accumulatedScore += stepScore;
-            }
-
-            generatedSteps.Add(new RubricStepDto(
-                StepNumber: c.StepOrder > 0 ? c.StepOrder : i + 1,
-                Description: stepName,
-                MaxScore: stepScore,
-                SolutionKey: solution,
-                Criteria: c.Criteria ?? stepName));
-        }
-
-        return generatedSteps;
-    }
-
     private Task<Assignment?> FindAssignmentByRubricIdAsync(Guid rubricId, CancellationToken cancellationToken)
         => assignmentRepository.GetAssignmentByRubricIdAsync(rubricId, cancellationToken);
 
@@ -1186,6 +1259,14 @@ public sealed partial class EssayGradingService(
         await RequireOwnedAssignmentAsync(assignment, cancellationToken);
         return assignment.Questions.Where(q => !q.IsDeleted && !string.IsNullOrWhiteSpace(q.Rubric))
             .Select(q => ParseRubric(q.Rubric!)).FirstOrDefault(r => r.RubricId == rubricId);
+    }
+
+    // Teacher-confirmed rubrics in RAG are private: tag/scope them with the signed-in teacher.
+    // Null (not a teacher) means only shared knowledge is used and nothing is tagged.
+    private async Task<string?> RagOwnerTeacherIdAsync(CancellationToken cancellationToken)
+    {
+        var teacherId = await CurrentTeacherIdAsync(cancellationToken);
+        return teacherId is { } id && id != Guid.Empty ? id.ToString() : null;
     }
 
     private async Task RequireOwnedAssignmentAsync(Assignment assignment, CancellationToken cancellationToken)
@@ -1236,6 +1317,35 @@ public sealed partial class EssayGradingService(
             throw new BadRequestException("Các bước rubric phải hợp lệ và tổng điểm phải bằng điểm câu hỏi.");
     }
 
+    /// <summary>A stored rubric JSON for the AI to refine; a malformed one is ignored instead of failing the batch.</summary>
+    private object? ParseRubricJsonOrNull(string? rubric, Guid questionId)
+    {
+        if (string.IsNullOrWhiteSpace(rubric)) return null;
+        try { return JsonSerializer.Deserialize<JsonElement>(rubric); }
+        catch (JsonException ex)
+        {
+            logger.LogWarning(ex, "Ignoring malformed stored rubric of question {QuestionId} for batch generation", questionId);
+            return null;
+        }
+    }
+
+    private static bool IsOfficialRubric(string? rubric)
+    {
+        if (string.IsNullOrWhiteSpace(rubric)) return false;
+        try
+        {
+            using var document = JsonDocument.Parse(rubric);
+            return document.RootElement.ValueKind == JsonValueKind.Object
+                && (document.RootElement.TryGetProperty("isOfficial", out var flag)
+                    || document.RootElement.TryGetProperty("IsOfficial", out flag))
+                && flag.ValueKind == JsonValueKind.True;
+        }
+        catch (JsonException)
+        {
+            return false;
+        }
+    }
+
     public async Task<BatchRubricGenerateResultDto> GenerateRubricsBatchAsync(
         BatchRubricGenerateInput input,
         CancellationToken cancellationToken = default)
@@ -1267,7 +1377,8 @@ public sealed partial class EssayGradingService(
         var currentRubrics = new Dictionary<Guid, object?>();
 
         string? batchSubject = "Toán";
-        int batchGrade = 10;
+        int? batchGrade = null;
+        decimal? batchTotalScore = null;
         string? batchTopic = null;
 
         if (parsedJobId.HasValue)
@@ -1297,6 +1408,7 @@ public sealed partial class EssayGradingService(
             var essayQuestions = mergedQuestions
                 .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
                 .ToList();
+            batchTotalScore = AssignmentTotalScore(mergedQuestions.Select(q => q.Score));
 
             Assignment? referenceAssignment = null;
             if (job.AssignmentId.HasValue)
@@ -1306,11 +1418,20 @@ public sealed partial class EssayGradingService(
                 await RequireOwnedAssignmentAsync(referenceAssignment, cancellationToken);
             }
 
+            batchSubject = ResolveBatchSubject(job.Subject?.SubjectName, referenceAssignment?.Class?.Subject?.SubjectName, parsedResult.Subject);
+            batchGrade = ResolveBatchGrade(job.GradeId, referenceAssignment?.Class?.GradeLevel, parsedResult.Grade?.ToString());
+
             if (parsedQuestionIds != null && parsedQuestionIds.Count > 0)
             {
                 essayQuestions = essayQuestions
                     .Where(q => parsedQuestionIds.Contains(q.QuestionId))
                     .ToList();
+            }
+            else
+            {
+                // "Generate for everything" never replaces a rubric the teacher confirmed as official;
+                // regenerating one of those must name the question explicitly.
+                essayQuestions = essayQuestions.Where(q => !IsOfficialRubric(q.Rubric)).ToList();
             }
 
             foreach (var question in essayQuestions.Where(q => !corrections.Any(c => c.QuestionId == q.QuestionId)))
@@ -1326,7 +1447,7 @@ public sealed partial class EssayGradingService(
                 referenceAssignment?.AssignmentId)));
             foreach (var question in essayQuestions)
             {
-                currentRubrics[question.QuestionId] = string.IsNullOrWhiteSpace(question.Rubric) ? null : JsonSerializer.Deserialize<JsonElement>(question.Rubric);
+                currentRubrics[question.QuestionId] = ParseRubricJsonOrNull(question.Rubric, question.QuestionId);
                 referenceSolutions[question.QuestionId] = ApprovedReferenceSolution(referenceAssignment?.Questions
                     .FirstOrDefault(q => q.QuestionId == question.QuestionId && !q.IsDeleted)?.TeacherReferenceJson);
             }
@@ -1343,6 +1464,9 @@ public sealed partial class EssayGradingService(
 
             await RequireOwnedAssignmentAsync(assignment, cancellationToken);
             batchTopic = assignment.Title;
+            batchSubject = ResolveBatchSubject(assignment.Class?.Subject?.SubjectName);
+            batchGrade = ResolveBatchGrade(assignment.Class?.GradeLevel);
+            batchTotalScore = AssignmentTotalScore(assignment.Questions.Where(q => !q.IsDeleted).Select(q => q.Score));
 
             var essayQuestions = assignment.Questions
                 .Where(q => !q.IsDeleted && string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
@@ -1354,13 +1478,19 @@ public sealed partial class EssayGradingService(
                     .Where(q => parsedQuestionIds.Contains(q.QuestionId))
                     .ToList();
             }
+            else
+            {
+                // "Generate for everything" never replaces a rubric the teacher confirmed as official;
+                // regenerating one of those must name the question explicitly.
+                essayQuestions = essayQuestions.Where(q => !IsOfficialRubric(q.Rubric)).ToList();
+            }
 
             questionsToProcess.AddRange(essayQuestions.Select(q => (q.QuestionId, q.Content, q.Score)));
             snapshots.AddRange(essayQuestions.Select(q => new RubricGenerationSnapshot(q.QuestionId, q.Content, q.Score, q.Rubric, q.TeacherReferenceJson, assignment.AssignmentId)));
             foreach (var question in essayQuestions)
             {
                 referenceSolutions[question.QuestionId] = ApprovedReferenceSolution(question.TeacherReferenceJson);
-                currentRubrics[question.QuestionId] = string.IsNullOrWhiteSpace(question.Rubric) ? null : JsonSerializer.Deserialize<JsonElement>(question.Rubric);
+                currentRubrics[question.QuestionId] = ParseRubricJsonOrNull(question.Rubric, question.QuestionId);
             }
         }
 
@@ -1382,7 +1512,9 @@ public sealed partial class EssayGradingService(
             assignmentId = parsedAssignmentId,
             subject = batchSubject,
             grade = batchGrade,
+            totalScore = batchTotalScore,
             topic = batchTopic,
+            ownerTeacherId = await RagOwnerTeacherIdAsync(cancellationToken),
             questions = questionsToProcess.Select(item => new
             {
                 questionId = item.QuestionId,
@@ -1428,6 +1560,30 @@ public sealed partial class EssayGradingService(
             TotalQuestions: questionsToProcess.Count,
             Status: "QUEUED",
             Message: $"Hệ thống đang tiến hành tạo Barem AI cho {questionsToProcess.Count} câu tự luận. Kết quả sẽ tự động cập nhật khi hoàn tất.");
+    }
+
+    private static string ResolveBatchSubject(params string?[] candidates) =>
+        candidates.FirstOrDefault(c => !string.IsNullOrWhiteSpace(c))?.Trim() ?? "Toán";
+
+    // Null when no candidate names a school grade: the AI service then infers the level from the
+    // problem instead of treating every unknown class as grade 10.
+    private static int? ResolveBatchGrade(params string?[] candidates)
+    {
+        foreach (var candidate in candidates)
+        {
+            if (string.IsNullOrWhiteSpace(candidate)) continue;
+            var match = Regex.Match(candidate, @"\d+");
+            if (match.Success && int.TryParse(match.Value, out var grade) && grade is >= 1 and <= 12)
+                return grade;
+        }
+        return null;
+    }
+
+    // Whole assignment's score, so the AI service can size each question by its share; null when unknown.
+    private static decimal? AssignmentTotalScore(IEnumerable<decimal>? scores)
+    {
+        var total = scores?.Where(s => s > 0).Sum() ?? 0m;
+        return total > 0 ? total : null;
     }
 
     private static Guid? ParseGuidNullable(object? obj)

@@ -41,7 +41,9 @@ public sealed record RubricBatchCompletedEventItem(
     [property: JsonPropertyName("finalAnswer")] string? FinalAnswer,
     [property: JsonPropertyName("strategySteps")] IReadOnlyList<string>? StrategySteps,
     [property: JsonPropertyName("commonPitfalls")] IReadOnlyList<string>? CommonPitfalls,
-    [property: JsonPropertyName("methods")] IReadOnlyList<SolutionMethodAiDto>? Methods);
+    [property: JsonPropertyName("methods")] IReadOnlyList<SolutionMethodAiDto>? Methods,
+    [property: JsonPropertyName("solutionMethod")] SolutionMethodAiDto? SolutionMethod = null,
+    [property: JsonPropertyName("reviewWarnings")] IReadOnlyList<string>? ReviewWarnings = null);
 
 public sealed record RubricBatchCompletedEvent(
     [property: JsonPropertyName("eventId")] Guid EventId,
@@ -51,5 +53,12 @@ public sealed record RubricBatchCompletedEvent(
     [property: JsonPropertyName("status")] string Status,
     [property: JsonPropertyName("totalCount")] int TotalCount,
     [property: JsonPropertyName("successCount")] int SuccessCount,
-    [property: JsonPropertyName("rubrics")] IReadOnlyList<RubricBatchCompletedEventItem> Rubrics);
+    [property: JsonPropertyName("rubrics")] IReadOnlyList<RubricBatchCompletedEventItem> Rubrics,
+    [property: JsonPropertyName("failedQuestions")] IReadOnlyList<RubricBatchFailedQuestion>? FailedQuestions = null);
+
+/// <summary>A question whose rubric could not be generated while the rest of the batch succeeded.</summary>
+public sealed record RubricBatchFailedQuestion(
+    [property: JsonPropertyName("questionId")] string? QuestionId,
+    [property: JsonPropertyName("errorCode")] string? ErrorCode,
+    [property: JsonPropertyName("errorMessage")] string? ErrorMessage);
 

@@ -25,6 +25,7 @@ public sealed class TeacherReferenceTests
     private readonly Mock<IExamImportJobRepository> imports = new();
     private readonly EssayGradingService service;
     private string? persisted;
+    private string? storedRubric;
     private readonly JsonSerializerOptions json = new(JsonSerializerDefaults.Web);
 
     public TeacherReferenceTests()
@@ -37,7 +38,7 @@ public sealed class TeacherReferenceTests
             .ReturnsAsync(new TeacherProfile { TeacherId = teacherId });
         repository.Setup(r => r.GetAssignmentByIdAsync(assignmentId, true, true, It.IsAny<CancellationToken>()))
             .ReturnsAsync(() => new Assignment { AssignmentId = assignmentId, CreatedByTeacherId = teacherId,
-                Questions = [new AssignmentQuestion { QuestionId = questionId, AssignmentId = assignmentId, QuestionType = "ESSAY", Content = "x² = 1", Score = 10, TeacherReferenceJson = persisted }] });
+                Questions = [new AssignmentQuestion { QuestionId = questionId, AssignmentId = assignmentId, QuestionType = "ESSAY", Content = "x² = 1", Score = 10, TeacherReferenceJson = persisted, Rubric = storedRubric }] });
         repository.Setup(r => r.CompareExchangeTeacherReferenceAsync(questionId, It.IsAny<string?>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((Guid _, string? expected, string value, CancellationToken _) =>
             {
@@ -185,6 +186,33 @@ public sealed class TeacherReferenceTests
             && m.Payload.Contains("Reviewed x =") && m.Payload.Contains("rawSolution")), It.IsAny<CancellationToken>()), Times.Once);
         outbox.Verify(o => o.AddAsync(It.Is<TuteClass.Domain.Entities.Messaging.OutboxMessage>(m => m.EventType == "RubricGenerationSnapshot"
             && m.Payload.Contains("teacherReferenceJson")), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task BatchForEverything_SkipsOfficialRubric_ButExplicitQuestionRegenerates()
+    {
+        await Approved();
+        storedRubric = JsonSerializer.Serialize(new RubricDto(Guid.NewGuid(), assignmentId, questionId, true, null,
+            [new(1, "Teacher step", 10m)], 10m, DateTime.UtcNow), json);
+
+        var all = await service.GenerateRubricsBatchAsync(new(AssignmentId: assignmentId));
+        Assert.Equal(0, all.TotalQuestions);
+        outbox.Verify(o => o.AddAsync(It.Is<TuteClass.Domain.Entities.Messaging.OutboxMessage>(m => m.EventType == "RubricBatchGenerateRequested"),
+            It.IsAny<CancellationToken>()), Times.Never);
+
+        await service.GenerateRubricsBatchAsync(new(AssignmentId: assignmentId, QuestionIds: [questionId.ToString()]));
+        outbox.Verify(o => o.AddAsync(It.Is<TuteClass.Domain.Entities.Messaging.OutboxMessage>(m => m.EventType == "RubricBatchGenerateRequested"),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task BatchToleratesMalformedStoredRubric()
+    {
+        await Approved();
+        storedRubric = "{not json";
+        await service.GenerateRubricsBatchAsync(new(AssignmentId: assignmentId));
+        outbox.Verify(o => o.AddAsync(It.Is<TuteClass.Domain.Entities.Messaging.OutboxMessage>(m => m.EventType == "RubricBatchGenerateRequested"),
+            It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.Extensions.Logging;
 using TuteClass.Domain.Enums;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Domain.Entities.Assignments;
@@ -17,12 +18,33 @@ public sealed partial class AssignmentService
         "ai_result", "aiResult", "data", "result"
     ];
 
+    /// <summary>
+    /// Loads a question's published stem visual without letting one broken figure (storage outage,
+    /// missing object, stale binding) take down the whole exam or result page: the question is shown
+    /// without its picture and the failure is logged.
+    /// </summary>
+    private async Task<PublishedVisualDto?> TryGetPublishedVisualAsync(AssignmentQuestion question, CancellationToken cancellationToken)
+    {
+        if (stemVisualService is null || question.PublishedVisualOperationId is null) return null;
+        try
+        {
+            return await stemVisualService.GetPublishedAsync(question, cancellationToken);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+        {
+            logger.LogWarning(exception,
+                "Could not load published stem visual; showing question without it. QuestionId={QuestionId}, OperationId={OperationId}",
+                question.QuestionId, question.PublishedVisualOperationId);
+            return null;
+        }
+    }
+
     private async Task<StudentAttemptResultDto> BuildVisibleResultAsync(AssignmentAttempt attempt, CancellationToken cancellationToken)
     {
         var allSubmitted = await assignmentRepository.HaveAllStudentsSubmittedAsync(
             attempt.Assignment.AssignmentId, attempt.Assignment.ClassId, cancellationToken);
         var canViewScore = IsScoreReleased(attempt);
-        var showScores = canViewScore && attempt.Status == AttemptStatuses.Graded;
+        var showScores = canViewScore && AttemptStatuses.HasFinalScore(attempt.Status);
         var result = BuildResultDto(attempt);
         var answers = attempt.StudentAnswers.ToDictionary(a => a.QuestionId);
         var filesByQuestion = canViewScore
@@ -64,7 +86,7 @@ public sealed partial class AssignmentService
                     showScores ? BlankToNull(answer?.Feedback) : null,
                     steps,
                     files,
-                    stemVisualService is null ? null : await stemVisualService.GetPublishedAsync(q, cancellationToken)));
+                    await TryGetPublishedVisualAsync(q, cancellationToken)));
             }
         }
         return result with

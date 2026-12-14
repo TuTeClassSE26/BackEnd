@@ -190,6 +190,8 @@ Teacher: Nguyễn Lan (`TeacherProfileId`). Status: `Active`. Mỗi lớp **10 h
 | Anh giao tiếp ĐH | 10 | Cùng 10 người với Toán 9A |
 | Toán 9B | 10 | `ClassToan9BStudents` (student11–20), không trùng Toán 9A |
 
+**Tái sử dụng lớp demo đã có:** `ClassSeeder` giải từng lớp demo về dòng đang giữ nó trước khi chèn. Nếu `Fixed ClassId` chưa có nhưng giáo viên demo đã có lớp **chưa xóa** cùng `NormalizedClassName` (DB cũ seed lớp demo dưới Guid khác), seeder dùng lại `ClassId` đó (log `ClassSeeder: demo class ... reusing it`) thay vì chèn mới, tránh vi phạm `UX_Classes_TeacherId_NormalizedClassName`. Membership và sửa `JoinedAt` Toán 9A gắn vào `ClassId` đã giải. Thay đổi này chỉ đổi cách seeder tìm dòng, không đổi data seed nên không bump `CurrentVersion`.
+
 Membership cố định cũ vẫn giữ: `ClassStudentToanS1Id`, `ClassStudentToanS2Id`, `ClassStudentToanS3Id`, `ClassStudentAnhS1Id`, `ClassStudentAnhS3Id`. Học viên bổ sung dùng Guid `66666666-6666-6666-6666-6666666666{series}{slot}`.
 
 Change Class demo: Bảo Khang vẫn chỉ ở Toán 9A (không ở Toán 9B), nên chuyển Toán 9A → Toán 9B vẫn được.
