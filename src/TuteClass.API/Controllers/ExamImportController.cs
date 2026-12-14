@@ -497,7 +497,8 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             Figure: request.Figure is null ? null : new QuestionFigureInput(request.Figure.FigureSource, request.Figure.HasFigure),
             ChapterName: request.ChapterName,
             LessonName: request.LessonName,
-            CognitiveLevel: request.CognitiveLevel);
+            CognitiveLevel: request.CognitiveLevel,
+            KnowledgeName: request.KnowledgeName);
 
         var result = await assignmentService.RequestQuestionAiEditAsync(jobId, questionId, input, cancellationToken);
         return Accepted(
