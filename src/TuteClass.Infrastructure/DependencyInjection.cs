@@ -54,6 +54,7 @@ public static class DependencyInjection
         services.Configure<TuteClass.Application.Services.AiCredits.AiCreditOptions>(
             configuration.GetSection(TuteClass.Application.Services.AiCredits.AiCreditOptions.SectionName));
         services.AddTransient<ExternalServices.Ai.AiUsageCaptureHandler>();
+        services.AddTransient<ExternalServices.Ai.AiRunIdHandler>();
         services.AddHostedService<AiCreditReservationExpiryService>();
         services.AddHostedService<BackgroundJobs.SubscriptionPaymentReconciliationWorker>();
         services.AddHostedService<BackgroundJobs.TuitionBillingWorker>();
@@ -325,7 +326,9 @@ public static class DependencyInjection
             }
 
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
-        }).AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>();
+        })
+            .AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>()
+            .AddHttpMessageHandler<ExternalServices.Ai.AiRunIdHandler>();
 
         services.AddHttpClient<IEssayGradingAiClient, EssayGradingAiClient>((_, client) =>
         {
@@ -338,7 +341,9 @@ public static class DependencyInjection
             }
 
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
-        }).AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>();
+        })
+            .AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>()
+            .AddHttpMessageHandler<ExternalServices.Ai.AiRunIdHandler>();
 
         services.AddHttpClient<IQuestionTagger, QuestionTaggingAiClient>((_, client) =>
         {
@@ -351,7 +356,9 @@ public static class DependencyInjection
             }
 
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
-        }).AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>();
+        })
+            .AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>()
+            .AddHttpMessageHandler<ExternalServices.Ai.AiRunIdHandler>();
 
         services.AddHttpClient<IStudentAssessmentCommentAiClient, StudentAssessmentCommentAiClient>((_, client) =>
         {
@@ -364,7 +371,9 @@ public static class DependencyInjection
             }
 
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
-        }).AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>();
+        })
+            .AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>()
+            .AddHttpMessageHandler<ExternalServices.Ai.AiRunIdHandler>();
 
         services.AddHttpClient<ILearningPathAiClient, LearningPathAiClient>((_, client) =>
         {
@@ -377,7 +386,9 @@ public static class DependencyInjection
             }
 
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
-        }).AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>();
+        })
+            .AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>()
+            .AddHttpMessageHandler<ExternalServices.Ai.AiRunIdHandler>();
 
         services.AddHttpClient<IScopedInsightAiClient, ScopedInsightAiClient>((_, client) =>
         {
@@ -390,7 +401,9 @@ public static class DependencyInjection
             }
 
             client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 300);
-        }).AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>();
+        })
+            .AddHttpMessageHandler<ExternalServices.Ai.AiUsageCaptureHandler>()
+            .AddHttpMessageHandler<ExternalServices.Ai.AiRunIdHandler>();
 
         services.Configure<TuteClass.Application.Services.Analytics.AssessmentPipelineOptions>(
             configuration.GetSection(TuteClass.Application.Services.Analytics.AssessmentPipelineOptions.SectionName));
