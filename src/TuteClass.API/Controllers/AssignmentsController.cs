@@ -14,8 +14,9 @@ public sealed class AssignmentsController(IAssignmentService service) : Controll
 {
     [HttpGet("bank")]
     public async Task<ActionResult<AssignmentBankPage>> GetBank([FromQuery] Guid? folderId,
-        [FromQuery] string? search, [FromQuery] int page = 1, [FromQuery] int pageSize = 20, CancellationToken cancellationToken = default)
-        => Ok(await service.GetAssignmentBankAsync(folderId, search, page, pageSize, cancellationToken));
+        [FromQuery] string? search, [FromQuery] int page = 1, [FromQuery] int pageSize = 20, [FromQuery] Guid? forClassId = null,
+        CancellationToken cancellationToken = default)
+        => Ok(await service.GetAssignmentBankAsync(folderId, search, page, pageSize, forClassId, cancellationToken));
 
     [HttpGet("folders")]
     public async Task<ActionResult<AssignmentFolderListing>> GetFolders([FromQuery] Guid? parentFolderId, CancellationToken cancellationToken)
