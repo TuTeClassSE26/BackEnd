@@ -15,7 +15,7 @@ public interface IAssignmentService
     Task TryNotifyGradingCompletedAsync(Guid assignmentId, CancellationToken cancellationToken = default);
     Task<TuteClass.Application.Services.EssayGrading.Models.OcrProcessResultDto> OcrEssayAnswerAttachmentAsync(
         Guid attemptId, Guid questionId, Guid attachmentId, CancellationToken cancellationToken = default);
-    Task<AssignmentBankPage> GetAssignmentBankAsync(Guid? folderId, string? search, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);
+    Task<AssignmentBankPage> GetAssignmentBankAsync(Guid? folderId, string? search, int page = 1, int pageSize = 20, Guid? forClassId = null, CancellationToken cancellationToken = default);
     Task<AssignmentFolderListing> GetAssignmentFoldersAsync(Guid? parentFolderId, CancellationToken cancellationToken = default);
     Task<AssignmentFolderDto> CreateAssignmentFolderAsync(string name, Guid? parentFolderId, CancellationToken cancellationToken = default);
     Task<AssignmentFolderDto> RenameAssignmentFolderAsync(Guid folderId, string name, Guid expectedVersion, CancellationToken cancellationToken = default);

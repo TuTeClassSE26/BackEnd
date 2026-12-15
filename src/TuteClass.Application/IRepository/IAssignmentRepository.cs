@@ -14,7 +14,8 @@ public interface IAssignmentRepository
     Task<AssignmentFolder?> GetBankFolderAsync(Guid folderId, CancellationToken cancellationToken = default);
     Task AddBankFolderAsync(AssignmentFolder folder, CancellationToken cancellationToken = default);
     Task<Assignment?> GetBankAssignmentAsync(Guid assignmentId, CancellationToken cancellationToken = default);
-    Task<AssignmentBankPage> GetBankPageAsync(Guid teacherId, Guid? folderId, string? search, int page, int pageSize, CancellationToken cancellationToken = default);
+    Task<AssignmentBankPage> GetBankPageAsync(Guid teacherId, Guid? folderId, string? search, int page, int pageSize,
+        (Guid SubjectId, string GradeLevel)? classScope = null, CancellationToken cancellationToken = default);
     Task<Dictionary<Guid, int>> GetBankFolderCountsAsync(Guid teacherId, CancellationToken cancellationToken = default);
     Task<List<Assignment>> GetAssignmentsInBankFoldersAsync(Guid teacherId, IReadOnlyCollection<Guid> folderIds, CancellationToken cancellationToken = default);
     /// <summary>No tracking: the assignment with its live questions (options, topics) and attachments.</summary>

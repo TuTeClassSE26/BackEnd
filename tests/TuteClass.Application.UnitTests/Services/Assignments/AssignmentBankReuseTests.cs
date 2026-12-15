@@ -286,4 +286,27 @@ public sealed class AssignmentBankReuseTests
         await using var db = Db();
         (await db.ExamImportJobs.CountAsync()).Should().Be(0);
     }
+
+    [Fact]
+    public async Task The_bank_for_a_class_lists_only_assignments_of_its_subject_and_grade()
+    {
+        await SeedAsync();
+        await using (var db = Db())
+        {
+            db.Assignments.Add(new Assignment
+            {
+                AssignmentId = Guid.NewGuid(), ClassId = _classGrade8, SessionId = _sessionGrade8, Title = "Đề lớp 8",
+                CreatedByTeacherId = _teacherId, Status = AssignmentStatuses.Closed
+            });
+            await db.SaveChangesAsync();
+        }
+
+        (await Run(s => s.GetAssignmentBankAsync(null, null))).Items.Should().HaveCount(2);
+        var grade9 = await Run(s => s.GetAssignmentBankAsync(null, null, forClassId: _classB));
+        grade9.Items.Should().ContainSingle().Which.AssignmentId.Should().Be(_sourceId);
+        (await Run(s => s.GetAssignmentBankAsync(null, null, forClassId: _classGrade8))).Items
+            .Should().ContainSingle().Which.Title.Should().Be("Đề lớp 8");
+        await FluentActions.Awaiting(() => Run(s => s.GetAssignmentBankAsync(null, null, forClassId: Guid.NewGuid())))
+            .Should().ThrowAsync<NotFoundException>();
+    }
 }
