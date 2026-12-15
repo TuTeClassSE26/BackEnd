@@ -6,6 +6,7 @@ using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Domain.Entities.Analytics;
 using TuteClass.Domain.Entities.Assignments;
+using TuteClass.Domain.Entities.Schedules;
 using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.Services.Assignments;
@@ -68,24 +69,7 @@ public sealed partial class AssignmentService
         if (title.Length > 255)
             throw new BadRequestException("Tên bài tập tối đa 255 ký tự.", "INVALID_TITLE");
 
-        var session = await scheduleRepository.GetSessionWithDetailsAsync(input.SessionId, asNoTracking: true, cancellationToken);
-        if (session is null || session.IsDeleted)
-            throw new BadRequestException("Buổi học không tồn tại.", "SESSION_NOT_FOUND");
-        if (session.Class is null || session.Class.TeacherId != teacher.TeacherId)
-            throw new ForbiddenException("Bạn chỉ giao được bài cho lớp của mình.");
-        if (!string.Equals(session.Status, SessionStatus.Scheduled.ToString(), StringComparison.OrdinalIgnoreCase))
-            throw new ConflictException("Buổi học không còn ở trạng thái Scheduled.", "SESSION_NOT_AVAILABLE");
-        var startUtc = NormalizeUtc(session.StartDateTime);
-        if (startUtc <= DateTime.UtcNow)
-            throw new ConflictException("Buổi học đã qua thời gian bắt đầu.", "SESSION_NOT_AVAILABLE");
-        if (startUtc > DateTime.UtcNow.Add(MaxSessionLookahead))
-            throw new BadRequestException("Chỉ được chọn buổi học trong vòng 180 ngày tới.", "INVALID_SESSION");
-
-        var sourceClass = await assignmentRepository.GetClassFactsAsync(source.ClassId, cancellationToken)
-                          ?? throw new NotFoundException("Không tìm thấy lớp của bài tập gốc.");
-        if (session.Class.SubjectId != sourceClass.SubjectId
-            || !string.Equals(session.Class.GradeLevel, sourceClass.GradeLevel, StringComparison.OrdinalIgnoreCase))
-            throw new BadRequestException("Chỉ giao lại được cho lớp cùng khối, cùng môn với bài gốc.", "SESSION_CLASS_MISMATCH");
+        var session = await RequireReuseSessionAsync(source, input.SessionId, teacher.TeacherId, cancellationToken);
 
         var copy = CopyForReuse(source, session.ClassId, session.SessionId, session.Lesson?.LessonId, title, deadlineUtc,
             input.DurationMinutes, teacher.TeacherId);
@@ -107,6 +91,30 @@ public sealed partial class AssignmentService
             source.AssignmentId, copy.AssignmentId, copy.ClassId, copy.SessionId, teacher.TeacherId);
         return new ReusedAssignmentDto(copy.AssignmentId, source.AssignmentId, copy.ClassId, session.SessionId, copy.Title,
             deadlineUtc, copy.Questions.Count);
+    }
+
+    /// <summary>The session a bank assignment is given to: the teacher's own, still ahead, and of a class with the same subject and grade.</summary>
+    private async Task<ClassSession> RequireReuseSessionAsync(Assignment source, Guid sessionId, Guid teacherId, CancellationToken cancellationToken)
+    {
+        var session = await scheduleRepository.GetSessionWithDetailsAsync(sessionId, asNoTracking: true, cancellationToken);
+        if (session is null || session.IsDeleted)
+            throw new BadRequestException("Buổi học không tồn tại.", "SESSION_NOT_FOUND");
+        if (session.Class is null || session.Class.TeacherId != teacherId)
+            throw new ForbiddenException("Bạn chỉ giao được bài cho lớp của mình.");
+        if (!string.Equals(session.Status, SessionStatus.Scheduled.ToString(), StringComparison.OrdinalIgnoreCase))
+            throw new ConflictException("Buổi học không còn ở trạng thái Scheduled.", "SESSION_NOT_AVAILABLE");
+        var startUtc = NormalizeUtc(session.StartDateTime);
+        if (startUtc <= DateTime.UtcNow)
+            throw new ConflictException("Buổi học đã qua thời gian bắt đầu.", "SESSION_NOT_AVAILABLE");
+        if (startUtc > DateTime.UtcNow.Add(MaxSessionLookahead))
+            throw new BadRequestException("Chỉ được chọn buổi học trong vòng 180 ngày tới.", "INVALID_SESSION");
+
+        var sourceClass = await assignmentRepository.GetClassFactsAsync(source.ClassId, cancellationToken)
+                          ?? throw new NotFoundException("Không tìm thấy lớp của bài tập gốc.");
+        if (session.Class.SubjectId != sourceClass.SubjectId
+            || !string.Equals(session.Class.GradeLevel, sourceClass.GradeLevel, StringComparison.OrdinalIgnoreCase))
+            throw new BadRequestException("Chỉ giao lại được cho lớp cùng khối, cùng môn với bài gốc.", "SESSION_CLASS_MISMATCH");
+        return session;
     }
 
     /// <summary>Takes one assignment out of the bank. The assignment, its attempts and grades stay in the class.</summary>

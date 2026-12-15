@@ -47,6 +47,13 @@ public sealed class AssignmentsController(IAssignmentService service) : Controll
     public async Task<ActionResult<IReadOnlyList<BankReuseTargetDto>>> GetReuseTargets(Guid assignmentId, CancellationToken cancellationToken)
         => Ok(await service.GetBankReuseTargetsAsync(assignmentId, cancellationToken));
 
+    /// <summary>A draft (import job in review) made from the bank assignment: the teacher edits it, then publishes it.</summary>
+    [HttpPost("{assignmentId:guid}/bank-draft")]
+    public async Task<ActionResult<BankDraftDto>> CreateBankDraft(Guid assignmentId, [FromBody] CreateBankDraftRequest request,
+        CancellationToken cancellationToken)
+        => StatusCode(StatusCodes.Status201Created, await service.CreateBankDraftAsync(assignmentId,
+            new CreateBankDraftInput(request.SessionId, request.Title), cancellationToken));
+
     /// <summary>Gives the bank assignment again: a published copy in the chosen session.</summary>
     [HttpPost("{assignmentId:guid}/reuse")]
     public async Task<ActionResult<ReusedAssignmentDto>> Reuse(Guid assignmentId, [FromBody] ReuseBankAssignmentRequest request,

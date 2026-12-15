@@ -34,6 +34,8 @@ public sealed class AssignmentBankReuseTests
     private readonly Guid _sourceId = Guid.NewGuid();
     private readonly Guid _mcqId = Guid.NewGuid();
     private readonly Mock<INotificationOutboxWriter> _notifications = new();
+    private readonly Mock<IObjectStorageService> _storage = new();
+    private readonly Dictionary<string, byte[]> _objects = [];
 
     private ApplicationDbContext Db() =>
         new(new DbContextOptionsBuilder<ApplicationDbContext>().UseInMemoryDatabase(_dbName).Options);
@@ -52,7 +54,8 @@ public sealed class AssignmentBankReuseTests
             .ReturnsAsync([Guid.NewGuid()]);
         return AssignmentServiceFactory.Create(MockCurrentUser.CreateAuthenticated(_userId).Object, users.Object,
             new AssignmentRepository(db), classRepository: classes.Object, scheduleRepository: schedule.Object,
-            subjectRepository: new SubjectRepository(db), unitOfWork: db, notificationOutboxWriter: _notifications.Object);
+            subjectRepository: new SubjectRepository(db), unitOfWork: db, notificationOutboxWriter: _notifications.Object,
+            examImportJobRepository: new ExamImportJobRepository(db), objectStorageService: _storage.Object);
     }
 
     private async Task SeedAsync()
@@ -102,6 +105,18 @@ public sealed class AssignmentBankReuseTests
             Attachments = [new AssignmentAttachment { FileName = "de.pdf", FileType = "pdf", FileUrl = "https://storage.invalid/de.pdf" }]
         });
         await db.SaveChangesAsync();
+    }
+
+    private void CaptureUploads()
+    {
+        _storage.Setup(o => o.UploadAsync(It.IsAny<Stream>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
+            .Returns(async (Stream content, string _, string key, string _, CancellationToken _) =>
+            {
+                using var buffer = new MemoryStream();
+                await content.CopyToAsync(buffer);
+                _objects[key] = buffer.ToArray();
+                return key;
+            });
     }
 
     private async Task<T> Run<T>(Func<AssignmentService, Task<T>> call)
@@ -200,5 +215,75 @@ public sealed class AssignmentBankReuseTests
 
         await FluentActions.Awaiting(() => Run(s => s.ReuseBankAssignmentAsync(_sourceId, Input(_sessionB))))
             .Should().ThrowAsync<ConflictException>();
+    }
+
+    [Fact]
+    public async Task A_bank_draft_is_an_import_job_in_review_with_a_copy_of_the_questions_and_tells_nobody()
+    {
+        await SeedAsync();
+        CaptureUploads();
+        await using (var seed = Db())
+        {
+            seed.Subjects.Add(new TuteClass.Domain.Entities.Subjects.Subject { SubjectId = _subjectId, SubjectName = "Toán", NormalizedName = "TOAN", Status = "Active" });
+            await seed.SaveChangesAsync();
+        }
+
+        var draft = await Run(s => s.CreateBankDraftAsync(_sourceId, new CreateBankDraftInput(_sessionB, "  Kiểm tra lại  ")));
+        draft.ClassId.Should().Be(_classB);
+        draft.Title.Should().Be("Kiểm tra lại");
+        draft.SubjectId.Should().Be(_subjectId);
+        draft.GradeId.Should().Be("Grade9");
+        draft.QuestionCount.Should().Be(2, "deleted questions are not copied");
+        draft.VisualCount.Should().Be(1);
+
+        await using var db = Db();
+        var job = await db.ExamImportJobs.SingleAsync(j => j.JobId == draft.JobId);
+        job.Source.Should().Be(ExamImportSource.Bank);
+        job.Status.Should().Be(ExamImportStatus.ReviewRequired);
+        job.TeacherId.Should().Be(_teacherId);
+        job.SessionId.Should().Be(_sessionB);
+        job.SubjectId.Should().Be(_subjectId);
+        job.ResultKey.Should().Be($"imports/{draft.JobId}/result.json");
+
+        var result = System.Text.Json.JsonSerializer.Deserialize<ExamImportParsedResult>(_objects[job.ResultKey!])!;
+        result.DurationMinutes.Should().Be(45);
+        result.Questions.Should().HaveCount(2);
+        var mcq = result.Questions![0];
+        mcq.QuestionId.Should().NotBe(_mcqId, "the draft becomes a separate assignment");
+        mcq.ResolvedChoices.Should().HaveCount(2).And.ContainSingle(c => c.IsCorrect && c.Content == "3");
+        mcq.CurriculumNodeId.Should().NotBeNull();
+        mcq.TagConfirmed.Should().BeTrue();
+        result.Questions[1].QuestionType.Should().Be("ESSAY");
+
+        (await db.Assignments.CountAsync()).Should().Be(1, "nothing is created or given until the teacher publishes");
+
+        // The editor reads the draft like any import job.
+        _storage.Setup(o => o.DownloadAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((string _, string key, CancellationToken _) => _objects.TryGetValue(key, out var bytes) ? new MemoryStream(bytes) : null);
+        var review = await Run(s => s.GetReviewAsync(draft.JobId));
+        review.ExamName.Should().Be("Kiểm tra lại");
+        review.Questions.Should().HaveCount(2);
+        review.Questions[0].Choices.Should().HaveCount(2).And.ContainSingle(c => c.IsCorrect && c.Content == "3");
+        review.Questions[0].Score.Should().Be(4);
+        _notifications.Verify(n => n.EnqueueAsync(It.IsAny<NotificationOutboxEnqueueCommand>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task A_bank_draft_only_goes_to_own_sessions_of_the_same_subject_and_grade_and_leaves_nothing_when_storage_fails()
+    {
+        await SeedAsync();
+        CaptureUploads();
+
+        await FluentActions.Awaiting(() => Run(s => s.CreateBankDraftAsync(_sourceId, new CreateBankDraftInput(_sessionGrade8, null))))
+            .Should().ThrowAsync<BadRequestException>();
+        await FluentActions.Awaiting(() => Run(s => s.CreateBankDraftAsync(_sourceId, new CreateBankDraftInput(_sessionOther, null))))
+            .Should().ThrowAsync<ForbiddenException>();
+
+        _storage.Setup(o => o.UploadAsync(It.IsAny<Stream>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new IOException("storage down"));
+        await FluentActions.Awaiting(() => Run(s => s.CreateBankDraftAsync(_sourceId, new CreateBankDraftInput(_sessionB, null))))
+            .Should().ThrowAsync<IOException>();
+        await using var db = Db();
+        (await db.ExamImportJobs.CountAsync()).Should().Be(0);
     }
 }

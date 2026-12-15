@@ -23,6 +23,7 @@ public interface IAssignmentService
     Task<BankAssignmentDto> MoveBankAssignmentAsync(Guid assignmentId, Guid? folderId, Guid expectedVersion, CancellationToken cancellationToken = default);
     Task<BankAssignmentDetailDto> GetBankAssignmentDetailAsync(Guid assignmentId, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<BankReuseTargetDto>> GetBankReuseTargetsAsync(Guid assignmentId, CancellationToken cancellationToken = default);
+    Task<BankDraftDto> CreateBankDraftAsync(Guid assignmentId, CreateBankDraftInput input, CancellationToken cancellationToken = default);
     Task<ReusedAssignmentDto> ReuseBankAssignmentAsync(Guid assignmentId, ReuseBankAssignmentInput input, CancellationToken cancellationToken = default);
     Task<BankAssignmentDto> RemoveBankAssignmentAsync(Guid assignmentId, Guid expectedVersion, CancellationToken cancellationToken = default);
     Task<DeleteAssignmentFolderResult> DeleteAssignmentFolderAsync(Guid folderId, string mode, Guid expectedVersion, CancellationToken cancellationToken = default);
