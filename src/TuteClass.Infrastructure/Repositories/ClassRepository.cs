@@ -51,7 +51,9 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
                 c.ClassStudents.Count(cs => cs.Status == active),
                 c.ClassStudents.Count(cs => cs.Status == pending),
                 c.ImageUrl,
-                c.Status))
+                c.Status,
+                c.SubjectId,
+                c.GradeLevel))
             .ToListAsync(cancellationToken);
     }
 
@@ -192,18 +194,19 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
             .Select(session => new { session.SessionId, session.StartDateTime, session.EndDateTime })
             .ToListAsync(cancellationToken);
         var requestedStudentIds = studentIds.ToArray();
-        var presentPairs = await context.Attendances.AsNoTracking()
+        var recordedPairs = await context.Attendances.AsNoTracking()
             .Where(attendance => requestedStudentIds.Contains(attendance.StudentId)
-                && attendance.Status == "Present"
                 && attendance.Lesson.Session.ClassId == classId
                 && attendance.Lesson.Session.Status != "Cancelled"
                 && attendance.Lesson.Session.EndDateTime <= now)
-            .Select(attendance => new { attendance.StudentId, attendance.Lesson.SessionId })
+            .Select(attendance => new { attendance.StudentId, attendance.Lesson.SessionId, attendance.Status })
             .ToListAsync(cancellationToken);
         return new(
             sessions.Select(session => new CompletedAttendanceSessionDto(
                 session.SessionId, session.StartDateTime, session.EndDateTime)).ToList(),
-            presentPairs.Select(pair => new PresentAttendancePairDto(pair.StudentId, pair.SessionId)).ToList());
+            recordedPairs.Where(pair => pair.Status == "Present")
+                .Select(pair => new PresentAttendancePairDto(pair.StudentId, pair.SessionId)).ToList(),
+            recordedPairs.Select(pair => new PresentAttendancePairDto(pair.StudentId, pair.SessionId)).ToList());
     }
 
     public async Task<IReadOnlyList<StudentSessionAttendanceDto>> GetStudentSessionAttendanceAsync(
@@ -227,7 +230,16 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
             })
             .ToListAsync(cancellationToken);
 
+        // Set when the student came back to the class (see ClassService.PrepareReEnrollment).
+        var stintStart = await context.ClassStudents.AsNoTracking()
+            .Where(cs => cs.ClassId == classId && cs.StudentId == studentId)
+            .Select(cs => cs.TuitionStartDate)
+            .FirstOrDefaultAsync(cancellationToken);
+
         return sessions
+            // Sessions held before the current stint without attendance for this student are time away, not absences.
+            .Where(session => stintStart is not DateOnly start || session.Statuses.Count > 0
+                || DateOnly.FromDateTime(session.StartDateTime.AddHours(7)) >= start)
             .Select(session => new StudentSessionAttendanceDto(
                 session.SessionId,
                 session.StartDateTime,
