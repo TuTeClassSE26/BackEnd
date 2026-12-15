@@ -752,6 +752,23 @@ public sealed class ClassService(
                 "ClassStudent.DifferentSubject");
         }
 
+        if (!string.Equals(sourceClass.GradeLevel, targetClass.GradeLevel, StringComparison.Ordinal))
+        {
+            logger.LogWarning(
+                "Student class change rejected; different grade level. RequestedByUserId={RequestedByUserId}, " +
+                "StudentId={StudentId}, SourceClassId={SourceClassId}, TargetClassId={TargetClassId}, " +
+                "SourceGradeLevel={SourceGradeLevel}, TargetGradeLevel={TargetGradeLevel}",
+                currentUser.UserId,
+                studentId,
+                sourceClass.ClassId,
+                targetClass.ClassId,
+                sourceClass.GradeLevel,
+                targetClass.GradeLevel);
+            throw new ConflictException(
+                "Students can only be transferred between classes with the same grade level.",
+                "ClassStudent.DifferentGradeLevel");
+        }
+
         if (!string.Equals(targetClass.Status, ClassStatus.Active.ToString(), StringComparison.Ordinal))
         {
             logger.LogWarning(
@@ -839,10 +856,8 @@ public sealed class ClassService(
         }
         else
         {
+            PrepareReEnrollment(targetEnrollment, joinedAt);
             targetEnrollment.Status = ClassStudentStatus.Active.ToString();
-            targetEnrollment.JoinedAt = joinedAt;
-            targetEnrollment.TuitionStartDate = null;
-            targetEnrollment.TuitionEndDate = null;
         }
 
         sourceEnrollment.Status = ClassStudentStatus.Removed.ToString();
@@ -881,7 +896,7 @@ public sealed class ClassService(
             targetClass.ClassId,
             targetClass.ClassName,
             targetEnrollment.Status,
-            joinedAt);
+            targetEnrollment.JoinedAt);
     }
 
     public Task<ManageJoinRequestResultDto> ApproveJoinRequestAsync(
@@ -1419,6 +1434,7 @@ public sealed class ClassService(
         IReadOnlyList<ClassStudent> enrollments, ClassAttendanceFactsDto facts)
     {
         var present = facts.PresentPairs.Select(pair => (pair.StudentId, pair.SessionId)).ToHashSet();
+        var recorded = (facts.RecordedPairs ?? []).Select(pair => (pair.StudentId, pair.SessionId)).ToHashSet();
         var counts = new Dictionary<Guid, ClassStudentAttendanceCountsDto>(enrollments.Count);
         foreach (var enrollment in enrollments)
         {
@@ -1431,7 +1447,12 @@ public sealed class ClassService(
             var leftAt = enrollment.Status is "Left" or "Removed"
                 ? enrollment.UpdatedAt ?? enrollment.JoinedAt : (DateTime?)null;
             var eligible = facts.Sessions.Where(session => session.StartDateTime >= enrollment.JoinedAt
-                && (leftAt is null || session.EndDateTime <= leftAt.Value)).ToList();
+                && (leftAt is null || session.EndDateTime <= leftAt.Value)
+                // Before the current stint only sessions that took attendance for this student count,
+                // so sessions held while they were out of the class are not reported as absences.
+                && (enrollment.TuitionStartDate is not DateOnly stintStart
+                    || DateOnly.FromDateTime(session.StartDateTime.AddHours(7)) >= stintStart
+                    || recorded.Contains((enrollment.StudentId, session.SessionId)))).ToList();
             counts[enrollment.StudentId] = new(
                 eligible.Count(session => present.Contains((enrollment.StudentId, session.SessionId))),
                 eligible.Count);
@@ -2050,10 +2071,8 @@ public sealed class ClassService(
         else
         {
             enrollment = existingEnrollment;
+            PrepareReEnrollment(enrollment, joinedAt);
             enrollment.Status = enrollmentStatus.ToString();
-            enrollment.JoinedAt = joinedAt;
-            enrollment.TuitionStartDate = null;
-            enrollment.TuitionEndDate = null;
         }
 
         invitation.UsedCount++;
@@ -2182,6 +2201,26 @@ public sealed class ClassService(
             enrollment.ClassStudentId,
             enrollment.Status,
             leftAt);
+    }
+
+    /// <summary>
+    /// Call before changing the status of a reused enrollment. JoinedAt is where the student's history
+    /// in the class starts (scores, assessments, attendance are read from it), so a returning member keeps it.
+    /// The new stint is recorded in TuitionStartDate, so the time away is not billed.
+    /// </summary>
+    private static void PrepareReEnrollment(ClassStudent enrollment, DateTime now)
+    {
+        // A rejected re-join request still carries the TuitionStartDate of an earlier return.
+        var wasMember = enrollment.Status == ClassStudentStatus.Left.ToString()
+            || enrollment.Status == ClassStudentStatus.Removed.ToString()
+            || enrollment.TuitionStartDate is not null;
+        if (!wasMember)
+        {
+            enrollment.JoinedAt = now;
+        }
+
+        enrollment.TuitionStartDate = wasMember ? DateOnly.FromDateTime(now.AddHours(7)) : null;
+        enrollment.TuitionEndDate = null;
     }
 
     private static bool CanRestoreEnrollment(string? status)

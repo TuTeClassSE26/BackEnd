@@ -47,6 +47,28 @@ public sealed class ClassServiceTests
         result[pending].Should().Be(new ClassStudentAttendanceCountsDto(0, 0));
     }
 
+    [Fact]
+    public void CountAttendance_ReturningStudent_KeepsOldSessionsAndSkipsTimeAway()
+    {
+        var studentId = Guid.NewGuid();
+        var before = Guid.NewGuid();
+        var away = Guid.NewGuid();
+        var after = Guid.NewGuid();
+        var day = new DateTime(2026, 9, 20, 0, 0, 0, DateTimeKind.Utc);
+        var facts = new ClassAttendanceFactsDto(
+            [new(before, day, day.AddHours(1)), new(away, day.AddDays(1), day.AddDays(1).AddHours(1)),
+             new(after, day.AddDays(3), day.AddDays(3).AddHours(1))],
+            [new(studentId, before)],
+            [new(studentId, before)]);
+
+        var result = ClassService.CountAttendance(
+            [new ClassStudent { StudentId = studentId, Status = "Active", JoinedAt = day.AddHours(-1),
+                TuitionStartDate = new DateOnly(2026, 9, 22) }],
+            facts);
+
+        result[studentId].Should().Be(new ClassStudentAttendanceCountsDto(1, 2));
+    }
+
     private static ClassAttendanceFactsDto AttendanceFacts(Guid studentId, int present, int completed)
     {
         var start = DateTime.UtcNow.AddDays(-1);
@@ -2028,6 +2050,48 @@ public sealed class ClassServiceTests
     }
 
     [Fact]
+    public async Task ChangeStudentClass_DifferentGradeLevel_ThrowsConflict()
+    {
+        var userId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var sourceClassId = Guid.NewGuid();
+        var targetClassId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var subjectId = Guid.NewGuid();
+
+        SetupTeacherUser(userId, teacherId);
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(sourceClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = sourceClassId,
+                TeacherId = teacherId,
+                SubjectId = subjectId,
+                GradeLevel = "9",
+                ClassName = "Toán 9A",
+                Status = ClassStatus.Active.ToString()
+            });
+        _classRepositoryMock
+            .Setup(x => x.GetByIdAsync(targetClassId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ClassEntity
+            {
+                ClassId = targetClassId,
+                TeacherId = teacherId,
+                SubjectId = subjectId,
+                GradeLevel = "8",
+                ClassName = "Toán 8A",
+                Status = ClassStatus.Active.ToString()
+            });
+
+        var act = () => CreateSut(MockCurrentUser.CreateAuthenticated(userId).Object)
+            .ChangeStudentClassAsync(sourceClassId, studentId, new ChangeStudentClassInput(targetClassId));
+
+        await act.Should().ThrowAsync<ConflictException>()
+            .Where(e => e.Code == "ClassStudent.DifferentGradeLevel");
+        _unitOfWorkMock.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
     public async Task ChangeStudentClass_TargetOwnedByOtherTeacher_ThrowsForbidden()
     {
         var userId = Guid.NewGuid();
@@ -2180,6 +2244,7 @@ public sealed class ClassServiceTests
             "Bảo Khang",
             "student2@test.com",
             ClassStudentStatus.Removed);
+        var firstJoinedAt = targetEnrollment.JoinedAt;
 
         SetupTeacherUser(userId, teacherId);
         _dateTimeMock.Setup(x => x.UtcNow).Returns(now);
@@ -2215,7 +2280,9 @@ public sealed class ClassServiceTests
 
         result.TargetStatus.Should().Be(ClassStudentStatus.Active.ToString());
         targetEnrollment.Status.Should().Be(ClassStudentStatus.Active.ToString());
-        targetEnrollment.JoinedAt.Should().Be(now);
+        targetEnrollment.JoinedAt.Should().Be(firstJoinedAt);
+        targetEnrollment.TuitionStartDate.Should().Be(DateOnly.FromDateTime(now.AddHours(7)));
+        result.JoinedAt.Should().Be(firstJoinedAt);
         sourceEnrollment.Status.Should().Be(ClassStudentStatus.Removed.ToString());
         _classRepositoryMock.Verify(
             x => x.AddEnrollmentAsync(It.IsAny<ClassStudent>(), It.IsAny<CancellationToken>()),
@@ -2903,7 +2970,8 @@ public sealed class ClassServiceTests
         result.EnrollmentStatus.Should().Be(ClassStudentStatus.Active.ToString());
         result.ClassStudentId.Should().Be(existing.ClassStudentId);
         existing.Status.Should().Be(ClassStudentStatus.Active.ToString());
-        existing.JoinedAt.Should().Be(joinedAt);
+        existing.JoinedAt.Should().Be(joinedAt.AddDays(-10));
+        existing.TuitionStartDate.Should().Be(DateOnly.FromDateTime(joinedAt.AddHours(7)));
         invitation.UsedCount.Should().Be(2);
         classes.Verify(
             x => x.AddEnrollmentAsync(It.IsAny<ClassStudent>(), It.IsAny<CancellationToken>()),
