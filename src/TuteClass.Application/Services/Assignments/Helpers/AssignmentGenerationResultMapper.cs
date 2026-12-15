@@ -295,7 +295,9 @@ public static class AssignmentGenerationResultMapper
                     : []
                 : new List<JsonElement>();
             var reviewWarnings = ReadStringArray(question, "reviewWarnings", "review_warnings");
-            rubric = BuildRubricJson(stem, finalAnswer, methodElement, alternatives, pitfalls, strategySteps, reviewWarnings);
+            // No checkpoints means no rubric was generated: an empty one must not be stored as an AI draft.
+            if (!string.IsNullOrWhiteSpace(sampleFromBarem))
+                rubric = BuildRubricJson(stem, finalAnswer, methodElement, alternatives, pitfalls, strategySteps, reviewWarnings);
             if (string.IsNullOrWhiteSpace(explanation)
                 && methodElement.ValueKind == JsonValueKind.Object)
             {
