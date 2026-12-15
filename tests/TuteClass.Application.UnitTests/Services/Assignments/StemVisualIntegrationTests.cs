@@ -1042,6 +1042,24 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task EssayGeneratedWithoutRubric_IsAccepted_WithItsAnswerAndNoRubric()
+    {
+        var essay = JsonSerializer.SerializeToElement(new
+        {
+            sequence = 11, questionType = "essay", stem = "Tính BC", score = 1, verificationStatus = "passed",
+            rejectReasons = Array.Empty<string>(), finalAnswer = "$BC = 5$ cm", commonPitfalls = Array.Empty<string>(),
+            alternativeMethods = Array.Empty<object>(), solutionMethod = new
+            { methodId = "M01", methodName = "Cách giải chính", isPrimary = true, checkpoints = Array.Empty<object>() }
+        });
+
+        var parsed = await service.PrepareGenerationAsync(job, [essay], default);
+
+        var question = parsed.Questions!.Single();
+        question.Rubric.Should().BeNull();
+        question.Answer.Should().Be("$BC = 5$ cm");
+    }
+
+    [Fact]
     public void TrueFalseSingleStatement_AllFalseVerdictsCanBeEditedAndPublished()
     {
         var patch = ExamImportQuestionPatchSanitizer.Sanitize("Đánh giá mệnh đề", "TRUE_FALSE", "Sai",

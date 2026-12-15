@@ -164,7 +164,8 @@ public static class StemSnapshotProfile
                 if (!q.TryGetProperty("solutionMethod", out var method) || method.ValueKind != JsonValueKind.Object)
                     throw new ExamImportEventContractException("Essay solutionMethod required.");
                 RequiredString(method, "methodName");
-                foreach (var checkpoint in RequiredArray(method, "checkpoints", verified ? 1 : 0))
+                // No checkpoints: generated without a rubric, the teacher creates it later in the editor.
+                foreach (var checkpoint in RequiredArray(method, "checkpoints", 0))
                 {
                     RequiredString(checkpoint, "name");
                     RequiredString(checkpoint, "expectedOutcome");
