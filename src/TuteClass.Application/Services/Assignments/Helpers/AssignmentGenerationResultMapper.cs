@@ -11,7 +11,7 @@ public static class AssignmentGenerationResultMapper
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
     private static readonly Regex LiteralNewline = new(
-        @"\\r\\n|\\n(?!(?:abla|eq|ewline|gtr|less|ot|subseteqq?|supseteqq?|u)(?![A-Za-z]))|\\r(?!(?:ightarrow|ight|ho|angle|ceil|floor)(?![A-Za-z]))",
+        @"\\r\\n|\\n(?!(?:abla|eq|ewline|gtr|less|ot|subseteqq?|supseteqq?|u)(?![A-Za-z])|e(?![A-Za-z).]))|\\r(?!(?:ightarrow|ight|ho|angle|ceil|floor)(?![A-Za-z]))",
         RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     public static ExamImportParsedResult ToExamImportResult(

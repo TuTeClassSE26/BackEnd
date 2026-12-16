@@ -290,4 +290,27 @@ public sealed class AssignmentGenerationResultMapperTests
         Assert.Contains("\n", answer);
         Assert.DoesNotContain("\night", answer);
     }
+
+    [Fact]
+    public void ToExamImportResult_KeepsNotEqualButStillSplitsItemE()
+    {
+        var questions = new[]
+        {
+            JsonDocument.Parse("""
+            {
+              "sequence": 1,
+              "questionType": "essay",
+              "stem": "Giải phương trình.",
+              "difficulty": "hard",
+              "score": 1,
+              "verificationStatus": "passed",
+              "finalAnswer": "d) $b+1 \\ne a-2$\\ne) $x=1$"
+            }
+            """).RootElement.Clone()
+        };
+
+        var result = AssignmentGenerationResultMapper.ToExamImportResult("Đề AI", questions);
+
+        Assert.Equal("d) $b+1 \\ne a-2$\ne) $x=1$", result.Questions![0].Explanation);
+    }
 }
