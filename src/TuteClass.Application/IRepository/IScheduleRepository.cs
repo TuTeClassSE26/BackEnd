@@ -129,5 +129,10 @@ public interface IScheduleRepository
 
     void AddPattern(SchedulePattern pattern);
 
+    /// <summary>Ids of the given sessions that have a non-deleted assignment, linked by session or by its lesson.</summary>
+    Task<List<Guid>> GetSessionIdsWithAssignmentsAsync(
+        IReadOnlyCollection<Guid> sessionIds,
+        CancellationToken cancellationToken = default);
+
     void AddSessions(IEnumerable<ClassSession> sessions);
 }

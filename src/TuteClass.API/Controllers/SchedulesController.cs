@@ -252,9 +252,26 @@ public sealed class SchedulesController(IScheduleService service) : ControllerBa
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<DeleteSessionResultDto>> DeleteSession(
         Guid sessionId,
+        [FromQuery] DeleteSessionScope scope = DeleteSessionScope.Single,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await service.DeleteSessionAsync(sessionId, scope, cancellationToken);
+        return Ok(result);
+    }
+
+    /// <summary>Xem trước số buổi bị xóa / giữ lại cho từng phạm vi xóa.</summary>
+    [Authorize(Roles = RoleNames.Teacher)]
+    [HttpGet("sessions/{sessionId:guid}/delete-preview")]
+    [ProducesResponseType(typeof(DeleteSessionPreviewDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<DeleteSessionPreviewDto>> PreviewDeleteSession(
+        Guid sessionId,
         CancellationToken cancellationToken)
     {
-        var result = await service.DeleteSessionAsync(sessionId, cancellationToken);
+        var result = await service.PreviewDeleteSessionAsync(sessionId, cancellationToken);
         return Ok(result);
     }
 

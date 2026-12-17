@@ -2392,6 +2392,210 @@ public sealed class ScheduleServiceTests
         unitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
+    private static readonly DateTime DeleteScopeNow = Utc(2026, 8, 10, 0, 0);
+
+    private sealed record DeleteScopeFixture(
+        ScheduleService Sut,
+        SchedulePattern Pattern,
+        List<ClassSession> Sessions,
+        Mock<IScheduleRepository> Schedules,
+        Mock<INotificationOutboxWriter> Notifications,
+        Mock<IUnitOfWork> UnitOfWork);
+
+    /// <summary>
+    /// Lịch lặp có 5 buổi lúc 08:00 giờ VN: 03/08 (đã qua), 12/08, 14/08, 17/08, 19/08. Hôm nay là 10/08.
+    /// </summary>
+    private static DeleteScopeFixture CreateDeleteScopeFixture(
+        string repeatEndType = nameof(RepeatEndType.None),
+        IReadOnlyCollection<int>? sessionIndexesWithAssignments = null)
+    {
+        var template = CreateSession();
+        var pattern = new SchedulePattern
+        {
+            PatternId = Guid.NewGuid(),
+            ClassId = template.ClassId,
+            DaysOfWeek = "1,3,5",
+            StartTime = "08:00",
+            EndTime = "09:30",
+            StartDate = Utc(2026, 8, 3, 0, 0),
+            RepeatEndType = repeatEndType,
+            Occurrences = repeatEndType == nameof(RepeatEndType.AfterOccurrences) ? 5 : null,
+            Class = template.Class
+        };
+        var days = new[] { 3, 12, 14, 17, 19 };
+        var sessions = days
+            .Select(day => new ClassSession
+            {
+                SessionId = Guid.NewGuid(),
+                ClassId = template.ClassId,
+                PatternId = pattern.PatternId,
+                Pattern = pattern,
+                StartDateTime = Utc(2026, 8, day, 1, 0),
+                EndDateTime = Utc(2026, 8, day, 2, 30),
+                Status = SessionStatus.Scheduled.ToString(),
+                Class = template.Class
+            })
+            .ToList();
+
+        var userId = Guid.NewGuid();
+        var users = CreateUserRepository(CreateTeacherUser(userId, template.Class.TeacherId));
+        var schedules = new Mock<IScheduleRepository>();
+        foreach (var session in sessions)
+        {
+            schedules.Setup(x => x.GetSessionWithDetailsAsync(session.SessionId, It.IsAny<bool>(), It.IsAny<CancellationToken>()))
+                .ReturnsAsync(session);
+        }
+
+        schedules.Setup(x => x.GetSessionsByPatternIdAsync(pattern.PatternId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => sessions.Where(session => !session.IsDeleted).ToList());
+        var withAssignments = (sessionIndexesWithAssignments ?? [])
+            .Select(index => sessions[index].SessionId)
+            .ToList();
+        schedules.Setup(x => x.GetSessionIdsWithAssignmentsAsync(It.IsAny<IReadOnlyCollection<Guid>>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((IReadOnlyCollection<Guid> ids, CancellationToken _) => withAssignments.Where(id => ids.Contains(id)).ToList());
+
+        var notifications = new Mock<INotificationOutboxWriter>();
+        var unitOfWork = new Mock<IUnitOfWork>();
+        var sut = CreateSut(
+            Mock.Of<IClassRepository>(),
+            users.Object,
+            MockCurrentUser.CreateAuthenticated(userId).Object,
+            schedules.Object,
+            unitOfWork.Object,
+            dateTime: Mock.Of<IDateTime>(value => value.UtcNow == DeleteScopeNow),
+            notificationOutboxWriter: notifications.Object);
+
+        return new DeleteScopeFixture(sut, pattern, sessions, schedules, notifications, unitOfWork);
+    }
+
+    [Fact]
+    public async Task DeleteSession_FollowingScope_DeletesSelectedAndLaterSessionsAndEndsPattern()
+    {
+        var fixture = CreateDeleteScopeFixture();
+
+        var result = await fixture.Sut.DeleteSessionAsync(fixture.Sessions[2].SessionId, DeleteSessionScope.Following);
+
+        result.DeletedCount.Should().Be(3);
+        result.KeptCount.Should().Be(0);
+        result.Message.Should().Be("Đã xóa 3 buổi học.");
+        fixture.Sessions.Select(session => session.IsDeleted).Should().Equal(false, false, true, true, true);
+        fixture.Pattern.IsDeleted.Should().BeFalse();
+        fixture.Pattern.EndDate.Should().Be(Utc(2026, 8, 12, 0, 0));
+        fixture.Pattern.RepeatEndType.Should().Be(nameof(RepeatEndType.UntilDate));
+        fixture.Notifications.Verify(x => x.EnqueueAsync(
+                It.Is<NotificationOutboxEnqueueCommand>(command =>
+                    command.Title == "Lịch học đã thay đổi" &&
+                    command.Summary == "Lớp Math 9A đã hủy 3 buổi học từ 14/08/2026."),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+        fixture.UnitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task DeleteSession_AllScope_KeepsPastAttendanceAndAssignmentSessions()
+    {
+        var fixture = CreateDeleteScopeFixture(
+            nameof(RepeatEndType.AfterOccurrences),
+            sessionIndexesWithAssignments: [3]);
+        fixture.Sessions[1].Lesson = new Lesson { AttendanceOpenedAt = DeleteScopeNow };
+
+        var result = await fixture.Sut.DeleteSessionAsync(fixture.Sessions[2].SessionId, DeleteSessionScope.All);
+
+        result.DeletedCount.Should().Be(2);
+        result.KeptCount.Should().Be(3);
+        result.Message.Should().Be("Đã xóa 2 buổi học. Giữ lại 3 buổi đã diễn ra, đã điểm danh hoặc có bài tập.");
+        fixture.Sessions.Select(session => session.IsDeleted).Should().Equal(false, false, true, false, true);
+        fixture.Pattern.EndDate.Should().Be(Utc(2026, 8, 17, 0, 0));
+        fixture.Pattern.Occurrences.Should().Be(3);
+        fixture.Pattern.RepeatEndType.Should().Be(nameof(RepeatEndType.AfterOccurrences));
+    }
+
+    [Fact]
+    public async Task DeleteSession_AllScope_NoSessionLeft_DeletesPattern()
+    {
+        var fixture = CreateDeleteScopeFixture();
+        fixture.Sessions.RemoveAt(0);
+
+        var result = await fixture.Sut.DeleteSessionAsync(fixture.Sessions[0].SessionId, DeleteSessionScope.All);
+
+        result.DeletedCount.Should().Be(4);
+        fixture.Sessions.Should().OnlyContain(session => session.IsDeleted);
+        fixture.Pattern.IsDeleted.Should().BeTrue();
+        fixture.Notifications.Verify(x => x.EnqueueAsync(
+                It.Is<NotificationOutboxEnqueueCommand>(command =>
+                    command.Summary == "Lớp Math 9A đã hủy 4 buổi học còn lại của lịch học định kỳ."),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+    }
+
+    [Fact]
+    public async Task DeleteSession_FollowingScope_NothingDeletable_ThrowsNothingToDelete()
+    {
+        var fixture = CreateDeleteScopeFixture(sessionIndexesWithAssignments: [4]);
+
+        var act = () => fixture.Sut.DeleteSessionAsync(fixture.Sessions[4].SessionId, DeleteSessionScope.Following);
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .Where(exception => exception.Code == "Schedule.Session.NothingToDelete");
+        fixture.Sessions.Should().OnlyContain(session => !session.IsDeleted);
+        fixture.UnitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task DeleteSession_SingleScope_OnlyDeletesSelectedSessionAndKeepsPattern()
+    {
+        var fixture = CreateDeleteScopeFixture();
+
+        var result = await fixture.Sut.DeleteSessionAsync(fixture.Sessions[2].SessionId);
+
+        result.DeletedCount.Should().Be(1);
+        fixture.Sessions.Select(session => session.IsDeleted).Should().Equal(false, false, true, false, false);
+        fixture.Pattern.EndDate.Should().BeNull();
+        fixture.Pattern.IsDeleted.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task DeleteSession_SingleScope_SessionWithAssignments_ThrowsHasAssignments()
+    {
+        var fixture = CreateDeleteScopeFixture(sessionIndexesWithAssignments: [2]);
+
+        var act = () => fixture.Sut.DeleteSessionAsync(fixture.Sessions[2].SessionId);
+
+        await act.Should().ThrowAsync<BadRequestException>()
+            .Where(exception => exception.Code == "Schedule.Session.HasAssignments");
+        fixture.Sessions[2].IsDeleted.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task PreviewDeleteSession_PatternSession_ReturnsCountsPerScope()
+    {
+        var fixture = CreateDeleteScopeFixture(sessionIndexesWithAssignments: [4]);
+
+        var preview = await fixture.Sut.PreviewDeleteSessionAsync(fixture.Sessions[2].SessionId);
+
+        preview.PatternId.Should().Be(fixture.Pattern.PatternId);
+        preview.CanDeleteSingle.Should().BeTrue();
+        preview.Following.Should().Be(new DeleteScopePreviewDto(2, 1));
+        preview.All.Should().Be(new DeleteScopePreviewDto(3, 2));
+        fixture.Sessions.Should().OnlyContain(session => !session.IsDeleted);
+    }
+
+    [Fact]
+    public async Task PreviewDeleteSession_StandaloneSession_ReturnsOnlySingleScope()
+    {
+        var fixture = CreateDeleteScopeFixture();
+        var session = fixture.Sessions[2];
+        session.PatternId = null;
+        session.Pattern = null;
+
+        var preview = await fixture.Sut.PreviewDeleteSessionAsync(session.SessionId);
+
+        preview.PatternId.Should().BeNull();
+        preview.CanDeleteSingle.Should().BeTrue();
+        preview.Following.Should().BeNull();
+        preview.All.Should().BeNull();
+    }
+
     [Fact]
     public async Task GetSession_PastSession_ReturnsCompletedStatus()
     {

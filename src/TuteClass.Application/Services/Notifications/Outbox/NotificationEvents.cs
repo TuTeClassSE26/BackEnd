@@ -98,6 +98,15 @@ public static class NotificationEvents
         DateTime endUtc)
         => $"Buổi học lớp {className} {FormatVietnamRange(startUtc, endUtc)} đã bị xóa khỏi lịch.";
 
+    public static string BuildSchedulesDeletedBody(
+        string className,
+        int sessionCount,
+        DateTime firstStartUtc,
+        bool wholeSeries)
+        => wholeSeries
+            ? $"Lớp {className} đã hủy {sessionCount} buổi học còn lại của lịch học định kỳ."
+            : $"Lớp {className} đã hủy {sessionCount} buổi học từ {VietnamDateTime.ToLocalDateTime(firstStartUtc):dd/MM/yyyy}.";
+
     public static string BuildPatternUpdatedBody(string className, DateTime firstStartUtc, DateTime firstEndUtc)
         => $"Lịch học định kỳ của lớp {className} đã thay đổi. Buổi gần nhất: {FormatVietnamRange(firstStartUtc, firstEndUtc)}.";
 

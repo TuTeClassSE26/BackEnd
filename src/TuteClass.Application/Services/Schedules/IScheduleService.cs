@@ -92,7 +92,16 @@ public interface IScheduleService
         ConvertToRecurringInput input,
         CancellationToken cancellationToken = default);
 
+    Task<DeleteSessionPreviewDto> PreviewDeleteSessionAsync(
+        Guid sessionId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Xóa buổi học. Với buổi thuộc lịch lặp, <paramref name="scope"/> chọn chỉ buổi này, buổi này và các buổi sau,
+    /// hoặc tất cả các buổi; buổi đã diễn ra, đã điểm danh hoặc có bài tập luôn được giữ lại.
+    /// </summary>
     Task<DeleteSessionResultDto> DeleteSessionAsync(
         Guid sessionId,
+        DeleteSessionScope scope = DeleteSessionScope.Single,
         CancellationToken cancellationToken = default);
 }
