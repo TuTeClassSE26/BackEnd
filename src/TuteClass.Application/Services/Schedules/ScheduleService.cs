@@ -1164,10 +1164,10 @@ public sealed partial class ScheduleService(
 
         if (!input.IsRecurring)
         {
-            return await CreateSingleScheduleAsync(input, cancellationToken);
+            return await CreateSingleScheduleAsync(input, classEntity.TeacherId, cancellationToken);
         }
 
-        return await CreateRecurringScheduleAsync(input, cancellationToken);
+        return await CreateRecurringScheduleAsync(input, classEntity.TeacherId, cancellationToken);
     }
 
     #endregion
@@ -1751,6 +1751,7 @@ public sealed partial class ScheduleService(
     // Tạo các buổi học độc lập, không gắn với mẫu lịch lặp.
     private async Task<CreateScheduleResultDto> CreateSingleScheduleAsync(
         CreateScheduleInput input,
+        Guid teacherId,
         CancellationToken cancellationToken)
     {
         var sessionsToCreate = new List<ClassSession>();
@@ -1769,25 +1770,6 @@ public sealed partial class ScheduleService(
                 var startDateTime = VietnamDateTime.ToUtc(targetDate, startTime);
                 var endDateTime = VietnamDateTime.ToUtc(targetDate, endTime);
 
-                var isConflicting = await scheduleRepository.HasConflictingSessionAsync(
-                    input.ClassId,
-                    startDateTime,
-                    endDateTime,
-                    excludeSessionId: null,
-                    cancellationToken);
-
-                if (isConflicting)
-                {
-                    logger.LogWarning(
-                        "Schedule conflict detected for ClassId={ClassId}, Start={Start}, End={End}",
-                        input.ClassId,
-                        startDateTime,
-                        endDateTime);
-                    throw new BadRequestException(
-                        BuildConflictMessage(startDateTime, endDateTime),
-                        "ScheduleConflict");
-                }
-
                 var session = new ClassSession
                 {
                     SessionId = Guid.NewGuid(),
@@ -1803,6 +1785,8 @@ public sealed partial class ScheduleService(
                 sessionsToCreate.Add(session);
             }
         }
+
+        await EnsureNewSessionsHaveNoConflictAsync(input.ClassId, teacherId, sessionsToCreate, cancellationToken);
 
         await scheduleRepository.AddSessionsAsync(sessionsToCreate, cancellationToken);
         await EnqueueScheduleCreatedAsync(input.ClassId, sessionsToCreate, cancellationToken);
@@ -1822,6 +1806,7 @@ public sealed partial class ScheduleService(
     // Tạo mẫu lịch lặp và toàn bộ các buổi học phát sinh từ DailySchedules.
     private async Task<CreateScheduleResultDto> CreateRecurringScheduleAsync(
         CreateScheduleInput input,
+        Guid teacherId,
         CancellationToken cancellationToken)
     {
         var pattern = new SchedulePattern
@@ -1877,25 +1862,6 @@ public sealed partial class ScheduleService(
                     var startDateTime = VietnamDateTime.ToUtc(sessionDate, startTime);
                     var endDateTime = VietnamDateTime.ToUtc(sessionDate, endTime);
 
-                    var isConflicting = await scheduleRepository.HasConflictingSessionAsync(
-                        input.ClassId,
-                        startDateTime,
-                        endDateTime,
-                        excludeSessionId: null,
-                        cancellationToken);
-
-                    if (isConflicting)
-                    {
-                        logger.LogWarning(
-                            "Recurring schedule conflict detected for ClassId={ClassId}, Start={Start}, End={End}",
-                            input.ClassId,
-                            startDateTime,
-                            endDateTime);
-                        throw new BadRequestException(
-                            BuildConflictMessage(startDateTime, endDateTime),
-                            "ScheduleConflict");
-                    }
-
                     var session = new ClassSession
                     {
                         SessionId = Guid.NewGuid(),
@@ -1925,6 +1891,8 @@ public sealed partial class ScheduleService(
             currentDate = currentDate.AddDays(7);
             weekCount++;
         }
+
+        await EnsureNewSessionsHaveNoConflictAsync(input.ClassId, teacherId, sessionsToCreate, cancellationToken);
 
         await scheduleRepository.AddPatternAsync(pattern, cancellationToken);
         await scheduleRepository.AddSessionsAsync(sessionsToCreate, cancellationToken);
@@ -2214,6 +2182,58 @@ public sealed partial class ScheduleService(
     private static string? NormalizeNullable(string? value)
         => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 
+    // Kiểm tra trùng giờ cho TẤT CẢ các buổi sẽ được tạo (kể cả các buổi lặp ở những tuần sau):
+    // trùng với buổi đã có của lớp, với buổi của lớp khác cùng giáo viên, hoặc trùng nhau trong cùng lần tạo.
+    private async Task EnsureNewSessionsHaveNoConflictAsync(
+        Guid classId,
+        Guid teacherId,
+        IReadOnlyList<ClassSession> newSessions,
+        CancellationToken cancellationToken)
+    {
+        var ordered = newSessions
+            .OrderBy(session => session.StartDateTime)
+            .ThenBy(session => session.EndDateTime)
+            .ToList();
+
+        for (var index = 1; index < ordered.Count; index++)
+        {
+            if (ordered[index].StartDateTime < ordered[index - 1].EndDateTime)
+            {
+                throw new BadRequestException(
+                    BuildConflictMessage(ordered[index].StartDateTime, ordered[index].EndDateTime),
+                    "ScheduleConflict");
+            }
+        }
+
+        foreach (var session in ordered)
+        {
+            var conflictsWithClass = await scheduleRepository.HasConflictingSessionAsync(
+                classId,
+                session.StartDateTime,
+                session.EndDateTime,
+                excludeSessionId: null,
+                cancellationToken);
+
+            if (conflictsWithClass || await scheduleRepository.HasTeacherOverlapAsync(
+                    teacherId,
+                    Array.Empty<Guid>(),
+                    session.StartDateTime,
+                    session.EndDateTime,
+                    cancellationToken))
+            {
+                logger.LogWarning(
+                    "Schedule conflict detected for ClassId={ClassId}, TeacherId={TeacherId}, Start={Start}, End={End}",
+                    classId,
+                    teacherId,
+                    session.StartDateTime,
+                    session.EndDateTime);
+                throw new BadRequestException(
+                    BuildConflictMessage(session.StartDateTime, session.EndDateTime),
+                    "ScheduleConflict");
+            }
+        }
+    }
+
     /// <summary>
     /// Describes the requested slot that collides with an existing session, in Vietnam time (the
     /// teacher typed it in Vietnam time; the UTC instant would read 7 hours early).
@@ -2222,7 +2242,7 @@ public sealed partial class ScheduleService(
     {
         var start = VietnamDateTime.ToLocalDateTime(startUtc);
         var end = VietnamDateTime.ToLocalDateTime(endUtc);
-        return $"Buổi học bị trùng khung giờ! Khung giờ {start:HH:mm} đến {end:HH:mm} ngày {start:dd/MM/yyyy} trùng với một buổi học đã có của lớp.";
+        return $"Buổi học bị trùng khung giờ! Khung giờ {start:HH:mm} đến {end:HH:mm} ngày {start:dd/MM/yyyy} trùng với một buổi học đã có trong lịch dạy của giáo viên.";
     }
 
     private static DateTime AsUtcDate(DateTime value)
