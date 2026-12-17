@@ -313,4 +313,32 @@ public sealed class AssignmentGenerationResultMapperTests
 
         Assert.Equal("d) $b+1 \\ne a-2$\ne) $x=1$", result.Questions![0].Explanation);
     }
+
+    [Theory]
+    [InlineData("passed", 0)]
+    [InlineData("needs_review", 1)]
+    public void ToExamImportResult_NeverTellsTeacherThatTheFigureWasNotDrawn(string status, int issueCount)
+    {
+        var questions = new[]
+        {
+            JsonDocument.Parse($$"""
+            {
+              "sequence": 1,
+              "questionType": "essay",
+              "stem": "Tính độ dài AB.",
+              "difficulty": "easy",
+              "score": 1,
+              "verificationStatus": "{{status}}",
+              "rejectReasons": ["figure_not_drawn"],
+              "finalAnswer": "AB = 4"
+            }
+            """).RootElement.Clone()
+        };
+
+        var result = AssignmentGenerationResultMapper.ToExamImportResult("Đề AI", questions);
+
+        var issues = result.Questions![0].ReviewIssues!;
+        Assert.Equal(issueCount, issues.Count);
+        Assert.DoesNotContain(issues, issue => issue.Code == "figureNotDrawn");
+    }
 }

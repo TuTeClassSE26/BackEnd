@@ -324,7 +324,10 @@ public static class AssignmentGenerationResultMapper
     internal static IReadOnlyList<ExamImportReviewIssue> MapVerificationReviewIssues(JsonElement question)
     {
         var status = ReadString(question, "verificationStatus", "verification_status")?.Trim().ToLowerInvariant();
-        var rawReasons = ReadStringArray(question, "rejectReasons", "reject_reasons");
+        // A figure that could not be drawn needs no teacher action: the stem was rewritten in words.
+        var rawReasons = ReadStringArray(question, "rejectReasons", "reject_reasons")
+            .Where(reason => !string.Equals(reason.Trim(), "figure_not_drawn", StringComparison.OrdinalIgnoreCase))
+            .ToList();
         // The verifier's key is already the stored answer; a generator/verifier disagreement is not a teacher task.
         var reasons = rawReasons
             .Where(reason => !string.Equals(reason.Trim(), "llm_verifier_conflict", StringComparison.OrdinalIgnoreCase))
@@ -388,7 +391,6 @@ public static class AssignmentGenerationResultMapper
             "stem does not ask a task" => "stemHasNoTask",
             "latex braces or dollar signs are unbalanced" => "invalidLatex",
             "options are incomplete or duplicated" => "optionsInvalid",
-            "figure_not_drawn" => "figureNotDrawn",
             "figure_answer_mismatch" => "figureAnswerMismatch",
             "figure_below_difficulty" => "figureBelowDifficulty",
             _ => "aiVerification:" + trimmed
@@ -415,7 +417,6 @@ public static class AssignmentGenerationResultMapper
             "stem does not ask a task" => "Stem chưa nêu rõ yêu cầu cho học sinh.",
             "latex braces or dollar signs are unbalanced" => "LaTeX chưa cân bằng dấu ngoặc hoặc $.",
             "options are incomplete or duplicated" => "Phương án thiếu hoặc bị trùng.",
-            "figure_not_drawn" => "Câu này được chọn để có hình nhưng AI chưa dựng được hình đúng; đề đã được viết lại đủ dữ kiện bằng lời. Có thể bấm tạo hình lại sau khi chỉnh đề.",
             "figure_answer_mismatch" => "Đáp án AI đưa ra không khớp với số đo đo được trên hình đã dựng; câu đã được chuyển thành câu chữ. Cần kiểm tra lại đáp án trước khi xuất bản.",
             "figure_below_difficulty" => "Hình AI dựng được còn đơn giản so với mức độ khó đã chọn (ít bước dựng hoặc thiếu yếu tố như tiếp tuyến, cát tuyến, đường cao). Nên nâng độ khó của đề hoặc hạ mức độ của câu.",
             _ => string.IsNullOrWhiteSpace(reason)
