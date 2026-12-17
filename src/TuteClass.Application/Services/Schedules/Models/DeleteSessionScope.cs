@@ -10,5 +10,11 @@ public enum DeleteSessionScope
     Following,
 
     /// <summary>Tất cả các buổi của lịch lặp.</summary>
-    All
+    All,
+
+    /// <summary>
+    /// Buổi đang chọn và các buổi sau nó có cùng thứ trong tuần (theo giờ Việt Nam); các thứ khác giữ nguyên.
+    /// Thứ đó được bỏ khỏi lịch lặp. Nếu lịch lặp chỉ có một thứ thì xử lý như <see cref="Following"/>.
+    /// </summary>
+    SameWeekdayFollowing
 }

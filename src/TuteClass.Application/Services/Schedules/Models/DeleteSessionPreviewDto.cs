@@ -7,6 +7,7 @@ public record DeleteScopePreviewDto(
 
 /// <summary>
 /// Xem trước kết quả xóa cho từng phạm vi. <see cref="Following"/> và <see cref="All"/> chỉ có khi buổi thuộc lịch lặp.
+/// <see cref="SameWeekday"/> chỉ có khi lịch lặp có từ hai thứ trong tuần trở lên.
 /// </summary>
 public record DeleteSessionPreviewDto(
     Guid SessionId,
@@ -14,4 +15,5 @@ public record DeleteSessionPreviewDto(
     bool CanDeleteSingle,
     string? SingleBlockedReason,
     DeleteScopePreviewDto? Following,
-    DeleteScopePreviewDto? All);
+    DeleteScopePreviewDto? All,
+    DeleteScopePreviewDto? SameWeekday = null);

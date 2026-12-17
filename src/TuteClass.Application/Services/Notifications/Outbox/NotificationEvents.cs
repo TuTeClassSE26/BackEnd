@@ -1,4 +1,4 @@
-using TuteClass.Application.Common.Interfaces;
+﻿using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Time;
 using TuteClass.Domain.Enums;
 
@@ -106,6 +106,15 @@ public static class NotificationEvents
         => wholeSeries
             ? $"Lớp {className} đã hủy {sessionCount} buổi học còn lại của lịch học định kỳ."
             : $"Lớp {className} đã hủy {sessionCount} buổi học từ {VietnamDateTime.ToLocalDateTime(firstStartUtc):dd/MM/yyyy}.";
+
+    public static string BuildSameWeekdaySchedulesDeletedBody(
+        string className,
+        int sessionCount,
+        DateTime firstStartUtc)
+    {
+        var firstLocal = VietnamDateTime.ToLocalDateTime(firstStartUtc);
+        return $"Lớp {className} đã hủy {sessionCount} buổi học {FormatVietnamWeekday(firstLocal.DayOfWeek)} từ {firstLocal:dd/MM/yyyy}.";
+    }
 
     public static string BuildPatternUpdatedBody(string className, DateTime firstStartUtc, DateTime firstEndUtc)
         => $"Lịch học định kỳ của lớp {className} đã thay đổi. Buổi gần nhất: {FormatVietnamRange(firstStartUtc, firstEndUtc)}.";
@@ -294,7 +303,7 @@ public static class NotificationEvents
         return $"{local:HH:mm} {local:dd/MM/yyyy}";
     }
 
-    private static string FormatVietnamWeekday(DayOfWeek day)
+    internal static string FormatVietnamWeekday(DayOfWeek day)
         => day switch
         {
             DayOfWeek.Sunday => "Chủ nhật",

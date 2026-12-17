@@ -1,4 +1,4 @@
-using FluentAssertions;
+﻿using FluentAssertions;
 using FluentValidation;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
@@ -2403,12 +2403,15 @@ public sealed class ScheduleServiceTests
         Mock<IUnitOfWork> UnitOfWork);
 
     /// <summary>
-    /// Lịch lặp có 5 buổi lúc 08:00 giờ VN: 03/08 (đã qua), 12/08, 14/08, 17/08, 19/08. Hôm nay là 10/08.
+    /// Lịch lặp Thứ 2/4/6 có 5 buổi lúc 08:00 giờ VN: 03/08 (đã qua), 12/08, 14/08, 17/08, 19/08. Hôm nay là 10/08.
+    /// Truyền <paramref name="days"/> để đổi các ngày (tháng 8/2026) có buổi học.
     /// </summary>
     private static DeleteScopeFixture CreateDeleteScopeFixture(
         string repeatEndType = nameof(RepeatEndType.None),
-        IReadOnlyCollection<int>? sessionIndexesWithAssignments = null)
+        IReadOnlyCollection<int>? sessionIndexesWithAssignments = null,
+        int[]? days = null)
     {
+        days ??= [3, 12, 14, 17, 19];
         var template = CreateSession();
         var pattern = new SchedulePattern
         {
@@ -2419,10 +2422,9 @@ public sealed class ScheduleServiceTests
             EndTime = "09:30",
             StartDate = Utc(2026, 8, 3, 0, 0),
             RepeatEndType = repeatEndType,
-            Occurrences = repeatEndType == nameof(RepeatEndType.AfterOccurrences) ? 5 : null,
+            Occurrences = repeatEndType == nameof(RepeatEndType.AfterOccurrences) ? days.Length : null,
             Class = template.Class
         };
-        var days = new[] { 3, 12, 14, 17, 19 };
         var sessions = days
             .Select(day => new ClassSession
             {
@@ -2594,6 +2596,103 @@ public sealed class ScheduleServiceTests
         preview.CanDeleteSingle.Should().BeTrue();
         preview.Following.Should().BeNull();
         preview.All.Should().BeNull();
+    }
+
+    /// <summary>Thứ 2 03/08 (đã qua), Thứ 4 12/08, Thứ 6 14/08, Thứ 2 17/08, Thứ 4 19/08, Thứ 6 21/08, Thứ 2 24/08, Thứ 4 26/08.</summary>
+    private static readonly int[] SameWeekdayDays = [3, 12, 14, 17, 19, 21, 24, 26];
+
+    [Fact]
+    public async Task DeleteSession_SameWeekdayFollowingScope_DeletesOnlySameWeekdayAndRemovesDayFromPattern()
+    {
+        var fixture = CreateDeleteScopeFixture(nameof(RepeatEndType.AfterOccurrences), days: SameWeekdayDays);
+
+        var result = await fixture.Sut.DeleteSessionAsync(
+            fixture.Sessions[1].SessionId,
+            DeleteSessionScope.SameWeekdayFollowing);
+
+        result.DeletedCount.Should().Be(3);
+        result.KeptCount.Should().Be(0);
+        result.Message.Should().Be("Đã xóa 3 buổi học Thứ 4.");
+        result.DeletedSessionIds.Should().Equal(
+            fixture.Sessions[1].SessionId,
+            fixture.Sessions[4].SessionId,
+            fixture.Sessions[7].SessionId);
+        fixture.Sessions.Select(session => session.IsDeleted)
+            .Should().Equal(false, true, false, false, true, false, false, true);
+        fixture.Pattern.IsDeleted.Should().BeFalse();
+        fixture.Pattern.DaysOfWeek.Should().Be("Monday,Friday");
+        fixture.Pattern.Occurrences.Should().Be(5);
+        fixture.Pattern.RepeatEndType.Should().Be(nameof(RepeatEndType.AfterOccurrences));
+        fixture.Pattern.EndDate.Should().BeNull();
+        fixture.Notifications.Verify(x => x.EnqueueAsync(
+                It.Is<NotificationOutboxEnqueueCommand>(command =>
+                    command.Title == "Lịch học đã thay đổi" &&
+                    command.Summary == "Lớp Math 9A đã hủy 3 buổi học Thứ 4 từ 12/08/2026."),
+                It.IsAny<CancellationToken>()),
+            Times.Once);
+        fixture.UnitOfWork.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task DeleteSession_SameWeekdayFollowingScope_KeepsSameWeekdaySessionWithAssignments()
+    {
+        var fixture = CreateDeleteScopeFixture(sessionIndexesWithAssignments: [4], days: SameWeekdayDays);
+
+        var result = await fixture.Sut.DeleteSessionAsync(
+            fixture.Sessions[1].SessionId,
+            DeleteSessionScope.SameWeekdayFollowing);
+
+        result.DeletedCount.Should().Be(2);
+        result.KeptCount.Should().Be(1);
+        result.Message.Should().Be("Đã xóa 2 buổi học Thứ 4. Giữ lại 1 buổi đã diễn ra, đã điểm danh hoặc có bài tập.");
+        fixture.Sessions.Select(session => session.IsDeleted)
+            .Should().Equal(false, true, false, false, false, false, false, true);
+        fixture.Pattern.DaysOfWeek.Should().Be("Monday,Friday");
+        fixture.Pattern.RepeatEndType.Should().Be(nameof(RepeatEndType.None));
+        fixture.Pattern.EndDate.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task DeleteSession_SameWeekdayFollowingScope_SingleWeekdayPattern_BehavesLikeFollowing()
+    {
+        var fixture = CreateDeleteScopeFixture();
+        fixture.Pattern.DaysOfWeek = "1";
+
+        var result = await fixture.Sut.DeleteSessionAsync(
+            fixture.Sessions[2].SessionId,
+            DeleteSessionScope.SameWeekdayFollowing);
+
+        result.DeletedCount.Should().Be(3);
+        result.Message.Should().Be("Đã xóa 3 buổi học.");
+        fixture.Sessions.Select(session => session.IsDeleted).Should().Equal(false, false, true, true, true);
+        fixture.Pattern.DaysOfWeek.Should().Be("1");
+        fixture.Pattern.EndDate.Should().Be(Utc(2026, 8, 12, 0, 0));
+        fixture.Pattern.RepeatEndType.Should().Be(nameof(RepeatEndType.UntilDate));
+    }
+
+    [Fact]
+    public async Task PreviewDeleteSession_MultiWeekdayPattern_ReturnsSameWeekdayCounts()
+    {
+        var fixture = CreateDeleteScopeFixture(sessionIndexesWithAssignments: [4], days: SameWeekdayDays);
+
+        var preview = await fixture.Sut.PreviewDeleteSessionAsync(fixture.Sessions[1].SessionId);
+
+        preview.SameWeekday.Should().Be(new DeleteScopePreviewDto(2, 1));
+        preview.Following.Should().Be(new DeleteScopePreviewDto(6, 1));
+        fixture.Sessions.Should().OnlyContain(session => !session.IsDeleted);
+        fixture.Pattern.DaysOfWeek.Should().Be("1,3,5");
+    }
+
+    [Fact]
+    public async Task PreviewDeleteSession_SingleWeekdayPattern_ReturnsNoSameWeekdayScope()
+    {
+        var fixture = CreateDeleteScopeFixture();
+        fixture.Pattern.DaysOfWeek = "Monday";
+
+        var preview = await fixture.Sut.PreviewDeleteSessionAsync(fixture.Sessions[2].SessionId);
+
+        preview.Following.Should().NotBeNull();
+        preview.SameWeekday.Should().BeNull();
     }
 
     [Fact]

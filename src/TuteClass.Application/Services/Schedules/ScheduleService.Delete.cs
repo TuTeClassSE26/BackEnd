@@ -55,6 +55,19 @@ public sealed partial class ScheduleService
         var patternSessions = await scheduleRepository.GetSessionsByPatternIdAsync(patternId, cancellationToken);
         var following = await BuildDeletePlanAsync(session, patternSessions, DeleteSessionScope.Following, utcNow, cancellationToken);
         var all = await BuildDeletePlanAsync(session, patternSessions, DeleteSessionScope.All, utcNow, cancellationToken);
+        var pattern = session.Pattern
+            ?? await scheduleRepository.GetPatternWithClassAsync(patternId, cancellationToken);
+        DeleteScopePreviewDto? sameWeekdayPreview = null;
+        if (HasMultipleWeekdays(pattern))
+        {
+            var sameWeekday = await BuildDeletePlanAsync(
+                session,
+                patternSessions,
+                DeleteSessionScope.SameWeekdayFollowing,
+                utcNow,
+                cancellationToken);
+            sameWeekdayPreview = new DeleteScopePreviewDto(sameWeekday.ToDelete.Count, sameWeekday.KeptCount);
+        }
 
         return new DeleteSessionPreviewDto(
             session.SessionId,
@@ -62,7 +75,8 @@ public sealed partial class ScheduleService
             singleBlock is null,
             singleBlock?.Message,
             new DeleteScopePreviewDto(following.ToDelete.Count, following.KeptCount),
-            new DeleteScopePreviewDto(all.ToDelete.Count, all.KeptCount));
+            new DeleteScopePreviewDto(all.ToDelete.Count, all.KeptCount),
+            sameWeekdayPreview);
     }
 
     public async Task<DeleteSessionResultDto> DeleteSessionAsync(
@@ -145,6 +159,15 @@ public sealed partial class ScheduleService
 
         var patternId = session.PatternId!.Value;
         var utcNow = dateTime.UtcNow;
+        var pattern = session.Pattern
+            ?? await scheduleRepository.GetPatternWithClassAsync(patternId, cancellationToken);
+
+        // Lịch lặp chỉ có một thứ: "các buổi cùng thứ từ buổi này" chính là "buổi này và các buổi sau".
+        if (scope == DeleteSessionScope.SameWeekdayFollowing && !HasMultipleWeekdays(pattern))
+        {
+            scope = DeleteSessionScope.Following;
+        }
+
         var patternSessions = await scheduleRepository.GetSessionsByPatternIdAsync(patternId, cancellationToken);
         var plan = await BuildDeletePlanAsync(session, patternSessions, scope, utcNow, cancellationToken);
 
@@ -164,11 +187,17 @@ public sealed partial class ScheduleService
         var remaining = plan.PatternSessions
             .Where(item => !deletedIds.Contains(item.SessionId))
             .ToList();
-        var pattern = session.Pattern
-            ?? await scheduleRepository.GetPatternWithClassAsync(patternId, cancellationToken);
+        var weekday = LocalSessionDate(session).DayOfWeek;
         if (pattern is not null)
         {
-            ClosePatternAfterDelete(pattern, remaining);
+            if (scope == DeleteSessionScope.SameWeekdayFollowing)
+            {
+                RemoveWeekdayAfterDelete(pattern, weekday, remaining);
+            }
+            else
+            {
+                ClosePatternAfterDelete(pattern, remaining);
+            }
         }
 
         var ordered = plan.ToDelete.OrderBy(item => item.StartDateTime).ToList();
@@ -180,11 +209,16 @@ public sealed partial class ScheduleService
             ? ("Buổi học đã bị xóa",
                 NotificationEvents.BuildScheduleDeletedBody(className, ordered[0].StartDateTime, ordered[0].EndDateTime))
             : ("Lịch học đã thay đổi",
-                NotificationEvents.BuildSchedulesDeletedBody(
-                    className,
-                    ordered.Count,
-                    ordered[0].StartDateTime,
-                    wholeSeries: scope == DeleteSessionScope.All));
+                scope == DeleteSessionScope.SameWeekdayFollowing
+                    ? NotificationEvents.BuildSameWeekdaySchedulesDeletedBody(
+                        className,
+                        ordered.Count,
+                        ordered[0].StartDateTime)
+                    : NotificationEvents.BuildSchedulesDeletedBody(
+                        className,
+                        ordered.Count,
+                        ordered[0].StartDateTime,
+                        wholeSeries: scope == DeleteSessionScope.All));
         await notificationOutboxWriter.EnqueueAsync(
             NotificationEvents.ScheduleChanged(
                 NotificationEventTypes.ScheduleDeleted,
@@ -209,9 +243,12 @@ public sealed partial class ScheduleService
             plan.KeptCount,
             remaining.Count == 0);
 
-        var message = plan.KeptCount > 0
-            ? $"Đã xóa {ordered.Count} buổi học. Giữ lại {plan.KeptCount} buổi đã diễn ra, đã điểm danh hoặc có bài tập."
+        var deletedText = scope == DeleteSessionScope.SameWeekdayFollowing
+            ? $"Đã xóa {ordered.Count} buổi học {NotificationEvents.FormatVietnamWeekday(weekday)}."
             : $"Đã xóa {ordered.Count} buổi học.";
+        var message = plan.KeptCount > 0
+            ? $"{deletedText} Giữ lại {plan.KeptCount} buổi đã diễn ra, đã điểm danh hoặc có bài tập."
+            : deletedText;
 
         return new DeleteSessionResultDto(
             session.SessionId,
@@ -232,9 +269,18 @@ public sealed partial class ScheduleService
         DateTime utcNow,
         CancellationToken cancellationToken)
     {
-        var inScope = scope == DeleteSessionScope.Following
-            ? patternSessions.Where(item => item.StartDateTime >= selected.StartDateTime).ToList()
-            : patternSessions.ToList();
+        var selectedWeekday = LocalSessionDate(selected).DayOfWeek;
+        var inScope = scope switch
+        {
+            DeleteSessionScope.Following => patternSessions
+                .Where(item => item.StartDateTime >= selected.StartDateTime)
+                .ToList(),
+            DeleteSessionScope.SameWeekdayFollowing => patternSessions
+                .Where(item => item.StartDateTime >= selected.StartDateTime &&
+                               LocalSessionDate(item).DayOfWeek == selectedWeekday)
+                .ToList(),
+            _ => patternSessions.ToList()
+        };
 
         var withAssignments = await GetSessionIdsWithAssignmentsAsync(
             inScope.Select(item => item.SessionId).ToList(),
@@ -274,6 +320,32 @@ public sealed partial class ScheduleService
             pattern.Occurrences = null;
         }
     }
+
+    /// <summary>
+    /// Bỏ một thứ khỏi lịch lặp sau khi xóa các buổi cùng thứ; các thứ khác và ngày kết thúc giữ nguyên.
+    /// Không còn buổi nào thì xóa luôn lịch lặp.
+    /// </summary>
+    private static void RemoveWeekdayAfterDelete(
+        SchedulePattern pattern,
+        DayOfWeek weekday,
+        IReadOnlyList<ClassSession> remaining)
+    {
+        if (remaining.Count == 0)
+        {
+            pattern.IsDeleted = true;
+            return;
+        }
+
+        pattern.DaysOfWeek = FormatDaysOfWeek(
+            ParseDaysOfWeek(pattern.DaysOfWeek).Where(day => day != weekday).ToList());
+        if (string.Equals(pattern.RepeatEndType, nameof(RepeatEndType.AfterOccurrences), StringComparison.Ordinal))
+        {
+            pattern.Occurrences = remaining.Count;
+        }
+    }
+
+    private static bool HasMultipleWeekdays(SchedulePattern? pattern)
+        => pattern is not null && ParseDaysOfWeek(pattern.DaysOfWeek).Count >= 2;
 
     private async Task<DeleteBlock?> GetSingleDeleteBlockAsync(
         ClassSession session,
