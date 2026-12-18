@@ -63,13 +63,7 @@ public sealed class AiCreditService(
             var period = await repository.GetActivePeriodAsync(teacherId, now, token)
                 ?? throw new ForbiddenException(NoAiPlanMessage);
 
-            if (!allowOverdraft && period.AiCreditsAvailable < estimate)
-            {
-                throw new ConflictException(
-                    $"Không đủ điểm AI: cần khoảng {estimate:N0} điểm, còn {period.AiCreditsAvailable:N0} điểm. " +
-                    "Hãy chờ các tác vụ AI đang chạy hoàn tất hoặc liên hệ quản trị viên.",
-                    InsufficientCode);
-            }
+            if (!allowOverdraft) ThrowIfInsufficient(period, estimate);
 
             period.AiCreditsReserved += estimate;
             repository.AddReservation(new AiCreditReservation
@@ -88,6 +82,22 @@ public sealed class AiCreditService(
         }, ct);
 
         return reservationId;
+    }
+
+    public async Task EnsureAvailableAsync(Guid teacherId, int credits, CancellationToken ct)
+    {
+        var period = await repository.GetActivePeriodAsync(teacherId, clock.UtcNow, ct)
+            ?? throw new ForbiddenException(NoAiPlanMessage);
+        ThrowIfInsufficient(period, Math.Max(1, credits));
+    }
+
+    private static void ThrowIfInsufficient(TeacherSubscription period, int needed)
+    {
+        if (period.AiCreditsAvailable >= needed) return;
+        throw new ConflictException(
+            $"Không đủ điểm AI: cần khoảng {needed:N0} điểm, còn {period.AiCreditsAvailable:N0} điểm. " +
+            "Hãy chờ các tác vụ AI đang chạy hoàn tất hoặc mua thêm điểm AI trong trang Gói dịch vụ.",
+            InsufficientCode);
     }
 
     public Task SettleAsync(Guid reservationId, AiUsage usage, bool usageReported, CancellationToken ct)
@@ -222,6 +232,8 @@ public sealed class AiCreditService(
         return result!;
     }
 
+    private static readonly TimeSpan FigureMergeWindow = TimeSpan.FromMinutes(30);
+
     private async Task FinishAsync(
         Guid reservationId, AiUsage usage, bool usageReported, bool succeeded, bool estimateWhenUnreported, CancellationToken ct)
     {
@@ -260,20 +272,45 @@ public sealed class AiCreditService(
             reservation.CompletedAt = now;
 
             if (charged > 0 || usageReported)
-            {
-                repository.AddUsageLog(new AIRequest
-                {
-                    UserId = reservation.RequestedByUserId,
-                    FeatureType = reservation.Feature,
-                    Prompt = string.Empty,
-                    TokenUsed = usage.TotalTokens,
-                    Cost = usageReported ? Math.Round(usage.CostUsd, 4) : null,
-                    CreatedAt = now,
-                });
-            }
+                await LogUsageAsync(reservation, usage, usageReported, now, token);
 
             await unitOfWork.SaveChangesAsync(token);
         }, ct);
+    }
+
+    /// <summary>
+    /// Question figures are part of generating an assignment, so their usage is added to that generation's
+    /// history line. Credits are unaffected: each call still settles its own reservation.
+    /// </summary>
+    private async Task LogUsageAsync(
+        AiCreditReservation reservation, AiUsage usage, bool usageReported, DateTime now, CancellationToken ct)
+    {
+        var feature = reservation.Feature;
+        decimal? cost = usageReported ? Math.Round(usage.CostUsd, 4) : null;
+        if (feature == AiFeatures.StemVisual)
+        {
+            // A figure that never reached the model has nothing to show.
+            if (usage.IsEmpty && cost is null or 0) return;
+            feature = AiFeatures.AssignmentGenerate;
+            var generation = await repository.FindLatestUsageLogAsync(
+                reservation.RequestedByUserId, feature, now - FigureMergeWindow, ct);
+            if (generation is not null)
+            {
+                generation.TokenUsed += usage.TotalTokens;
+                if (cost is not null) generation.Cost = (generation.Cost ?? 0) + cost;
+                return;
+            }
+        }
+
+        repository.AddUsageLog(new AIRequest
+        {
+            UserId = reservation.RequestedByUserId,
+            FeatureType = feature,
+            Prompt = string.Empty,
+            TokenUsed = usage.TotalTokens,
+            Cost = cost,
+            CreatedAt = now,
+        });
     }
 
     /// <summary>Settlement must never turn a finished AI call into an error for the user.</summary>

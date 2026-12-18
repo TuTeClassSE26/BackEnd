@@ -3,7 +3,12 @@ using System.Net.Mail;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
+using Microsoft.Extensions.Options;
+using TuteClass.Application.Services.AiCredits;
+using TuteClass.Application.Services.Auth;
+using TuteClass.Application.Services.Auth.Models;
 using TuteClass.Application.Services.Admin.Models;
+using TuteClass.Application.Services.Subscriptions.Helpers;
 using TuteClass.Domain.Entities.Subscriptions;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
@@ -20,7 +25,9 @@ public sealed class AdminService(
     IPasswordHasher passwordHasher,
     IUnitOfWork unitOfWork,
     ICurrentUser currentUser,
-    IDateTime clock
+    IDateTime clock,
+    IOptions<AiCreditOptions> creditOptions,
+    IAuthService authService
 ) : IAdminService
 {
     private const int ChartMonths = 6;
@@ -63,7 +70,9 @@ public sealed class AdminService(
             var revenue = paidOrders
                 .Where(o => (o.PaidAt ?? o.CreatedAt) >= monthStart && (o.PaidAt ?? o.CreatedAt) < monthEnd)
                 .Sum(o => (long)o.AmountVnd);
-            revenueChart.Add(new AdminRevenueChartPoint(label, revenue));
+            var pointCostUsd = await aiRequestRepository.GetTotalCostAsync(monthStart, monthEnd, cancellationToken);
+            var pointCostVnd = (long)Math.Round(pointCostUsd * creditOptions.Value.UsdToVndRate, MidpointRounding.AwayFromZero);
+            revenueChart.Add(new AdminRevenueChartPoint(label, revenue, pointCostVnd));
 
             // Cumulative totals at the end of the month = current totals minus users registered afterwards.
             var teachersAfter = registrations.Count(r => r.RoleName == RoleNames.Teacher && r.CreatedAt >= monthEnd);
@@ -75,6 +84,17 @@ public sealed class AdminService(
         }
 
         var monthRevenue = revenueChart[^1].RevenueVnd;
+
+        var stats = await teacherSubscriptionRepository.GetActivePlanStatsAsync(
+            now, AdminPlanFilters.ExpiringSoonDays, AdminPlanFilters.LowCreditsPercent, cancellationToken);
+        var plans = new AdminPlanSummary(
+            Math.Max(0, totalTeachers - stats.Monthly - stats.Yearly), stats.Monthly, stats.Yearly, stats.ExpiringSoon, stats.LowCredits,
+            stats.MonthlyCreditsGranted, stats.MonthlyCreditsUsed, stats.YearlyCreditsGranted, stats.YearlyCreditsUsed);
+        var monthAiCostUsd = await aiRequestRepository.GetTotalCostAsync(currentMonthStart, now.AddTicks(1), cancellationToken);
+        var monthAiCostVnd = revenueChart[^1].AiCostVnd;
+        var totalAiCostUsd = await aiRequestRepository.GetTotalCostAsync(
+            new DateTime(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc), now.AddTicks(1), cancellationToken);
+        var totalAiCostVnd = (long)Math.Round(totalAiCostUsd * creditOptions.Value.UsdToVndRate, MidpointRounding.AwayFromZero);
 
         return new AdminOverviewDto(
             totalUsers,
@@ -88,7 +108,11 @@ public sealed class AdminService(
             totalAiRequests,
             pendingRequestsCount,
             revenueChart,
-            userGrowthChart
+            userGrowthChart,
+            plans,
+            monthAiCostUsd,
+            monthAiCostVnd,
+            totalAiCostVnd
         );
     }
 
@@ -98,26 +122,94 @@ public sealed class AdminService(
         string? search,
         string? role,
         string? status,
+        string? plan = null,
         CancellationToken cancellationToken = default)
     {
         AdminPaging.EnsureValid(page, pageSize);
+        if (!string.IsNullOrWhiteSpace(plan) && !AdminPlanFilters.Allowed.Contains(plan.Trim()))
+            throw new BadRequestException("Bộ lọc gói không hợp lệ.");
 
-        var (users, totalCount) = await userRepository.GetPagedUsersAsync(page, pageSize, search, role, status, cancellationToken);
+        var now = clock.UtcNow;
+        var (users, totalCount) = await userRepository.GetPagedUsersAsync(
+            page, pageSize, search, role, status, plan?.Trim(), now, cancellationToken);
 
-        var dtos = users.Select(u => new AdminUserDto(
-            u.UserId,
-            u.FullName,
-            u.Email,
-            u.Phone,
-            u.AvatarUrl,
-            u.Role?.RoleName ?? string.Empty,
-            u.Status,
-            u.EmailVerified,
-            u.CreatedAt,
-            u.LastLoginAt
-        )).ToList();
+        var teacherIds = users.Where(u => u.TeacherProfile is not null).Select(u => u.TeacherProfile!.TeacherId).ToList();
+        var periods = (await teacherSubscriptionRepository.GetActiveAiPeriodsAsync(teacherIds, now, cancellationToken))
+            .GroupBy(p => p.TeacherId)
+            .ToDictionary(g => g.Key, g => g.First());
+
+        var dtos = users.Select(u =>
+        {
+            TeacherSubscription? period = null;
+            if (u.TeacherProfile is not null) periods.TryGetValue(u.TeacherProfile.TeacherId, out period);
+            return new AdminUserDto(
+                u.UserId,
+                u.FullName,
+                u.Email,
+                u.Phone,
+                u.AvatarUrl,
+                u.Role?.RoleName ?? string.Empty,
+                u.Status,
+                u.EmailVerified,
+                u.CreatedAt,
+                u.LastLoginAt,
+                u.TeacherProfile is null ? null : period?.PlanCode.ToString() ?? nameof(ServicePlanCode.Free),
+                period?.EndsAt,
+                period?.AiCreditLimit,
+                period?.AiCreditsAvailable);
+        }).ToList();
 
         return AdminPagedResult<AdminUserDto>.Create(dtos, totalCount, page, pageSize);
+    }
+
+    public async Task<AdminRevenueReportDto> GetRevenueReportAsync(string? month, CancellationToken cancellationToken = default)
+    {
+        var now = clock.UtcNow;
+        var start = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
+        if (!string.IsNullOrWhiteSpace(month))
+        {
+            if (!DateTime.TryParseExact(month.Trim(), "yyyy-MM", CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed)
+                || parsed.Year < 2020 || parsed > now)
+                throw new BadRequestException("Tháng không hợp lệ (định dạng yyyy-MM, không ở tương lai).");
+            start = new DateTime(parsed.Year, parsed.Month, 1, 0, 0, 0, DateTimeKind.Utc);
+        }
+
+        var end = start.AddMonths(1);
+        var rate = creditOptions.Value.UsdToVndRate;
+        var revenue = (await subscriptionOrderRepository.GetRevenueByPlanAsync(start, end, cancellationToken))
+            .ToDictionary(r => r.PlanCode);
+        var costByPlan = await aiRequestRepository.GetCostByPlanAsync(start, end, cancellationToken);
+        var totalCost = await aiRequestRepository.GetTotalCostAsync(start, end, cancellationToken);
+
+        var rows = new List<AdminRevenueReportRow>();
+        foreach (var code in new[] { ServicePlanCode.Monthly, ServicePlanCode.Yearly })
+        {
+            revenue.TryGetValue(code, out var r);
+            costByPlan.TryGetValue(code, out var cost);
+            rows.Add(Row(code.ToString(), r.Orders, r.RevenueVnd, cost, rate));
+        }
+
+        // Extra credit packs earn money but carry no AI cost of their own: that cost sits in the plan rows above.
+        if (revenue.TryGetValue(ServicePlanCode.CreditPack, out var packs) && packs.Orders > 0)
+            rows.Add(Row(nameof(ServicePlanCode.CreditPack), packs.Orders, packs.RevenueVnd, 0m, rate));
+
+        // AI cost of teachers with no plan at that moment (old periods, admin-granted credits) and of other callers.
+        var other = Math.Max(0m, totalCost - costByPlan.Values.Sum());
+        if (other > 0) rows.Add(Row("Other", 0, 0, other, rate));
+
+        return new AdminRevenueReportDto(
+            start.ToString("yyyy-MM", CultureInfo.InvariantCulture),
+            rate,
+            rows,
+            rows.Sum(x => x.RevenueVnd),
+            rows.Sum(x => x.AiCostVnd),
+            rows.Sum(x => x.MarginVnd));
+    }
+
+    private static AdminRevenueReportRow Row(string plan, int orders, long revenueVnd, decimal costUsd, decimal rate)
+    {
+        var costVnd = (long)Math.Round(costUsd * rate, MidpointRounding.AwayFromZero);
+        return new AdminRevenueReportRow(plan, orders, revenueVnd, Math.Round(costUsd, 4), costVnd, revenueVnd - costVnd);
     }
 
     public async Task<AdminUserDetailDto?> GetUserDetailAsync(Guid userId, CancellationToken cancellationToken = default)
@@ -164,31 +256,36 @@ public sealed class AdminService(
         if (currentUser.UserId == userId)
             throw new BadRequestException("Không thể tự thay đổi trạng thái tài khoản của chính mình.");
 
-        return await userRepository.UpdateUserStatusAsync(userId, parsed.ToString(), cancellationToken);
-    }
-
-    public async Task<bool> ResetUserPasswordAsync(Guid userId, string newPassword, CancellationToken cancellationToken = default)
-    {
-        EnsureValidPassword(newPassword);
-
-        var user = await userRepository.GetByIdAsync(userId, cancellationToken);
-        if (user == null)
-            return false;
-
-        var utcNow = clock.UtcNow;
-        user.PasswordHash = passwordHasher.Hash(newPassword);
-        user.UpdatedAt = utcNow;
-
-        // Sign the user out everywhere so the old password's sessions cannot keep refreshing.
-        var activeTokens = await userRepository.GetActiveRefreshTokensAsync(userId, utcNow, cancellationToken);
-        foreach (var token in activeTokens)
+        var updated = await userRepository.UpdateUserStatusAsync(userId, parsed.ToString(), cancellationToken);
+        if (updated && parsed == UserStatus.Banned)
         {
-            token.RevokedAt = utcNow;
-            token.RevokedByIp = currentUser.IpAddress;
+            // A locked user is signed out everywhere right away instead of when the session next refreshes.
+            var utcNow = clock.UtcNow;
+            foreach (var token in await userRepository.GetActiveRefreshTokensAsync(userId, utcNow, cancellationToken))
+            {
+                token.RevokedAt = utcNow;
+                token.RevokedByIp = currentUser.IpAddress;
+            }
+            await unitOfWork.SaveChangesAsync(cancellationToken);
         }
 
-        await unitOfWork.SaveChangesAsync(cancellationToken);
-        return true;
+        return updated;
+    }
+
+    /// <summary>
+    /// Emails the user a one-time code to choose a new password themselves. An admin never sees or sets the password;
+    /// the user completes the same recovery flow as "forgot password".
+    /// </summary>
+    public async Task<ForgotPasswordResponseDto?> SendPasswordResetAsync(Guid userId, CancellationToken cancellationToken = default)
+    {
+        var user = await userRepository.GetByIdAsync(userId, cancellationToken);
+        if (user == null)
+            return null;
+
+        if (user.Provider.Equals("Google", StringComparison.OrdinalIgnoreCase) && string.IsNullOrEmpty(user.PasswordHash))
+            throw new BadRequestException("Tài khoản này đăng nhập bằng Google nên không có mật khẩu để đặt lại.");
+
+        return await authService.ForgotPasswordAsync(new ForgotPasswordInput(user.Email), cancellationToken);
     }
 
     public async Task<AdminUserDto> CreateUserAsync(AdminCreateUserInput input, CancellationToken cancellationToken = default)
@@ -253,51 +350,6 @@ public sealed class AdminService(
             user.EmailVerified,
             user.CreatedAt,
             user.LastLoginAt);
-    }
-
-    public async Task<bool> DeleteUserAsync(Guid userId, CancellationToken cancellationToken = default)
-    {
-        if (currentUser.UserId == userId)
-            throw new BadRequestException("Không thể tự xoá tài khoản của chính mình.");
-
-        var user = await userRepository.GetForAdminUpdateAsync(userId, cancellationToken);
-        if (user == null)
-            return false;
-
-        if (user.RoleId == RoleNames.AdminRoleId || user.Role?.RoleName == RoleNames.Admin)
-            throw new BadRequestException("Không thể xoá tài khoản quản trị viên.");
-
-        if (user.TeacherProfile != null
-            && await classRepository.CountOpenClassesByTeacherAsync(user.TeacherProfile.TeacherId, cancellationToken) > 0)
-        {
-            throw new ConflictException(
-                "Giáo viên còn lớp học đang mở. Hãy chuyển các lớp sang Hoàn thành hoặc Lưu trữ trước khi xoá.");
-        }
-
-        if (user.StudentProfile != null
-            && await classRepository.GetClassCountByStudentAsync(user.StudentProfile.StudentId, cancellationToken) > 0)
-        {
-            throw new ConflictException(
-                "Học sinh vẫn đang tham gia lớp học. Hãy xoá học sinh khỏi lớp trước khi xoá tài khoản.");
-        }
-
-        // Soft delete: history (grades, payments, chat) keeps its references, and the unique email
-        // index only covers non-deleted rows, so the address can be registered again later.
-        var utcNow = clock.UtcNow;
-        user.IsDeleted = true;
-        user.Status = nameof(UserStatus.Inactive);
-        if (user.TeacherProfile != null) user.TeacherProfile.IsDeleted = true;
-        if (user.StudentProfile != null) user.StudentProfile.IsDeleted = true;
-
-        var activeTokens = await userRepository.GetActiveRefreshTokensAsync(userId, utcNow, cancellationToken);
-        foreach (var token in activeTokens)
-        {
-            token.RevokedAt = utcNow;
-            token.RevokedByIp = currentUser.IpAddress;
-        }
-
-        await unitOfWork.SaveChangesAsync(cancellationToken);
-        return true;
     }
 
     public async Task<AdminPagedResult<AdminClassDto>> GetClassesAsync(
@@ -397,10 +449,9 @@ public sealed class AdminService(
         var utcNow = clock.UtcNow;
         if (approve)
         {
-            // Queue after any period the teacher already has, exactly like an automatic grant.
-            var periods = await teacherSubscriptionRepository.GetUpcomingAsync(order.TeacherId, utcNow, cancellationToken);
-            var start = periods.Select(p => p.EndsAt).Append(utcNow).Max();
-            teacherSubscriptionRepository.Add(TeacherSubscription.Grant(order, start));
+            // Exactly like an automatic grant: a plan queues after the teacher's periods, a pack adds to the running one.
+            if (!await SubscriptionGrant.ApplyAsync(order, teacherSubscriptionRepository, utcNow, cancellationToken))
+                throw new ConflictException("Giáo viên chưa có gói đang hiệu lực để cộng điểm. Hãy từ chối đơn này hoặc cấp gói trước.");
 
             order.Status = SubscriptionOrderStatus.Paid;
             order.PaidAt = order.Payments.Count > 0 ? order.Payments.Max(p => p.PaidAt) : utcNow;

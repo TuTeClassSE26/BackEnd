@@ -72,6 +72,8 @@ public interface IUserRepository
         string? search,
         string? roleName,
         string? status,
+        string? plan = null,
+        DateTime? now = null,
         CancellationToken cancellationToken = default);
 
     /// <summary>Tracked user with role and both profiles, for admin mutations.</summary>

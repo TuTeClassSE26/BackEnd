@@ -3276,19 +3276,19 @@ Nguồn schema: migration `20260918043751_AddTeacherSubscriptions`, entity và E
 
 ## 22.1 ServicePlans
 
-Danh mục Free/Tháng/Năm. Kế thừa `AuditableEntity`.
+Danh mục Free/Tháng/Năm/Điểm AI mua thêm. Kế thừa `AuditableEntity`.
 
 | Field | Type | Description |
 |---|---|---|
 | ServicePlanId | uuid PK | Mã gói |
-| Code | varchar(16) | Free, Monthly, Yearly; enum lưu dạng chuỗi |
+| Code | varchar(16) | Free, Monthly, Yearly, CreditPack; enum lưu dạng chuỗi |
 | Name | varchar(100) | Tên hiển thị |
 | PriceVnd | integer | Giá VND nguyên |
-| DurationMonths | integer | Free = 0, Monthly = 1, Yearly = 12 |
-| AllowsAi | boolean | Free = false; hai gói trả phí = true |
+| DurationMonths | integer | Free = 0, Monthly = 1, Yearly = 12, CreditPack = 0 |
+| AllowsAi | boolean | Free và CreditPack = false; Monthly, Yearly = true |
 | IsAvailable | boolean | Trạng thái mở bán |
 
-`CK_ServicePlans_Values`: PriceVnd >= 0; mã/thời hạn/quyền AI phải đúng tổ hợp trên; gói trả phí mở bán phải có PriceVnd > 0; Free luôn có giá 0. Bản ghi seed và GUID xem mục 6.13 của [DATABASE_SEEDING.md](DATABASE_SEEDING.md).
+`CK_ServicePlans_Values`: PriceVnd >= 0; mã/thời hạn/quyền AI phải đúng tổ hợp trên; gói trả phí mở bán phải có PriceVnd > 0; Free luôn có giá 0. CreditPack được thêm vào CHECK bởi migration `20261218054013_AddCreditPackPlan`. Bản ghi seed và GUID xem mục 6.13 của [DATABASE_SEEDING.md](DATABASE_SEEDING.md).
 
 ## 22.2 SubscriptionOrders
 
@@ -3313,7 +3313,7 @@ Danh mục Free/Tháng/Năm. Kế thừa `AuditableEntity`.
 | LastCheckedAt | timestamptz null | Lần đối soát gần nhất |
 | ReviewReason | varchar(100) null | Lý do cần đối soát |
 
-`CK_SubscriptionOrders_Values`: AmountVnd > 0, DurationMonths IN (1, 12). Việc không cho mua Free và kiểm tra gói đang mở bán nằm ở Application.
+`CK_SubscriptionOrders_Values`: AmountVnd > 0; đơn CreditPack có DurationMonths = 0, đơn khác có DurationMonths IN (1, 12). Việc không cho mua Free và kiểm tra gói đang mở bán nằm ở Application.
 
 | Status | Ý nghĩa |
 |---|---|
@@ -3324,7 +3324,7 @@ Danh mục Free/Tháng/Năm. Kế thừa `AuditableEntity`.
 | Expired | Đơn/link hết hạn |
 | NeedsReview | Có tiền nhưng cần đối soát, chưa tự cấp quyền |
 
-Enum nằm ở `Domain/Enums/SubscriptionOrderStatus.cs`; cột lưu chuỗi, chưa có CHECK riêng cho enum. ReviewReason hiện có: LATE_PAYMENT, PAYMENT_AMOUNT_MISMATCH, PARTIAL_OR_UNSETTLED_PAYMENT. Giao dịch hợp lệ có thể được xác nhận sau trạng thái Cancelled/Expired; không xem hai trạng thái này là bằng chứng chưa nhận tiền.
+Enum nằm ở `Domain/Enums/SubscriptionOrderStatus.cs`; cột lưu chuỗi, chưa có CHECK riêng cho enum. ReviewReason hiện có: LATE_PAYMENT, PAYMENT_AMOUNT_MISMATCH, PARTIAL_OR_UNSETTLED_PAYMENT, NO_ACTIVE_PLAN (đã trả tiền mua điểm nhưng không còn kỳ đang chạy để cộng). Giao dịch hợp lệ có thể được xác nhận sau trạng thái Cancelled/Expired; không xem hai trạng thái này là bằng chứng chưa nhận tiền.
 
 ## 22.3 SubscriptionPayments
 

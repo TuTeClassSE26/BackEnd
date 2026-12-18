@@ -10,8 +10,23 @@ public sealed record AdminUserDto(
     string Status,
     bool EmailVerified,
     DateTime CreatedAt,
-    DateTime? LastLoginAt
+    DateTime? LastLoginAt,
+    // Teacher accounts only: "Free" when no AI plan is running, otherwise the plan code.
+    string? PlanCode = null,
+    DateTime? PlanEndsAt = null,
+    int? AiCreditLimit = null,
+    int? AiCreditsAvailable = null
 );
+
+/// <summary>Plan filter values of the admin user list and the thresholds behind them.</summary>
+public static class AdminPlanFilters
+{
+    public const int ExpiringSoonDays = 7;
+    public const int LowCreditsPercent = 20;
+
+    public static readonly IReadOnlySet<string> Allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        { "Free", "Monthly", "Yearly", "ExpiringSoon", "LowCredits" };
+}
 
 public sealed record AdminUserDetailDto(
     Guid UserId,

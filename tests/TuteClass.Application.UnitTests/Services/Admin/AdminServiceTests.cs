@@ -5,6 +5,8 @@ using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Admin;
 using TuteClass.Application.Services.Admin.Models;
+using TuteClass.Application.Services.Auth;
+using TuteClass.Application.Services.Auth.Models;
 using TuteClass.Domain.Entities.Subscriptions;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
@@ -21,6 +23,7 @@ public sealed class AdminServiceTests
     private readonly Mock<ISubscriptionOrderRepository> _orders = new();
     private readonly Mock<ITeacherSubscriptionRepository> _teacherSubscriptions = new();
     private readonly Mock<IAiRequestRepository> _aiRequests = new();
+    private readonly Mock<IAuthService> _auth = new();
     private readonly Mock<IPasswordHasher> _passwordHasher = new();
     private readonly Mock<IUnitOfWork> _unitOfWork = new();
     private readonly Mock<ICurrentUser> _currentUser = new();
@@ -35,6 +38,9 @@ public sealed class AdminServiceTests
             .ReturnsAsync(Mock.Of<IApplicationTransaction>());
         _users.Setup(r => r.GetActiveRefreshTokensAsync(It.IsAny<Guid>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new List<RefreshToken>());
+        _teacherSubscriptions.Setup(r => r.GetActiveAiPeriodsAsync(
+                It.IsAny<IReadOnlyCollection<Guid>>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new List<TeacherSubscription>());
     }
 
     private AdminService CreateSut() => new(
@@ -47,7 +53,9 @@ public sealed class AdminServiceTests
         _passwordHasher.Object,
         _unitOfWork.Object,
         _currentUser.Object,
-        _clock.Object);
+        _clock.Object,
+        Microsoft.Extensions.Options.Options.Create(new TuteClass.Application.Services.AiCredits.AiCreditOptions { UsdToVndRate = 25_000m }),
+        _auth.Object);
 
     [Fact]
     public async Task GetOverview_BuildsRevenueAndCumulativeGrowthFromRealData()
@@ -69,8 +77,18 @@ public sealed class AdminServiceTests
             }));
         _subjects.Setup(r => r.CountSubjectRequestsAsync(nameof(SubjectRequestStatus.Pending), It.IsAny<CancellationToken>()))
             .ReturnsAsync(2);
+        _teacherSubscriptions.Setup(r => r.GetActivePlanStatsAsync(It.IsAny<DateTime>(), 7, 20, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ActivePlanStats(1, 1, 1, 0, 20_000, 5_000, 240_000, 30_000));
+        _aiRequests.Setup(r => r.GetTotalCostAsync(It.IsAny<DateTime>(), It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(2m);
 
         var result = await CreateSut().GetOverviewAsync();
+
+        result.Plans.Should().Be(new AdminPlanSummary(Free: 2, Monthly: 1, Yearly: 1, ExpiringSoon: 1, LowCredits: 0, MonthlyCreditsGranted: 20_000, MonthlyCreditsUsed: 5_000, YearlyCreditsGranted: 240_000, YearlyCreditsUsed: 30_000));
+        result.MonthAiCostUsd.Should().Be(2m);
+        result.MonthAiCostVnd.Should().Be(50_000);
+        result.TotalAiCostVnd.Should().Be(50_000);
+        result.RevenueChart.Select(p => p.AiCostVnd).Should().OnlyContain(c => c == 50_000);
 
         result.TotalClasses.Should().Be(7);
         result.ActiveClasses.Should().Be(3);
@@ -125,30 +143,54 @@ public sealed class AdminServiceTests
         await act.Should().ThrowAsync<BadRequestException>();
     }
 
-    [Theory]
-    [InlineData("short")]
-    [InlineData("       ")]
-    public async Task ResetPassword_TooShort_ThrowsBadRequest(string password)
+    [Fact]
+    public async Task SendPasswordReset_UnknownUser_ReturnsNull()
     {
-        var act = () => CreateSut().ResetUserPasswordAsync(Guid.NewGuid(), password);
+        _users.Setup(r => r.GetByIdAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>())).ReturnsAsync((User?)null);
 
-        await act.Should().ThrowAsync<BadRequestException>();
+        (await CreateSut().SendPasswordResetAsync(Guid.NewGuid())).Should().BeNull();
+        _auth.Verify(a => a.ForgotPasswordAsync(It.IsAny<ForgotPasswordInput>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Fact]
-    public async Task ResetPassword_HashesPasswordAndRevokesSessions()
+    public async Task SendPasswordReset_GoogleOnlyAccount_ThrowsBadRequest()
     {
-        var user = new User { UserId = Guid.NewGuid(), PasswordHash = "old" };
-        var token = new RefreshToken { UserId = user.UserId };
+        var user = new User { UserId = Guid.NewGuid(), Email = "g@x.vn", Provider = "Google", PasswordHash = null! };
         _users.Setup(r => r.GetByIdAsync(user.UserId, It.IsAny<CancellationToken>())).ReturnsAsync(user);
-        _users.Setup(r => r.GetActiveRefreshTokensAsync(user.UserId, Now, It.IsAny<CancellationToken>()))
+
+        var act = () => CreateSut().SendPasswordResetAsync(user.UserId);
+
+        await act.Should().ThrowAsync<BadRequestException>();
+        _auth.Verify(a => a.ForgotPasswordAsync(It.IsAny<ForgotPasswordInput>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task SendPasswordReset_EmailsTheUserNotTheAdmin_AndNeverTouchesThePassword()
+    {
+        var user = new User { UserId = Guid.NewGuid(), Email = "u@x.vn", Provider = "Local", PasswordHash = "old" };
+        _users.Setup(r => r.GetByIdAsync(user.UserId, It.IsAny<CancellationToken>())).ReturnsAsync(user);
+        var response = new ForgotPasswordResponseDto(5, Now.AddMinutes(5), Now.AddSeconds(60));
+        _auth.Setup(a => a.ForgotPasswordAsync(It.Is<ForgotPasswordInput>(i => i.Email == "u@x.vn"), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(response);
+
+        var result = await CreateSut().SendPasswordResetAsync(user.UserId);
+
+        result.Should().Be(response);
+        user.PasswordHash.Should().Be("old");
+        _passwordHasher.Verify(h => h.Hash(It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateUserStatus_Banned_RevokesActiveSessions()
+    {
+        var userId = Guid.NewGuid();
+        var token = new RefreshToken { UserId = userId };
+        _users.Setup(r => r.UpdateUserStatusAsync(userId, "Banned", It.IsAny<CancellationToken>())).ReturnsAsync(true);
+        _users.Setup(r => r.GetActiveRefreshTokensAsync(userId, Now, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new List<RefreshToken> { token });
-        _passwordHasher.Setup(h => h.Hash("NewPassword1")).Returns("hashed");
 
-        var result = await CreateSut().ResetUserPasswordAsync(user.UserId, "NewPassword1");
+        await CreateSut().UpdateUserStatusAsync(userId, nameof(UserStatus.Banned));
 
-        result.Should().BeTrue();
-        user.PasswordHash.Should().Be("hashed");
         token.RevokedAt.Should().Be(Now);
         _unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
@@ -157,6 +199,179 @@ public sealed class AdminServiceTests
     public async Task GetUsers_InvalidPaging_ThrowsBadRequest()
     {
         var act = () => CreateSut().GetUsersAsync(0, 10, null, null, null);
+
+        await act.Should().ThrowAsync<BadRequestException>();
+    }
+
+    // ---- User list with plan columns ----
+
+    private static User TeacherUser(Guid teacherId) => new()
+    {
+        UserId = Guid.NewGuid(), FullName = "T", Email = "t@x.vn", Role = new Role { RoleName = RoleNames.Teacher },
+        Status = "Active", TeacherProfile = new TeacherProfile { TeacherId = teacherId },
+    };
+
+    [Fact]
+    public async Task GetUsers_ShowsPlanEndAndCredits_ForTeachers_AndNothingForStudents()
+    {
+        var paid = TeacherUser(Guid.NewGuid());
+        var free = TeacherUser(Guid.NewGuid());
+        var student = new User
+        {
+            UserId = Guid.NewGuid(), FullName = "S", Email = "s@x.vn", Role = new Role { RoleName = RoleNames.Student },
+            Status = "Active", StudentProfile = new StudentProfile(),
+        };
+        _users.Setup(r => r.GetPagedUsersAsync(1, 10, null, null, null, null, Now, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((new List<User> { paid, free, student }, 3));
+        var period = new TeacherSubscription
+        {
+            TeacherId = paid.TeacherProfile!.TeacherId, PlanCode = ServicePlanCode.Monthly, AllowsAi = true,
+            EndsAt = Now.AddDays(3), AiCreditLimit = 20_000, AiCreditsUsed = 15_000, AiCreditsReserved = 500,
+        };
+        _teacherSubscriptions.Setup(r => r.GetActiveAiPeriodsAsync(
+                It.Is<IReadOnlyCollection<Guid>>(ids => ids.Count == 2), Now, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new List<TeacherSubscription> { period });
+
+        var result = await CreateSut().GetUsersAsync(1, 10, null, null, null);
+
+        var byId = result.Items.ToDictionary(x => x.UserId);
+        byId[paid.UserId].PlanCode.Should().Be("Monthly");
+        byId[paid.UserId].PlanEndsAt.Should().Be(period.EndsAt);
+        byId[paid.UserId].AiCreditLimit.Should().Be(20_000);
+        byId[paid.UserId].AiCreditsAvailable.Should().Be(4_500);
+        byId[free.UserId].PlanCode.Should().Be("Free");
+        byId[free.UserId].AiCreditsAvailable.Should().BeNull();
+        byId[student.UserId].PlanCode.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task GetUsers_PassesPlanFilterAndClockToTheRepository()
+    {
+        _users.Setup(r => r.GetPagedUsersAsync(1, 10, null, null, null, "LowCredits", Now, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((new List<User>(), 0));
+
+        var result = await CreateSut().GetUsersAsync(1, 10, null, null, null, " LowCredits ");
+
+        result.TotalCount.Should().Be(0);
+        _users.Verify(r => r.GetPagedUsersAsync(1, 10, null, null, null, "LowCredits", Now, It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task GetUsers_UnknownPlanFilter_ThrowsBadRequest()
+    {
+        var act = () => CreateSut().GetUsersAsync(1, 10, null, null, null, "Platinum");
+
+        await act.Should().ThrowAsync<BadRequestException>();
+    }
+
+    // ---- Revenue vs AI cost ----
+
+    [Fact]
+    public async Task GetRevenueReport_SplitsRevenueAndAiCostByPlan_AndKeepsUnmatchedCostAsOther()
+    {
+        var from = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc);
+        var to = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
+        _orders.Setup(r => r.GetRevenueByPlanAsync(from, to, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new List<(ServicePlanCode, int, long)> { (ServicePlanCode.Monthly, 4, 400_000), (ServicePlanCode.Yearly, 1, 1_000_000) });
+        _aiRequests.Setup(r => r.GetCostByPlanAsync(from, to, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Dictionary<ServicePlanCode, decimal> { [ServicePlanCode.Monthly] = 2m, [ServicePlanCode.Yearly] = 10m });
+        _aiRequests.Setup(r => r.GetTotalCostAsync(from, to, It.IsAny<CancellationToken>())).ReturnsAsync(13m);
+
+        var report = await CreateSut().GetRevenueReportAsync("2026-11");
+
+        report.Month.Should().Be("2026-11");
+        report.UsdToVndRate.Should().Be(25_000m);
+        var monthly = report.Rows.Single(x => x.PlanCode == "Monthly");
+        monthly.PaidOrders.Should().Be(4);
+        monthly.AiCostVnd.Should().Be(50_000);
+        monthly.MarginVnd.Should().Be(350_000);
+        report.Rows.Single(x => x.PlanCode == "Yearly").MarginVnd.Should().Be(750_000);
+        var other = report.Rows.Single(x => x.PlanCode == "Other");
+        other.AiCostUsd.Should().Be(1m);
+        other.MarginVnd.Should().Be(-25_000);
+        report.TotalRevenueVnd.Should().Be(1_400_000);
+        report.TotalAiCostVnd.Should().Be(325_000);
+        report.TotalMarginVnd.Should().Be(1_075_000);
+    }
+
+    [Fact]
+    public async Task GetRevenueReport_WithoutMonth_UsesCurrentMonth_AndOmitsEmptyOtherRow()
+    {
+        var from = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc);
+        _orders.Setup(r => r.GetRevenueByPlanAsync(from, from.AddMonths(1), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new List<(ServicePlanCode, int, long)>());
+        _aiRequests.Setup(r => r.GetCostByPlanAsync(from, from.AddMonths(1), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Dictionary<ServicePlanCode, decimal>());
+        _aiRequests.Setup(r => r.GetTotalCostAsync(from, from.AddMonths(1), It.IsAny<CancellationToken>())).ReturnsAsync(0m);
+
+        var report = await CreateSut().GetRevenueReportAsync(null);
+
+        report.Month.Should().Be("2026-11");
+        report.Rows.Select(x => x.PlanCode).Should().Equal("Monthly", "Yearly");
+        report.TotalMarginVnd.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task GetRevenueReport_ListsCreditPackSalesAsRevenueWithoutAiCost()
+    {
+        var from = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc);
+        var to = from.AddMonths(1);
+        _orders.Setup(r => r.GetRevenueByPlanAsync(from, to, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new List<(ServicePlanCode, int, long)> { (ServicePlanCode.CreditPack, 3, 150_000) });
+        _aiRequests.Setup(r => r.GetCostByPlanAsync(from, to, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Dictionary<ServicePlanCode, decimal>());
+        _aiRequests.Setup(r => r.GetTotalCostAsync(from, to, It.IsAny<CancellationToken>())).ReturnsAsync(0m);
+
+        var report = await CreateSut().GetRevenueReportAsync("2026-11");
+
+        var pack = report.Rows.Single(x => x.PlanCode == "CreditPack");
+        pack.PaidOrders.Should().Be(3);
+        pack.AiCostVnd.Should().Be(0);
+        pack.MarginVnd.Should().Be(150_000);
+        report.TotalRevenueVnd.Should().Be(150_000);
+    }
+
+    [Fact]
+    public async Task ApproveOrder_CreditPack_AddsCreditsToTheRunningPeriodInsteadOfQueuingAPlan()
+    {
+        var order = NeedsReviewOrder("NO_ACTIVE_PLAN");
+        order.PlanCode = ServicePlanCode.CreditPack;
+        order.DurationMonths = 0;
+        order.AiCredits = 5_000;
+        var running = new TeacherSubscription { TeacherId = order.TeacherId, AllowsAi = true, StartsAt = Now.AddDays(-1), EndsAt = Now.AddDays(20), AiCreditLimit = 20_000 };
+        _teacherSubscriptions.Setup(r => r.GetActiveAiPeriodForUpdateAsync(order.TeacherId, Now, It.IsAny<CancellationToken>())).ReturnsAsync(running);
+
+        var result = await CreateSut().ApproveSubscriptionOrderAsync(order.SubscriptionOrderId);
+
+        result.Should().BeTrue();
+        running.AiCreditLimit.Should().Be(25_000);
+        order.Status.Should().Be(SubscriptionOrderStatus.Paid);
+        _teacherSubscriptions.Verify(r => r.Add(It.IsAny<TeacherSubscription>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task ApproveOrder_CreditPackWithoutRunningPlan_ThrowsConflictAndStaysInReview()
+    {
+        var order = NeedsReviewOrder("NO_ACTIVE_PLAN");
+        order.PlanCode = ServicePlanCode.CreditPack;
+        order.DurationMonths = 0;
+        order.AiCredits = 5_000;
+        _teacherSubscriptions.Setup(r => r.GetActiveAiPeriodForUpdateAsync(order.TeacherId, Now, It.IsAny<CancellationToken>()))
+            .ReturnsAsync((TeacherSubscription?)null);
+
+        var act = () => CreateSut().ApproveSubscriptionOrderAsync(order.SubscriptionOrderId);
+
+        await act.Should().ThrowAsync<ConflictException>();
+        order.Status.Should().Be(SubscriptionOrderStatus.NeedsReview);
+    }
+
+    [Theory]
+    [InlineData("2027-01")]
+    [InlineData("2026-13")]
+    [InlineData("November")]
+    public async Task GetRevenueReport_InvalidOrFutureMonth_ThrowsBadRequest(string month)
+    {
+        var act = () => CreateSut().GetRevenueReportAsync(month);
 
         await act.Should().ThrowAsync<BadRequestException>();
     }
@@ -247,84 +462,6 @@ public sealed class AdminServiceTests
 
         await act.Should().ThrowAsync<ConflictException>();
         _users.Verify(r => r.AddAsync(It.IsAny<User>(), It.IsAny<CancellationToken>()), Times.Never);
-    }
-
-    // ---- Delete user ----
-
-    [Fact]
-    public async Task DeleteUser_Self_ThrowsBadRequest()
-    {
-        var act = () => CreateSut().DeleteUserAsync(_adminId);
-
-        await act.Should().ThrowAsync<BadRequestException>();
-    }
-
-    [Fact]
-    public async Task DeleteUser_NotFound_ReturnsFalse()
-    {
-        var result = await CreateSut().DeleteUserAsync(Guid.NewGuid());
-
-        result.Should().BeFalse();
-    }
-
-    [Fact]
-    public async Task DeleteUser_Admin_ThrowsBadRequest()
-    {
-        var user = new User { UserId = Guid.NewGuid(), RoleId = RoleNames.AdminRoleId, Role = new Role { RoleName = RoleNames.Admin } };
-        _users.Setup(r => r.GetForAdminUpdateAsync(user.UserId, It.IsAny<CancellationToken>())).ReturnsAsync(user);
-
-        var act = () => CreateSut().DeleteUserAsync(user.UserId);
-
-        await act.Should().ThrowAsync<BadRequestException>();
-        user.IsDeleted.Should().BeFalse();
-    }
-
-    [Fact]
-    public async Task DeleteUser_TeacherWithOpenClasses_ThrowsConflict()
-    {
-        var user = TeacherUser();
-        _users.Setup(r => r.GetForAdminUpdateAsync(user.UserId, It.IsAny<CancellationToken>())).ReturnsAsync(user);
-        _classes.Setup(r => r.CountOpenClassesByTeacherAsync(user.TeacherProfile!.TeacherId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(2);
-
-        var act = () => CreateSut().DeleteUserAsync(user.UserId);
-
-        await act.Should().ThrowAsync<ConflictException>();
-        user.IsDeleted.Should().BeFalse();
-        _unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
-    }
-
-    [Fact]
-    public async Task DeleteUser_StudentInActiveClass_ThrowsConflict()
-    {
-        var user = StudentUser();
-        _users.Setup(r => r.GetForAdminUpdateAsync(user.UserId, It.IsAny<CancellationToken>())).ReturnsAsync(user);
-        _classes.Setup(r => r.GetClassCountByStudentAsync(user.StudentProfile!.StudentId, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(1);
-
-        var act = () => CreateSut().DeleteUserAsync(user.UserId);
-
-        await act.Should().ThrowAsync<ConflictException>();
-        user.IsDeleted.Should().BeFalse();
-    }
-
-    [Fact]
-    public async Task DeleteUser_Teacher_SoftDeletesUserAndProfileAndRevokesSessions()
-    {
-        var user = TeacherUser();
-        var token = new RefreshToken { UserId = user.UserId };
-        _users.Setup(r => r.GetForAdminUpdateAsync(user.UserId, It.IsAny<CancellationToken>())).ReturnsAsync(user);
-        _users.Setup(r => r.GetActiveRefreshTokensAsync(user.UserId, Now, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new List<RefreshToken> { token });
-
-        var result = await CreateSut().DeleteUserAsync(user.UserId);
-
-        result.Should().BeTrue();
-        user.IsDeleted.Should().BeTrue();
-        user.Status.Should().Be(nameof(UserStatus.Inactive));
-        user.TeacherProfile!.IsDeleted.Should().BeTrue();
-        token.RevokedAt.Should().Be(Now);
-        _unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
     private static User TeacherUser()

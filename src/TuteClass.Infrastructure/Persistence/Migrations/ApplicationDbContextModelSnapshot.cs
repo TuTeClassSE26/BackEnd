@@ -5201,7 +5201,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         {
                             t.HasCheckConstraint("CK_ServicePlans_AiCreditQuota", "\"AiCreditQuota\" >= 0");
 
-                            t.HasCheckConstraint("CK_ServicePlans_Values", "\"PriceVnd\" >= 0 AND ((\"Code\" = 'Free' AND \"DurationMonths\" = 0 AND NOT \"AllowsAi\" AND \"PriceVnd\" = 0) OR (\"Code\" = 'Monthly' AND \"DurationMonths\" = 1 AND \"AllowsAi\") OR (\"Code\" = 'Yearly' AND \"DurationMonths\" = 12 AND \"AllowsAi\")) AND (NOT \"IsAvailable\" OR \"Code\" = 'Free' OR \"PriceVnd\" > 0)");
+                            t.HasCheckConstraint("CK_ServicePlans_Values", "\"PriceVnd\" >= 0 AND ((\"Code\" = 'Free' AND \"DurationMonths\" = 0 AND NOT \"AllowsAi\" AND \"PriceVnd\" = 0) OR (\"Code\" = 'Monthly' AND \"DurationMonths\" = 1 AND \"AllowsAi\") OR (\"Code\" = 'Yearly' AND \"DurationMonths\" = 12 AND \"AllowsAi\") OR (\"Code\" = 'CreditPack' AND \"DurationMonths\" = 0 AND NOT \"AllowsAi\")) AND (NOT \"IsAvailable\" OR \"Code\" = 'Free' OR \"PriceVnd\" > 0)");
                         });
                 });
 
@@ -5300,7 +5300,7 @@ namespace TuteClass.Infrastructure.Persistence.Migrations
                         {
                             t.HasCheckConstraint("CK_SubscriptionOrders_AiCredits", "\"AiCredits\" >= 0");
 
-                            t.HasCheckConstraint("CK_SubscriptionOrders_Values", "\"AmountVnd\" > 0 AND \"DurationMonths\" IN (1, 12)");
+                            t.HasCheckConstraint("CK_SubscriptionOrders_Values", "\"AmountVnd\" > 0 AND ((\"PlanCode\" = 'CreditPack' AND \"DurationMonths\" = 0) OR (\"PlanCode\" <> 'CreditPack' AND \"DurationMonths\" IN (1, 12)))");
                         });
                 });
 

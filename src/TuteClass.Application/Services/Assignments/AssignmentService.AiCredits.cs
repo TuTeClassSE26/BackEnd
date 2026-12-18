@@ -1,4 +1,5 @@
 using TuteClass.Application.Services.AiCredits;
+using TuteClass.Application.Services.Assignments.Helpers;
 
 namespace TuteClass.Application.Services.Assignments;
 
@@ -34,6 +35,9 @@ public sealed partial class AssignmentService
     private async Task<string> ResolveEssayGradingTextChargedAsync(
         TuteClass.Domain.Entities.Assignments.StudentAnswer? answer, Guid teacherId, CancellationToken cancellationToken)
     {
+        // OCR is charged only after it ran, so refuse it up front when the teacher cannot pay for it.
+        await EnsureOcrAffordableAsync(teacherId, EssayAnswerInput.OcrImageCount(answer), cancellationToken);
+
         string text;
         using (var scope = AiUsageScope.Begin())
         {
@@ -42,6 +46,17 @@ public sealed partial class AssignmentService
         }
 
         return text;
+    }
+
+    /// <summary>
+    /// Refuses OCR work before it starts when there is no AI plan or too few credits for
+    /// <paramref name="images"/> images. A teacher with a plan keeps working inside a billed AI call.
+    /// </summary>
+    private async Task EnsureOcrAffordableAsync(Guid teacherId, int images, CancellationToken cancellationToken)
+    {
+        if (aiCreditService is null || images <= 0 || AiUsageScope.IsBillingActive) return;
+        await aiCreditService.EnsureAvailableAsync(
+            teacherId, aiCreditService.Estimate(AiFeatures.EssayOcr) * images, cancellationToken);
     }
 
     /// <summary>Runs a direct AI call charged to <paramref name="teacherId"/>.</summary>
