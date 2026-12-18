@@ -62,4 +62,10 @@ public sealed class AiCreditRepository(ApplicationDbContext db) : IAiCreditRepos
             .ToListAsync(ct);
 
     public void AddUsageLog(AIRequest request) => db.Add(request);
+
+    public Task<AIRequest?> FindLatestUsageLogAsync(Guid userId, string feature, DateTime since, CancellationToken ct)
+        => db.Set<AIRequest>()
+            .Where(x => x.UserId == userId && x.FeatureType == feature && x.CreatedAt >= since)
+            .OrderByDescending(x => x.CreatedAt)
+            .FirstOrDefaultAsync(ct);
 }

@@ -28,11 +28,20 @@ public sealed class AdminController(IAdminService adminService) : ControllerBase
         [FromQuery] string? search = null,
         [FromQuery] string? role = null,
         [FromQuery] string? status = null,
+        [FromQuery] string? plan = null,
         CancellationToken cancellationToken = default)
     {
-        var result = await adminService.GetUsersAsync(page, pageSize, search, role, status, cancellationToken);
+        var result = await adminService.GetUsersAsync(page, pageSize, search, role, status, plan, cancellationToken);
         return Ok(result);
     }
+
+    [HttpGet("revenue-report")]
+    [ProducesResponseType(typeof(AdminRevenueReportDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetRevenueReport(
+        [FromQuery] string? month = null,
+        CancellationToken cancellationToken = default)
+        => Ok(await adminService.GetRevenueReportAsync(month, cancellationToken));
 
     [HttpGet("users/{userId:guid}")]
     [ProducesResponseType(typeof(AdminUserDetailDto), StatusCodes.Status200OK)]
@@ -58,18 +67,15 @@ public sealed class AdminController(IAdminService adminService) : ControllerBase
         return Ok(new { success = true });
     }
 
-    [HttpPost("users/{userId:guid}/reset-password")]
+    [HttpPost("users/{userId:guid}/send-password-reset")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> ResetPassword(
-        Guid userId,
-        [FromBody] AdminResetPasswordRequest request,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> SendPasswordReset(Guid userId, CancellationToken cancellationToken)
     {
-        var success = await adminService.ResetUserPasswordAsync(userId, request.NewPassword, cancellationToken);
-        if (!success) return NotFound();
-        return Ok(new { success = true, message = "Đặt lại mật khẩu thành công." });
+        var result = await adminService.SendPasswordResetAsync(userId, cancellationToken);
+        if (result is null) return NotFound();
+        return Ok(new { success = true, expiresInMinutes = result.OtpExpiresInMinutes, message = "Đã gửi mã đặt lại mật khẩu tới email của người dùng." });
     }
 
     [HttpPost("users")]
@@ -82,18 +88,6 @@ public sealed class AdminController(IAdminService adminService) : ControllerBase
     {
         var user = await adminService.CreateUserAsync(request, cancellationToken);
         return CreatedAtAction(nameof(GetUserDetail), new { userId = user.UserId }, user);
-    }
-
-    [HttpDelete("users/{userId:guid}")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    [ProducesResponseType(StatusCodes.Status409Conflict)]
-    public async Task<IActionResult> DeleteUser(Guid userId, CancellationToken cancellationToken)
-    {
-        var success = await adminService.DeleteUserAsync(userId, cancellationToken);
-        if (!success) return NotFound();
-        return NoContent();
     }
 
     [HttpGet("users/{userId:guid}/ai-credits")]
@@ -190,7 +184,6 @@ public sealed class AdminController(IAdminService adminService) : ControllerBase
 }
 
 public sealed record UpdateUserStatusRequest(string Status);
-public sealed record AdminResetPasswordRequest(string NewPassword);
 public sealed record UpdateClassStatusRequest(string Status);
 public sealed record SetAiCreditLimitRequest(int Limit);
 

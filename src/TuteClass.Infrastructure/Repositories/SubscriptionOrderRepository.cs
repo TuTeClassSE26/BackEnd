@@ -26,8 +26,15 @@ public sealed class SubscriptionOrderRepository(ApplicationDbContext db) : ISubs
             (x.Status == SubscriptionOrderStatus.Creating || x.Status == SubscriptionOrderStatus.Pending ||
              x.Status == SubscriptionOrderStatus.NeedsReview || x.ExpiresAt > now.AddDays(-7)))
             .OrderBy(x => x.LastCheckedAt).ThenBy(x => x.CreatedAt).Select(x => x.SubscriptionOrderId).Take(50).ToListAsync(ct);
+    /// <summary>
+    /// PayOS keeps every order code ever used by the merchant account, so a database that is rebuilt (or a second
+    /// environment on the same account) must not hand out codes again. The sequence only breaks ties inside one second.
+    /// </summary>
     public async Task<long> NextOrderCodeAsync(CancellationToken ct)
-        => (await db.Database.SqlQueryRaw<long>("SELECT nextval('\"SubscriptionOrderCodes\"') AS \"Value\"").ToListAsync(ct)).Single();
+    {
+        var next = (await db.Database.SqlQueryRaw<long>("SELECT nextval('\"SubscriptionOrderCodes\"') AS \"Value\"").ToListAsync(ct)).Single();
+        return DateTimeOffset.UtcNow.ToUnixTimeSeconds() * 1000 + next % 1000;
+    }
     public void Add(SubscriptionOrder order) => db.Add(order);
     public async Task MarkCheckedAsync(Guid id, DateTime now, CancellationToken ct)
         => await db.Set<SubscriptionOrder>().Where(x => x.SubscriptionOrderId == id)
@@ -49,6 +56,21 @@ public sealed class SubscriptionOrderRepository(ApplicationDbContext db) : ISubs
         return (totalRevenue, paidOrdersSince);
     }
 
+    public async Task<IReadOnlyList<(ServicePlanCode PlanCode, int Orders, long RevenueVnd)>> GetRevenueByPlanAsync(
+        DateTime fromUtc, DateTime toUtc, CancellationToken ct)
+    {
+        // Same month rule as the overview chart: payment time, falling back to creation time.
+        var rows = await db.Set<SubscriptionOrder>()
+            .IgnoreQueryFilters()
+            .AsNoTracking()
+            .Where(x => x.Status == SubscriptionOrderStatus.Paid
+                && (x.PaidAt ?? x.CreatedAt) >= fromUtc && (x.PaidAt ?? x.CreatedAt) < toUtc)
+            .GroupBy(x => x.PlanCode)
+            .Select(g => new { PlanCode = g.Key, Orders = g.Count(), Revenue = g.Sum(x => (long)x.AmountVnd) })
+            .ToListAsync(ct);
+        return rows.Select(r => (r.PlanCode, r.Orders, r.Revenue)).ToList();
+    }
+
     public async Task<(IReadOnlyList<SubscriptionOrder> Orders, int TotalCount)> GetAdminPagedOrdersAsync(
         int page,
         int pageSize,
@@ -66,7 +88,10 @@ public sealed class SubscriptionOrderRepository(ApplicationDbContext db) : ISubs
 
         if (!string.IsNullOrWhiteSpace(status))
         {
-            if (Enum.TryParse<SubscriptionOrderStatus>(status, ignoreCase: true, out var statusEnum))
+            // "Unsuccessful" groups every order that did not end in a plan and does not need an admin decision.
+            if (string.Equals(status, "Unsuccessful", StringComparison.OrdinalIgnoreCase))
+                query = query.Where(x => x.Status != SubscriptionOrderStatus.Paid && x.Status != SubscriptionOrderStatus.NeedsReview);
+            else if (Enum.TryParse<SubscriptionOrderStatus>(status, ignoreCase: true, out var statusEnum))
                 query = query.Where(x => x.Status == statusEnum);
         }
 

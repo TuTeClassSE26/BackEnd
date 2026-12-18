@@ -6,6 +6,19 @@ namespace TuteClass.Application.Services.Assignments.Helpers;
 
 public static class EssayAnswerInput
 {
+    /// <summary>Number of images <see cref="ResolveAsync"/> would send to OCR for this answer.</summary>
+    public static int OcrImageCount(StudentAnswer? answer)
+    {
+        if (answer is null) return 0;
+        var text = answer.AnswerText?.Trim() ?? string.Empty;
+        var inline = text.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
+            || text.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
+            || text.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase);
+        var attached = answer.Attachments.Count(a => !a.IsDeleted &&
+            a.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase));
+        return (inline ? 1 : 0) + attached;
+    }
+
     public static async Task<string> ResolveAsync(StudentAnswer? answer, IEssayGradingAiClient ai,
         IObjectStorageService storage, string bucket, CancellationToken cancellationToken = default)
     {

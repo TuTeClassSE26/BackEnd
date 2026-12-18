@@ -451,6 +451,10 @@ public sealed partial class AssignmentService
         // problem: skip just that question, keep grading everyone else, and report it afterwards.
         var resolvedAnswers = new Dictionary<(Guid AttemptId, Guid QuestionId), string>();
         var skippedUnreadable = new List<SkippedUnreadableAnswerDto>();
+        // OCR is billed after it ran: refuse the whole batch up front when the teacher cannot pay for its images.
+        var ocrImages = targetAttempts.Sum(at => essayQuestions.Sum(q =>
+            EssayAnswerInput.OcrImageCount(at.StudentAnswers?.FirstOrDefault(a => a.QuestionId == q.QuestionId))));
+        await EnsureOcrAffordableAsync(teacher.TeacherId, ocrImages, cancellationToken);
         using var ocrUsage = AiUsageScope.Begin();
         try
         {

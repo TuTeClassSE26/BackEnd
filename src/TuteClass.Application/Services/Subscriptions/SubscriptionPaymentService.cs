@@ -39,6 +39,9 @@ public sealed class SubscriptionPaymentService(IServicePlanRepository plans, ISu
                 var plan = await plans.GetAsync(input.PlanCode, ct);
                 if (plan is null || !plan.IsAvailable || plan.PriceVnd <= 0)
                     throw new BadRequestException("Gói chưa mở bán.");
+                if (plan.Code == ServicePlanCode.CreditPack
+                    && (await subscriptions.GetActiveAiPeriodsAsync([teacherId], clock.UtcNow, ct)).Count == 0)
+                    throw new ConflictException("Cần có gói Tháng hoặc Năm đang hiệu lực để mua thêm điểm AI.", "NO_ACTIVE_PLAN");
                 order = new SubscriptionOrder
                 {
                     TeacherId = teacherId, ServicePlanId = plan.ServicePlanId, RequestId = input.RequestId,
@@ -197,12 +200,18 @@ public sealed class SubscriptionPaymentService(IServicePlanRepository plans, ISu
                 }
                 else
                 {
-                    var periods = await subscriptions.GetUpcomingAsync(order.TeacherId, clock.UtcNow, ct);
-                    var start = periods.Select(x => x.EndsAt).Append(clock.UtcNow).Max();
-                    subscriptions.Add(TeacherSubscription.Grant(order, start));
-                    order.Status = SubscriptionOrderStatus.Paid;
-                    order.PaidAt = paidAt;
-                    order.ReviewReason = null;
+                    if (await SubscriptionGrant.ApplyAsync(order, subscriptions, clock.UtcNow, ct))
+                    {
+                        order.Status = SubscriptionOrderStatus.Paid;
+                        order.PaidAt = paidAt;
+                        order.ReviewReason = null;
+                    }
+                    else
+                    {
+                        // Money arrived but the plan the credits belong to ended meanwhile: an admin decides.
+                        order.Status = SubscriptionOrderStatus.NeedsReview;
+                        order.ReviewReason = "NO_ACTIVE_PLAN";
+                    }
                 }
             }
             else if (link.AmountPaid > 0)

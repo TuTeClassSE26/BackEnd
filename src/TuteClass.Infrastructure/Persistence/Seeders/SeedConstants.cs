@@ -5,7 +5,7 @@ namespace TuteClass.Infrastructure.Persistence.Seeders;
 
 public static class SeedConstants
 {
-    public const string CurrentVersion = "2026.11.10.1";
+    public const string CurrentVersion = "2026.12.18.1";
 
     /// <summary>All Toán 9A demo students join before the first seeded session (Aug 2026).</summary>
     public static readonly DateTime ClassToan9DemoJoinedAtUtc =

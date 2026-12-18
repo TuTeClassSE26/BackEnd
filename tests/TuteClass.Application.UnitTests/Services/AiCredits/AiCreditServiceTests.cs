@@ -168,6 +168,49 @@ public sealed class AiCreditServiceTests
         _period.AiCreditsReserved.Should().Be(100);
     }
 
+    // ---- pre-check (incidental work charged afterwards, e.g. OCR) ----
+
+    [Fact]
+    public async Task EnsureAvailable_EnoughCredits_PassesWithoutHoldingAnything()
+    {
+        await CreateSut().EnsureAvailableAsync(_teacherId, 1000, CancellationToken.None);
+
+        _period.AiCreditsReserved.Should().Be(0);
+        _reservations.Should().BeEmpty();
+        _unitOfWork.Verify(u => u.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task EnsureAvailable_NotEnoughCredits_ThrowsInsufficient()
+    {
+        _period.AiCreditsUsed = 900;
+
+        var act = () => CreateSut().EnsureAvailableAsync(_teacherId, 150, CancellationToken.None);
+
+        (await act.Should().ThrowAsync<ConflictException>()).Which.Code.Should().Be(AiCreditService.InsufficientCode);
+    }
+
+    [Fact]
+    public async Task EnsureAvailable_CreditsHeldByRunningWork_CountAgainstTheBalance()
+    {
+        _period.AiCreditsReserved = 950;
+
+        var act = () => CreateSut().EnsureAvailableAsync(_teacherId, 100, CancellationToken.None);
+
+        await act.Should().ThrowAsync<ConflictException>();
+    }
+
+    [Fact]
+    public async Task EnsureAvailable_WithoutActiveAiPeriod_ThrowsForbidden()
+    {
+        _repository.Setup(r => r.GetActivePeriodAsync(_teacherId, It.IsAny<DateTime>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((TeacherSubscription?)null);
+
+        var act = () => CreateSut().EnsureAvailableAsync(_teacherId, 1, CancellationToken.None);
+
+        await act.Should().ThrowAsync<ForbiddenException>();
+    }
+
     // ---- settle / release ----
 
     [Fact]

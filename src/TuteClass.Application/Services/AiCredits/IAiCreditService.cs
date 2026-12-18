@@ -58,6 +58,12 @@ public interface IAiCreditService
     /// </summary>
     Task ChargeUsageAsync(Guid teacherId, string feature, AiUsage usage, CancellationToken ct);
 
+    /// <summary>
+    /// Fails fast, without holding anything, when the teacher has no AI plan or fewer than
+    /// <paramref name="credits"/> available. Call before incidental AI work that is charged afterwards (OCR).
+    /// </summary>
+    Task EnsureAvailableAsync(Guid teacherId, int credits, CancellationToken ct);
+
     /// <summary>Returns holds whose work never reported back. Returns the number expired.</summary>
     Task<int> ExpireStaleAsync(CancellationToken ct);
 

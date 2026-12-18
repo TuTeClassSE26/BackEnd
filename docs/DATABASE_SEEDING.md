@@ -23,7 +23,7 @@ Infrastructure/Persistence/Seeders/
   SeedConstants.cs         # CurrentVersion, fixed Guid, email, password demo
   SeedHistory.cs           # Bảng marker __SeedHistory
   RoleSeeder.cs
-  ServicePlanSeeder.cs    # Catalog Free / Monthly / Yearly, insert-only
+  ServicePlanSeeder.cs    # Catalog Free / Monthly / Yearly / CreditPack, insert-only
   TeacherSubscriptionSeeder.cs # Gói Tháng còn hiệu lực cho teacher demo
   SubjectSeeder.cs
   CurriculumSeeder.cs     # Cây chương trình theo bộ sách, gồm RequirementLevel
@@ -96,7 +96,7 @@ Trước `TeacherProfiles`: xóa `TeacherSubscriptions`, rồi `SubscriptionPaym
 |---|---|---|
 | 10 | `RoleSeeder` | Ensure Admin / Teacher / Student (bổ sung cho EF `HasData` Roles) |
 | 20 | `SubjectSeeder` | Catalog 17 môn chuẩn |
-| 25 | `ServicePlanSeeder` | Chèn catalog Free/Monthly/Yearly nếu chưa có; giữ giá và trạng thái admin |
+| 25 | `ServicePlanSeeder` | Chèn catalog Free/Monthly/Yearly/CreditPack nếu chưa có; giữ giá và trạng thái admin |
 | 30 | `UserSeeder` | User demo + profile + TeacherSubjects |
 | 32 | `TeacherSubscriptionSeeder` | Gói Tháng đã thanh toán, còn hiệu lực, cho `teacher@tuteclass.local` |
 | 35 | `CurriculumSeeder` | Cây chương / bài / yêu cầu cần đạt theo bộ sách. Cập nhật nút đã có, kể cả `RequirementLevel` (`Recognize`, `Understand`, `Apply`, `ApplyHigh`) |
@@ -491,9 +491,13 @@ Nguồn: `ServicePlanSeeder`, Order = 25, đăng ký bằng IDataSeeder trong In
 | 99999999-0000-0000-0000-000000000001 | Free | Free | 0 | 0 | false | true |
 | 99999999-0000-0000-0000-000000000002 | Monthly | Tháng | 0 | 1 | true | false |
 | 99999999-0000-0000-0000-000000000003 | Yearly | Năm | 0 | 12 | true | false |
+| 99999999-0000-0000-0000-000000000004 | CreditPack | Điểm AI mua thêm | 0 | 0 | false | false |
+
+- `AiCreditQuota` seed: Free 0, Monthly 20000, Yearly 240000, CreditPack 5000 (số điểm cộng thêm mỗi lần mua).
+- CreditPack không tạo kỳ mới: điểm được cộng vào kỳ đang chạy và hết hạn cùng kỳ đó. Migration `20261218054013_AddCreditPackPlan` cũng chèn sẵn bản ghi này.
 
 - IsDeleted=false, CreatedAt=NOW(); các trường audit nullable còn lại không được seeder gán.
-- Giá 0 của Monthly/Yearly là giá chưa cấu hình, **không phải gói trả phí miễn phí**. Admin cần đặt giá dương trước khi mở bán.
+- Giá 0 của Monthly/Yearly/CreditPack là giá chưa cấu hình, **không phải gói trả phí miễn phí**. Admin cần đặt giá dương trước khi mở bán.
 - Dùng INSERT ... ON CONFLICT (Code) DO NOTHING. Chạy lại không tạo bản sao và không ghi đè giá, tên, quyền hoặc trạng thái đã chỉnh; không tự khôi phục gói bị xóa mềm có cùng Code.
 - Catalog không seed SubscriptionPayments và không cập nhật `TeacherProfiles.IsVip`. Quyền AI đọc từ `TeacherSubscriptions`, không từ `IsVip`.
 - Phải áp dụng migration `20260918043751_AddTeacherSubscriptions` trước khi chạy seeder. Migration này không tự chèn catalog.

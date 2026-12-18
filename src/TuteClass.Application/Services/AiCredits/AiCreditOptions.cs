@@ -54,6 +54,9 @@ public sealed class AiCreditOptions
     /// <summary>USD value of one credit. Credits charged = ceil(cost / UsdPerCredit).</summary>
     public decimal UsdPerCredit { get; set; } = 0.0001m;
 
+    /// <summary>VND per USD, only to show AI cost next to revenue in admin reports. Update when the rate moves.</summary>
+    public decimal UsdToVndRate { get; set; } = 25_500m;
+
     /// <summary>Billing rate for tokens of models the AI service has no price for.</summary>
     public int UnpricedTokensPerCredit { get; set; } = 100;
 

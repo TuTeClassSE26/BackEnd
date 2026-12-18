@@ -1,4 +1,5 @@
 using TuteClass.Domain.Entities.Subscriptions;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Application.IRepository;
 
@@ -19,6 +20,10 @@ public interface ISubscriptionOrderRepository
     /// Total paid revenue plus the paid orders whose payment time is on or after <paramref name="sinceUtc"/>.
     /// </summary>
     Task<(long TotalRevenue, IReadOnlyList<SubscriptionOrder> PaidOrdersSince)> GetRevenueStatsAsync(DateTime sinceUtc, CancellationToken ct);
+
+    /// <summary>Paid orders (count and revenue) per plan whose payment time falls in [fromUtc, toUtc).</summary>
+    Task<IReadOnlyList<(ServicePlanCode PlanCode, int Orders, long RevenueVnd)>> GetRevenueByPlanAsync(
+        DateTime fromUtc, DateTime toUtc, CancellationToken ct);
 
     Task<(IReadOnlyList<SubscriptionOrder> Orders, int TotalCount)> GetAdminPagedOrdersAsync(
         int page,

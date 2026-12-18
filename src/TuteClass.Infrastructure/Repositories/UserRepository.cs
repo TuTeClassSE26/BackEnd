@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TuteClass.Application.IRepository;
+using TuteClass.Application.Services.Admin.Models;
+using TuteClass.Domain.Entities.Subscriptions;
 using TuteClass.Domain.Entities.Users;
 using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
@@ -211,6 +213,8 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
         string? search,
         string? roleName,
         string? status,
+        string? plan = null,
+        DateTime? now = null,
         CancellationToken cancellationToken = default)
     {
         IQueryable<User> query = context.Users
@@ -238,6 +242,8 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
             var st = status.Trim().ToLower();
             query = query.Where(u => u.Status.ToLower() == st);
         }
+
+        query = ApplyPlanFilter(query, plan, now ?? DateTime.UtcNow);
 
         var totalCount = await query.CountAsync(cancellationToken);
 
@@ -267,6 +273,35 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
         user.Status = status;
         await context.SaveChangesAsync(cancellationToken);
         return true;
+    }
+
+    /// <summary>
+    /// Teacher-only plan filter: Free, Monthly, Yearly, ExpiringSoon (ends within 7 days) or
+    /// LowCredits (under 20% of the period's credits left). Unknown values are ignored.
+    /// </summary>
+    private IQueryable<User> ApplyPlanFilter(IQueryable<User> query, string? plan, DateTime now)
+    {
+        if (string.IsNullOrWhiteSpace(plan)) return query;
+
+        var active = context.Set<TeacherSubscription>()
+            .Where(s => s.AllowsAi && s.StartsAt <= now && s.EndsAt > now);
+        var soon = now.AddDays(AdminPlanFilters.ExpiringSoonDays);
+
+        return plan.Trim().ToLowerInvariant() switch
+        {
+            "free" => query.Where(u => u.TeacherProfile != null
+                && !active.Any(s => s.TeacherId == u.TeacherProfile.TeacherId)),
+            "monthly" => query.Where(u => u.TeacherProfile != null
+                && active.Any(s => s.TeacherId == u.TeacherProfile.TeacherId && s.PlanCode == ServicePlanCode.Monthly)),
+            "yearly" => query.Where(u => u.TeacherProfile != null
+                && active.Any(s => s.TeacherId == u.TeacherProfile.TeacherId && s.PlanCode == ServicePlanCode.Yearly)),
+            "expiringsoon" => query.Where(u => u.TeacherProfile != null
+                && active.Any(s => s.TeacherId == u.TeacherProfile.TeacherId && s.EndsAt <= soon)),
+            "lowcredits" => query.Where(u => u.TeacherProfile != null
+                && active.Any(s => s.TeacherId == u.TeacherProfile.TeacherId
+                    && (s.AiCreditLimit - s.AiCreditsUsed - s.AiCreditsReserved) * 100 < s.AiCreditLimit * AdminPlanFilters.LowCreditsPercent)),
+            _ => query,
+        };
     }
 
     public async Task<(int TotalUsers, int TotalTeachers, int TotalStudents, int ActiveUsers)> GetUserStatsAsync(
