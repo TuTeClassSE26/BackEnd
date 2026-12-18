@@ -9,7 +9,8 @@ public sealed record VisualRegenerateInput(int QuestionVersion, string SnapshotH
 public sealed record VisualConfirmQuestionInput(int QuestionVersion, string SnapshotHash);
 public sealed record VisualReviewDto(Guid QuestionId, int QuestionVersion, string SnapshotHash,
     string VerificationStatus, IReadOnlyList<VisualCandidateDto> Candidates,
-    JsonElement? Snapshot = null, JsonElement? RawQuestion = null, QuestionVisualDto? Visual = null)
+    JsonElement? Snapshot = null, JsonElement? RawQuestion = null, QuestionVisualDto? Visual = null,
+    FigureEditDto? FigureEdit = null)
 {
     public string QuestionSnapshotHash => SnapshotHash;
 }
@@ -24,6 +25,11 @@ public sealed record VisualCandidateDto(Guid OperationId, Guid VisualId, int Vis
     public string? ArtifactUrl => OutputUrl;
 }
 public sealed record VisualIssueDto(string Code, string Message);
+/// <summary>
+/// The figure shown was drawn for an earlier version of the question (the teacher edited it since):
+/// "wording" = the edit does not touch the figure, "figure" = the figure no longer matches (see Reasons).
+/// </summary>
+public sealed record FigureEditDto(string Level, IReadOnlyList<string> Reasons, int DrawnForQuestionVersion);
 public sealed record QuestionVisualDto(string? Necessity, string GenerationStatus, Guid? ActiveOperationId,
     VisualCandidateDto? SelectedCandidate, VisualCandidateDto? ApprovedCandidate,
     bool CanApprove, bool CanRegenerate, bool CanRemove, IReadOnlyList<VisualIssueDto> Issues,

@@ -30,6 +30,9 @@ public sealed record BankReuseSessionDto(Guid SessionId, DateTime StartDateTime,
 public sealed record BankReuseTargetDto(Guid ClassId, string ClassName, bool IsOriginalClass,
     IReadOnlyList<BankReuseSessionDto> Sessions);
 public sealed record ReuseBankAssignmentInput(Guid SessionId, DateTime Deadline, int? DurationMinutes, string? Title);
+public sealed record CreateBankDraftInput(Guid SessionId, string? Title);
+/// <param name="VisualCount">Questions whose AI stem figure is not copied into the draft (the teacher can add it again).</param>
+public sealed record BankDraftDto(Guid JobId, Guid ClassId, Guid SessionId, Guid SubjectId, string GradeId, string Title, int QuestionCount, int VisualCount);
 public sealed record ReusedAssignmentDto(Guid AssignmentId, Guid SourceAssignmentId, Guid ClassId, Guid SessionId,
     string Title, DateTime Deadline, int QuestionCount);
 public sealed record DeleteAssignmentFolderResult(Guid FolderId, string Mode, int AffectedAssignmentCount,

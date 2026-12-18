@@ -295,7 +295,9 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             CurriculumNodeId: request.CurriculumNodeId,
             CognitiveLevel: request.CognitiveLevel,
             TagConfirmed: request.TagConfirmed,
-            ExpectedContentRevision: request.ExpectedContentRevision);
+            ExpectedContentRevision: request.ExpectedContentRevision,
+            DropFigure: request.DropFigure,
+            FigureSource: request.FigureSource);
 
         var updated = await assignmentService.UpdateQuestionAsync(jobId, questionId, input, cancellationToken);
 
@@ -491,7 +493,12 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
                 Content: c.Content,
                 IsCorrect: c.IsCorrect,
                 OrderIndex: c.OrderIndex,
-                Label: c.Label)).ToList());
+                Label: c.Label)).ToList(),
+            Figure: request.Figure is null ? null : new QuestionFigureInput(request.Figure.FigureSource, request.Figure.HasFigure),
+            ChapterName: request.ChapterName,
+            LessonName: request.LessonName,
+            CognitiveLevel: request.CognitiveLevel,
+            KnowledgeName: request.KnowledgeName);
 
         var result = await assignmentService.RequestQuestionAiEditAsync(jobId, questionId, input, cancellationToken);
         return Accepted(
@@ -519,7 +526,11 @@ public sealed class ExamImportController(IAssignmentService assignmentService) :
             ErrorMessage: result.ErrorMessage,
             ProposedQuestion: result.ProposedQuestion is null
                 ? null
-                : ToQuestionResponse(result.ProposedQuestion)));
+                : ToQuestionResponse(result.ProposedQuestion),
+            NeedsVisual: result.NeedsVisual,
+            FigureSource: result.FigureSource,
+            FigureAction: result.FigureAction,
+            FigurePreviewUrl: result.FigurePreviewUrl));
     }
 
     private static ExamImportReviewQuestionResponse ToQuestionResponse(ExamImportReviewQuestionDto updated)

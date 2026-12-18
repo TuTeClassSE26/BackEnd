@@ -11,7 +11,8 @@ public sealed record StudentEnrolledClassDto(
     string SubjectName,
     string GradeLevel,
     string TeacherDisplayName,
-    string EnrollmentStatus);
+    string EnrollmentStatus,
+    string ClassStatus);
 
 public sealed record StudentClassOverviewDetailDto(
     Guid ClassId,

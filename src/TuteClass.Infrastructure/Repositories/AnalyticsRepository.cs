@@ -32,7 +32,7 @@ public sealed class AnalyticsRepository(ApplicationDbContext context) : IAnalyti
                 .ThenInclude(answer => answer.Attachments)
             .Where(a =>
                 a.StudentId == studentId
-                && a.Status == AttemptStatuses.Graded
+                && (a.Status == AttemptStatuses.Graded || a.Status == AttemptStatuses.Expired)
                 && a.SubmittedAt != null
                 && a.Assignment.ClassId == classId);
 
@@ -70,7 +70,7 @@ public sealed class AnalyticsRepository(ApplicationDbContext context) : IAnalyti
             .Include(a => a.StudentAnswers)
             .Where(a =>
                 ids.Contains(a.StudentId)
-                && a.Status == AttemptStatuses.Graded
+                && (a.Status == AttemptStatuses.Graded || a.Status == AttemptStatuses.Expired)
                 && a.SubmittedAt != null
                 && a.Assignment.ClassId == classId)
             .OrderBy(a => a.SubmittedAt)

@@ -348,7 +348,7 @@ public sealed partial class AssignmentService
                 var question = attempt.Assignment.Questions.Single(q => q.QuestionId == studentQuestions[index].QuestionId);
                 studentQuestions[index] = studentQuestions[index] with
                 {
-                    Visual = await stemVisualService.GetPublishedAsync(question, cancellationToken),
+                    Visual = await TryGetPublishedVisualAsync(question, cancellationToken),
                     QuestionVersion = question.PublishedQuestionVersion, QuestionSnapshotHash = question.PublishedSnapshotHash
                 };
             }

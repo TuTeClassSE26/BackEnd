@@ -1,4 +1,4 @@
-using TuteClass.Application.Common.Interfaces;
+﻿using TuteClass.Application.Common.Interfaces;
 using TuteClass.Application.Common.Time;
 using TuteClass.Domain.Enums;
 
@@ -47,6 +47,24 @@ public static class NotificationEvents
             classId,
             [studentUserId]);
 
+    public static NotificationOutboxEnqueueCommand ClassCompleted(
+        Guid classId,
+        string className,
+        DateTime completedAtUtc,
+        IReadOnlyList<Guid> studentUserIds)
+        => new(
+            NotificationEventTypes.ClassCompleted,
+            $"class.completed:{classId:D}:{completedAtUtc.Ticks}",
+            NotificationCategory.Membership,
+            "Lớp đã kết thúc",
+            $"Lớp {className} đã được giáo viên đánh dấu hoàn thành.",
+            $"Giáo viên đã đánh dấu lớp {className} là hoàn thành. Bạn vẫn có thể xem lại thông tin của lớp.",
+            className,
+            "Class",
+            classId,
+            classId,
+            studentUserIds);
+
     public static NotificationOutboxEnqueueCommand ScheduleChanged(
         string eventType,
         string operationKey,
@@ -79,6 +97,24 @@ public static class NotificationEvents
         DateTime startUtc,
         DateTime endUtc)
         => $"Buổi học lớp {className} {FormatVietnamRange(startUtc, endUtc)} đã bị xóa khỏi lịch.";
+
+    public static string BuildSchedulesDeletedBody(
+        string className,
+        int sessionCount,
+        DateTime firstStartUtc,
+        bool wholeSeries)
+        => wholeSeries
+            ? $"Lớp {className} đã hủy {sessionCount} buổi học còn lại của lịch học định kỳ."
+            : $"Lớp {className} đã hủy {sessionCount} buổi học từ {VietnamDateTime.ToLocalDateTime(firstStartUtc):dd/MM/yyyy}.";
+
+    public static string BuildSameWeekdaySchedulesDeletedBody(
+        string className,
+        int sessionCount,
+        DateTime firstStartUtc)
+    {
+        var firstLocal = VietnamDateTime.ToLocalDateTime(firstStartUtc);
+        return $"Lớp {className} đã hủy {sessionCount} buổi học {FormatVietnamWeekday(firstLocal.DayOfWeek)} từ {firstLocal:dd/MM/yyyy}.";
+    }
 
     public static string BuildPatternUpdatedBody(string className, DateTime firstStartUtc, DateTime firstEndUtc)
         => $"Lịch học định kỳ của lớp {className} đã thay đổi. Buổi gần nhất: {FormatVietnamRange(firstStartUtc, firstEndUtc)}.";
@@ -267,7 +303,7 @@ public static class NotificationEvents
         return $"{local:HH:mm} {local:dd/MM/yyyy}";
     }
 
-    private static string FormatVietnamWeekday(DayOfWeek day)
+    internal static string FormatVietnamWeekday(DayOfWeek day)
         => day switch
         {
             DayOfWeek.Sunday => "Chủ nhật",

@@ -117,9 +117,8 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
             questionSnapshotHash = op.SnapshotHash, op.VisualId, op.VisualVersion, ruleCodes = new[] { "verified" }
         }).ToArray();
         var reportRef = Artifact(op, "reports.json", "application/json", JsonSerializer.SerializeToUtf8Bytes(verificationReports, json));
-        var sourceRef = Artifact(op, "source.tex", "application/x-tex", Encoding.UTF8.GetBytes("\\begin{tikzpicture}\\end{tikzpicture}"));
         var auditRef = Artifact(op, "audit.json", "application/json", JsonSerializer.SerializeToUtf8Bytes(new
-        { op.OperationId, questionSnapshotHash = op.SnapshotHash, rendererVersion = "1", configVersion = "1", sourceRenderHash = sourceRef.ChecksumSha256 }, json));
+        { op.OperationId, questionSnapshotHash = op.SnapshotHash, rendererVersion = "1", configVersion = "1" }, json));
         var manifest = JsonSerializer.SerializeToElement(new
         {
             op.OperationId, op.AssignmentJobId, op.SourceSequence, op.QuestionId, op.QuestionVersion, op.VisualId, op.VisualVersion,
@@ -129,7 +128,7 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
             problemHash = data.ChecksumSha256, requirementHash = data.ChecksumSha256, specHash = data.ChecksumSha256,
             inputHash = op.RequestHash, outputHash = output.ChecksumSha256,
             snapshotRef = JsonSerializer.Deserialize<VisualArtifactRef>(revision.SnapshotRefJson, json),
-            problemRef = data, requirementRef = data, specRef = data, reportRef, auditRef, sourceRenderRef = sourceRef, outputRef = output,
+            problemRef = data, requirementRef = data, specRef = data, reportRef, auditRef, outputRef = output,
             verificationReports
         }, json);
         var manifestRef = Artifact(op, "manifest.json", "application/json", Encoding.UTF8.GetBytes(manifest.GetRawText()));
@@ -257,7 +256,7 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task CompletionAcceptsNativeOnlyWithoutSourceRenderRef()
+    public async Task CompletionApprovesOptionalNativeSvgOutput()
     {
         var op = await Generate();
         var output = Artifact(op, "output.svg", "image/svg+xml", Encoding.UTF8.GetBytes("<svg xmlns=\"http://www.w3.org/2000/svg\"/>"));
@@ -270,7 +269,7 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
         }).ToArray();
         var reportRef = Artifact(op, "reports.json", "application/json", JsonSerializer.SerializeToUtf8Bytes(verificationReports, json));
         var auditRef = Artifact(op, "audit.json", "application/json", JsonSerializer.SerializeToUtf8Bytes(new
-        { op.OperationId, questionSnapshotHash = op.SnapshotHash, rendererVersion = "1", configVersion = "1", sourceRenderHash = (string?)null }, json));
+        { op.OperationId, questionSnapshotHash = op.SnapshotHash, rendererVersion = "1", configVersion = "1" }, json));
         var manifest = JsonSerializer.SerializeToElement(new
         {
             op.OperationId, op.AssignmentJobId, op.SourceSequence, op.QuestionId, op.QuestionVersion, op.VisualId, op.VisualVersion,
@@ -280,7 +279,7 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
             problemHash = data.ChecksumSha256, requirementHash = data.ChecksumSha256, specHash = data.ChecksumSha256,
             inputHash = op.RequestHash, outputHash = output.ChecksumSha256,
             snapshotRef = JsonSerializer.Deserialize<VisualArtifactRef>(revision.SnapshotRefJson, json),
-            problemRef = data, requirementRef = data, specRef = data, reportRef, auditRef, sourceRenderRef = (VisualArtifactRef?)null, outputRef = output,
+            problemRef = data, requirementRef = data, specRef = data, reportRef, auditRef, outputRef = output,
             verificationReports
         }, json);
         var manifestRef = Artifact(op, "manifest.json", "application/json", Encoding.UTF8.GetBytes(manifest.GetRawText()));
@@ -491,6 +490,52 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task EditThatChangesTheFigureBlocksPublishUntilTheImageIsRedrawnOrRemoved()
+    {
+        var op = await Generate();
+        await Send("completed", await Completed(op));
+        const string editedStem = "Cho tam giác ABC vuông tại A có AB = 5 cm. Tính cạnh?";
+        await service.InvalidateEditAsync(job.JobId, op.QuestionId, JsonSerializer.SerializeToElement(new
+        {
+            content = editedStem, expectedQuestionVersion = op.QuestionVersion, expectedSnapshotHash = op.SnapshotHash
+        }), default);
+        await db.SaveChangesAsync();
+        var review = await service.GetReviewAsync(job.JobId, op.QuestionId, default);
+        review.FigureEdit!.Level.Should().Be(FigureEditImpact.LevelFigure);
+
+        var assignment = Publication(op);
+        assignment.Questions.Single().Content = editedStem;
+        var blocked = await Assert.ThrowsAsync<StemVisualValidationException>(() =>
+            service.ValidateAndPinPublicationAsync(job, assignment, default));
+        blocked.Code.Should().Be("VISUAL_OUTDATED_BY_EDIT");
+
+        await service.RejectAsync(job.JobId, op.QuestionId,
+            new(op.QuestionVersion, op.SnapshotHash, op.VisualId, op.VisualVersion,
+                review.Candidates.Single(x => x.OperationId == op.OperationId).OutputHash), default);
+        await service.ValidateAndPinPublicationAsync(job, assignment, default);
+        assignment.Questions.Single().PublishedVisualOperationId.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task UnansweredGenerationPastDeadlineReadsAsFailedAndCanBeRegenerated()
+    {
+        var op = await Generate();
+        (await service.GetReviewAsync(job.JobId, op.QuestionId, default)).Visual!.GenerationStatus
+            .Should().Be(StemVisualStatus.Pending);
+
+        // The worker never answers (message dead-lettered): past the deadline it must not read "generating" forever.
+        op.DeadlineAt = DateTime.UtcNow - StemVisualService.OverdueGrace - TimeSpan.FromMinutes(1);
+        await db.SaveChangesAsync();
+        var review = await service.GetReviewAsync(job.JobId, op.QuestionId, default);
+
+        review.Visual!.GenerationStatus.Should().Be(StemVisualStatus.Failed);
+        review.Visual.Issues.Should().ContainSingle(x => x.Code == "VISUAL_TIMEOUT");
+        review.Visual.CanRegenerate.Should().BeTrue();
+        db.Set<VisualOperation>().Single(x => x.OperationId == op.OperationId).Status
+            .Should().Be(StemVisualStatus.Pending, "only the displayed status changes; a late outcome still applies");
+    }
+
+    [Fact]
     public async Task ApprovedImageSurvivesTwoEditsAndStaysReadableForStudents()
     {
         var op = await Generate();
@@ -640,6 +685,192 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
         var error = await Record.ExceptionAsync(() => service.ValidateAndPinPublicationAsync(job,
             new Assignment { Questions = [new AssignmentQuestion { QuestionId = op.QuestionId }] }, default));
         error.Should().NotBeOfType<StemVisualValidationException>();
+    }
+
+    /// <summary>
+    /// A teacher asks for an illustration ("Tạo hình") on a geometry question whose data is contradictory, or the
+    /// render fails. The stem alone is complete, so the question is still published as text and the failure is not
+    /// shown as a blocking issue.
+    /// </summary>
+    [Fact]
+    public async Task FailedIllustrationDoesNotBlockPublish()
+    {
+        var op = await Generate();
+        var bId = await service.RegenerateAsync(job.JobId, op.QuestionId, new VisualRegenerateInput(1, op.SnapshotHash, "draw", null, null), default);
+        var b = await db.Set<VisualOperation>().SingleAsync(x => x.OperationId == bId);
+        await Send("failed", CopyBinding<VisualFailedEvent>(Binding(b)) with { FailedStage = "G3", ErrorCode = "PROBLEM_INVALID", Attempt = 1, Necessity = "required" });
+        b.Status.Should().Be(StemVisualStatus.Failed);
+        (await service.GetReviewAsync(job.JobId, op.QuestionId, default)).Visual.Issues.Should().BeEmpty();
+        var error = await Record.ExceptionAsync(() => service.ValidateAndPinPublicationAsync(job,
+            new Assignment { Questions = [new AssignmentQuestion { QuestionId = op.QuestionId }] }, default));
+        error.Should().NotBeOfType<StemVisualValidationException>();
+    }
+
+    /// <summary>A failed figure that carries the student's data still blocks publishing.</summary>
+    [Fact]
+    public async Task FailedFigureWithStudentDataStillBlocksPublish()
+    {
+        var raw = JsonSerializer.SerializeToElement(new
+        {
+            sequence = 7, questionType = "mcq", stem = "Cho tam giác vuông như hình. Tính cạnh?", score = 1,
+            verificationStatus = "passed", rejectReasons = Array.Empty<string>(),
+            choices = new[] { new { label = "A", content = "3" }, new { label = "B", content = "4" } },
+            correctLabels = new[] { "B" }, modelAnswer = "A", solution = "Cạnh bằng 4.",
+            visualRole = StemSnapshotProfile.VisualRoleData, figureSource = "Tam giác ABC vuông tại A, AB = 3, AC = 4"
+        });
+        await service.PrepareGenerationAsync(job, [raw], default); await db.SaveChangesAsync();
+        var op = await db.Set<VisualOperation>().SingleAsync();
+        await Send("failed", CopyBinding<VisualFailedEvent>(Binding(op)) with { FailedStage = "render", ErrorCode = "FAILED", Attempt = 1, Necessity = "required" });
+        (await service.GetReviewAsync(job.JobId, op.QuestionId, default)).Visual.Issues.Should().NotBeEmpty();
+        await Assert.ThrowsAsync<StemVisualValidationException>(() => service.ValidateAndPinPublicationAsync(job,
+            new Assignment { Questions = [new AssignmentQuestion { QuestionId = op.QuestionId }] }, default));
+    }
+
+    /// <summary>The teacher can turn a figure-data question whose figure failed into a complete text item.</summary>
+    [Fact]
+    public async Task FailedFigureWithStudentDataPublishesAsTextAfterTeacherDropsTheFigure()
+    {
+        const string fallback = "Cho tam giác ABC vuông tại A, AB = 3, AC = 4. Tính cạnh AC?";
+        var raw = JsonSerializer.SerializeToElement(new
+        {
+            sequence = 7, questionType = "mcq", stem = "Cho tam giác vuông như hình. Tính cạnh AC?", score = 1,
+            verificationStatus = "passed", rejectReasons = Array.Empty<string>(),
+            choices = new[] { new { label = "A", content = "3" }, new { label = "B", content = "4" } },
+            correctLabels = new[] { "B" }, modelAnswer = "B", solution = "Cạnh bằng 4.",
+            visualRole = StemSnapshotProfile.VisualRoleData, figureSource = "Tam giác ABC vuông tại A, AB = 3, AC = 4",
+            textFallbackStem = fallback
+        });
+        await service.PrepareGenerationAsync(job, [raw], default); await db.SaveChangesAsync();
+        var op = await db.Set<VisualOperation>().SingleAsync();
+        await Send("failed", CopyBinding<VisualFailedEvent>(Binding(op)) with { FailedStage = "render", ErrorCode = "FAILED", Attempt = 1, Necessity = "required" });
+
+        var edit = JsonSerializer.SerializeToElement(new
+        {
+            content = fallback, dropFigure = true,
+            expectedQuestionVersion = op.QuestionVersion, expectedSnapshotHash = op.SnapshotHash
+        });
+        await service.InvalidateEditAsync(job.JobId, op.QuestionId, edit, default);
+        await db.SaveChangesAsync();
+
+        var review = await service.GetReviewAsync(job.JobId, op.QuestionId, default);
+        review.Snapshot!.Value.TryGetProperty("figureSource", out _).Should().BeFalse();
+        review.RawQuestion!.Value.GetProperty("visualRole").GetString().Should().Be(StemSnapshotProfile.VisualRoleNone);
+        var assignment = new Assignment { Questions = [new AssignmentQuestion
+        {
+            QuestionId = op.QuestionId, Content = fallback, QuestionType = "MCQ",
+            Options = [new() { Content = "3", IsCorrect = false, OrderIndex = 1 }, new() { Content = "4", IsCorrect = true, OrderIndex = 2 }]
+        }] };
+        await service.ValidateAndPinPublicationAsync(job, assignment, default);
+        assignment.Questions.Single().PublishedVisualOperationId.Should().BeNull();
+    }
+
+    /// <summary>A composite geometry problem states its data in words: its figure is always drawn, and a
+    /// figure that cannot be drawn does not stop the question from being published as text.</summary>
+    [Fact]
+    public async Task ScaffoldFigureIsRequestedButItsFailureDoesNotBlockPublication()
+    {
+        const string stem = "Cho đường tròn (O; 5 cm), điểm A ngoài (O) với OA = 13 cm. Kẻ tiếp tuyến AB. Tính AB?";
+        var raw = JsonSerializer.SerializeToElement(new
+        {
+            sequence = 8, questionType = "mcq", stem, score = 1,
+            verificationStatus = "passed", rejectReasons = Array.Empty<string>(),
+            choices = new[] { new { label = "A", content = "12 cm" }, new { label = "B", content = "10 cm" } },
+            correctLabels = new[] { "A" }, modelAnswer = "A", solution = "AB = 12 cm.",
+            visualRole = StemSnapshotProfile.VisualRoleScaffold,
+            figureSource = "Cho đường tròn (O; 5 cm). Lấy điểm A nằm ngoài (O) sao cho OA = 13 cm. Kẻ tiếp tuyến AB với (O)."
+        });
+        await service.PrepareGenerationAsync(job, [raw], default); await db.SaveChangesAsync();
+        var op = await db.Set<VisualOperation>().SingleAsync();
+        op.Policy.Should().Be("required");
+        var review = await service.GetReviewAsync(job.JobId, op.QuestionId, default);
+        review.Snapshot!.Value.GetProperty("visualRole").GetString().Should().Be(StemSnapshotProfile.VisualRoleScaffold);
+        review.Snapshot!.Value.GetProperty("figureSource").GetString().Should().StartWith("Cho đường tròn");
+
+        await Send("failed", CopyBinding<VisualFailedEvent>(Binding(op)) with { FailedStage = "render", ErrorCode = "FAILED", Attempt = 1, Necessity = "required" });
+        var assignment = new Assignment { Questions = [new AssignmentQuestion
+        {
+            QuestionId = op.QuestionId, Content = stem, QuestionType = "MCQ",
+            Options = [new() { Content = "12 cm", IsCorrect = true, OrderIndex = 1 }, new() { Content = "10 cm", IsCorrect = false, OrderIndex = 2 }]
+        }] };
+        await service.ValidateAndPinPublicationAsync(job, assignment, default);
+        assignment.Questions.Single().PublishedVisualOperationId.Should().BeNull();
+    }
+
+    private async Task<VisualOperation> GenerateScaffold(string stem, string figure)
+    {
+        var raw = JsonSerializer.SerializeToElement(new
+        {
+            sequence = 9, questionType = "mcq", stem, score = 1,
+            verificationStatus = "passed", rejectReasons = Array.Empty<string>(),
+            choices = new[] { new { label = "A", content = "12 cm" }, new { label = "B", content = "10 cm" } },
+            correctLabels = new[] { "A" }, modelAnswer = "A", solution = "AB = 12 cm.",
+            visualRole = StemSnapshotProfile.VisualRoleScaffold, figureSource = figure
+        });
+        await service.PrepareGenerationAsync(job, [raw], default); await db.SaveChangesAsync();
+        return await db.Set<VisualOperation>().SingleAsync();
+    }
+
+    private async Task<VisualReviewDto> EditAsync(VisualOperation op, object fields)
+    {
+        var edit = JsonSerializer.SerializeToNode(fields)!.AsObject();
+        edit["expectedQuestionVersion"] = op.QuestionVersion;
+        edit["expectedSnapshotHash"] = op.SnapshotHash;
+        await service.InvalidateEditAsync(job.JobId, op.QuestionId, JsonSerializer.SerializeToElement(edit), default);
+        await db.SaveChangesAsync();
+        return await service.GetReviewAsync(job.JobId, op.QuestionId, default);
+    }
+
+    /// <summary>An applied AI edit carries the redrawn construction: the next figure is drawn from it.</summary>
+    [Fact]
+    public async Task AppliedAiEditStoresTheNewFigureSourceAsAnIllustration()
+    {
+        var op = await Generate();
+        (await service.GetFigureContextAsync(job.JobId, op.QuestionId, default))!.FigureSource.Should().BeNull();
+
+        const string figure = "Cho đường tròn (O; 6 cm). Lấy điểm A nằm ngoài (O) sao cho OA = 10 cm.";
+        var review = await EditAsync(op, new { content = "Cho đường tròn (O; 6 cm), OA = 10 cm. Tính AB?", figureSource = figure });
+
+        review.Snapshot!.Value.GetProperty("figureSource").GetString().Should().Be(figure);
+        review.Snapshot!.Value.GetProperty("visualRole").GetString().Should().Be(StemSnapshotProfile.VisualRoleScaffold);
+        var context = await service.GetFigureContextAsync(job.JobId, op.QuestionId, default);
+        context!.FigureSource.Should().Be(figure);
+        context.VisualRole.Should().Be(StemSnapshotProfile.VisualRoleScaffold);
+    }
+
+    /// <summary>A manual edit that changes the numbers of a composite problem drops the stale construction;
+    /// rewording a part keeps it.</summary>
+    [Fact]
+    public async Task ManualEditOfACompositeProblemKeepsTheConstructionOnlyWhileTheStemStatesIt()
+    {
+        const string figure = "Cho đường tròn (O; 5 cm). Lấy điểm A nằm ngoài (O) sao cho OA = 13 cm.";
+        var op = await GenerateScaffold("Cho đường tròn (O; 5 cm), điểm A với OA = 13 cm. a) Tính AB.", figure);
+
+        var reworded = await EditAsync(op, new { content = "Cho đường tròn (O; 5 cm), điểm A với OA = 13 cm. a) Hãy tính độ dài AB." });
+        reworded.Snapshot!.Value.GetProperty("figureSource").GetString().Should().Be(figure);
+
+        var current = await db.Set<ReviewQuestionRevision>().OrderByDescending(x => x.QuestionVersion).FirstAsync(x => x.QuestionId == op.QuestionId);
+        var renumbered = await EditAsync(new VisualOperation { QuestionId = op.QuestionId, QuestionVersion = current.QuestionVersion, SnapshotHash = current.SnapshotHash },
+            new { content = "Cho đường tròn (O; 6 cm), điểm A với OA = 10 cm. a) Hãy tính độ dài AB." });
+        renumbered.Snapshot!.Value.TryGetProperty("figureSource", out _).Should().BeFalse();
+        renumbered.RawQuestion!.Value.GetProperty("visualRole").GetString().Should().Be(StemSnapshotProfile.VisualRoleNone);
+    }
+
+    /// <summary>A question without hidden figure data ignores the drop flag.</summary>
+    [Fact]
+    public async Task DropFigureOnQuestionWithoutFigureDataChangesOnlyTheText()
+    {
+        var op = await Generate();
+        var edit = JsonSerializer.SerializeToElement(new
+        {
+            content = "Cho tam giác vuông có hai cạnh góc vuông 3 và 4. Tính cạnh huyền?", dropFigure = true,
+            expectedQuestionVersion = op.QuestionVersion, expectedSnapshotHash = op.SnapshotHash
+        });
+        await service.InvalidateEditAsync(job.JobId, op.QuestionId, edit, default);
+        await db.SaveChangesAsync();
+        var review = await service.GetReviewAsync(job.JobId, op.QuestionId, default);
+        review.RawQuestion!.Value.TryGetProperty("visualRole", out var role).Should().Be(
+            Mcq().TryGetProperty("visualRole", out var original));
+        if (original.ValueKind == JsonValueKind.String) role.GetString().Should().Be(original.GetString());
     }
 
     /// <summary>A figure that carries data the student needs is never dropped, even when it cannot be drawn.</summary>
@@ -808,6 +1039,24 @@ public sealed class StemVisualIntegrationTests : IAsyncLifetime
         var revision = db.Set<ReviewQuestionRevision>().Single(x => x.QuestionVersion == 2);
         JsonDocument.Parse(revision.SnapshotJson).RootElement.GetProperty("solutionMethod").ValueKind.Should().Be(JsonValueKind.Null);
         JsonDocument.Parse(original.SnapshotJson).RootElement.GetProperty("solutionMethod").ValueKind.Should().Be(JsonValueKind.Object);
+    }
+
+    [Fact]
+    public async Task EssayGeneratedWithoutRubric_IsAccepted_WithItsAnswerAndNoRubric()
+    {
+        var essay = JsonSerializer.SerializeToElement(new
+        {
+            sequence = 11, questionType = "essay", stem = "Tính BC", score = 1, verificationStatus = "passed",
+            rejectReasons = Array.Empty<string>(), finalAnswer = "$BC = 5$ cm", commonPitfalls = Array.Empty<string>(),
+            alternativeMethods = Array.Empty<object>(), solutionMethod = new
+            { methodId = "M01", methodName = "Cách giải chính", isPrimary = true, checkpoints = Array.Empty<object>() }
+        });
+
+        var parsed = await service.PrepareGenerationAsync(job, [essay], default);
+
+        var question = parsed.Questions!.Single();
+        question.Rubric.Should().BeNull();
+        question.Answer.Should().Be("$BC = 5$ cm");
     }
 
     [Fact]

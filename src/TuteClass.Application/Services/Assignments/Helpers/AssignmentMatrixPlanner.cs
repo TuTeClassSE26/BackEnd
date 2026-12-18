@@ -19,7 +19,12 @@ public sealed record AssignmentQuestionSlot(
     string QuestionType,
     string Difficulty,
     Guid KnowledgeNodeId,
-    CognitiveLevel CognitiveLevel);
+    CognitiveLevel CognitiveLevel,
+    string? Chapter = null,
+    string? Lesson = null);
+
+/// <summary>Chapter and lesson names of a knowledge node, sent with each slot to the AI.</summary>
+public sealed record AssignmentKnowledgePlace(string? Chapter, string? Lesson);
 
 public sealed record AssignmentMatrixPlan(
     int McqCount,
@@ -90,7 +95,8 @@ public static class AssignmentMatrixPlanner
 
     public static AssignmentMatrixPlan Build(
         IReadOnlyList<AssignmentMatrixRow> rows,
-        IReadOnlyDictionary<Guid, string> topicByNodeId)
+        IReadOnlyDictionary<Guid, string> topicByNodeId,
+        IReadOnlyDictionary<Guid, AssignmentKnowledgePlace>? placeByNodeId = null)
     {
         var slots = new List<AssignmentQuestionSlot>();
         foreach (var row in rows)
@@ -105,6 +111,9 @@ public static class AssignmentMatrixPlanner
             var topic = string.IsNullOrWhiteSpace(row.RequirementText)
                 ? catalogTopic
                 : row.RequirementText.Trim();
+            var place = placeByNodeId is not null && placeByNodeId.TryGetValue(row.KnowledgeNodeId, out var found)
+                ? found
+                : null;
 
             var types = Repeat("mcq", row.Mcq)
                 .Concat(Repeat("true_false", row.TrueFalse))
@@ -120,7 +129,9 @@ public static class AssignmentMatrixPlanner
                     pair.First,
                     QuestionTagPlan.ToDifficulty(pair.Second),
                     row.KnowledgeNodeId,
-                    pair.Second));
+                    pair.Second,
+                    place?.Chapter,
+                    place?.Lesson));
             }
         }
 

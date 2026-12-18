@@ -82,6 +82,11 @@ services:
       StemVisual__AcceptedTemplates__transformed_conic_v1: "1"
       StemVisual__AcceptedTemplates__tetrahedron_arbitrary_section_v1: "1"
       StemVisual__AcceptedTemplates__tetrahedron_section_v1: "1"
+      StemVisual__AcceptedTemplates__plane_construction_v1: "1"
+      StemVisual__AcceptedTemplates__figure_ir_v1: "1"
+      StemVisual__AcceptedTemplates__coordinate_v2: "1"
+      StemVisual__AcceptedTemplates__round_v2: "1"
+      StemVisual__AcceptedTemplates__solid_v2: "1"
       InvitationExpiration__IntervalMinutes: "${InvitationExpiration__IntervalMinutes:-1}"
     depends_on:
       postgres:

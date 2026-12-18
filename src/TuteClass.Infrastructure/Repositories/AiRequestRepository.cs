@@ -1,6 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TuteClass.Application.IRepository;
 using TuteClass.Domain.Entities.Ai;
+using TuteClass.Domain.Entities.Subscriptions;
+using TuteClass.Domain.Enums;
 using TuteClass.Infrastructure.Persistence;
 
 namespace TuteClass.Infrastructure.Repositories;
@@ -15,6 +17,29 @@ public sealed class AiRequestRepository(ApplicationDbContext context) : IAiReque
     public async Task<int> GetTotalAiRequestsCountAsync(CancellationToken cancellationToken = default)
     {
         return await _context.AIRequests.CountAsync(cancellationToken);
+    }
+
+    public async Task<decimal> GetTotalCostAsync(DateTime fromUtc, DateTime toUtc, CancellationToken cancellationToken = default)
+        => await _context.AIRequests.IgnoreQueryFilters().AsNoTracking()
+            .Where(r => r.CreatedAt >= fromUtc && r.CreatedAt < toUtc && r.Cost != null)
+            .SumAsync(r => r.Cost ?? 0m, cancellationToken);
+
+    public async Task<IReadOnlyDictionary<ServicePlanCode, decimal>> GetCostByPlanAsync(
+        DateTime fromUtc, DateTime toUtc, CancellationToken cancellationToken = default)
+    {
+        var result = new Dictionary<ServicePlanCode, decimal>();
+        foreach (var code in new[] { ServicePlanCode.Monthly, ServicePlanCode.Yearly })
+        {
+            // A request belongs to the plan whose paid period covered the moment it was made.
+            result[code] = await _context.AIRequests.IgnoreQueryFilters().AsNoTracking()
+                .Where(r => r.CreatedAt >= fromUtc && r.CreatedAt < toUtc && r.Cost != null)
+                .Where(r => _context.TeacherProfiles.IgnoreQueryFilters().Any(t => t.UserId == r.UserId
+                    && _context.Set<TeacherSubscription>().IgnoreQueryFilters().Any(s => s.TeacherId == t.TeacherId
+                        && s.PlanCode == code && s.AllowsAi && s.StartsAt <= r.CreatedAt && s.EndsAt > r.CreatedAt)))
+                .SumAsync(r => r.Cost ?? 0m, cancellationToken);
+        }
+
+        return result;
     }
 
     public async Task<(IReadOnlyList<AIRequest> Requests, int TotalCount)> GetAdminPagedRequestsAsync(

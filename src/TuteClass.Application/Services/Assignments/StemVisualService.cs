@@ -28,6 +28,32 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
     private StemVisualOptions Config => options.Value;
     private static readonly Regex Sha = new("^[0-9a-f]{64}$", RegexOptions.CultureInvariant);
     private static readonly string[] TerminalStates = [StemVisualStatus.ReviewRequired, StemVisualStatus.Failed, StemVisualStatus.NotRequired, StemVisualStatus.Disabled, StemVisualStatus.Unsupported, StemVisualStatus.BlockedByQuestion, StemVisualStatus.Stale];
+    /// <summary>
+    /// The figure itself could not be built (contradictory data, render or verification failure), as opposed to
+    /// a G0/G1 failure where the question snapshot could not be trusted, which must keep blocking.
+    /// </summary>
+    /// <summary>How long past its deadline an unanswered operation still counts as running.</summary>
+    internal static readonly TimeSpan OverdueGrace = TimeSpan.FromMinutes(5);
+
+    /// <summary>
+    /// The status to show for an operation. A request whose worker never answered (message dead-lettered, worker
+    /// down) would otherwise read "generating" forever: once past its deadline it reads as failed, so the teacher
+    /// can regenerate it. A late outcome still applies normally (it is stale by then).
+    /// </summary>
+    internal static string EffectiveStatus(VisualOperation op, DateTime now)
+        => op.Status is StemVisualStatus.Pending or StemVisualStatus.Processing
+            && op.CancelledAt is null && now > op.DeadlineAt + OverdueGrace
+            ? StemVisualStatus.Failed
+            : op.Status;
+
+    private static bool IsContentFailure(VisualOperation op)
+    {
+        if (op.Status != StemVisualStatus.Failed || op.TerminalJson is null) return false;
+        using var terminal = JsonDocument.Parse(op.TerminalJson);
+        return terminal.RootElement.TryGetProperty("failedStage", out var stage)
+            && stage.GetString() is { Length: > 0 } name && name is not ("G0" or "G1");
+    }
+
     private static string Serialize<T>(T value) => JsonSerializer.Serialize(value, StemVisualContract.JsonOptions);
     private static T Parse<T>(string value) => JsonSerializer.Deserialize<T>(value, StemVisualContract.JsonOptions)
         ?? throw new ExamImportEventContractException("Invalid visual JSON.");
@@ -73,8 +99,11 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
     }
 
     // The figure carries data the student needs, so its absence is a failure rather than a skip.
+    // A data figure and the figure of a composite geometry problem are always drawn; only a data figure
+    // blocks publication when it cannot be drawn (see ValidateAndPinPublicationAsync).
     private string InitialPolicy(JsonElement raw) =>
-        Config.Policy == "off" ? "off" : StemSnapshotProfile.CarriesFigureData(raw) ? "required" : "auto";
+        Config.Policy == "off" ? "off"
+            : StemSnapshotProfile.CarriesFigureData(raw) || StemSnapshotProfile.DrawsScaffold(raw) ? "required" : "auto";
 
     public async Task ValidateGenerationReplayAsync(ExamImportJob job, IReadOnlyList<JsonElement> raw, CancellationToken ct)
     {
@@ -107,6 +136,36 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         // Store the exact edit as unverified provenance; do not invent an AI reference from normalized answers.
         edited["teacherEdit"] = JsonNode.Parse(edit.GetRawText());
         if (edit.TryGetProperty("content", out var content)) edited["stem"] = content.GetString();
+        // The teacher turns a figure-data question into plain text (the figure could not be drawn or was
+        // rejected). The edited stem states the data itself, so the hidden figure source goes away.
+        // An AI edit asked to remove the figure ("bỏ hình") of any figure question: the figure is dropped too.
+        var dropFigure = edit.TryGetProperty("dropFigure", out var drop) && drop.ValueKind == JsonValueKind.True
+            && (CarriesFigureData(old) || identity.ApprovedOperationId is not null
+                || !string.IsNullOrWhiteSpace(JsonNode.Parse(old.RawQuestionJson)!["figureSource"]?.GetValue<string>()));
+        if (dropFigure)
+        {
+            edited.Remove("figureSource");
+            edited.Remove("textFallbackStem");
+            edited["visualRole"] = StemSnapshotProfile.VisualRoleNone;
+        }
+        // An applied AI edit carries the construction of the edited question: the next figure is drawn from it.
+        // A figure-data question keeps reading its data on the figure; any other question states the data in
+        // words and the figure illustrates it.
+        else if (StemSnapshotProfile.String(edit, "figureSource") is { } newSource && !string.IsNullOrWhiteSpace(newSource))
+        {
+            edited["figureSource"] = newSource.Trim();
+            edited.Remove("textFallbackStem");
+            if (!CarriesFigureData(old)) edited["visualRole"] = StemSnapshotProfile.VisualRoleScaffold;
+        }
+        // A manual edit of a composite problem that changes its numbers or points leaves the stored construction
+        // behind: the figure is then drawn from the edited text itself.
+        else if (edited["visualRole"]?.GetValue<string>() == StemSnapshotProfile.VisualRoleScaffold
+            && NormalizeText(edited["stem"]?.GetValue<string>()) != NormalizeText(JsonNode.Parse(old.RawQuestionJson)!["stem"]?.GetValue<string>())
+            && !StatesConstruction(edited["stem"]?.GetValue<string>(), edited["figureSource"]?.GetValue<string>()))
+        {
+            edited.Remove("figureSource");
+            edited["visualRole"] = StemSnapshotProfile.VisualRoleNone;
+        }
         var type = StemSnapshotProfile.String(edit, "questionType")?.ToLowerInvariant();
         if (type is "mcq" or "true_false" or "essay") edited["questionType"] = type;
         if (edit.TryGetProperty("explanation", out var explanation))
@@ -153,12 +212,22 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         var original = JsonNode.Parse(old.RawQuestionJson)!.AsObject();
         string[] visualInputs = ["stem", "questionType", "finalAnswer", "solution", "solutionMethod",
             "teacherReference", "choices", "correctLabels", "statements", "figureSource", "visualRole"];
-        if (visualInputs.All(key => JsonNode.DeepEquals(original[key], edited[key]))) return;
+        if (visualInputs.All(key => JsonNode.DeepEquals(original[key], edited[key])))
+        {
+            // Removing the illustration of an unchanged question only drops the approved figure.
+            if (dropFigure && identity.ApprovedOperationId is not null)
+            {
+                identity.ApprovedOperationId = null;
+                Touch(identity);
+            }
+            return;
+        }
         // Only a save that really changes the question must carry the version the editor saw. A save that
         // changes nothing (barem, score, repeated autosave) never conflicts, even with a stale local version.
         if (Config.Enabled)
         {
-            if (!edit.TryGetProperty("expectedQuestionVersion", out var expectedVersion) || !expectedVersion.TryGetInt32(out var version)
+            if (!edit.TryGetProperty("expectedQuestionVersion", out var expectedVersion)
+                || expectedVersion.ValueKind != JsonValueKind.Number || !expectedVersion.TryGetInt32(out var version)
                 || StemSnapshotProfile.String(edit, "expectedSnapshotHash") is not { } expectedHash)
                 throw Conflict("Sửa câu có visual cần expectedQuestionVersion và expectedSnapshotHash.");
             Expected(identity, old, version, expectedHash);
@@ -175,6 +244,8 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         identity.CurrentVersion = next.QuestionVersion;
         // The approved visual is deliberately kept: a visual stays approved until the teacher explicitly
         // regenerates or removes it. Editing the question text never invalidates it on its own.
+        // Dropping the figure is that explicit removal: the published item is text only.
+        if (dropFigure) identity.ApprovedOperationId = null;
         Touch(identity);
     }
 
@@ -434,22 +505,13 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         }
         if (m.TryGetProperty("previewRef", out var preview) && preview.ValueKind != JsonValueKind.Null)
             await ReadCheckedAsync(Parse<VisualArtifactRef>(preview.GetRawText()), "image/svg+xml", o, ct);
-        VisualArtifactRef? sourceRef = null;
-        if (m.TryGetProperty("sourceRenderRef", out var source) && source.ValueKind == JsonValueKind.Object)
-        {
-            sourceRef = Parse<VisualArtifactRef>(source.GetRawText());
-            await ReadCheckedAsync(sourceRef, "application/x-tex", o, ct);
-        }
         var auditRef = Parse<VisualArtifactRef>(m.GetProperty("auditRef").GetRawText());
         using var audit = JsonDocument.Parse(await ReadCheckedAsync(auditRef, "application/json", o, ct));
-        var expectedSourceHash = sourceRef?.ChecksumSha256;
-        var actualSourceHash = StemSnapshotProfile.String(audit.RootElement, "sourceRenderHash");
         if (StemSnapshotProfile.String(audit.RootElement, "operationId") != o.OperationId.ToString()
             || StemSnapshotProfile.String(audit.RootElement, "questionSnapshotHash") != o.SnapshotHash
-            || actualSourceHash != expectedSourceHash
             || StemSnapshotProfile.String(audit.RootElement, "rendererVersion") != configuration.RootElement.GetProperty("rendererVersion").GetString()
             || StemSnapshotProfile.String(audit.RootElement, "configVersion") != configuration.RootElement.GetProperty("configVersion").GetString())
-            throw new ExamImportEventContractException("Source/audit/config binding mismatch.");
+            throw new ExamImportEventContractException("Audit/config binding mismatch.");
     }
 
     private void ValidateRef(VisualArtifactRef reference, string? mime, VisualOperation? operation = null)
@@ -462,7 +524,7 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
             || !Sha.IsMatch(reference.ChecksumSha256) || reference.SizeBytes <= 0 || reference.SizeBytes > Config.MaxArtifactBytes
             || reference.Dimensions is not null && (reference.Dimensions.Length != 2 || reference.Dimensions.Any(d => d <= 0))
             || mime is not null && reference.MimeType != mime
-            || reference.MimeType is not ("application/json" or "image/svg+xml" or "application/x-tex"))
+            || reference.MimeType is not ("application/json" or "image/svg+xml"))
             throw new ExamImportEventContractException("Unauthorized/invalid visual artifact reference.");
         if (operation is not null && !reference.ObjectKey.StartsWith($"{Config.AllowedPrefix}{operation.OperationId}/{operation.VisualId}/{operation.VisualVersion}/", StringComparison.Ordinal)
             && !reference.ObjectKey.StartsWith($"{Config.AllowedPrefix}snapshots/{operation.QuestionId}/{operation.QuestionVersion}/", StringComparison.Ordinal))
@@ -510,6 +572,32 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
     private async Task<ReviewQuestionIdentity> OwnedAsync(Guid jobId, Guid questionId, CancellationToken ct)
         => await FindOwnedAsync(jobId, questionId, ct)
             ?? throw new NotFoundException("Không tìm thấy review question identity.");
+    private static readonly Regex ConstructionToken = new(@"\d+(?:[.,]\d+)?|(?<![\p{L}])[A-Z](?![\p{L}])", RegexOptions.Compiled);
+
+    /// <summary>Every number and point name of the construction still appears in the stem.</summary>
+    internal static bool StatesConstruction(string? stem, string? construction)
+    {
+        if (string.IsNullOrWhiteSpace(stem) || string.IsNullOrWhiteSpace(construction)) return false;
+        static HashSet<string> Tokens(string text) =>
+            ConstructionToken.Matches(text.Replace("$", " ")).Select(m => m.Value.Replace(',', '.')).ToHashSet(StringComparer.Ordinal);
+        return Tokens(construction).IsSubsetOf(Tokens(stem));
+    }
+
+    public async Task<QuestionFigureContext?> GetFigureContextAsync(Guid jobId, Guid questionId, CancellationToken ct)
+    {
+        var identity = await repository.FindIdentityAsync(jobId, questionId, ct);
+        if (identity is null) return null;
+        var revision = await RevisionAsync(identity, ct);
+        using var raw = JsonDocument.Parse(revision.RawQuestionJson);
+        var source = StemSnapshotProfile.String(raw.RootElement, "figureSource");
+        var role = StemSnapshotProfile.String(raw.RootElement, "visualRole");
+        var operations = await repository.GetOperationsForQuestionAsync(questionId, ct);
+        var candidates = await repository.GetCandidatesForOperationsAsync(operations.Select(o => o.OperationId).ToArray(), ct);
+        var hasFigure = identity.ApprovedOperationId is not null
+            || candidates.Any(c => c.Status is StemVisualStatus.ReviewRequired or StemVisualStatus.Approved);
+        return new QuestionFigureContext(string.IsNullOrWhiteSpace(source) ? null : source, role, hasFigure);
+    }
+
     private Task<ReviewQuestionRevision> RevisionAsync(ReviewQuestionIdentity identity, CancellationToken ct) =>
         repository.GetRevisionAsync(identity.CurrentVersion, identity.QuestionId, ct);
     private static void Touch(ReviewQuestionIdentity identity) => identity.ConcurrencyToken = Guid.NewGuid();
@@ -640,6 +728,7 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         var latestStored = operations.OrderByDescending(o => o.VisualVersion).FirstOrDefault(o =>
             candidates.Any(c => c.OperationId == o.OperationId));
         var currentSnapshot = JsonDocument.Parse(revision.SnapshotJson).RootElement;
+        var now = DateTime.UtcNow;
         var result = new List<VisualCandidateDto>();
         foreach (var op in operations)
         {
@@ -663,7 +752,7 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
                 expires = DateTime.UtcNow.AddMinutes(Config.UrlExpiryMinutes);
             }
             result.Add(new(op.OperationId, op.VisualId, op.VisualVersion, op.QuestionVersion, op.SnapshotHash,
-                candidate?.Status ?? op.Status, op.Necessity, url, candidate?.ApprovedByUserId, candidate?.ApprovedAt,
+                candidate?.Status ?? EffectiveStatus(op, now), op.Necessity, url, candidate?.ApprovedByUserId, candidate?.ApprovedAt,
                 candidate?.RemovedByUserId, candidate?.RemovedAt, op.TerminalJson is null ? null : JsonSerializer.Deserialize<JsonElement>(op.TerminalJson),
                 questionId, output?.ChecksumSha256, output?.MimeType, expires,
                 candidate?.Status switch { StemVisualStatus.Approved => "approved", StemVisualStatus.Rejected or StemVisualStatus.Removed => "rejected", StemVisualStatus.Stale => "stale", _ => "pending" },
@@ -671,6 +760,8 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         }
         var current = result.Where(x => x.QuestionVersion == identity.CurrentVersion && x.SnapshotHash == revision.SnapshotHash).ToArray();
         var active = operations.Where(x => x.QuestionVersion == identity.CurrentVersion).OrderByDescending(x => x.VisualVersion).FirstOrDefault();
+        var activeStatus = active is null ? null : EffectiveStatus(active, now);
+        var activeTimedOut = active is not null && activeStatus != active.Status;
         var selected = current.LastOrDefault(x => x.OutputHash is not null && x.Status is StemVisualStatus.ReviewRequired or StemVisualStatus.Approved);
         // An approval survives question edits, so the approved visual may belong to an older question version.
         var approved = result.SingleOrDefault(x => x.OperationId == identity.ApprovedOperationId && x.Status == StemVisualStatus.Approved);
@@ -680,9 +771,13 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
         var reviewable = job.Status is ExamImportStatus.ReviewRequired or ExamImportStatus.Verified;
         var verified = IsEligible(revision);
         var unsupportedIsBlocking = Config.Policy == "required" || CarriesFigureData(revision);
-        var issues = active?.Status is StemVisualStatus.Failed or StemVisualStatus.BlockedByQuestion or StemVisualStatus.Stale
-                || active?.Status == StemVisualStatus.Unsupported && unsupportedIsBlocking
-            ? new[] { new VisualIssueDto("VISUAL_" + active.Status, "Visual cần được xử lý trước khi phát hành.") } : [];
+        // Without hidden figure data a failed/undrawable figure only means "no illustration": not a blocking issue.
+        var issues = activeTimedOut
+            ? new[] { new VisualIssueDto("VISUAL_TIMEOUT", "Tạo hình quá thời gian chờ. Hãy tạo lại hình.") }
+            : activeStatus is StemVisualStatus.BlockedByQuestion or StemVisualStatus.Stale
+                || activeStatus == StemVisualStatus.Failed && (unsupportedIsBlocking || !IsContentFailure(active!))
+                || activeStatus == StemVisualStatus.Unsupported && unsupportedIsBlocking
+            ? new[] { new VisualIssueDto("VISUAL_" + activeStatus, "Visual cần được xử lý trước khi phát hành.") } : [];
         var isFeatureEnabled = Config.Enabled && Config.ProfilesAccepted && Config.AcceptedTemplates.Count > 0;
         var canRegenerate = reviewable && verified && isFeatureEnabled;
         string? cannotRegenerateReason = null;
@@ -695,7 +790,7 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
             else if (!verified)
                 cannotRegenerateReason = "Xác nhận câu hỏi trước khi tạo hình";
         }
-        var visual = new QuestionVisualDto(active?.Necessity, active?.Status == StemVisualStatus.Processing ? StemVisualStatus.Pending : active?.Status ?? StemVisualStatus.Pending,
+        var visual = new QuestionVisualDto(active?.Necessity, activeStatus == StemVisualStatus.Processing ? StemVisualStatus.Pending : activeStatus ?? StemVisualStatus.Pending,
             active?.OperationId, selected, approved, reviewable && verified && selected?.Status == StemVisualStatus.ReviewRequired,
             canRegenerate,
             job.Status == ExamImportStatus.Verified && verified && (approved ?? selected)?.Necessity == "optional"
@@ -703,8 +798,45 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
                 && Config.Policy != "required" && operations.All(o => o.QuestionVersion != identity.CurrentVersion || o.Policy != "required" && o.Necessity != "required"), issues,
             reviewable && revision.VerificationStatus == "needs_review" && !verified,
             cannotRegenerateReason);
+        var figureEdit = await FigureEditAsync(identity, revision, approvedIsCurrent ? null : approved, result, ct);
         return new(questionId, identity.CurrentVersion, revision.SnapshotHash, revision.VerificationStatus, result,
-            JsonSerializer.Deserialize<JsonElement>(revision.SnapshotJson), JsonSerializer.Deserialize<JsonElement>(revision.RawQuestionJson), visual);
+            JsonSerializer.Deserialize<JsonElement>(revision.SnapshotJson), JsonSerializer.Deserialize<JsonElement>(revision.RawQuestionJson), visual,
+            figureEdit);
+    }
+
+    /// <summary>
+    /// When the figure shown belongs to an older question version (approvals survive edits), tell whether the
+    /// edits since then change what the figure must show, so the teacher is asked to redraw only when needed.
+    /// </summary>
+    private async Task<FigureEditDto?> FigureEditAsync(ReviewQuestionIdentity identity, ReviewQuestionRevision revision,
+        VisualCandidateDto? approvedOlder, IReadOnlyList<VisualCandidateDto> candidates, CancellationToken ct)
+    {
+        if (candidates.Any(c => c.QuestionVersion == identity.CurrentVersion && c.SnapshotHash == revision.SnapshotHash
+                && c.OutputUrl is not null && c.Status is StemVisualStatus.ReviewRequired or StemVisualStatus.Approved))
+            return null; // the current version has its own figure
+        var shown = approvedOlder?.OutputUrl is not null ? approvedOlder
+            : candidates.LastOrDefault(c => c.Status == StemVisualStatus.Stale && c.OutputUrl is not null
+                && c.QuestionVersion < identity.CurrentVersion);
+        if (shown is null) return null;
+        var impact = await AssessFigureImpactAsync(identity, shown.QuestionVersion, revision, ct);
+        return impact.Level == FigureEditImpact.LevelNone ? null
+            : new FigureEditDto(impact.Level, impact.Reasons, shown.QuestionVersion);
+    }
+
+    /// <summary>What the edits between the version a figure was drawn for and the current revision do to that figure.</summary>
+    private async Task<FigureEditImpact.Result> AssessFigureImpactAsync(ReviewQuestionIdentity identity, int drawnVersion,
+        ReviewQuestionRevision revision, CancellationToken ct)
+    {
+        if (drawnVersion == revision.QuestionVersion) return new(FigureEditImpact.LevelNone, []);
+        var drawn = await repository.GetRevisionAsync(drawnVersion, identity.QuestionId, ct);
+        using var drawnRaw = JsonDocument.Parse(drawn.RawQuestionJson);
+        using var currentRaw = JsonDocument.Parse(revision.RawQuestionJson);
+        return FigureEditImpact.Assess(
+            StemSnapshotProfile.String(drawnRaw.RootElement, "stem"),
+            StemSnapshotProfile.String(currentRaw.RootElement, "stem"),
+            StemSnapshotProfile.String(drawnRaw.RootElement, "figureSource"),
+            StemSnapshotProfile.String(currentRaw.RootElement, "figureSource"),
+            StemSnapshotProfile.String(drawnRaw.RootElement, "visualRole"));
     }
 
     public async Task<Guid> RegenerateAsync(Guid jobId, Guid questionId, VisualRegenerateInput input, CancellationToken ct)
@@ -815,6 +947,17 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
                 : null;
             if (!Config.Enabled && operations.Count == 0 && selected is null && Config.Policy != "required") continue; // v1 OFF regression.
             if (!IsEligible(revision)) throw new StemVisualValidationException("QUESTION_REVERIFICATION_REQUIRED", "Câu hỏi sửa chưa được giáo viên xác nhận.");
+            // Approvals survive edits, which is fine for wording fixes. An edit that changes what the figure must show
+            // (a point, a measurement, a construction step) would publish a figure contradicting the text: block it until
+            // the teacher redraws or removes the figure. This covers a regenerate that landed after such an edit too.
+            if (selected is not null && selected.QuestionVersion < identity.CurrentVersion)
+            {
+                var impact = await AssessFigureImpactAsync(identity, selected.QuestionVersion, revision, ct);
+                if (impact.Level == FigureEditImpact.LevelFigure)
+                    throw new StemVisualValidationException("VISUAL_OUTDATED_BY_EDIT",
+                        $"Hình của câu {identity.SourceSequence} được vẽ cho đề trước khi sửa ({string.Join(" ", impact.Reasons)}). "
+                        + "Hãy tạo lại hoặc xóa hình trước khi xuất bản.");
+            }
             if (Config.Policy == "required" && operations.Count == 0 && selected is null) throw new StemVisualValidationException("VISUAL_REQUIRED", "Required visual chưa được tạo.");
             if (selected is null)
             {
@@ -840,10 +983,11 @@ public sealed class StemVisualService(IStemVisualRepository repository, IUnitOfW
                     && storedCandidates.Any(c => c.OperationId == newestOperation.OperationId
                         && (c.Status == StemVisualStatus.Rejected && c.RejectedByUserId != null
                             || c.Status == StemVisualStatus.Removed && c.RemovedByUserId != null));
-                // The renderer has no template for this question (e.g. plain algebra): there is no image to
-                // approve, so the question is published as text instead of leaving the teacher stuck.
+                // The figure could not be drawn (no template, contradictory data, render/verify failure). The question
+                // text alone is complete unless the figure carries hidden data, so it is published as text instead of
+                // leaving the teacher stuck with an image that will never exist.
                 var rendererUnsupported = Config.Policy != "required" && !carriesFigureData && latest is not null
-                    && latest.Status == StemVisualStatus.Unsupported;
+                    && (latest.Status == StemVisualStatus.Unsupported || IsContentFailure(latest));
                 if (!removalValid && !noVisualNeeded && !teacherRemoved && !rendererUnsupported && (latest is null || latest.Necessity != "optional" || latest.Policy == "required"
                     || latest.Status is not (StemVisualStatus.NotRequired or StemVisualStatus.Disabled)))
                     throw new StemVisualValidationException("VISUAL_NOT_PUBLISHABLE", "Visual required/unresolved/stale/unapproved chặn publish.");

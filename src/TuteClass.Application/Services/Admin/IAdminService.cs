@@ -1,4 +1,5 @@
 using TuteClass.Application.Services.Admin.Models;
+using TuteClass.Application.Services.Auth.Models;
 
 namespace TuteClass.Application.Services.Admin;
 
@@ -12,17 +13,19 @@ public interface IAdminService
         string? search,
         string? role,
         string? status,
+        string? plan = null,
         CancellationToken cancellationToken = default);
+
+    /// <summary>Paid revenue of <paramref name="month"/> (yyyy-MM, default: this month) per plan, against AI cost.</summary>
+    Task<AdminRevenueReportDto> GetRevenueReportAsync(string? month, CancellationToken cancellationToken = default);
 
     Task<AdminUserDetailDto?> GetUserDetailAsync(Guid userId, CancellationToken cancellationToken = default);
 
     Task<bool> UpdateUserStatusAsync(Guid userId, string status, CancellationToken cancellationToken = default);
 
-    Task<bool> ResetUserPasswordAsync(Guid userId, string newPassword, CancellationToken cancellationToken = default);
+    Task<ForgotPasswordResponseDto?> SendPasswordResetAsync(Guid userId, CancellationToken cancellationToken = default);
 
     Task<AdminUserDto> CreateUserAsync(AdminCreateUserInput input, CancellationToken cancellationToken = default);
-
-    Task<bool> DeleteUserAsync(Guid userId, CancellationToken cancellationToken = default);
 
     Task<AdminPagedResult<AdminClassDto>> GetClassesAsync(
         int page,

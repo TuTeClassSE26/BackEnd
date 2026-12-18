@@ -107,6 +107,58 @@ public sealed class AssignmentGenerationResultMapperTests
     }
 
     [Fact]
+    public void ToExamImportResult_KeepsAlternativeMethodsInTheRubric()
+    {
+        var essay = JsonDocument.Parse("""
+            {
+              "sequence": 1, "questionType": "essay", "stem": "Tính $x_1 + x_2$", "score": 2,
+              "verificationStatus": "passed", "finalAnswer": "$5$",
+              "solutionMethod": {"methodId": "M01", "methodName": "Giải nghiệm", "isPrimary": true,
+                "checkpoints": [{"stepOrder": 1, "name": "Tổng", "expectedOutcome": "$5$", "maxScore": 2}]},
+              "alternativeMethods": [{"methodId": "M02", "methodName": "Vi-ét", "isPrimary": false,
+                "checkpoints": [{"stepOrder": 1, "name": "Vi-ét", "expectedOutcome": "$5$", "maxScore": 2}]}]
+            }
+            """).RootElement.Clone();
+
+        var result = AssignmentGenerationResultMapper.ToExamImportResult("Đề AI", [essay]);
+
+        using var rubric = JsonDocument.Parse(result.Questions![0].Rubric!);
+        var methods = rubric.RootElement.GetProperty("methods");
+        Assert.Equal(2, methods.GetArrayLength());
+        Assert.Equal("M01", methods[0].GetProperty("methodId").GetString());
+        Assert.Equal("Vi-ét", methods[1].GetProperty("methodName").GetString());
+        // The explanation shown to the teacher stays the primary method's solution.
+        Assert.DoesNotContain("Vi-ét", result.Questions[0].Explanation);
+
+        Assert.False(rubric.RootElement.TryGetProperty("reviewWarnings", out _));
+
+        var reference = EssayRubricInput.Build(result.Questions[0].Rubric, Guid.NewGuid(), Guid.NewGuid());
+        using var referenceDoc = JsonDocument.Parse(JsonSerializer.Serialize(reference.ReferenceMethod));
+        Assert.Equal("M02", referenceDoc.RootElement.GetProperty("alternative_methods")[0].GetProperty("method_id").GetString());
+    }
+
+    [Fact]
+    public void ToExamImportResult_KeepsRubricReviewWarningsForTheEditor()
+    {
+        var essay = JsonDocument.Parse("""
+            {
+              "sequence": 1, "questionType": "essay", "stem": "Tính $|\\vec{u}|$", "score": 1,
+              "verificationStatus": "passed", "finalAnswer": "$5$",
+              "reviewWarnings": ["Sai số học trong độ dài vectơ", " "],
+              "solutionMethod": {"methodId": "M01", "isPrimary": true,
+                "checkpoints": [{"stepOrder": 1, "name": "Độ dài", "expectedOutcome": "$5$", "maxScore": 1}]}
+            }
+            """).RootElement.Clone();
+
+        var result = AssignmentGenerationResultMapper.ToExamImportResult("Đề AI", [essay]);
+
+        using var rubric = JsonDocument.Parse(result.Questions![0].Rubric!);
+        var warnings = rubric.RootElement.GetProperty("reviewWarnings");
+        Assert.Equal(1, warnings.GetArrayLength());
+        Assert.Equal("Sai số học trong độ dài vectơ", warnings[0].GetString());
+    }
+
+    [Fact]
     public void ToExamImportResult_MapsRejectReasons_ToReviewIssues()
     {
         var questions = new[]
@@ -237,5 +289,56 @@ public sealed class AssignmentGenerationResultMapperTests
         Assert.Contains("\\rightarrow", answer);
         Assert.Contains("\n", answer);
         Assert.DoesNotContain("\night", answer);
+    }
+
+    [Fact]
+    public void ToExamImportResult_KeepsNotEqualButStillSplitsItemE()
+    {
+        var questions = new[]
+        {
+            JsonDocument.Parse("""
+            {
+              "sequence": 1,
+              "questionType": "essay",
+              "stem": "Giải phương trình.",
+              "difficulty": "hard",
+              "score": 1,
+              "verificationStatus": "passed",
+              "finalAnswer": "d) $b+1 \\ne a-2$\\ne) $x=1$"
+            }
+            """).RootElement.Clone()
+        };
+
+        var result = AssignmentGenerationResultMapper.ToExamImportResult("Đề AI", questions);
+
+        Assert.Equal("d) $b+1 \\ne a-2$\ne) $x=1$", result.Questions![0].Explanation);
+    }
+
+    [Theory]
+    [InlineData("passed", 0)]
+    [InlineData("needs_review", 1)]
+    public void ToExamImportResult_NeverTellsTeacherThatTheFigureWasNotDrawn(string status, int issueCount)
+    {
+        var questions = new[]
+        {
+            JsonDocument.Parse($$"""
+            {
+              "sequence": 1,
+              "questionType": "essay",
+              "stem": "Tính độ dài AB.",
+              "difficulty": "easy",
+              "score": 1,
+              "verificationStatus": "{{status}}",
+              "rejectReasons": ["figure_not_drawn"],
+              "finalAnswer": "AB = 4"
+            }
+            """).RootElement.Clone()
+        };
+
+        var result = AssignmentGenerationResultMapper.ToExamImportResult("Đề AI", questions);
+
+        var issues = result.Questions![0].ReviewIssues!;
+        Assert.Equal(issueCount, issues.Count);
+        Assert.DoesNotContain(issues, issue => issue.Code == "figureNotDrawn");
     }
 }

@@ -14,8 +14,9 @@ public sealed class AssignmentsController(IAssignmentService service) : Controll
 {
     [HttpGet("bank")]
     public async Task<ActionResult<AssignmentBankPage>> GetBank([FromQuery] Guid? folderId,
-        [FromQuery] string? search, [FromQuery] int page = 1, [FromQuery] int pageSize = 20, CancellationToken cancellationToken = default)
-        => Ok(await service.GetAssignmentBankAsync(folderId, search, page, pageSize, cancellationToken));
+        [FromQuery] string? search, [FromQuery] int page = 1, [FromQuery] int pageSize = 20, [FromQuery] Guid? forClassId = null,
+        CancellationToken cancellationToken = default)
+        => Ok(await service.GetAssignmentBankAsync(folderId, search, page, pageSize, forClassId, cancellationToken));
 
     [HttpGet("folders")]
     public async Task<ActionResult<AssignmentFolderListing>> GetFolders([FromQuery] Guid? parentFolderId, CancellationToken cancellationToken)
@@ -46,6 +47,13 @@ public sealed class AssignmentsController(IAssignmentService service) : Controll
     [HttpGet("{assignmentId:guid}/reuse-targets")]
     public async Task<ActionResult<IReadOnlyList<BankReuseTargetDto>>> GetReuseTargets(Guid assignmentId, CancellationToken cancellationToken)
         => Ok(await service.GetBankReuseTargetsAsync(assignmentId, cancellationToken));
+
+    /// <summary>A draft (import job in review) made from the bank assignment: the teacher edits it, then publishes it.</summary>
+    [HttpPost("{assignmentId:guid}/bank-draft")]
+    public async Task<ActionResult<BankDraftDto>> CreateBankDraft(Guid assignmentId, [FromBody] CreateBankDraftRequest request,
+        CancellationToken cancellationToken)
+        => StatusCode(StatusCodes.Status201Created, await service.CreateBankDraftAsync(assignmentId,
+            new CreateBankDraftInput(request.SessionId, request.Title), cancellationToken));
 
     /// <summary>Gives the bank assignment again: a published copy in the chosen session.</summary>
     [HttpPost("{assignmentId:guid}/reuse")]

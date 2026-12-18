@@ -15,7 +15,7 @@ public interface IAssignmentService
     Task TryNotifyGradingCompletedAsync(Guid assignmentId, CancellationToken cancellationToken = default);
     Task<TuteClass.Application.Services.EssayGrading.Models.OcrProcessResultDto> OcrEssayAnswerAttachmentAsync(
         Guid attemptId, Guid questionId, Guid attachmentId, CancellationToken cancellationToken = default);
-    Task<AssignmentBankPage> GetAssignmentBankAsync(Guid? folderId, string? search, int page = 1, int pageSize = 20, CancellationToken cancellationToken = default);
+    Task<AssignmentBankPage> GetAssignmentBankAsync(Guid? folderId, string? search, int page = 1, int pageSize = 20, Guid? forClassId = null, CancellationToken cancellationToken = default);
     Task<AssignmentFolderListing> GetAssignmentFoldersAsync(Guid? parentFolderId, CancellationToken cancellationToken = default);
     Task<AssignmentFolderDto> CreateAssignmentFolderAsync(string name, Guid? parentFolderId, CancellationToken cancellationToken = default);
     Task<AssignmentFolderDto> RenameAssignmentFolderAsync(Guid folderId, string name, Guid expectedVersion, CancellationToken cancellationToken = default);
@@ -23,6 +23,7 @@ public interface IAssignmentService
     Task<BankAssignmentDto> MoveBankAssignmentAsync(Guid assignmentId, Guid? folderId, Guid expectedVersion, CancellationToken cancellationToken = default);
     Task<BankAssignmentDetailDto> GetBankAssignmentDetailAsync(Guid assignmentId, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<BankReuseTargetDto>> GetBankReuseTargetsAsync(Guid assignmentId, CancellationToken cancellationToken = default);
+    Task<BankDraftDto> CreateBankDraftAsync(Guid assignmentId, CreateBankDraftInput input, CancellationToken cancellationToken = default);
     Task<ReusedAssignmentDto> ReuseBankAssignmentAsync(Guid assignmentId, ReuseBankAssignmentInput input, CancellationToken cancellationToken = default);
     Task<BankAssignmentDto> RemoveBankAssignmentAsync(Guid assignmentId, Guid expectedVersion, CancellationToken cancellationToken = default);
     Task<DeleteAssignmentFolderResult> DeleteAssignmentFolderAsync(Guid folderId, string mode, Guid expectedVersion, CancellationToken cancellationToken = default);
@@ -158,6 +159,15 @@ public interface IAssignmentService
 
     Task<BatchClassAiGradingResultDto> BatchGradeClassWithAiAsync(
         Guid assignmentId,
+        CancellationToken cancellationToken = default);
+
+    /// <param name="supersedeInFlight">
+    /// True for a regrade after a rubric change: replaces AI jobs still running. False (a plain "grade the class")
+    /// refuses while earlier jobs for the same submissions are still running, so a double click is not billed twice.
+    /// </param>
+    Task<BatchClassAiGradingResultDto> BatchGradeClassWithAiAsync(
+        Guid assignmentId,
+        bool supersedeInFlight,
         CancellationToken cancellationToken = default);
 
     Task<StudentSavedAnswerDto> ConfirmGradeAnswerAsync(

@@ -60,6 +60,10 @@ public sealed partial class AssignmentService
             throw new ForbiddenException("Bạn không có quyền chấm bài thi của lớp học này.");
         }
 
+        // Grades already released to the student are final: an AI result would change the feedback they read.
+        if (attempt.GradesPublishedAt is not null)
+            throw new ConflictException("Bài này đã công bố điểm, không thể chấm lại bằng AI. Hãy sửa điểm thủ công.", "GRADES_PUBLISHED");
+
         var question = attempt.Assignment.Questions.FirstOrDefault(q => q.QuestionId == questionId);
         if (question is null)
         {
@@ -182,6 +186,10 @@ public sealed partial class AssignmentService
         {
             throw new ForbiddenException("Bạn không có quyền chấm bài thi của lớp học này.");
         }
+
+        // Grades already released to the student are final: an AI result would change the feedback they read.
+        if (attempt.GradesPublishedAt is not null)
+            throw new ConflictException("Bài này đã công bố điểm, không thể chấm lại bằng AI. Hãy sửa điểm thủ công.", "GRADES_PUBLISHED");
 
         var essayQuestions = attempt.Assignment.Questions
             .Where(q => string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
@@ -307,9 +315,66 @@ public sealed partial class AssignmentService
         return new SubmissionAiEvaluationResultDto(attemptId, resultDtos.Count, resultDtos);
     }
 
-    public async Task<BatchClassAiGradingResultDto> BatchGradeClassWithAiAsync(
+    /// <summary>Assignments whose class batch grading is being prepared (OCR + dispatch) in this process.</summary>
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, byte> BatchGradesInProgress = new();
+
+    /// <summary>How long a dispatched, unanswered submission job counts as still running.</summary>
+    private static readonly TimeSpan InFlightGradingWindow = TimeSpan.FromMinutes(20);
+
+    public Task<BatchClassAiGradingResultDto> BatchGradeClassWithAiAsync(
         Guid assignmentId,
         CancellationToken cancellationToken = default)
+        => BatchGradeClassWithAiAsync(assignmentId, supersedeInFlight: false, cancellationToken);
+
+    public async Task<BatchClassAiGradingResultDto> BatchGradeClassWithAiAsync(
+        Guid assignmentId,
+        bool supersedeInFlight,
+        CancellationToken cancellationToken = default)
+    {
+        // A second click while the first request is still running OCR would hold credits and queue every job twice.
+        if (!supersedeInFlight && !BatchGradesInProgress.TryAdd(assignmentId, 0))
+            throw new ConflictException("Lớp này đang được gửi cho AI chấm, vui lòng đợi.", "BATCH_GRADING_IN_PROGRESS");
+        try
+        {
+            return await BatchGradeClassWithAiCoreAsync(assignmentId, supersedeInFlight, cancellationToken);
+        }
+        finally
+        {
+            if (!supersedeInFlight) BatchGradesInProgress.TryRemove(assignmentId, out _);
+        }
+    }
+
+    /// <summary>Submissions whose latest AI grading job was dispatched recently and has no result yet.</summary>
+    private async Task<int> CountInFlightGradingAsync(IEnumerable<AssignmentAttempt> attempts, CancellationToken cancellationToken)
+    {
+        var since = DateTime.UtcNow - InFlightGradingWindow;
+        var jobIds = new List<Guid>();
+        foreach (var attempt in attempts)
+        {
+            var latest = await outboxRepository.GetByAggregateAsync("EssayGradingRequested", attempt.AttemptId.ToString(), cancellationToken);
+            if (latest is null || latest.CreatedAt < since) continue;
+            try
+            {
+                using var payload = JsonDocument.Parse(latest.Payload);
+                if (payload.RootElement.TryGetProperty("job_id", out var job) && job.ValueKind == JsonValueKind.String
+                    && job.TryGetGuid(out var jobId))
+                    jobIds.Add(jobId);
+            }
+            catch (JsonException)
+            {
+                // An unreadable payload cannot be in flight in any useful sense.
+            }
+        }
+        if (jobIds.Count == 0) return 0;
+        var answered = (await processedEventRepository.GetByJobIdsAsync(jobIds, cancellationToken))
+            .Select(e => e.JobId).ToHashSet();
+        return jobIds.Count(id => !answered.Contains(id));
+    }
+
+    private async Task<BatchClassAiGradingResultDto> BatchGradeClassWithAiCoreAsync(
+        Guid assignmentId,
+        bool supersedeInFlight,
+        CancellationToken cancellationToken)
     {
         var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(
             currentUser, userRepository, logger, cancellationToken);
@@ -336,11 +401,16 @@ public sealed partial class AssignmentService
             includeDetails: true,
             cancellationToken);
 
-        // Only submitted work is eligible, including previously graded attempts.
-        var targetAttempts = submittedAttempts
-            .Where(at => at.Status is AttemptStatuses.Submitted 
+        // Only submitted work is eligible, including previously graded attempts. Attempts whose grades are already
+        // published are final: regrading them would change the step feedback students read next to a locked score.
+        var submittedWork = submittedAttempts
+            .Where(at => at.Status is AttemptStatuses.Submitted
                 or AttemptStatuses.Graded)
             .ToList();
+        var targetAttempts = submittedWork.Where(at => at.GradesPublishedAt is null).ToList();
+        var publishedSkipped = submittedWork.Count - targetAttempts.Count;
+        var publishedWarning = publishedSkipped == 0 ? null
+            : $"Bỏ qua {publishedSkipped} bài đã công bố điểm; nếu cần sửa, hãy chấm tay các bài này.";
 
         var essayQuestions = assignment.Questions
             .Where(q => !q.IsDeleted && string.Equals(q.QuestionType, "ESSAY", StringComparison.OrdinalIgnoreCase))
@@ -355,7 +425,9 @@ public sealed partial class AssignmentService
         }
         var skippedNoRubric = essayQuestions.Where(q => rubricInputs[q.QuestionId].ReferenceMethod is null).ToList();
         essayQuestions = essayQuestions.Except(skippedNoRubric).ToList();
-        var skipWarning = skippedNoRubric.Count == 0 ? null : NoRubricBatchWarning(skippedNoRubric.Count);
+        var skipWarning = string.Join(" ", new[] { skippedNoRubric.Count == 0 ? null : NoRubricBatchWarning(skippedNoRubric.Count), publishedWarning }
+            .Where(w => !string.IsNullOrEmpty(w)));
+        if (skipWarning.Length == 0) skipWarning = null;
 
         var trackingJobId = Guid.NewGuid();
         if (targetAttempts.Count == 0 || essayQuestions.Count == 0)
@@ -369,31 +441,53 @@ public sealed partial class AssignmentService
             };
         }
 
+        // Checked before any OCR or credit hold: a repeated "grade the class" while earlier jobs still run
+        // would bill and queue every submission again. A regrade (rubric changed) supersedes them instead.
+        if (!supersedeInFlight && await CountInFlightGradingAsync(targetAttempts, cancellationToken) is var inFlight and > 0)
+            throw new ConflictException(
+                $"AI đang chấm {inFlight} bài của lớp này. Hãy đợi có kết quả rồi mới chấm lại.", "BATCH_GRADING_IN_PROGRESS");
+
         // Resolve every answer first (OCR for images). An empty or unreadable answer is that student's own
         // problem: skip just that question, keep grading everyone else, and report it afterwards.
         var resolvedAnswers = new Dictionary<(Guid AttemptId, Guid QuestionId), string>();
         var skippedUnreadable = new List<SkippedUnreadableAnswerDto>();
+        // OCR is billed after it ran: refuse the whole batch up front when the teacher cannot pay for its images.
+        var ocrImages = targetAttempts.Sum(at => essayQuestions.Sum(q =>
+            EssayAnswerInput.OcrImageCount(at.StudentAnswers?.FirstOrDefault(a => a.QuestionId == q.QuestionId))));
+        await EnsureOcrAffordableAsync(teacher.TeacherId, ocrImages, cancellationToken);
         using var ocrUsage = AiUsageScope.Begin();
-        foreach (var attempt in targetAttempts)
+        try
         {
-            foreach (var essayQ in essayQuestions)
+            foreach (var attempt in targetAttempts)
             {
-                var studentAnswer = attempt.StudentAnswers?.FirstOrDefault(a => a.QuestionId == essayQ.QuestionId);
-                try
+                foreach (var essayQ in essayQuestions)
                 {
-                    resolvedAnswers[(attempt.AttemptId, essayQ.QuestionId)] =
-                        await ResolveEssayGradingTextAsync(studentAnswer, cancellationToken);
-                }
-                catch (Exception ex) when (ex is BadRequestException or ServiceUnavailableException)
-                {
-                    logger.LogWarning(
-                        "[BatchGrade] Skipping unreadable answer: AttemptId={AttemptId}, QuestionId={QuestionId}, Reason={Reason}",
-                        attempt.AttemptId, essayQ.QuestionId, ex.Message);
-                    skippedUnreadable.Add(new SkippedUnreadableAnswerDto(attempt.AttemptId, essayQ.QuestionId));
+                    var studentAnswer = attempt.StudentAnswers?.FirstOrDefault(a => a.QuestionId == essayQ.QuestionId);
+                    try
+                    {
+                        resolvedAnswers[(attempt.AttemptId, essayQ.QuestionId)] =
+                            await ResolveEssayGradingTextAsync(studentAnswer, cancellationToken);
+                    }
+                    catch (Exception ex) when (ex is BadRequestException or ServiceUnavailableException
+                        or HttpRequestException or TimeoutException
+                        || ex is OperationCanceledException && !cancellationToken.IsCancellationRequested)
+                    {
+                        // A network error or OCR timeout on one image must not abort the whole class: skip that answer.
+                        logger.LogWarning(
+                            "[BatchGrade] Skipping unreadable answer: AttemptId={AttemptId}, QuestionId={QuestionId}, Reason={Reason}",
+                            attempt.AttemptId, essayQ.QuestionId, ex.Message);
+                        skippedUnreadable.Add(new SkippedUnreadableAnswerDto(attempt.AttemptId, essayQ.QuestionId));
+                    }
                 }
             }
         }
-        ocrUsage.Dispose();
+        finally
+        {
+            ocrUsage.Dispose();
+            // OCR work is done whatever happens next (cancelled request, no credits for the jobs, save failure):
+            // bill what was used now instead of only on full success.
+            await ChargeCapturedAiUsageAsync(teacher.TeacherId, AiFeatures.EssayOcr, ocrUsage);
+        }
 
         var gradableAttempts = targetAttempts
             .Where(at => essayQuestions.Any(q => resolvedAnswers.ContainsKey((at.AttemptId, q.QuestionId))))
@@ -463,7 +557,7 @@ public sealed partial class AssignmentService
                 AssignmentId: assignmentId,
                 SubmissionId: attempt.AttemptId.ToString(),
                 Subject: assignment.Class?.Subject?.SubjectName ?? "Toán",
-                Grade: null,
+                Grade: ClassGradeLevels.ToSchoolGrade(assignment.Class?.GradeLevel),
                 Questions: questionItems);
 
             var outboxMessage = new OutboxMessage
@@ -486,6 +580,10 @@ public sealed partial class AssignmentService
         }
 
         EssayBatchJobTracker.Register(trackingJobId, assignmentId, expected, childJobs);
+        // Durable progress: survives an API restart and is visible from every instance.
+        await outboxRepository.AddAsync(new EssayBatchJobSnapshot(assignmentId, now,
+            childJobs.Select(child => new EssayBatchJobSnapshot.Item(child.Value, child.Key, expected[child.Value].ToList())).ToList())
+            .ToOutbox(trackingJobId), cancellationToken);
         try { await unitOfWork.SaveChangesAsync(cancellationToken); }
         catch
         {
@@ -494,7 +592,6 @@ public sealed partial class AssignmentService
         }
 
         creditHolds.KeepAll();
-        await ChargeCapturedAiUsageAsync(teacher.TeacherId, AiFeatures.EssayOcr, ocrUsage);
 
         logger.LogInformation(
             "Batch class AI grading requested for AssignmentId={AssignmentId}, Submissions={SubmissionCount}, Messages={MessageCount}, TotalEssayQueued={EssayQuestionCount}",
@@ -509,10 +606,20 @@ public sealed partial class AssignmentService
         };
     }
 
-    /// <summary>A malformed rubric on one question must not abort grading of the others: treat it as "no rubric".</summary>
+    /// <summary>
+    /// The grading rubric for one question, every method scaled to the question's own score (a rubric written
+    /// before the score changed would otherwise grade on its old total). The stored rubric is left as it is.
+    /// A malformed rubric on one question must not abort grading of the others: treat it as "no rubric".
+    /// </summary>
     private EssayRubricInput.Payload BuildRubricOrEmpty(AssignmentQuestion question, Guid assignmentId)
     {
-        try { return EssayRubricInput.Build(question.Rubric, assignmentId, question.QuestionId); }
+        try
+        {
+            var rubric = question.Score > 0
+                ? EssayRubricScoreNormalizer.AlignToQuestionScore(question.Rubric, question.Score)
+                : question.Rubric;
+            return EssayRubricInput.Build(rubric, assignmentId, question.QuestionId);
+        }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             logger.LogWarning(ex, "Rubric of question {QuestionId} is unusable; treating it as missing", question.QuestionId);
@@ -651,7 +758,7 @@ public sealed partial class AssignmentService
             throw new ForbiddenException("Bạn không có quyền chấm bài thi này.");
         }
 
-        if (attempt.Assignment.Questions.Where(q => !q.IsDeleted && q.QuestionType == "ESSAY")
+        if (attempt.Assignment.Questions.Where(q => !q.IsDeleted && AssignmentQuestionTypes.IsEssay(q))
             .Any(q => !attempt.StudentAnswers.Any(a => a.QuestionId == q.QuestionId && a.Score.HasValue
                 && a.GradingStatus == GradingStatuses.TeacherConfirmed)))
             throw new BadRequestException("Confirm all essay grades before finalizing.");
@@ -713,18 +820,10 @@ public sealed partial class AssignmentService
         {
             for (var index = 0; index < questions.Count; index++)
             {
-                try
+                questionDtos[index] = questionDtos[index] with
                 {
-                    questionDtos[index] = questionDtos[index] with
-                    {
-                        Visual = await stemVisualService.GetPublishedAsync(questions[index], cancellationToken)
-                    };
-                }
-                catch (Exception exception) when (exception is not OperationCanceledException)
-                {
-                    logger.LogWarning(exception,
-                        "Could not load published stem visual for grading. QuestionId={QuestionId}", questions[index].QuestionId);
-                }
+                    Visual = await TryGetPublishedVisualAsync(questions[index], cancellationToken)
+                };
             }
         }
         var expiry = TimeSpan.FromMinutes(30);
@@ -807,6 +906,24 @@ public sealed partial class AssignmentService
             FigurePreviewUrls: previewUrls.Count == 0 ? null : previewUrls);
     }
 
+    private static readonly HashSet<string> ClientGradedByValues = new(StringComparer.Ordinal)
+    {
+        "AI", GradedByTypes.TeacherManual, GradedByTypes.AiAssistedApproved, GradedByTypes.AiOverridden
+    };
+
+    /// <summary>
+    /// The teacher may leave an answer ungraded or confirm it. AI_SUGGESTED / AI_FAILED are set only by the
+    /// AI pipeline: a client may echo the status the answer already has, but not claim one of those itself.
+    /// </summary>
+    private static string? ResolveClientGradingStatus(string? requested, string? current)
+    {
+        if (string.IsNullOrWhiteSpace(requested)) return null;
+        var normalized = requested.Trim().ToUpperInvariant();
+        if (normalized is GradingStatuses.Ungraded or GradingStatuses.TeacherConfirmed) return normalized;
+        if (string.Equals(normalized, current, StringComparison.OrdinalIgnoreCase)) return current;
+        throw new BadRequestException("Trạng thái chấm không hợp lệ.", "INVALID_GRADING_STATUS");
+    }
+
     public async Task<TeacherAttemptGradeResultDto> SaveTeacherAttemptGradesAsync(
         Guid assignmentId,
         Guid attemptId,
@@ -839,10 +956,17 @@ public sealed partial class AssignmentService
                 "INVALID_ATTEMPT_STATUS");
         }
 
-        if (input.ExpectedVersion is { } expectedVersion && expectedVersion != attempt.ConcurrencyToken)
+        // The version is required: without it a stale tab (or a save racing the AI result) silently overwrites
+        // newer grades. The grading screen always has it: every attempt it lists carries its version.
+        if (input.ExpectedVersion is not { } expectedVersion)
+        {
+            throw new BadRequestException("Thiếu phiên bản bài nộp. Vui lòng tải lại rồi chấm lại.", "GRADE_VERSION_REQUIRED");
+        }
+        if (expectedVersion != attempt.ConcurrencyToken)
         {
             throw new ConflictException("Bài nộp vừa thay đổi. Vui lòng tải lại rồi chấm lại.", "GRADE_CONFLICT");
         }
+        var gradesPublished = attempt.GradesPublishedAt is not null;
 
         var questions = attempt.Assignment.Questions.ToList();
         var questionIds = questions.Select(question => question.QuestionId).ToHashSet();
@@ -890,15 +1014,40 @@ public sealed partial class AssignmentService
                 attempt.StudentAnswers.Add(answer);
             }
 
+            var aiChanged = (grade.AiSuggestedScore is { } aiScore && aiScore != answer.AiSuggestedScore)
+                || (!string.IsNullOrWhiteSpace(grade.AiFeedbackJson) && grade.AiFeedbackJson != answer.AiFeedbackJson);
+            if (aiChanged && gradesPublished)
+            {
+                // Students already read the released AI feedback; only the teacher's own score/comment may change now.
+                throw new ConflictException(
+                    "Bài này đã công bố điểm, không thể thay kết quả AI. Hãy sửa điểm và nhận xét thủ công.",
+                    "GRADES_PUBLISHED");
+            }
+            if (grade.AiSuggestedScore is { } suggested && (suggested < 0 || suggested > question.Score))
+            {
+                throw new BadRequestException(
+                    $"Điểm AI gợi ý phải từ 0 đến {question.Score}.",
+                    "INVALID_AI_SUGGESTED_SCORE");
+            }
+            var status = ResolveClientGradingStatus(grade.GradingStatus, answer.GradingStatus);
+            if (status == GradingStatuses.TeacherConfirmed && roundedScore is null)
+            {
+                throw new BadRequestException("Không thể xác nhận câu chưa có điểm.", "INVALID_GRADING_STATUS");
+            }
+            if (!string.IsNullOrWhiteSpace(grade.GradedBy) && !ClientGradedByValues.Contains(grade.GradedBy))
+            {
+                throw new BadRequestException("Nguồn chấm điểm không hợp lệ.", "INVALID_GRADED_BY");
+            }
+
             answer.Score = roundedScore;
             if (grade.Comment is not null)
             {
                 answer.Feedback = string.IsNullOrWhiteSpace(grade.Comment) ? null : grade.Comment.Trim();
             }
 
-            if (grade.AiSuggestedScore.HasValue) answer.AiSuggestedScore = grade.AiSuggestedScore.Value;
+            if (grade.AiSuggestedScore.HasValue) answer.AiSuggestedScore = Math.Round(grade.AiSuggestedScore.Value, 2);
             if (!string.IsNullOrWhiteSpace(grade.AiFeedbackJson)) answer.AiFeedbackJson = grade.AiFeedbackJson;
-            if (!string.IsNullOrWhiteSpace(grade.GradingStatus)) answer.GradingStatus = grade.GradingStatus;
+            if (status is not null) answer.GradingStatus = status;
             if (!string.IsNullOrWhiteSpace(grade.GradedBy)) answer.GradedBy = grade.GradedBy;
 
             assignmentRepository.UpdateStudentAnswer(answer);

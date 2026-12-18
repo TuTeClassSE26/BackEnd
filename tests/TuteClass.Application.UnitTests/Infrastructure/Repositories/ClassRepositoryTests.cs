@@ -64,6 +64,30 @@ public sealed class ClassRepositoryTests
     }
 
     [Fact]
+    public async Task GetStudentSessionAttendance_ReturningStudent_HidesUnrecordedSessionsFromTimeAway()
+    {
+        await using var db = CreateDbContext();
+        var classId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        var day = new DateTime(2026, 9, 20, 0, 0, 0, DateTimeKind.Utc);
+        ClassSession Session(int dayOffset) => new() { SessionId = Guid.NewGuid(), ClassId = classId,
+            Status = "Scheduled", StartDateTime = day.AddDays(dayOffset), EndDateTime = day.AddDays(dayOffset).AddHours(1) };
+        var before = Session(0);
+        var away = Session(1);
+        var after = Session(3);
+        db.ClassSessions.AddRange(before, away, after);
+        db.Attendances.Add(new Attendance { Lesson = new Lesson { Session = before, SessionId = before.SessionId },
+            StudentId = studentId, Status = "Present" });
+        db.Set<ClassStudent>().Add(new ClassStudent { ClassId = classId, StudentId = studentId, Status = "Active",
+            JoinedAt = day.AddDays(-1), TuitionStartDate = new DateOnly(2026, 9, 22) });
+        await db.SaveChangesAsync();
+
+        var result = await new ClassRepository(db).GetStudentSessionAttendanceAsync(classId, studentId);
+
+        result.Select(session => session.SessionId).Should().BeEquivalentTo([before.SessionId, after.SessionId]);
+    }
+
+    [Fact]
     public async Task GetOwnedClassesWithStudentCountsAsync_StatusNull_ReturnsAllActiveAndCompleted_ExcludesSoftDeleted()
     {
         await using var db = CreateDbContext();

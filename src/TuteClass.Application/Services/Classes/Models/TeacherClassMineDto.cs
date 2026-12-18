@@ -10,5 +10,5 @@ public sealed record TeacherClassMineDto(
     int PendingApprovalCount,
     string? ImageUrl,
     string Status,
-    Guid? SubjectId = null,
-    string? GradeLevel = null);
+    Guid SubjectId = default,
+    string GradeLevel = "");

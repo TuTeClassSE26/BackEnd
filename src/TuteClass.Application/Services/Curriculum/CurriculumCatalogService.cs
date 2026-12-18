@@ -164,7 +164,9 @@ public sealed class CurriculumCatalogService(ICurriculumRepository curriculumRep
                 item.knowledge.CurriculumNodeId,
                 string.IsNullOrWhiteSpace(item.knowledge.Requirement)
                     ? item.knowledge.Name
-                    : $"{item.knowledge.Name}. {item.knowledge.Requirement}"))
+                    : $"{item.knowledge.Name}. {item.knowledge.Requirement}",
+                item.chapter?.Name,
+                item.lesson?.Name))
             .ToList();
 
         return new ResolvedCurriculumSelection(

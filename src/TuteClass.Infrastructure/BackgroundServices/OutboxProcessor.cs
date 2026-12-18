@@ -139,7 +139,8 @@ public sealed class OutboxProcessor(
                 Subject: command.Subject,
                 Grade: command.Grade,
                 Topic: command.Topic,
-                Rubric: command.Rubric);
+                Rubric: command.Rubric,
+                OwnerTeacherId: command.OwnerTeacherId);
 
             var succeeded = await essayGradingAiClient.IngestOfficialRubricAsync(request, cancellationToken);
             if (!succeeded)

@@ -29,4 +29,7 @@ public interface IAiCreditRepository
     Task<IReadOnlyList<Guid>> ListExpiredReservationIdsAsync(DateTime now, int take, CancellationToken ct);
 
     void AddUsageLog(AIRequest request);
+
+    /// <summary>Tracked newest usage log of a feature for a user, written at or after <paramref name="since"/>.</summary>
+    Task<AIRequest?> FindLatestUsageLogAsync(Guid userId, string feature, DateTime since, CancellationToken ct);
 }

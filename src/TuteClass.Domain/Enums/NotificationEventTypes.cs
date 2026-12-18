@@ -23,4 +23,5 @@ public static class NotificationEventTypes
     public const string SessionCommentCreated = "session.comment.created";
     public const string AttendanceAbsenceWarning = "attendance.absence_warning";
     public const string AttendanceAbsenceExceeded = "attendance.absence_exceeded";
+    public const string ClassCompleted = "class.completed";
 }

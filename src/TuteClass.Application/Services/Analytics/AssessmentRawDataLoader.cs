@@ -65,7 +65,7 @@ public sealed class AssessmentRawDataLoader(
             .Select(q => MapQuestion(q, answerMap, attempt))
             .ToList();
 
-        var isGraded = string.Equals(attempt.Status, AttemptStatuses.Graded, StringComparison.OrdinalIgnoreCase)
+        var isGraded = AttemptStatuses.HasFinalScore(attempt.Status)
             || attempt.Score.HasValue;
 
         return new RawAttemptData(

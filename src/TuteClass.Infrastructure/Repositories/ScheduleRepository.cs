@@ -98,6 +98,30 @@ public sealed partial class ScheduleRepository(ApplicationDbContext context,
                 .ThenInclude(classEntity => classEntity.ClassSettings)
             .SingleOrDefaultAsync(pattern => pattern.PatternId == patternId, cancellationToken);
 
+    public async Task<List<Guid>> GetSessionIdsWithAssignmentsAsync(
+        IReadOnlyCollection<Guid> sessionIds,
+        CancellationToken cancellationToken = default)
+    {
+        if (sessionIds.Count == 0)
+        {
+            return [];
+        }
+
+        var ids = sessionIds.ToList();
+        var direct = await _context.Assignments
+            .Where(assignment => assignment.SessionId != null && ids.Contains(assignment.SessionId.Value))
+            .Select(assignment => assignment.SessionId!.Value)
+            .Distinct()
+            .ToListAsync(cancellationToken);
+        var viaLesson = await _context.Assignments
+            .Where(assignment => assignment.LessonId != null && ids.Contains(assignment.Lesson!.SessionId))
+            .Select(assignment => assignment.Lesson!.SessionId)
+            .Distinct()
+            .ToListAsync(cancellationToken);
+
+        return direct.Union(viaLesson).ToList();
+    }
+
     public Task<List<ClassSession>> GetSessionsByPatternIdAsync(
         Guid patternId,
         CancellationToken cancellationToken = default)

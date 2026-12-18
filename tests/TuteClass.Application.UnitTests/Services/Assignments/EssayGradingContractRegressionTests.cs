@@ -66,13 +66,16 @@ public sealed class EssayGradingContractRegressionTests
     }
 
     [Fact]
-    public async Task SubmissionCompletion_RejectsNegativeDeductionsWithoutSaving()
+    public async Task SubmissionCompletion_RejectsNegativeDeductionsWithoutSavingAScore()
     {
-        await Assert.ThrowsAsync<TuteClass.Application.Common.Exceptions.BadRequestException>(() =>
-            service.HandleSubmissionGradingCompletedEventAsync(new(Guid.NewGuid(), Guid.NewGuid(), attempt.AttemptId, null, 8m, 10m, null,
-                [new(question.QuestionId, 8m, 8m, 10m, 10m, "AI", "[{\"step_index\":1,\"deduction\":-0.5}]", null, null, [], null)])));
-        work.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
-        Assert.Empty(attempt.StudentAnswers);
+        // An invalid AI result must not become a suggestion, nor poison the message (retry -> DLQ, nothing recorded):
+        // the question is marked AI_FAILED and the event is consumed.
+        await service.HandleSubmissionGradingCompletedEventAsync(new(Guid.NewGuid(), Guid.NewGuid(), attempt.AttemptId, null, 8m, 10m, null,
+            [new(question.QuestionId, 8m, 8m, 10m, 10m, "AI", "[{\"step_index\":1,\"deduction\":-0.5}]", null, null, [], null)]));
+        var answer = Assert.Single(attempt.StudentAnswers);
+        Assert.Equal(TuteClass.Domain.Enums.GradingStatuses.AiFailed, answer.GradingStatus);
+        Assert.Null(answer.AiSuggestedScore);
+        work.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -145,7 +148,10 @@ public sealed class EssayGradingContractRegressionTests
         await service.HandleSubmissionGradingCompletedEventAsync(new(Guid.NewGuid(), Guid.NewGuid(), attempt.AttemptId, null, 9m, 10m, null,
             [new(question.QuestionId, 9m, 9m, 10m, 10m, null, null, null, null, [], [])]));
         Assert.Empty(attempt.StudentAnswers);
-        work.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
+        // Only the "superseded" marker is saved, so the old batch's progress can still finish.
+        processed.Verify(x => x.AddAsync(It.Is<ProcessedEvent>(p => p.EventType == EssayBatchJobSnapshot.SupersededEventType),
+            It.IsAny<CancellationToken>()), Times.Once);
+        work.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Theory]
@@ -215,4 +221,54 @@ public sealed class EssayGradingContractRegressionTests
         processed.Verify(x => x.AddAsync(It.Is<ProcessedEvent>(p => p.EventType == "SUBMISSION_GRADING_FAILED"), It.IsAny<CancellationToken>()), Times.Once);
     }
     private bool HasAssignment(object payload) => JsonSerializer.Serialize(payload).Contains(assignment.AssignmentId.ToString());
+
+    [Fact]
+    public async Task RubricCompletion_ItemWithoutSteps_KeepsExistingRubric()
+    {
+        var original = JsonSerializer.Serialize(new RubricDto(Guid.NewGuid(), assignment.AssignmentId, question.QuestionId, false, null,
+            [new(1, "Teacher", 10m)], 10m, DateTime.UtcNow));
+        question.Rubric = original;
+        var batch = Guid.NewGuid();
+        outbox.Setup(x => x.GetByAggregateAsync("RubricGenerationSnapshot", batch.ToString(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new OutboxMessage { Payload = JsonSerializer.Serialize(new ScopedRubricGenerationSnapshot(null, assignment.AssignmentId,
+                [new(question.QuestionId, question.Content, question.Score, original)])) });
+
+        await service.HandleRubricBatchCompletedEventAsync(new(Guid.NewGuid(), batch, null, assignment.AssignmentId, "COMPLETED", 1, 1,
+            [new(question.QuestionId.ToString(), Guid.NewGuid().ToString(), false, "Concept", "Answer", [], [],
+                [new("M1", "Method", true, [])])]));
+
+        Assert.Equal(original, question.Rubric);
+        work.Verify(x => x.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Completion_ForPublishedAttempt_IsIgnored(bool batch)
+    {
+        attempt.GradesPublishedAt = DateTime.UtcNow;
+        var answer = new StudentAnswer { QuestionId = question.QuestionId, AiFeedbackJson = "{\"released\":true}",
+            AiSuggestedScore = 7m, GradingStatus = GradingStatuses.AiSuggested };
+        attempt.StudentAnswers.Add(answer);
+        if (batch)
+            await service.HandleSubmissionGradingCompletedEventAsync(new(Guid.NewGuid(), Guid.NewGuid(), attempt.AttemptId, null, 2m, 10m, null,
+                [new(question.QuestionId, 2m, 2m, 10m, 10m, "AI", null, null, null, [], null)]));
+        else
+            await service.HandleCompletedEventAsync(new(1, Guid.NewGuid(), Guid.NewGuid(), attempt.AttemptId,
+                question.QuestionId, 2m, "AI", null, null, DateTime.UtcNow));
+
+        Assert.Equal("{\"released\":true}", answer.AiFeedbackJson);
+        Assert.Equal(7m, answer.AiSuggestedScore);
+    }
+
+    [Fact]
+    public async Task Failure_ForPublishedAttempt_KeepsReleasedResult()
+    {
+        attempt.GradesPublishedAt = DateTime.UtcNow;
+        var answer = new StudentAnswer { QuestionId = question.QuestionId, GradingStatus = GradingStatuses.Ungraded };
+        attempt.StudentAnswers.Add(answer);
+        await service.HandleSubmissionGradingFailedEventAsync(new(1, Guid.NewGuid(), Guid.NewGuid(), attempt.AttemptId, null,
+            "TIMEOUT", "boom", DateTime.UtcNow));
+        Assert.Equal(GradingStatuses.Ungraded, answer.GradingStatus);
+    }
 }

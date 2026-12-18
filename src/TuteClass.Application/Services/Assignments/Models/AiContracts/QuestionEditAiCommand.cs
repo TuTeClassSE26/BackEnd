@@ -42,7 +42,17 @@ public sealed record QuestionEditSnapshot(
     [property: JsonPropertyName("explanation")] string? Explanation,
     [property: JsonPropertyName("score")] decimal Score,
     [property: JsonPropertyName("orderIndex")] int OrderIndex,
-    [property: JsonPropertyName("choices")] IReadOnlyList<QuestionEditChoiceSnapshot> Choices);
+    [property: JsonPropertyName("choices")] IReadOnlyList<QuestionEditChoiceSnapshot> Choices,
+    // The construction the current figure is drawn from, its role, and whether an image is shown.
+    [property: JsonPropertyName("figureSource")] string? FigureSource = null,
+    [property: JsonPropertyName("visualRole")] string? VisualRole = null,
+    [property: JsonPropertyName("hasFigure")] bool HasFigure = false,
+    // Where the question sits in the curriculum (school grade 1-12, chapter, lesson, level).
+    [property: JsonPropertyName("grade")] int? Grade = null,
+    [property: JsonPropertyName("chapterName")] string? ChapterName = null,
+    [property: JsonPropertyName("lessonName")] string? LessonName = null,
+    [property: JsonPropertyName("cognitiveLevel")] string? CognitiveLevel = null,
+    [property: JsonPropertyName("knowledgeName")] string? KnowledgeName = null);
 
 public sealed record QuestionEditChoiceSnapshot(
     [property: JsonPropertyName("label")] string? Label,
@@ -79,4 +89,12 @@ public sealed record QuestionEditResultJson(
     [property: JsonPropertyName("questionType")] string QuestionType,
     [property: JsonPropertyName("explanation")] string? Explanation,
     [property: JsonPropertyName("warning")] string? Warning,
-    [property: JsonPropertyName("choices")] IReadOnlyList<QuestionEditChoiceSnapshot> Choices);
+    [property: JsonPropertyName("choices")] IReadOnlyList<QuestionEditChoiceSnapshot> Choices,
+    // The teacher asked for a figure or the edited question relies on one.
+    [property: JsonPropertyName("needsVisual")] bool NeedsVisual = false,
+    // Construction of the figure that matches the edited question, when the AI could write one.
+    [property: JsonPropertyName("figureSource")] string? FigureSource = null,
+    // What applying the proposal does to the figure: none | keep | redraw | remove (decided by the AI service code).
+    [property: JsonPropertyName("figureAction")] string? FigureAction = null,
+    // Object key of the SVG the AI drew from FigureSource, shown with the proposal before it is applied.
+    [property: JsonPropertyName("figurePreviewKey")] string? FigurePreviewKey = null);

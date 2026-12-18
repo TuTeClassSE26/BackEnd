@@ -252,9 +252,26 @@ public sealed class SchedulesController(IScheduleService service) : ControllerBa
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<DeleteSessionResultDto>> DeleteSession(
         Guid sessionId,
+        [FromQuery] DeleteSessionScope scope = DeleteSessionScope.Single,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await service.DeleteSessionAsync(sessionId, scope, cancellationToken);
+        return Ok(result);
+    }
+
+    /// <summary>Xem trước số buổi bị xóa / giữ lại cho từng phạm vi xóa.</summary>
+    [Authorize(Roles = RoleNames.Teacher)]
+    [HttpGet("sessions/{sessionId:guid}/delete-preview")]
+    [ProducesResponseType(typeof(DeleteSessionPreviewDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<DeleteSessionPreviewDto>> PreviewDeleteSession(
+        Guid sessionId,
         CancellationToken cancellationToken)
     {
-        var result = await service.DeleteSessionAsync(sessionId, cancellationToken);
+        var result = await service.PreviewDeleteSessionAsync(sessionId, cancellationToken);
         return Ok(result);
     }
 
@@ -273,6 +290,23 @@ public sealed class SchedulesController(IScheduleService service) : ControllerBa
     {
         var result = await service.ConvertToRecurringAsync(sessionId, request.ToInput(), cancellationToken);
         return StatusCode(StatusCodes.Status201Created, result);
+    }
+
+    [Authorize(Roles = RoleNames.Teacher)]
+    [HttpPost("patterns/{patternId:guid}/preview")]
+    [ProducesResponseType(typeof(PatternUpdatePreviewDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<PatternUpdatePreviewDto>> PreviewPatternUpdate(
+        Guid patternId,
+        [FromBody] UpdatePatternRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await service.PreviewPatternUpdateAsync(patternId, request.ToInput(), cancellationToken);
+        return Ok(result);
     }
 
     [Authorize(Roles = RoleNames.Teacher)]

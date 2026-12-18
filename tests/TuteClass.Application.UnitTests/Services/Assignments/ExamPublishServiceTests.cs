@@ -455,7 +455,9 @@ public sealed class ExamPublishServiceTests
                 It.Is<OutboxMessage>(message =>
                     message.EventType == OfficialRubricIngestAiContract.EventType
                     && message.AggregateId == questionId.ToString()
-                    && message.Status == OutboxMessageStatus.Pending),
+                    && message.Status == OutboxMessageStatus.Pending
+                    // Indexed rubric is private to the teacher who published the exam.
+                    && OfficialRubricIngestAiContract.Deserialize(message.Payload)!.OwnerTeacherId == _teacherId.ToString()),
                 It.IsAny<CancellationToken>()),
             Times.Once);
         _assignmentRepositoryMock.Verify(

@@ -45,9 +45,12 @@ public sealed partial class AssignmentRepository
             && !a.IsRemovedFromBank && (a.Status == AssignmentStatuses.Published || a.Status == AssignmentStatuses.Closed));
 
     public async Task<AssignmentBankPage> GetBankPageAsync(Guid teacherId, Guid? folderId, string? search,
-        int page, int pageSize, CancellationToken cancellationToken = default)
+        int page, int pageSize, (Guid SubjectId, string GradeLevel)? classScope = null, CancellationToken cancellationToken = default)
     {
         var query = BankAssignments(teacherId).Where(a => a.FolderId == folderId);
+        if (classScope is { } scope)
+            query = query.Where(a => context.Classes.IgnoreQueryFilters()
+                .Any(c => c.ClassId == a.ClassId && c.SubjectId == scope.SubjectId && c.GradeLevel == scope.GradeLevel));
         if (!string.IsNullOrWhiteSpace(search))
         {
             var term = search.Trim().ToLowerInvariant();

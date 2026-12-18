@@ -234,6 +234,9 @@ public sealed partial class AssignmentService
         var questionType = patch.QuestionType;
         var sanitizedChoices = patch.Choices;
         var explanation = patch.Explanation;
+        // A correction without explanation falls back to the generated one when questions are merged, so a
+        // solution the teacher (or an applied AI edit) emptied is stored as "" to stay empty.
+        var storedExplanation = explanation ?? (originalQuestion.Explanation is null ? null : string.Empty);
         var choicesJson = JsonSerializer.Serialize(sanitizedChoices, JsonOptions);
         var tags = await ResolveEditedTagsAsync(job, input, originalQuestion, cancellationToken);
 
@@ -252,7 +255,7 @@ public sealed partial class AssignmentService
                 Score = score,
                 OrderIndex = orderIndex,
                 ChoicesJson = choicesJson,
-                Explanation = explanation,
+                Explanation = storedExplanation,
                 Rubric = input.Rubric ?? originalQuestion.Rubric,
                 CurriculumNodeId = tags.NodeId,
                 CognitiveLevel = tags.Level,
@@ -269,7 +272,7 @@ public sealed partial class AssignmentService
             existingCorrection.Score = score;
             existingCorrection.OrderIndex = orderIndex;
             existingCorrection.ChoicesJson = choicesJson;
-            existingCorrection.Explanation = explanation;
+            existingCorrection.Explanation = storedExplanation;
             if (!string.IsNullOrWhiteSpace(input.Rubric))
             {
                 existingCorrection.Rubric = input.Rubric;
@@ -290,9 +293,10 @@ public sealed partial class AssignmentService
         examImportJobRepository.Update(job);
 
         var materialChange = patch.Content != originalQuestion.Content || questionType != originalQuestion.QuestionType
-            || explanation != originalQuestion.Explanation
+            || storedExplanation != originalQuestion.Explanation
             || JsonSerializer.Serialize(sanitizedChoices, JsonOptions) != JsonSerializer.Serialize(originalQuestion.Choices, JsonOptions)
-            || !string.IsNullOrWhiteSpace(input.Rubric) && input.Rubric != originalQuestion.Rubric;
+            || !string.IsNullOrWhiteSpace(input.Rubric) && input.Rubric != originalQuestion.Rubric
+            || input.DropFigure || !string.IsNullOrWhiteSpace(input.FigureSource);
         if (stemVisualService is not null && materialChange)
         {
             // The editor re-sends every field on each autosave, and the teacher-facing explanation/content can
@@ -303,7 +307,7 @@ public sealed partial class AssignmentService
             if (edit is System.Text.Json.Nodes.JsonObject editObject)
             {
                 if (patch.Content == originalQuestion.Content) editObject.Remove("content");
-                if (explanation == originalQuestion.Explanation) editObject.Remove("explanation");
+                if (storedExplanation == originalQuestion.Explanation) editObject.Remove("explanation");
                 if (JsonSerializer.Serialize(sanitizedChoices, JsonOptions) == JsonSerializer.Serialize(originalQuestion.Choices, JsonOptions))
                     editObject.Remove("choices");
                 if (questionType == originalQuestion.QuestionType) editObject.Remove("questionType");

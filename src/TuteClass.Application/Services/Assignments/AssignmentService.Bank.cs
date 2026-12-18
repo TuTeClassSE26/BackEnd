@@ -11,7 +11,7 @@ namespace TuteClass.Application.Services.Assignments;
 public sealed partial class AssignmentService
 {
     public async Task<AssignmentBankPage> GetAssignmentBankAsync(Guid? folderId, string? search,
-        int page = 1, int pageSize = 20, CancellationToken cancellationToken = default)
+        int page = 1, int pageSize = 20, Guid? forClassId = null, CancellationToken cancellationToken = default)
     {
         ValidateBankId(folderId);
         if (page < 1 || pageSize is < 1 or > 100 || (long)(page - 1) * pageSize > int.MaxValue
@@ -19,7 +19,16 @@ public sealed partial class AssignmentService
             throw new BadRequestException("Invalid bank search or pagination.");
         var teacher = await TeacherAuthorizationHelper.RequireTeacherAsync(currentUser, userRepository, logger, cancellationToken);
         if (folderId.HasValue) await RequireBankFolderAsync(folderId.Value, teacher.TeacherId, cancellationToken);
-        return await assignmentRepository.GetBankPageAsync(teacher.TeacherId, folderId, search, page, pageSize, cancellationToken);
+        // Choosing for a class: only assignments of the same subject and grade (the ones it can be given to).
+        (Guid SubjectId, string GradeLevel)? scope = null;
+        if (forClassId.HasValue)
+        {
+            var facts = await assignmentRepository.GetClassFactsAsync(forClassId.Value, cancellationToken)
+                        ?? throw new NotFoundException("Không tìm thấy lớp.");
+            scope = (facts.SubjectId, facts.GradeLevel);
+        }
+
+        return await assignmentRepository.GetBankPageAsync(teacher.TeacherId, folderId, search, page, pageSize, scope, cancellationToken);
     }
 
     public async Task<AssignmentFolderListing> GetAssignmentFoldersAsync(Guid? parentFolderId, CancellationToken cancellationToken = default)

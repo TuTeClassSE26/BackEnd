@@ -443,7 +443,9 @@ public sealed class ClassService(
         }
         else
         {
-            selected = enrollments[0];
+            // Ưu tiên lớp đang hoạt động; chỉ chọn lớp đã hoàn thành khi không còn lớp nào hoạt động.
+            selected = enrollments.FirstOrDefault(e => e.Class?.Status == ClassStatus.Active.ToString())
+                ?? enrollments[0];
         }
 
         var classDtos = enrollments.Select(MapEnrollment).ToList();
@@ -485,7 +487,8 @@ public sealed class ClassService(
             SubjectName: subject.SubjectName,
             GradeLevel: cls.GradeLevel,
             TeacherDisplayName: teacherUser.FullName,
-            EnrollmentStatus: ClassStudentStatus.Active.ToString());
+            EnrollmentStatus: ClassStudentStatus.Active.ToString(),
+            ClassStatus: cls.Status);
     }
 
     private static StudentClassOverviewDetailDto MapOverview(
@@ -542,6 +545,13 @@ public sealed class ClassService(
         var classEntity = await EnsureTeacherOwnsClassAsync(input.ClassId, cancellationToken);
 
         var statusFilter = NormalizeEnrollmentStatusFilter(input.Status);
+        if (statusFilter is not null && !StudentListStatuses.Contains(statusFilter))
+        {
+            throw new BadRequestException(
+                "Status must be Active, Left, or Removed.",
+                "ClassStudent.InvalidStatus");
+        }
+
         var academicLevelFilter = NormalizeAcademicLevelFilter(input.AcademicLevel);
         var (sortBy, descending) = NormalizeStudentSort(input.SortBy, input.SortDirection);
         var page = input.Page < 1 ? 1 : input.Page;
@@ -565,7 +575,7 @@ public sealed class ClassService(
         var (items, totalCount) = await classRepository.GetEnrollmentsForClassAsync(
             input.ClassId,
             statusFilter,
-            statuses: null,
+            statuses: StudentListStatuses,
             input.Q,
             usesComputedFields ? 0 : skip,
             usesComputedFields ? int.MaxValue : pageSize,
@@ -725,8 +735,7 @@ public sealed class ClassService(
         var sourceClass = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
         var targetClass = await EnsureTeacherOwnsClassAsync(input.TargetClassId, cancellationToken);
 
-        if (sourceClass.SubjectId != targetClass.SubjectId ||
-            !string.Equals(sourceClass.GradeLevel, targetClass.GradeLevel, StringComparison.Ordinal))
+        if (sourceClass.SubjectId != targetClass.SubjectId)
         {
             logger.LogWarning(
                 "Student class change rejected; different subject. RequestedByUserId={RequestedByUserId}, " +
@@ -739,8 +748,25 @@ public sealed class ClassService(
                 sourceClass.SubjectId,
                 targetClass.SubjectId);
             throw new ConflictException(
-                "Students can only be transferred between classes with the same subject and grade level.",
+                "Students can only be transferred between classes with the same subject.",
                 "ClassStudent.DifferentSubject");
+        }
+
+        if (!string.Equals(sourceClass.GradeLevel, targetClass.GradeLevel, StringComparison.Ordinal))
+        {
+            logger.LogWarning(
+                "Student class change rejected; different grade level. RequestedByUserId={RequestedByUserId}, " +
+                "StudentId={StudentId}, SourceClassId={SourceClassId}, TargetClassId={TargetClassId}, " +
+                "SourceGradeLevel={SourceGradeLevel}, TargetGradeLevel={TargetGradeLevel}",
+                currentUser.UserId,
+                studentId,
+                sourceClass.ClassId,
+                targetClass.ClassId,
+                sourceClass.GradeLevel,
+                targetClass.GradeLevel);
+            throw new ConflictException(
+                "Students can only be transferred between classes with the same grade level.",
+                "ClassStudent.DifferentGradeLevel");
         }
 
         if (!string.Equals(targetClass.Status, ClassStatus.Active.ToString(), StringComparison.Ordinal))
@@ -830,10 +856,8 @@ public sealed class ClassService(
         }
         else
         {
+            PrepareReEnrollment(targetEnrollment, joinedAt);
             targetEnrollment.Status = ClassStudentStatus.Active.ToString();
-            targetEnrollment.JoinedAt = joinedAt;
-            targetEnrollment.TuitionStartDate = null;
-            targetEnrollment.TuitionEndDate = null;
         }
 
         sourceEnrollment.Status = ClassStudentStatus.Removed.ToString();
@@ -872,7 +896,7 @@ public sealed class ClassService(
             targetClass.ClassId,
             targetClass.ClassName,
             targetEnrollment.Status,
-            joinedAt);
+            targetEnrollment.JoinedAt);
     }
 
     public Task<ManageJoinRequestResultDto> ApproveJoinRequestAsync(
@@ -1268,6 +1292,14 @@ public sealed class ClassService(
             todo.CreatedAt,
             todo.UpdatedAt);
 
+    // Danh sách học viên chỉ gồm học sinh đã vào lớp; yêu cầu chờ duyệt / bị từ chối nằm ở trang duyệt.
+    private static readonly string[] StudentListStatuses =
+    [
+        ClassStudentStatus.Active.ToString(),
+        ClassStudentStatus.Left.ToString(),
+        ClassStudentStatus.Removed.ToString()
+    ];
+
     private static string? NormalizeEnrollmentStatusFilter(string? status)
     {
         if (string.IsNullOrWhiteSpace(status))
@@ -1402,6 +1434,7 @@ public sealed class ClassService(
         IReadOnlyList<ClassStudent> enrollments, ClassAttendanceFactsDto facts)
     {
         var present = facts.PresentPairs.Select(pair => (pair.StudentId, pair.SessionId)).ToHashSet();
+        var recorded = (facts.RecordedPairs ?? []).Select(pair => (pair.StudentId, pair.SessionId)).ToHashSet();
         var counts = new Dictionary<Guid, ClassStudentAttendanceCountsDto>(enrollments.Count);
         foreach (var enrollment in enrollments)
         {
@@ -1414,7 +1447,12 @@ public sealed class ClassService(
             var leftAt = enrollment.Status is "Left" or "Removed"
                 ? enrollment.UpdatedAt ?? enrollment.JoinedAt : (DateTime?)null;
             var eligible = facts.Sessions.Where(session => session.StartDateTime >= enrollment.JoinedAt
-                && (leftAt is null || session.EndDateTime <= leftAt.Value)).ToList();
+                && (leftAt is null || session.EndDateTime <= leftAt.Value)
+                // Before the current stint only sessions that took attendance for this student count,
+                // so sessions held while they were out of the class are not reported as absences.
+                && (enrollment.TuitionStartDate is not DateOnly stintStart
+                    || DateOnly.FromDateTime(session.StartDateTime.AddHours(7)) >= stintStart
+                    || recorded.Contains((enrollment.StudentId, session.SessionId)))).ToList();
             counts[enrollment.StudentId] = new(
                 eligible.Count(session => present.Contains((enrollment.StudentId, session.SessionId))),
                 eligible.Count);
@@ -2033,10 +2071,8 @@ public sealed class ClassService(
         else
         {
             enrollment = existingEnrollment;
+            PrepareReEnrollment(enrollment, joinedAt);
             enrollment.Status = enrollmentStatus.ToString();
-            enrollment.JoinedAt = joinedAt;
-            enrollment.TuitionStartDate = null;
-            enrollment.TuitionEndDate = null;
         }
 
         invitation.UsedCount++;
@@ -2165,6 +2201,26 @@ public sealed class ClassService(
             enrollment.ClassStudentId,
             enrollment.Status,
             leftAt);
+    }
+
+    /// <summary>
+    /// Call before changing the status of a reused enrollment. JoinedAt is where the student's history
+    /// in the class starts (scores, assessments, attendance are read from it), so a returning member keeps it.
+    /// The new stint is recorded in TuitionStartDate, so the time away is not billed.
+    /// </summary>
+    private static void PrepareReEnrollment(ClassStudent enrollment, DateTime now)
+    {
+        // A rejected re-join request still carries the TuitionStartDate of an earlier return.
+        var wasMember = enrollment.Status == ClassStudentStatus.Left.ToString()
+            || enrollment.Status == ClassStudentStatus.Removed.ToString()
+            || enrollment.TuitionStartDate is not null;
+        if (!wasMember)
+        {
+            enrollment.JoinedAt = now;
+        }
+
+        enrollment.TuitionStartDate = wasMember ? DateOnly.FromDateTime(now.AddHours(7)) : null;
+        enrollment.TuitionEndDate = null;
     }
 
     private static bool CanRestoreEnrollment(string? status)
@@ -2309,7 +2365,18 @@ public sealed class ClassService(
         classEntity.Description = string.IsNullOrWhiteSpace(input.Description) ? null : input.Description.Trim();
         classEntity.FeeType = input.FeeType.Trim();
         classEntity.FeeAmount = input.FeeAmount;
+        var completedStatus = ClassStatus.Completed.ToString();
+        var becameCompleted = !string.Equals(classEntity.Status, completedStatus, StringComparison.Ordinal)
+            && string.Equals(input.Status.Trim(), completedStatus, StringComparison.Ordinal);
         classEntity.Status = input.Status.Trim();
+        if (becameCompleted)
+        {
+            // Báo cho học sinh đang học trong lớp qua chuông thông báo; giáo viên không nhận.
+            var studentUserIds = await classRepository.GetActiveStudentUserIdsForClassAsync(classId, cancellationToken);
+            await notificationOutboxWriter.EnqueueAsync(
+                NotificationEvents.ClassCompleted(classId, trimmedClassName, dateTime.UtcNow, studentUserIds ?? []),
+                cancellationToken);
+        }
 
         if (classEntity.ClassSettings is null)
         {

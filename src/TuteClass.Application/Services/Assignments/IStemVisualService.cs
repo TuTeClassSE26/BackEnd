@@ -26,4 +26,9 @@ public interface IStemVisualService
     Task RemoveOptionalAsync(Guid jobId, Guid questionId, VisualSelectionInput input, CancellationToken cancellationToken);
     // Caller must already have authorized the student/teacher against the published assignment.
     Task<PublishedVisualDto?> GetPublishedAsync(AssignmentQuestion question, CancellationToken cancellationToken);
+    // The figure the current question version is drawn from, for an AI edit to redraw it; null for legacy questions.
+    Task<QuestionFigureContext?> GetFigureContextAsync(Guid jobId, Guid questionId, CancellationToken cancellationToken);
 }
+
+/// <summary>Hidden construction, its role, and whether a generated image is currently shown.</summary>
+public sealed record QuestionFigureContext(string? FigureSource, string? VisualRole, bool HasFigure);
