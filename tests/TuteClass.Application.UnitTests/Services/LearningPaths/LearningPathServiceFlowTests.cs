@@ -375,6 +375,20 @@ public sealed class LearningPathServiceFlowTests
         _notifications.Should().Contain(n => n.EventType == NotificationEventTypes.LearningPathNeedsSupport
                                              && n.RecipientUserIds.Contains(_teacherUserId));
 
+        // Out of attempts, the checkpoint can still be redone as practice: every try is counted, but it stays failed
+        // and no second remedial session is added.
+        var extra = await AsStudent(s => s.SubmitActivityAsync(checkpoint.ActivityId, Answer(checkpoint.ActivityId, _ => true)));
+        extra.IsPractice.Should().BeTrue();
+        extra.ScorePercent.Should().Be(100m);
+        extra.AttemptCount.Should().Be(checkpoint.MaxAttempts + 1);
+        extra.AttemptsLeft.Should().Be(0);
+        extra.PlanChanges.Should().BeEmpty();
+        var storedCheckpoint = StoredActivity(checkpoint.ActivityId);
+        storedCheckpoint.AttemptCount.Should().Be(checkpoint.MaxAttempts + 1);
+        storedCheckpoint.Passed.Should().BeFalse();
+        storedCheckpoint.BestScorePercent.Should().Be(0m);
+        storedCheckpoint.Status.Should().Be(LearningActivityStatuses.Completed);
+
         var withRemedial = await AsTeacher(s => s.GetForTeacherAsync(pathId));
         var stageBNow = withRemedial.Stages.Single(s => s.StageId == stageB.StageId);
         stageBNow.RemedialCount.Should().Be(1);
@@ -401,15 +415,21 @@ public sealed class LearningPathServiceFlowTests
         reportB.DeltaFromPreTest.Should().Be(100m);
         reportB.RemedialCount.Should().Be(1);
 
-        // A finished path can be redone as practice: graded with answers, but progress and the report do not move.
+        // A finished path can be redone as practice: graded with answers and counted as one more attempt, but
+        // progress, scores and the report do not move.
         var practice = await AsStudent(s => s.SubmitActivityAsync(current.ActivityId, Answer(current.ActivityId, _ => false)));
         practice.IsPractice.Should().BeTrue();
         practice.ScorePercent.Should().Be(0m);
         practice.RevealedContent.Should().NotBeNull();
         practice.PathStatus.Should().Be(LearningPathStatuses.Completed);
+        practice.AttemptCount.Should().Be(2);
         var after = await AsStudent(s => s.GetReportAsync(pathId));
         after.FinalTestPercent.Should().Be(100m);
-        StoredActivity(current.ActivityId).AttemptCount.Should().Be(1);
+        var storedFinal = StoredActivity(current.ActivityId);
+        storedFinal.AttemptCount.Should().Be(2);
+        storedFinal.BestScorePercent.Should().Be(100m);
+        storedFinal.LastScorePercent.Should().Be(100m);
+        storedFinal.Passed.Should().BeTrue();
     }
 
     private ActivitySubmission MatchAll(Guid activityId)

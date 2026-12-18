@@ -5,6 +5,8 @@ namespace TuteClass.Application.Services.Users.Validators;
 
 public sealed class UpdateMyProfileValidator : AbstractValidator<UpdateMyProfileInput>
 {
+    private const int MinAgeYears = 5;
+
     public UpdateMyProfileValidator()
     {
         RuleFor(x => x.FullName)
@@ -28,8 +30,10 @@ public sealed class UpdateMyProfileValidator : AbstractValidator<UpdateMyProfile
             .When(x => !string.IsNullOrWhiteSpace(x.ParentPhone));
 
         RuleFor(x => x.DateOfBirth)
-            .LessThan(DateTime.UtcNow.Date.AddDays(1))
-            .When(x => x.DateOfBirth.HasValue)
-            .WithMessage("Date of birth cannot be in the future.");
+            .Must(dob => dob!.Value.Date <= DateTime.UtcNow.Date.AddYears(-MinAgeYears))
+            .WithMessage($"Student must be at least {MinAgeYears} years old.")
+            .Must(dob => dob!.Value.Date >= new DateTime(1900, 1, 1))
+            .WithMessage("Date of birth is not valid.")
+            .When(x => x.DateOfBirth.HasValue);
     }
 }
