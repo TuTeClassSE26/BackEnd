@@ -131,8 +131,12 @@ public sealed class TuitionServiceCycleTests
 
         var periods = TuitionService.SynchronizeMonthlyCycles(c, [], Now).Added;
 
-        periods.Should().ContainSingle();
-        var invoice = periods.Single();
+        // The session on 05/10 starts the next period (05/10–04/11) instead of falling in a gap.
+        periods.Should().HaveCount(2);
+        periods[1].PeriodStart.Should().Be(new DateTime(2026, 10, 4, 17, 0, 0, DateTimeKind.Utc));
+        periods[1].Units.Should().Be(1);
+        periods[1].Status.Should().Be("Draft");
+        var invoice = periods[0];
         invoice.PeriodStart.Should().Be(new DateTime(2026, 10, 1, 17, 0, 0, DateTimeKind.Utc));
         invoice.PeriodEnd.Should().Be(new DateTime(2026, 10, 4, 17, 0, 0, DateTimeKind.Utc));
         invoice.Units.Should().Be(2);
@@ -160,5 +164,69 @@ public sealed class TuitionServiceCycleTests
         c.FeeAmount = 250000;
         TuitionService.SynchronizeMonthlyCycles(c, periods, new DateTime(2026, 11, 2, 0, 0, 0, DateTimeKind.Utc));
         periods[0].Amount.Should().Be(400000);
+    }
+
+    private static ClassEntity MonthlyClass(DateOnly start, DateOnly end, params DateTime[] sessionStartsUtc)
+    {
+        var c = Classroom(count: 0);
+        c.FeeType = "Monthly";
+        c.ClassSettings!.TuitionPerSessionPricing = false;
+        c.ClassSettings.TuitionCycleMonths = 1;
+        c.ClassSettings.TuitionStartDate = start;
+        c.ClassSettings.TuitionEndDate = end;
+        c.ClassStudents.Single().JoinedAt = start.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc).AddHours(-7);
+        foreach (var s in sessionStartsUtc)
+            c.ClassSessions.Add(new ClassSession { Status = "Completed", StartDateTime = s, EndDateTime = s.AddHours(1) });
+        return c;
+    }
+
+    private static DateTime Utc(int month, int day) => new(2026, month, day, 1, 0, 0, DateTimeKind.Utc);
+
+    [Fact]
+    public void Monthly_RangeShorterThanCycle_NextPeriodStartsRightAfter_NoSessionIsSkipped()
+    {
+        // Range 02/10–04/10, cycle 1 month: sessions on 10/10 and 20/10 used to fall in a gap and were never billed.
+        var c = MonthlyClass(new DateOnly(2026, 10, 2), new DateOnly(2026, 10, 4),
+            Utc(10, 3), Utc(10, 10), Utc(10, 20), Utc(11, 3));
+
+        var periods = TuitionService.SynchronizeMonthlyCycles(c, [], new DateTime(2026, 11, 30, 0, 0, 0, DateTimeKind.Utc)).Added;
+
+        periods.Sum(i => i.Units).Should().Be(4);
+        periods.Should().HaveCount(2);
+        periods[0].Units.Should().Be(1);
+        periods[0].PeriodEnd.Should().Be(new DateTime(2026, 10, 4, 17, 0, 0, DateTimeKind.Utc));
+        periods[1].PeriodStart.Should().Be(periods[0].PeriodEnd);
+        periods[1].PeriodEnd.Should().Be(new DateTime(2026, 11, 4, 17, 0, 0, DateTimeKind.Utc));
+        periods[1].Units.Should().Be(3);
+    }
+
+    [Fact]
+    public void Monthly_RangeLongerThanCycle_PeriodsDoNotOverlap_NoSessionIsCountedTwice()
+    {
+        // Range 01/10–15/11, cycle 1 month: a session on 05/11 used to sit in two draft periods at once.
+        var c = MonthlyClass(new DateOnly(2026, 10, 1), new DateOnly(2026, 11, 15),
+            Utc(10, 5), Utc(11, 5), Utc(11, 20));
+
+        var periods = TuitionService.SynchronizeMonthlyCycles(c, [], new DateTime(2026, 11, 25, 0, 0, 0, DateTimeKind.Utc)).Added;
+
+        periods.SelectMany(i => i.Sessions).Select(s => s.SessionId).Should().OnlyHaveUniqueItems();
+        periods.Sum(i => i.Units).Should().Be(3);
+        periods[0].Units.Should().Be(2);
+        periods[1].PeriodStart.Should().Be(periods[0].PeriodEnd);
+        periods[1].Units.Should().Be(1);
+    }
+
+    [Fact]
+    public void Monthly_PeriodsStayContiguousAcrossShortMonths()
+    {
+        // Range ends 30/01 (next period starts 31/01); later periods must keep chaining with no gap or overlap.
+        var c = MonthlyClass(new DateOnly(2026, 1, 1), new DateOnly(2026, 1, 30),
+            Utc(1, 10), Utc(2, 15), Utc(3, 1), Utc(3, 30), Utc(4, 15));
+
+        var periods = TuitionService.SynchronizeMonthlyCycles(c, [], new DateTime(2026, 5, 31, 0, 0, 0, DateTimeKind.Utc)).Added;
+
+        periods.Sum(i => i.Units).Should().Be(5);
+        for (var index = 1; index < periods.Count; index++)
+            periods[index].PeriodStart.Should().Be(periods[index - 1].PeriodEnd);
     }
 }

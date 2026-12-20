@@ -45,8 +45,18 @@ public sealed partial class LearningPathService
 
         // A finished activity (or any activity of a finished path) is redone as practice: graded and shown with its
         // answers, but the recorded progress, scores, adaptation and the teacher's report stay as they were.
+        // Only the attempt counter moves, so the student sees how many times the task was really done. The unlock
+        // rules read AttemptCount only while an activity is AVAILABLE, so counting a finished one changes nothing else.
         if (path.Status != LearningPathStatuses.Published || LearningProgressEngine.IsFinished(activity))
+        {
+            if (LearningProgressEngine.IsFinished(activity))
+            {
+                activity.AttemptCount++;
+                activity.UpdatedAt = DateTime.UtcNow;
+                await unitOfWork.SaveChangesAsync(cancellationToken);
+            }
             return PracticeResult(path, activity, grade);
+        }
 
         var now = DateTime.UtcNow;
         var existingIds = TreeIds(path);
