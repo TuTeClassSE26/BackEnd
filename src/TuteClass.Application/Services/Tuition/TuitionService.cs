@@ -814,10 +814,13 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
             var overrideRanges = entries.Where(e => e.Override is not null).Select(e => e.Override!).ToList();
             DateTime? maxOverrideEnd = overrideRanges.Count == 0 ? null
                 : overrideRanges.Max(o => o.EndDate?.ToDateTime(TimeOnly.MinValue) ?? LocalDate(now));
+            // Sessions up to the end of an adjusted range are normally left out (the teacher moved the start date past
+            // them), except those an earlier open invoice of the same student already holds: those stay billed there.
+            var keptByOtherDrafts = remainingDrafts.SelectMany(d => d.Sessions.Select(x => x.SessionId)).ToHashSet();
             var completed = classroom.ClassSessions.Where(s => IsCompletedSession(s, now)
                 && LocalDate(s.StartDateTime) >= firstDate
                 && LocalDate(s.StartDateTime) <= lastDate
-                && (!maxOverrideEnd.HasValue || LocalDate(s.StartDateTime) > maxOverrideEnd.Value)
+                && (!maxOverrideEnd.HasValue || LocalDate(s.StartDateTime) > maxOverrideEnd.Value || keptByOtherDrafts.Contains(s.SessionId))
                 && (!effective.HasValue || s.StartDateTime >= effective.Value)
                 && !consumedSessionIds.Contains(s.SessionId)
                 && !published.Any(i => i.Sessions.Any(x => x.SessionId == s.SessionId)
@@ -838,6 +841,11 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                 entries.Add((draft, batches[index], null));
             }
 
+            // Number the periods in date order, like the monthly path, so an adjusted invoice keeps its place
+            // instead of jumping ahead of the earlier ones.
+            entries = entries.OrderBy(e => e.Override is not null
+                ? e.Override.StartDate.ToDateTime(TimeOnly.MinValue)
+                : (e.Batch.Count > 0 ? LocalDate(e.Batch[0].StartDateTime) : DateTime.MaxValue)).ToList();
             foreach (var (boundDraft, batch, ov) in entries)
             {
                 var invoice = boundDraft ?? new TuitionInvoice
