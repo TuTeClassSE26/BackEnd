@@ -208,6 +208,38 @@ public sealed class SubscriptionPostgresTests(SubscriptionPostgresFixture fixtur
     }
 
     [PostgresFact]
+    public async Task Seed_UpgradesUntouchedLegacyDefaults_ButKeepsAdminConfiguredPlans()
+    {
+        await using (var setup = fixture.Db())
+        {
+            var monthly = await setup.Set<ServicePlan>().SingleAsync(x => x.Code == ServicePlanCode.Monthly);
+            var yearly = await setup.Set<ServicePlan>().SingleAsync(x => x.Code == ServicePlanCode.Yearly);
+            monthly.PriceVnd = 0; monthly.IsAvailable = false;   // legacy default, never touched by an admin
+            yearly.PriceVnd = 500000; yearly.IsAvailable = false;  // admin set a price but has not opened it for sale
+            await setup.SaveChangesAsync();
+            await new ServicePlanSeeder().SeedAsync(setup, default);
+        }
+        await using var check = fixture.Db();
+        var plans = await check.Set<ServicePlan>().AsNoTracking().ToDictionaryAsync(x => x.Code);
+        plans[ServicePlanCode.Monthly].PriceVnd.Should().Be(299000);
+        plans[ServicePlanCode.Monthly].IsAvailable.Should().BeTrue();
+        plans[ServicePlanCode.Yearly].PriceVnd.Should().Be(500000);
+        plans[ServicePlanCode.Yearly].IsAvailable.Should().BeFalse();
+
+        await using (var reset = fixture.Db())
+        {
+            var yearly = await reset.Set<ServicePlan>().SingleAsync(x => x.Code == ServicePlanCode.Yearly);
+            yearly.PriceVnd = 0; yearly.IsAvailable = false;
+            await reset.SaveChangesAsync();
+            await new ServicePlanSeeder().SeedAsync(reset, default);
+        }
+        await using var final = fixture.Db();
+        var upgraded = await final.Set<ServicePlan>().AsNoTracking().SingleAsync(x => x.Code == ServicePlanCode.Yearly);
+        upgraded.PriceVnd.Should().Be(2999000);
+        upgraded.IsAvailable.Should().BeTrue();
+    }
+
+    [PostgresFact]
     public async Task CreateTimeout_RecoversExistingProviderLinkWithoutAnotherOrder()
     {
         var teacher = await SeedTeacher();
