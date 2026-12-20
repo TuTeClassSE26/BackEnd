@@ -16,13 +16,13 @@ public sealed class TuitionController(ITuitionService service) : ControllerBase
     public Task<IReadOnlyList<TuitionSettingsPreviewRow>> PreviewSettings(Guid classId, TuitionSettingsPreviewRequest input, CancellationToken ct) =>
         service.PreviewSettingsAsync(classId, new(input.FeeType, input.FeeAmount, input.CycleSessions), ct);
     [HttpGet("classes/{classId:guid}/students/{studentId:guid}/dates")]
-    public Task<TuitionDatesDto> Dates(Guid classId, Guid studentId, CancellationToken ct) => service.GetDatesAsync(classId, studentId, ct);
+    public Task<TuitionDatesDto> Dates(Guid classId, Guid studentId, [FromQuery] Guid? invoiceId, CancellationToken ct) => service.GetDatesAsync(classId, studentId, ct, invoiceId);
     [HttpPost("classes/{classId:guid}/students/{studentId:guid}/preview-dates")]
     public Task<TuitionDatesPreview> PreviewDates(Guid classId, Guid studentId, TuitionDatesRequest input, CancellationToken ct) =>
-        service.ChangeDatesAsync(classId, studentId, new(input.StartDate, input.EndDate, input.Reason), true, ct);
+        service.ChangeDatesAsync(classId, studentId, new(input.StartDate, input.EndDate, input.Reason, InvoiceId: input.InvoiceId), true, ct);
     [HttpPut("classes/{classId:guid}/students/{studentId:guid}/dates")]
     public Task<TuitionDatesPreview> ChangeDates(Guid classId, Guid studentId, TuitionDatesRequest input, CancellationToken ct) =>
-        service.ChangeDatesAsync(classId, studentId, new(input.StartDate, input.EndDate, input.Reason, input.ExpectedFingerprint), false, ct);
+        service.ChangeDatesAsync(classId, studentId, new(input.StartDate, input.EndDate, input.Reason, input.ExpectedFingerprint, input.InvoiceId), false, ct);
     [HttpGet("banks")]
     public IReadOnlyList<TuitionBank> Banks() => TuitionBanks.All;
     [HttpGet]
