@@ -71,7 +71,8 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                     settings.TuitionEffectiveFrom ??= DateTime.SpecifyKind(clock.UtcNow.AddHours(7).Date.AddHours(-7), DateTimeKind.Utc);
                 }
                 var invoices = await repository.GetClassInvoicesAsync(classId, token);
-                var result = SynchronizeCycles(classroom, invoices, clock.UtcNow);
+                var overrides = BuildOverrides(await repository.GetDateChangesAsync(classId, token));
+                var result = SynchronizeCycles(classroom, invoices, clock.UtcNow, overrides);
                 await repository.RemoveDraftInvoicesAsync(result.Removed, token);
                 await repository.AddInvoicesAsync(result.Added, token);
                 await unitOfWork.SaveChangesAsync(token);
@@ -82,7 +83,8 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
             if (classroom.FeeType == "Monthly")
             {
                 var invoices = await repository.GetClassInvoicesAsync(classId, token);
-                var result = SynchronizeMonthlyCycles(classroom, invoices, clock.UtcNow);
+                var overrides = BuildOverrides(await repository.GetDateChangesAsync(classId, token));
+                var result = SynchronizeMonthlyCycles(classroom, invoices, clock.UtcNow, overrides);
                 await repository.RemoveDraftInvoicesAsync(result.Removed, token);
                 await repository.AddInvoicesAsync(result.Added, token);
                 await unitOfWork.SaveChangesAsync(token);
@@ -96,8 +98,72 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
     private static DateTime InvoiceEnd(TuitionInvoice invoice) => invoice.PeriodEnd == default
         ? ToUtc(AdvanceMonths(new DateTime(invoice.Year, invoice.Month, 1), invoice.PeriodMonths)) : invoice.PeriodEnd;
 
+    internal sealed record PeriodDateOverride(Guid StudentId, Guid? InvoiceId, int? PeriodNumber, DateOnly StartDate, DateOnly? EndDate);
+
+    private static IReadOnlyList<PeriodDateOverride> BuildOverrides(IReadOnlyList<TuitionDateChange>? changes)
+    {
+        if (changes is null || changes.Count == 0) return [];
+        var list = new List<PeriodDateOverride>();
+        var seenInvoices = new HashSet<(Guid StudentId, Guid InvoiceId)>();
+        var seenPeriods = new HashSet<(Guid StudentId, int PeriodNumber)>();
+        foreach (var change in changes.OrderByDescending(c => c.ChangedAt))
+        {
+            if (string.IsNullOrWhiteSpace(change.InvoiceChangesJson)) continue;
+            try
+            {
+                using var doc = JsonDocument.Parse(change.InvoiceChangesJson);
+                var root = doc.RootElement;
+                if (root.ValueKind != JsonValueKind.Object) continue;
+                if (!root.TryGetProperty("Scope", out var scopeEl) || scopeEl.GetString() != "Period") continue;
+                Guid? invoiceId = root.TryGetProperty("TargetInvoiceId", out var invEl) && invEl.ValueKind == JsonValueKind.String
+                    && Guid.TryParse(invEl.GetString(), out var parsedId) ? parsedId : null;
+                int? periodNumber = root.TryGetProperty("PeriodNumber", out var numEl) && numEl.ValueKind == JsonValueKind.Number
+                    && numEl.TryGetInt32(out var parsedNum) ? parsedNum : null;
+                if (invoiceId.HasValue && !seenInvoices.Add((change.StudentId, invoiceId.Value))) continue;
+                if (!invoiceId.HasValue && periodNumber.HasValue && !seenPeriods.Add((change.StudentId, periodNumber.Value))) continue;
+                if (invoiceId.HasValue && periodNumber.HasValue) seenPeriods.Add((change.StudentId, periodNumber.Value));
+                list.Add(new PeriodDateOverride(change.StudentId, invoiceId, periodNumber, change.StartDate, change.EndDate));
+            }
+            catch (JsonException)
+            {
+                // Ignore legacy/non-period audit records.
+            }
+        }
+        return list;
+    }
+
+    private static PeriodDateOverride? FindOverride(IReadOnlyList<PeriodDateOverride>? overrides, Guid studentId, Guid? invoiceId, int periodNumber)
+    {
+        if (overrides is null || overrides.Count == 0) return null;
+        if (invoiceId.HasValue)
+        {
+            var byId = overrides.FirstOrDefault(o => o.StudentId == studentId && o.InvoiceId == invoiceId.Value);
+            if (byId is not null) return byId;
+        }
+        return overrides.FirstOrDefault(o => o.StudentId == studentId && o.PeriodNumber == periodNumber);
+    }
+
+    private static bool IsOpenInvoice(TuitionInvoice invoice, DateTime now) =>
+        TuitionInvoiceStatus.IsUnpublished(invoice.Status)
+        && !(invoice.Status == TuitionInvoiceStatus.Review && invoice.ReviewDeadline.HasValue && invoice.ReviewDeadline.Value <= now);
+
+    private static DateOnly InclusivePeriodEnd(TuitionInvoice invoice) =>
+        invoice.FeeType == "Monthly"
+            ? DateOnly.FromDateTime(LocalDate(invoice.PeriodEnd.AddTicks(-1)))
+            : DateOnly.FromDateTime(LocalDate(invoice.PeriodEnd));
+
+    private static DateOnly? LatestPublishedDate(IEnumerable<TuitionInvoice> published)
+    {
+        var list = published.ToList();
+        if (list.Count == 0) return null;
+        return list.Select(i => i.Sessions.Count > 0
+            ? DateOnly.FromDateTime(LocalDate(i.Sessions.Max(s => s.StartDateTime)))
+            : InclusivePeriodEnd(i)).Max();
+    }
+
     internal static (List<TuitionInvoice> Added, List<TuitionInvoice> Removed) SynchronizeMonthlyCycles(
-        ClassEntity classroom, IReadOnlyList<TuitionInvoice> existing, DateTime now)
+        ClassEntity classroom, IReadOnlyList<TuitionInvoice> existing, DateTime now,
+        IReadOnlyList<PeriodDateOverride>? overrides = null)
     {
         var added = new List<TuitionInvoice>();
         var removed = new List<TuitionInvoice>();
@@ -124,7 +190,52 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                 ?? (member.Status != "Active" ? LocalDate(member.UpdatedAt ?? now).AddDays(1) : DateTime.MaxValue);
             final |= member.TuitionEndDate.HasValue && memberEnd <= LocalDate(now).AddDays(1);
 
-            var periods = new List<(DateTime Start, DateTime End, List<ClassSession> Sessions)>();
+            var periods = new List<(DateTime Start, DateTime End, List<ClassSession> Sessions, bool HasOverride, TuitionInvoice? BoundDraft)>();
+            var ordinal = published.Select(i => i.PeriodNumber).DefaultIfEmpty(0).Max();
+            var consumedSessionIds = new HashSet<Guid>();
+            var usedDrafts = new HashSet<TuitionInvoice>();
+
+            // First handle any existing drafts that carry an explicit teacher date override.
+            foreach (var draft in drafts)
+            {
+                var ov = FindOverride(overrides, member.StudentId, draft.InvoiceId, draft.PeriodNumber);
+                if (ov is null) continue;
+                var ovStart = ov.StartDate.ToDateTime(TimeOnly.MinValue);
+                var ovEnd = ov.EndDate?.ToDateTime(TimeOnly.MinValue).AddDays(1)
+                    ?? (draft.PeriodEnd != default ? LocalDate(draft.PeriodEnd) : ovStart.AddMonths(cycleMonths));
+                if (ovEnd <= ovStart) ovEnd = ovStart.AddDays(1);
+                var sessions = classroom.ClassSessions.Where(s => IsCompletedSession(s, now)
+                    && LocalDate(s.StartDateTime) >= ovStart && LocalDate(s.StartDateTime) < ovEnd
+                    && !consumedSessionIds.Contains(s.SessionId)
+                    && !published.Any(i => i.Sessions.Any(x => x.SessionId == s.SessionId)
+                        || (i.Sessions.Count == 0 && s.StartDateTime >= i.PeriodStart && s.StartDateTime < i.PeriodEnd)))
+                    .OrderBy(s => s.StartDateTime).ThenBy(s => s.SessionId).ToList();
+                foreach (var s in sessions) consumedSessionIds.Add(s.SessionId);
+                usedDrafts.Add(draft);
+                periods.Add((ovStart, ovEnd, sessions, true, draft));
+            }
+
+            // Check if a new override exists for the next period without an existing draft.
+            var nextOrdinalPreview = ordinal + 1;
+            var newPeriodOv = FindOverride(overrides, member.StudentId, null, nextOrdinalPreview);
+            if (newPeriodOv is not null && !usedDrafts.Any(d => d.PeriodNumber == nextOrdinalPreview))
+            {
+                var ovStart = newPeriodOv.StartDate.ToDateTime(TimeOnly.MinValue);
+                var ovEnd = newPeriodOv.EndDate?.ToDateTime(TimeOnly.MinValue).AddDays(1) ?? ovStart.AddMonths(cycleMonths);
+                if (ovEnd <= ovStart) ovEnd = ovStart.AddDays(1);
+                var sessions = classroom.ClassSessions.Where(s => IsCompletedSession(s, now)
+                    && LocalDate(s.StartDateTime) >= ovStart && LocalDate(s.StartDateTime) < ovEnd
+                    && !consumedSessionIds.Contains(s.SessionId)
+                    && !published.Any(i => i.Sessions.Any(x => x.SessionId == s.SessionId)
+                        || (i.Sessions.Count == 0 && s.StartDateTime >= i.PeriodStart && s.StartDateTime < i.PeriodEnd)))
+                    .OrderBy(s => s.StartDateTime).ThenBy(s => s.SessionId).ToList();
+                foreach (var s in sessions) consumedSessionIds.Add(s.SessionId);
+                periods.Add((ovStart, ovEnd, sessions, true, null));
+            }
+
+            var remainingDrafts = drafts.Where(d => !usedDrafts.Contains(d)).ToList();
+            var overrideWindows = periods.Where(p => p.HasOverride).Select(p => (p.Start, p.End)).ToList();
+            var defaultPeriods = new List<(DateTime Start, DateTime End, List<ClassSession> Sessions)>();
             // The first period is the teacher's chosen range; every later period starts exactly where
             // the previous one ended and lasts one cycle, so periods never leave gaps or overlap.
             for (var cycleIndex = 0; ; cycleIndex++)
@@ -134,24 +245,33 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                 var end = firstEnd.AddMonths(cycleIndex * cycleMonths);
                 var boundedStart = start > memberStart ? start : memberStart;
                 var boundedEnd = end < memberEnd ? end : memberEnd;
+                // Do not recreate a default draft for a cycle already customized by the teacher.
+                if (overrideWindows.Any(w => w.Start < boundedEnd && boundedStart < w.End)) continue;
                 var sessions = classroom.ClassSessions.Where(s => IsCompletedSession(s, now)
                     && LocalDate(s.StartDateTime) >= boundedStart && LocalDate(s.StartDateTime) < boundedEnd
+                    && !consumedSessionIds.Contains(s.SessionId)
                     && !published.Any(i => i.Sessions.Any(x => x.SessionId == s.SessionId)
                         || (i.Sessions.Count == 0 && s.StartDateTime >= i.PeriodStart && s.StartDateTime < i.PeriodEnd)))
                     .OrderBy(s => s.StartDateTime).ThenBy(s => s.SessionId).ToList();
-                if (sessions.Count > 0) periods.Add((boundedStart, boundedEnd, sessions));
+                if (sessions.Count > 0) defaultPeriods.Add((boundedStart, boundedEnd, sessions));
             }
 
-            var ordinal = published.Select(i => i.PeriodNumber).DefaultIfEmpty(0).Max();
-            for (var index = 0; index < periods.Count; index++)
+            for (var index = 0; index < defaultPeriods.Count; index++)
             {
-                var (periodStart, periodEnd, sessions) = periods[index];
-                var invoice = index < drafts.Count ? drafts[index] : new TuitionInvoice
+                var dp = defaultPeriods[index];
+                var draft = index < remainingDrafts.Count ? remainingDrafts[index] : null;
+                if (draft is not null) usedDrafts.Add(draft);
+                periods.Add((dp.Start, dp.End, dp.Sessions, false, draft));
+            }
+
+            foreach (var (periodStart, periodEnd, sessions, hasOverride, boundDraft) in periods.OrderBy(p => p.Start))
+            {
+                var invoice = boundDraft ?? new TuitionInvoice
                 {
                     ClassId = classroom.ClassId, Class = classroom, StudentId = member.StudentId,
                     Student = member.Student, Status = TuitionInvoiceStatus.Draft
                 };
-                if (index >= drafts.Count) added.Add(invoice);
+                if (boundDraft is null) added.Add(invoice);
                 var ids = sessions.Select(s => s.SessionId).ToHashSet();
                 foreach (var obsolete in invoice.Sessions.Where(s => !ids.Contains(s.SessionId)).ToList())
                     invoice.Sessions.Remove(obsolete);
@@ -174,7 +294,20 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                 invoice.UnitAmount = classroom.FeeAmount; invoice.Units = sessions.Count;
                 invoice.Amount = decimal.Round(classroom.FeeAmount * sessions.Count, 0, MidpointRounding.AwayFromZero);
                 if (invoice.Amount > 9999999999m) throw new BadRequestException("Số tiền học phí vượt giới hạn.");
-                if (!final && periodEnd > LocalDate(now))
+                // Teacher-adjusted cycles remain unpublished (Draft / Review) for review instead of auto-publishing.
+                if (hasOverride)
+                {
+                    if (invoice.Status == TuitionInvoiceStatus.Review && invoice.ReviewDeadline.HasValue && invoice.ReviewDeadline.Value > now)
+                    {
+                        // Keep active Review countdown.
+                    }
+                    else
+                    {
+                        invoice.Status = TuitionInvoiceStatus.Draft;
+                        invoice.ReviewDeadline = null;
+                    }
+                }
+                else if (!final && periodEnd > LocalDate(now))
                 {
                     invoice.Status = TuitionInvoiceStatus.Draft;
                     invoice.ReviewDeadline = null;
@@ -186,7 +319,7 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                     invoice.DueDate = ToUtc(periodEnd).AddDays(7);
                 }
             }
-            removed.AddRange(drafts.Skip(periods.Count));
+            removed.AddRange(drafts.Where(d => !usedDrafts.Contains(d)));
         }
         return (added, removed);
     }
@@ -364,17 +497,52 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
         .Normalize(NormalizationForm.FormD).Where(c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark).ToArray())
         .ToUpperInvariant(), "[^A-Z0-9 ]", "");
 
-    public async Task<TuitionDatesDto> GetDatesAsync(Guid classId, Guid studentId, CancellationToken ct)
+    public async Task<TuitionDatesDto> GetDatesAsync(Guid classId, Guid studentId, CancellationToken ct, Guid? invoiceId = null)
     {
         var classroom = await TeacherClassAsync(classId, ct);
         var member = classroom.ClassStudents.SingleOrDefault(s => s.StudentId == studentId)
             ?? throw new NotFoundException("Không tìm thấy học sinh trong lớp.");
-        var invoices = await repository.GetClassInvoicesAsync(classId, ct);
-        var cycle = CurrentCycle(classroom, member, invoices, clock.UtcNow);
-        var perSession = classroom.FeeType == "PerSession";
-        return new(member.TuitionStartDate ?? DateOnly.FromDateTime(LocalDate(member.JoinedAt)), member.TuitionEndDate,
-            cycle.StartDate, cycle.MinEndDate, cycle.Number, perSession,
-            perSession ? null : "Cần cấu hình học phí mỗi buổi trước khi sửa ngày tính tiền.");
+        if (classroom.FeeType == "Free")
+        {
+            var fallbackStart = member.TuitionStartDate ?? DateOnly.FromDateTime(LocalDate(member.JoinedAt));
+            return new(fallbackStart, member.TuitionEndDate, fallbackStart, fallbackStart, 1, false,
+                "Lớp miễn phí không phát sinh học phí để điều chỉnh.", null, null, null, null, classroom.FeeType);
+        }
+
+        var now = clock.UtcNow;
+        var mine = (await repository.GetClassInvoicesAsync(classId, ct))
+            .Where(i => i.StudentId == studentId)
+            .OrderBy(i => i.PeriodNumber)
+            .ToList();
+        var overrides = BuildOverrides(await repository.GetDateChangesAsync(classId, ct));
+
+        TuitionInvoice? target = invoiceId.HasValue
+            ? (mine.SingleOrDefault(i => i.InvoiceId == invoiceId.Value)
+                ?? throw new NotFoundException("Không tìm thấy khoản học phí của học sinh trong lớp."))
+            : mine.LastOrDefault(i => IsOpenInvoice(i, now));
+
+        if (target is not null)
+        {
+            var editable = IsOpenInvoice(target, now);
+            var priorPublished = mine.Where(i => !IsOpenInvoice(i, now) && i.PeriodNumber < target.PeriodNumber);
+            var minStartDate = LatestPublishedDate(priorPublished)?.AddDays(1);
+            var ov = FindOverride(overrides, studentId, target.InvoiceId, target.PeriodNumber);
+            var start = ov?.StartDate ?? (target.PeriodStart != default
+                ? DateOnly.FromDateTime(LocalDate(target.PeriodStart))
+                : (member.TuitionStartDate ?? DateOnly.FromDateTime(LocalDate(member.JoinedAt))));
+            DateOnly? end = ov is not null
+                ? ov.EndDate
+                : (target.PeriodEnd != default ? InclusivePeriodEnd(target) : member.TuitionEndDate);
+            return new(start, end, start, minStartDate ?? start, target.PeriodNumber, editable,
+                editable ? null : "Chỉ được điều chỉnh ngày tính học phí khi khoản thu chưa phát hành.",
+                end, minStartDate, target.InvoiceId, target.Status, classroom.FeeType);
+        }
+
+        var cycle = CurrentCycle(classroom, member, mine, now);
+        var lastPublished = LatestPublishedDate(mine.Where(i => !IsOpenInvoice(i, now)));
+        var nextMinStart = lastPublished?.AddDays(1);
+        return new(cycle.StartDate, member.TuitionEndDate, cycle.StartDate, nextMinStart ?? cycle.StartDate,
+            cycle.Number, true, null, member.TuitionEndDate, nextMinStart, null, null, classroom.FeeType);
     }
 
     private sealed record CycleInfo(DateOnly StartDate, DateOnly MinEndDate, int Number, bool IsOpen);
@@ -418,70 +586,69 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
         {
             await repository.LockClassAsync(classId, token);
             var classroom = await TeacherClassAsync(classId, token);
-            if (classroom.FeeType != "PerSession")
-                throw new ConflictException("Cần cấu hình học phí mỗi buổi trước khi sửa ngày tính tiền.");
+            if (classroom.FeeType == "Free")
+                throw new ConflictException("Lớp miễn phí không phát sinh học phí để điều chỉnh.");
             var member = classroom.ClassStudents.SingleOrDefault(s => s.StudentId == studentId)
                 ?? throw new NotFoundException("Không tìm thấy học sinh trong lớp.");
-            var oldStart = member.TuitionStartDate ?? DateOnly.FromDateTime(LocalDate(member.JoinedAt));
-            var firstClassDate = classroom.ClassSessions.Where(s => IsCompletedSession(s, clock.UtcNow))
-                .Select(s => DateOnly.FromDateTime(LocalDate(s.StartDateTime))).DefaultIfEmpty(oldStart).Min();
-            var invoices = (await repository.GetClassInvoicesAsync(classId, token)).Where(i => i.StudentId == studentId).ToList();
-            var originals = invoices;
-            if (input.EndDate.HasValue)
-            {
-                var cycle = CurrentCycle(classroom, member, originals, clock.UtcNow);
-                if (input.EndDate.Value < cycle.MinEndDate)
-                    throw new BadRequestException(cycle.IsOpen
-                        ? $"Ngày học cuối không được trước ngày bắt đầu kỳ hiện tại ({cycle.MinEndDate:dd/MM/yyyy})."
-                        : $"Ngày học cuối không được trước buổi đã phát hành học phí ({cycle.MinEndDate:dd/MM/yyyy}).");
-            }
-            invoices = originals.Select(CloneInvoice).ToList();
+            var now = clock.UtcNow;
+            var originals = (await repository.GetClassInvoicesAsync(classId, token))
+                .Where(i => i.StudentId == studentId)
+                .OrderBy(i => i.PeriodNumber)
+                .ToList();
+            var existingOverrides = BuildOverrides(await repository.GetDateChangesAsync(classId, token));
+
+            TuitionInvoice? target = input.InvoiceId.HasValue
+                ? (originals.SingleOrDefault(i => i.InvoiceId == input.InvoiceId.Value)
+                    ?? throw new NotFoundException("Không tìm thấy khoản học phí của học sinh trong lớp."))
+                : originals.LastOrDefault(i => IsOpenInvoice(i, now));
+
+            if (target is not null && !IsOpenInvoice(target, now))
+                throw new ConflictException("Chỉ được điều chỉnh ngày tính học phí khi khoản thu chưa phát hành.");
+
+            var targetPeriodNumber = target?.PeriodNumber
+                ?? (originals.Where(i => !IsOpenInvoice(i, now)).Select(i => i.PeriodNumber).DefaultIfEmpty(0).Max() + 1);
+            var priorPublished = originals.Where(i => !IsOpenInvoice(i, now) && i.PeriodNumber < targetPeriodNumber);
+            var minStartDate = LatestPublishedDate(priorPublished)?.AddDays(1);
+            if (minStartDate.HasValue && input.StartDate < minStartDate.Value)
+                throw new BadRequestException($"Ngày bắt đầu không được trước ngày kế tiếp của kỳ đã phát hành ({minStartDate.Value:dd/MM/yyyy}).");
+            if (input.EndDate.HasValue && input.EndDate.Value < input.StartDate)
+                throw new BadRequestException("Ngày học cuối không được trước ngày bắt đầu.");
+
+            var previousStart = target is not null && target.PeriodStart != default
+                ? DateOnly.FromDateTime(LocalDate(target.PeriodStart))
+                : (member.TuitionStartDate ?? DateOnly.FromDateTime(LocalDate(member.JoinedAt)));
+            var previousEnd = target is not null && target.PeriodEnd != default
+                ? InclusivePeriodEnd(target)
+                : member.TuitionEndDate;
+
+            var invoices = originals.Select(CloneInvoice).ToList();
             var previous = originals.ToDictionary(i => i.InvoiceId, i => new { Amount = i.AdjustedAmount ?? i.Amount, Ids = i.Sessions.Select(s => s.SessionId).ToHashSet() });
-            var firstInvoice = invoices.OrderBy(i => i.PeriodStart).FirstOrDefault();
-            var changes = new List<TuitionDateInvoicePreview>();
-            var snapshots = new List<object>();
-            foreach (var invoice in invoices.Where(i => !TuitionInvoiceStatus.IsUnpublished(i.Status)))
+
+            // Apply override strictly for this student's target unpublished cycle without mutating ClassStudent or published invoices.
+            var newOverride = new PeriodDateOverride(studentId, target?.InvoiceId, targetPeriodNumber, input.StartDate, input.EndDate);
+            var simOverrides = existingOverrides
+                .Where(o => !(o.StudentId == studentId && ((target is not null && o.InvoiceId == target.InvoiceId) || o.PeriodNumber == targetPeriodNumber)))
+                .Prepend(newOverride)
+                .ToList();
+
+            var simulatedClass = new ClassEntity
             {
-                var sessions = classroom.ClassSessions.Where(s => IsCompletedSession(s, clock.UtcNow)
-                    && (s.StartDateTime >= invoice.PeriodStart || invoice == firstInvoice)
-                    && s.StartDateTime < invoice.PeriodEnd.AddTicks(invoice.FeeType == "Monthly" ? 0 : 1)
-                    && (classroom.ClassSettings?.TuitionEffectiveFrom is not DateTime effectiveFrom || s.StartDateTime >= effectiveFrom)
-                    && DateOnly.FromDateTime(LocalDate(s.StartDateTime)) >= input.StartDate
-                    && (!input.EndDate.HasValue || DateOnly.FromDateTime(LocalDate(s.StartDateTime)) <= input.EndDate))
-                    .OrderBy(s => s.StartDateTime).ThenBy(s => s.SessionId).ToList();
-                var beforeIds = invoice.Sessions.Select(s => s.SessionId).ToHashSet();
-                var afterIds = sessions.Select(s => s.SessionId).ToHashSet();
-                var after = decimal.Round(invoice.UnitAmount * sessions.Count, 0, MidpointRounding.AwayFromZero);
-                if (beforeIds.SetEquals(afterIds)) continue;
-                if (!TuitionInvoiceStatus.IsUnpublished(invoice.Status)
-                    && (oldStart <= firstClassDate || invoice.Status is "Paid" or "Pending" || invoice.Sessions.Count == 0))
-                    throw new ConflictException("Khoản đã phát hành chỉ được điều chỉnh cho học sinh vào muộn, chưa thanh toán và chưa báo chuyển khoản.");
-                changes.Add(new(invoice.InvoiceId, invoice.AdjustedAmount ?? invoice.Amount, after,
-                    afterIds.Except(beforeIds).Count(), beforeIds.Except(afterIds).Count()));
-                snapshots.Add(new { invoice.InvoiceId, Before = invoice.AdjustedAmount ?? invoice.Amount, After = after,
-                    invoice.PeriodStart, invoice.PeriodEnd, BeforeSessions = beforeIds.Order(), AfterSessions = afterIds.Order() });
-                if (!TuitionInvoiceStatus.IsUnpublished(invoice.Status))
-                {
-                    invoice.AdjustedAmount = after;
-                    invoice.Units = sessions.Count;
-                    if (after == 0) invoice.Status = "Paid";
-                    if (sessions.Count > 0 && sessions[0].StartDateTime < invoice.PeriodStart) invoice.PeriodStart = sessions[0].StartDateTime;
-                    foreach (var detail in invoice.Sessions.Where(s => !afterIds.Contains(s.SessionId)).ToList()) invoice.Sessions.Remove(detail);
-                    foreach (var session in sessions.Where(s => !beforeIds.Contains(s.SessionId)))
-                        invoice.Sessions.Add(new TuitionInvoiceSession { InvoiceId = invoice.InvoiceId, SessionId = session.SessionId,
-                            StartDateTime = session.StartDateTime, UnitAmount = invoice.UnitAmount });
-                }
-            }
-            var simulatedClass = new ClassEntity {
                 ClassId = classroom.ClassId, FeeType = classroom.FeeType, FeeAmount = classroom.FeeAmount,
                 Status = classroom.Status, ClassSettings = classroom.ClassSettings, ClassSessions = classroom.ClassSessions,
-                ClassStudents = [new ClassStudent { StudentId = member.StudentId, Student = member.Student,
+                CreatedAt = classroom.CreatedAt,
+                ClassStudents = [new ClassStudent
+                {
+                    StudentId = member.StudentId, Student = member.Student,
                     Status = member.Status, JoinedAt = member.JoinedAt, UpdatedAt = member.UpdatedAt,
-                    TuitionStartDate = input.StartDate, TuitionEndDate = input.EndDate }]
+                    TuitionStartDate = member.TuitionStartDate, TuitionEndDate = member.TuitionEndDate
+                }]
             };
-            var synchronized = SynchronizeCycles(simulatedClass, invoices, clock.UtcNow);
+            var synchronized = classroom.FeeType == "Monthly"
+                ? SynchronizeMonthlyCycles(simulatedClass, invoices, now, simOverrides)
+                : SynchronizeCycles(simulatedClass, invoices, now, simOverrides);
             var planned = invoices.Except(synchronized.Removed).Concat(synchronized.Added).OrderBy(i => i.PeriodNumber).ToList();
-            changes.Clear();
+
+            var changes = new List<TuitionDateInvoicePreview>();
             foreach (var item in planned.Concat(synchronized.Removed))
             {
                 var before = previous.GetValueOrDefault(item.InvoiceId);
@@ -492,23 +659,33 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                 changes.Add(new(item.InvoiceId, before?.Amount ?? 0, amount, afterIds.Except(beforeIds).Count(), beforeIds.Except(afterIds).Count()));
             }
             // New invoice IDs are generated at persistence time; hash stable period and session data instead.
-            var serialized = JsonSerializer.Serialize(new { input.StartDate, input.EndDate, input.Reason, oldStart, member.TuitionEndDate,
-                Snapshots = snapshots,
+            var serialized = JsonSerializer.Serialize(new
+            {
+                Scope = "Period",
+                TargetInvoiceId = target?.InvoiceId,
+                PeriodNumber = targetPeriodNumber,
+                input.StartDate,
+                input.EndDate,
+                input.Reason,
                 Before = originals.OrderBy(i => i.PeriodNumber).Select(i => new { i.InvoiceId, i.Status, i.Amount, i.AdjustedAmount, i.ReviewDeadline,
                     Sessions = i.Sessions.Select(s => s.SessionId).Order() }),
                 After = planned.Select(i => new { i.PeriodNumber, i.Status, i.Amount, i.AdjustedAmount, i.PeriodStart, i.PeriodEnd,
-                    Sessions = i.Sessions.Select(s => s.SessionId).Order() }) });
+                    Sessions = i.Sessions.Select(s => s.SessionId).Order() })
+            });
             var fingerprint = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(serialized)));
             result = new(fingerprint, changes);
             if (preview) return;
             if (input.ExpectedFingerprint != fingerprint) throw new ConflictException("Dữ liệu đã thay đổi. Vui lòng xem trước lại.");
-            await repository.AddDateChangeAsync(new TuitionDateChange { ClassId = classId, StudentId = studentId,
-                ChangedByUserId = UserId, ChangedAt = clock.UtcNow, Reason = input.Reason.Trim(), PreviousStartDate = oldStart,
-                PreviousEndDate = member.TuitionEndDate, StartDate = input.StartDate, EndDate = input.EndDate,
-                InvoiceChangesJson = serialized }, token);
-            member.TuitionStartDate = input.StartDate; member.TuitionEndDate = input.EndDate;
-            foreach (var target in originals.Where(i => !synchronized.Removed.Any(r => r.InvoiceId == i.InvoiceId)))
-                ApplyInvoice(target, planned.Single(i => i.InvoiceId == target.InvoiceId));
+            await repository.AddDateChangeAsync(new TuitionDateChange
+            {
+                ClassId = classId, StudentId = studentId,
+                ChangedByUserId = UserId, ChangedAt = now, Reason = input.Reason.Trim(),
+                PreviousStartDate = previousStart, PreviousEndDate = previousEnd,
+                StartDate = input.StartDate, EndDate = input.EndDate,
+                InvoiceChangesJson = serialized
+            }, token);
+            foreach (var orig in originals.Where(i => !synchronized.Removed.Any(r => r.InvoiceId == i.InvoiceId)))
+                ApplyInvoice(orig, planned.Single(i => i.InvoiceId == orig.InvoiceId));
             await repository.RemoveDraftInvoicesAsync(originals.Where(i => synchronized.Removed.Any(r => r.InvoiceId == i.InvoiceId)).ToList(), token);
             foreach (var added in synchronized.Added) added.Class = classroom;
             await repository.AddInvoicesAsync(synchronized.Added, token);
@@ -567,7 +744,8 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
 
 
     internal static (List<TuitionInvoice> Added, List<TuitionInvoice> Removed) SynchronizeCycles(
-        ClassEntity classroom, IReadOnlyList<TuitionInvoice> existing, DateTime now)
+        ClassEntity classroom, IReadOnlyList<TuitionInvoice> existing, DateTime now,
+        IReadOnlyList<PeriodDateOverride>? overrides = null)
     {
         var added = new List<TuitionInvoice>();
         var removed = new List<TuitionInvoice>();
@@ -587,10 +765,61 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
             var lastDate = member.TuitionEndDate?.ToDateTime(TimeOnly.MinValue)
                 ?? (member.Status != "Active" ? LocalDate(member.UpdatedAt ?? now) : LocalDate(now));
             final |= member.TuitionEndDate.HasValue && lastDate <= LocalDate(now);
+
+            var ordinal = published.Select(i => i.PeriodNumber).DefaultIfEmpty(0).Max();
+            var consumedSessionIds = new HashSet<Guid>();
+            var usedDrafts = new HashSet<TuitionInvoice>();
+            var entries = new List<(TuitionInvoice? BoundDraft, List<ClassSession> Batch, PeriodDateOverride? Override)>();
+
+            // First handle any existing drafts that carry an explicit teacher date override.
+            foreach (var draft in drafts)
+            {
+                var ov = FindOverride(overrides, member.StudentId, draft.InvoiceId, draft.PeriodNumber);
+                if (ov is null) continue;
+                var ovStart = ov.StartDate.ToDateTime(TimeOnly.MinValue);
+                var ovEnd = ov.EndDate?.ToDateTime(TimeOnly.MinValue) ?? LocalDate(now);
+                var batch = classroom.ClassSessions.Where(s => IsCompletedSession(s, now)
+                    && LocalDate(s.StartDateTime) >= ovStart
+                    && LocalDate(s.StartDateTime) <= ovEnd
+                    && (!effective.HasValue || s.StartDateTime >= effective.Value)
+                    && !consumedSessionIds.Contains(s.SessionId)
+                    && !published.Any(i => i.Sessions.Any(x => x.SessionId == s.SessionId)
+                        || (i.Sessions.Count == 0 && s.StartDateTime >= i.PeriodStart && s.StartDateTime < i.PeriodEnd)))
+                    .OrderBy(s => s.StartDateTime).ThenBy(s => s.SessionId).ToList();
+                foreach (var s in batch) consumedSessionIds.Add(s.SessionId);
+                usedDrafts.Add(draft);
+                entries.Add((draft, batch, ov));
+            }
+
+            // Check if a new override exists for the next period without an existing draft.
+            var nextOrdinalPreview = ordinal + 1;
+            var newPeriodOv = FindOverride(overrides, member.StudentId, null, nextOrdinalPreview);
+            if (newPeriodOv is not null && !usedDrafts.Any(d => d.PeriodNumber == nextOrdinalPreview))
+            {
+                var ovStart = newPeriodOv.StartDate.ToDateTime(TimeOnly.MinValue);
+                var ovEnd = newPeriodOv.EndDate?.ToDateTime(TimeOnly.MinValue) ?? LocalDate(now);
+                var batch = classroom.ClassSessions.Where(s => IsCompletedSession(s, now)
+                    && LocalDate(s.StartDateTime) >= ovStart
+                    && LocalDate(s.StartDateTime) <= ovEnd
+                    && (!effective.HasValue || s.StartDateTime >= effective.Value)
+                    && !consumedSessionIds.Contains(s.SessionId)
+                    && !published.Any(i => i.Sessions.Any(x => x.SessionId == s.SessionId)
+                        || (i.Sessions.Count == 0 && s.StartDateTime >= i.PeriodStart && s.StartDateTime < i.PeriodEnd)))
+                    .OrderBy(s => s.StartDateTime).ThenBy(s => s.SessionId).ToList();
+                foreach (var s in batch) consumedSessionIds.Add(s.SessionId);
+                entries.Add((null, batch, newPeriodOv));
+            }
+
+            var remainingDrafts = drafts.Where(d => !usedDrafts.Contains(d)).ToList();
+            var overrideRanges = entries.Where(e => e.Override is not null).Select(e => e.Override!).ToList();
+            DateTime? maxOverrideEnd = overrideRanges.Count == 0 ? null
+                : overrideRanges.Max(o => o.EndDate?.ToDateTime(TimeOnly.MinValue) ?? LocalDate(now));
             var completed = classroom.ClassSessions.Where(s => IsCompletedSession(s, now)
                 && LocalDate(s.StartDateTime) >= firstDate
                 && LocalDate(s.StartDateTime) <= lastDate
+                && (!maxOverrideEnd.HasValue || LocalDate(s.StartDateTime) > maxOverrideEnd.Value)
                 && (!effective.HasValue || s.StartDateTime >= effective.Value)
+                && !consumedSessionIds.Contains(s.SessionId)
                 && !published.Any(i => i.Sessions.Any(x => x.SessionId == s.SessionId)
                     || (i.Sessions.Count == 0 && s.StartDateTime >= i.PeriodStart && s.StartDateTime < i.PeriodEnd)))
                 .OrderBy(s => s.StartDateTime).ThenBy(s => s.SessionId).ToList();
@@ -602,24 +831,41 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                 for (var offset = 0; offset < completed.Count; offset += cycleSize)
                     batches.Add(completed.Skip(offset).Take(cycleSize).ToList());
 
-            var ordinal = published.Select(i => i.PeriodNumber).DefaultIfEmpty(0).Max();
             for (var index = 0; index < batches.Count; index++)
             {
-                var batch = batches[index];
-                var invoice = index < drafts.Count ? drafts[index] : new TuitionInvoice
+                var draft = index < remainingDrafts.Count ? remainingDrafts[index] : null;
+                if (draft is not null) usedDrafts.Add(draft);
+                entries.Add((draft, batches[index], null));
+            }
+
+            foreach (var (boundDraft, batch, ov) in entries)
+            {
+                var invoice = boundDraft ?? new TuitionInvoice
                 {
                     ClassId = classroom.ClassId, Class = classroom, StudentId = member.StudentId,
                     Student = member.Student, Status = TuitionInvoiceStatus.Draft
                 };
-                if (index >= drafts.Count) added.Add(invoice);
+                if (boundDraft is null) added.Add(invoice);
                 var oldSize = invoice.CycleSessions;
                 var oldType = invoice.FeeType;
                 var oldSessions = invoice.Sessions.Select(s => s.SessionId).ToHashSet();
-                var localStart = LocalDate(batch[0].StartDateTime);
-                // First billed session distinguishes a final partial period from a later re-enrollment in the same month.
-                invoice.PeriodStart = batch[0].StartDateTime;
-                invoice.PeriodEnd = classroom.FeeType == "Monthly"
-                    ? ToUtc(new DateTime(localStart.Year, localStart.Month, 1).AddMonths(1)) : batch.Max(s => s.EndDateTime);
+                DateTime localStart;
+                if (ov is not null)
+                {
+                    localStart = ov.StartDate.ToDateTime(TimeOnly.MinValue);
+                    invoice.PeriodStart = ToUtc(localStart);
+                    invoice.PeriodEnd = ov.EndDate.HasValue
+                        ? ToUtc(ov.EndDate.Value.ToDateTime(TimeOnly.MinValue)).AddDays(1).AddTicks(-1)
+                        : (batch.Count > 0 ? batch.Max(s => s.EndDateTime) : ToUtc(localStart).AddDays(1).AddTicks(-1));
+                }
+                else
+                {
+                    localStart = LocalDate(batch[0].StartDateTime);
+                    // First billed session distinguishes a final partial period from a later re-enrollment in the same month.
+                    invoice.PeriodStart = batch[0].StartDateTime;
+                    invoice.PeriodEnd = classroom.FeeType == "Monthly"
+                        ? ToUtc(new DateTime(localStart.Year, localStart.Month, 1).AddMonths(1)) : batch.Max(s => s.EndDateTime);
+                }
                 invoice.Month = localStart.Month; invoice.Year = localStart.Year;
                 invoice.PeriodNumber = ++ordinal;
                 invoice.PeriodMonths = classroom.FeeType == "Monthly" ? 1 : 0;
@@ -642,21 +888,38 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
                     }
                     detail.StartDateTime = session.StartDateTime; detail.UnitAmount = invoice.UnitAmount;
                 }
-                var ready = final || (classroom.FeeType == "Monthly" ? invoice.PeriodEnd <= now : batch.Count == cycleSize);
-                if (!ready)
+                // Teacher-adjusted cycles remain unpublished (Draft / Review) for review instead of auto-publishing.
+                if (ov is not null)
                 {
-                    invoice.Status = TuitionInvoiceStatus.Draft; invoice.ReviewDeadline = null;
+                    if (invoice.Status == TuitionInvoiceStatus.Review && invoice.ReviewDeadline.HasValue && invoice.ReviewDeadline.Value > now)
+                    {
+                        if (oldSize != cycleSize || oldType != classroom.FeeType || !oldSessions.SetEquals(ids))
+                            invoice.ReviewDeadline = now.AddHours(48);
+                    }
+                    else
+                    {
+                        invoice.Status = TuitionInvoiceStatus.Draft;
+                        invoice.ReviewDeadline = null;
+                    }
                 }
-                else if (final || classroom.FeeType == "Monthly") Publish(invoice, now);
                 else
                 {
-                    if (!invoice.ReviewDeadline.HasValue || oldSize != cycleSize || oldType != classroom.FeeType
-                        || !oldSessions.SetEquals(ids)) invoice.ReviewDeadline = now.AddHours(48);
-                    invoice.Status = TuitionInvoiceStatus.Review;
-                    if (invoice.ReviewDeadline <= now) Publish(invoice, now);
+                    var ready = final || (classroom.FeeType == "Monthly" ? invoice.PeriodEnd <= now : batch.Count == cycleSize);
+                    if (!ready)
+                    {
+                        invoice.Status = TuitionInvoiceStatus.Draft; invoice.ReviewDeadline = null;
+                    }
+                    else if (final || classroom.FeeType == "Monthly") Publish(invoice, now);
+                    else
+                    {
+                        if (!invoice.ReviewDeadline.HasValue || oldSize != cycleSize || oldType != classroom.FeeType
+                            || !oldSessions.SetEquals(ids)) invoice.ReviewDeadline = now.AddHours(48);
+                        invoice.Status = TuitionInvoiceStatus.Review;
+                        if (invoice.ReviewDeadline <= now) Publish(invoice, now);
+                    }
                 }
             }
-            removed.AddRange(drafts.Skip(batches.Count));
+            removed.AddRange(drafts.Where(d => !usedDrafts.Contains(d)));
         }
         return (added, removed);
     }

@@ -60,6 +60,12 @@ public sealed class TuitionRepository(ApplicationDbContext context) : ITuitionRe
     public async Task AddDateChangeAsync(TuitionDateChange change, CancellationToken ct) =>
         await context.Set<TuitionDateChange>().AddAsync(change, ct);
 
+    public async Task<IReadOnlyList<TuitionDateChange>> GetDateChangesAsync(Guid classId, CancellationToken ct) =>
+        await context.Set<TuitionDateChange>().AsNoTracking()
+            .Where(c => c.ClassId == classId)
+            .OrderByDescending(c => c.ChangedAt)
+            .ToListAsync(ct);
+
     public Task AddInvoicesAsync(IEnumerable<TuitionInvoice> invoices, CancellationToken ct) => context.TuitionInvoices.AddRangeAsync(invoices, ct);
     public async Task AddPaymentAsync(TuitionPayment payment, CancellationToken ct) => await context.TuitionPayments.AddAsync(payment, ct);
 }
