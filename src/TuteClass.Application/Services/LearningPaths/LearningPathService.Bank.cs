@@ -96,7 +96,7 @@ public sealed partial class LearningPathService
         activity.MissingItemCount = Math.Max(0, activity.RequestedItemCount - questions.Count);
         activity.ContentSource = LearningContentSources.Teacher;
         Touch(path, activity);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        await SaveEditsAsync(cancellationToken);
         return LearningPathMapping.ToDetail(path, forStudent: false);
     }
 
@@ -110,7 +110,7 @@ public sealed partial class LearningPathService
         if (added > 0)
         {
             Touch(path, activity);
-            await unitOfWork.SaveChangesAsync(cancellationToken);
+            await SaveEditsAsync(cancellationToken);
         }
 
         return new BankFillResultDto(added > 0 ? 1 : 0, added, activity.MissingItemCount, LearningPathMapping.ToDetail(path, forStudent: false));

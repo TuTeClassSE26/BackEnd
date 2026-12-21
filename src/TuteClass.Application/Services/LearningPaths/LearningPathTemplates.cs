@@ -61,6 +61,9 @@ public static class LearningPathTemplates
                     .ToList()))
             .ToList());
 
+    private static Guid StableId(Guid templateId, string key) =>
+        new(System.Security.Cryptography.MD5.HashData(System.Text.Encoding.UTF8.GetBytes($"{templateId:N}:{key}")));
+
     public static string Serialize(TemplateSnapshot snapshot) => JsonSerializer.Serialize(snapshot, Json);
 
     public static TemplateSnapshot Deserialize(string json) =>
@@ -70,8 +73,12 @@ public static class LearningPathTemplates
     /// Builds the stages of a fresh path from the snapshot: new ids, every session on the next free dates (from
     /// <paramref name="startDate"/> on <paramref name="weekdays"/>), no progress (all activities locked).
     /// </summary>
+    /// <param name="stableIdsOf">
+    /// Template id: stages, sessions and activities get ids derived from it and their position, so the same template
+    /// always yields the same ids (the popup edits activities by id). Null = fresh random ids (a real new path).
+    /// </param>
     public static void BuildTree(
-        LearningPath path, TemplateSnapshot snapshot, DateOnly startDate, IReadOnlyList<int> weekdays)
+        LearningPath path, TemplateSnapshot snapshot, DateOnly startDate, IReadOnlyList<int> weekdays, Guid? stableIdsOf = null)
     {
         var sessionCount = snapshot.Stages.Sum(s => s.Sessions.Count);
         var dates = Planning.LearningPathPlanner.ScheduleDates(startDate, weekdays, sessionCount);
@@ -88,6 +95,8 @@ public static class LearningPathTemplates
                 Strategy = plannedStage.Strategy,
                 StrategyReason = "Từ lộ trình mẫu"
             };
+            if (stableIdsOf is { } templateId)
+                stage.StageId = StableId(templateId, $"stage:{plannedStage.OrderIndex}");
             foreach (var plannedSession in plannedStage.Sessions.OrderBy(x => x.OrderIndex))
             {
                 var date = dates[next++];
@@ -101,6 +110,9 @@ public static class LearningPathTemplates
                     Title = plannedSession.Title,
                     Goal = plannedSession.Goal
                 };
+                if (stableIdsOf is { } templateId2)
+                    session.SessionId = StableId(templateId2, $"session:{plannedSession.OrderIndex}");
+                session.StageId = stage.StageId;
                 foreach (var a in plannedSession.Activities.OrderBy(x => x.OrderIndex))
                 {
                     session.Activities.Add(new LearningPathActivity
@@ -125,6 +137,8 @@ public static class LearningPathTemplates
                         ContentSource = a.ContentSource,
                         Status = LearningActivityStatuses.Locked
                     });
+                    if (stableIdsOf is { } templateId3)
+                        session.Activities.Last().ActivityId = StableId(templateId3, $"activity:{a.OrderIndex}");
                 }
 
                 stage.Sessions.Add(session);

@@ -100,4 +100,36 @@ public sealed class LearningPathTemplatesTests
         target.Stages.SelectMany(s => s.Sessions).OrderBy(s => s.OrderIndex).Select(s => s.WeekIndex)
             .Should().Equal(1, 2, 3);
     }
+
+    [Fact]
+    public void BuildTree_with_a_template_id_gives_the_same_ids_every_time()
+    {
+        var snapshot = LearningPathTemplates.Snapshot(SamplePath());
+        var templateId = Guid.NewGuid();
+        var first = new LearningPath();
+        var second = new LearningPath();
+
+        LearningPathTemplates.BuildTree(first, snapshot, new DateOnly(2026, 3, 2), [1, 3, 5], templateId);
+        LearningPathTemplates.BuildTree(second, snapshot, new DateOnly(2026, 4, 6), [2, 4], templateId);
+
+        var a = first.Stages.SelectMany(s => s.Sessions).SelectMany(x => x.Activities).OrderBy(x => x.OrderIndex).Select(x => x.ActivityId).ToList();
+        var b = second.Stages.SelectMany(s => s.Sessions).SelectMany(x => x.Activities).OrderBy(x => x.OrderIndex).Select(x => x.ActivityId).ToList();
+        a.Should().Equal(b);
+        a.Distinct().Should().HaveCount(3);
+        first.Stages.SelectMany(s => s.Sessions).Should().OnlyContain(x => x.StageId == first.Stages.First().StageId);
+    }
+
+    [Fact]
+    public void Edited_activities_survive_a_snapshot_round_trip()
+    {
+        var templateId = Guid.NewGuid();
+        var path = new LearningPath();
+        LearningPathTemplates.BuildTree(path, LearningPathTemplates.Snapshot(SamplePath()), new DateOnly(2026, 3, 2), [1, 3, 5], templateId);
+        path.Stages.SelectMany(s => s.Sessions).SelectMany(x => x.Activities).First(a => a.OrderIndex == 2).Title = "Đã sửa";
+
+        var back = LearningPathTemplates.Deserialize(LearningPathTemplates.Serialize(LearningPathTemplates.Snapshot(path)));
+
+        back.Stages[0].Sessions[1].Activities[0].Title.Should().Be("Đã sửa");
+        back.Stages[0].Sessions[0].Activities[0].Title.Should().Be("Quiz 1");
+    }
 }

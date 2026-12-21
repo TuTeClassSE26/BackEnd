@@ -80,6 +80,12 @@ public interface ILearningPathService
     Task<LearningPathDetailDto> SetQuestionMatchTextAsync(
         Guid activityId, Guid questionId, string? matchText, CancellationToken cancellationToken = default);
 
+    /// <summary>Brings a hidden (ARCHIVED) path back: PUBLISHED, or COMPLETED when it had been finished.</summary>
+    Task<LearningPathDetailDto> UnarchiveAsync(Guid learningPathId, CancellationToken cancellationToken = default);
+
+    /// <summary>Runs an activity edit operation on the activities of a template (see the service for how).</summary>
+    Task<T> InTemplateScopeAsync<T>(Guid templateId, Func<Task<T>> action, CancellationToken cancellationToken = default);
+
     Task<LearningPathDetailDto> ArchiveAsync(Guid learningPathId, CancellationToken cancellationToken = default);
 
     Task DeleteAsync(Guid learningPathId, CancellationToken cancellationToken = default);

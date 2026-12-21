@@ -62,9 +62,56 @@ public sealed partial class LearningPathService
         return templates.Select(t => ToTemplateDto(t, LearningPathTemplates.Deserialize(t.SnapshotJson))).ToList();
     }
 
-    public async Task<LearningPathDetailDto> GetTemplateDetailAsync(Guid templateId, CancellationToken cancellationToken = default)
+    /// <summary>The template being edited by the current request: its stages as a draft path (see <see cref="InTemplateScopeAsync{T}"/>).</summary>
+    private sealed record TemplateEditScope(LearningPathTemplate Template, LearningPath Path);
+
+    private static readonly AsyncLocal<TemplateEditScope?> TemplateEdit = new();
+
+    /// <summary>
+    /// Runs one of the activity edit operations (update, questions, bank, flashcards, matching) on the activities of a
+    /// template instead of a real path: the template is shown as a draft path with stable ids, the operation edits it,
+    /// and <see cref="SaveEditsAsync"/> writes the result back into the template.
+    /// </summary>
+    public async Task<T> InTemplateScopeAsync<T>(Guid templateId, Func<Task<T>> action, CancellationToken cancellationToken = default)
     {
         var template = await LoadTemplateAsync(templateId, cancellationToken);
+        TemplateEdit.Value = new TemplateEditScope(template, BuildTemplatePath(template));
+        try
+        {
+            return await action();
+        }
+        finally
+        {
+            TemplateEdit.Value = null;
+        }
+    }
+
+    /// <summary>Saves an edit: a real path as it is, a template by re-taking its snapshot from the edited draft path.</summary>
+    private async Task SaveEditsAsync(CancellationToken cancellationToken)
+    {
+        if (TemplateEdit.Value is { } scope)
+        {
+            scope.Template.SnapshotJson = LearningPathTemplates.Serialize(LearningPathTemplates.Snapshot(scope.Path));
+            scope.Template.UpdatedAt = DateTime.UtcNow;
+            scope.Template.UpdatedByUserId = currentUser.UserId;
+        }
+
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task<LearningPathDetailDto> UnarchiveAsync(Guid learningPathId, CancellationToken cancellationToken = default)
+    {
+        var path = await LoadForTeacherAsync(learningPathId, cancellationToken);
+        if (path.Status != LearningPathStatuses.Archived)
+            throw new BadRequestException("Lộ trình này không đang bị ẩn.");
+        path.Status = path.CompletedAt is null ? LearningPathStatuses.Published : LearningPathStatuses.Completed;
+        path.UpdatedAt = DateTime.UtcNow;
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return LearningPathMapping.ToDetail(path, forStudent: false);
+    }
+
+    private LearningPath BuildTemplatePath(LearningPathTemplate template)
+    {
         var start = VietnamToday().AddDays(1);
         var weekdays = ParseWeekdays(template.Weekdays).ToList();
         var path = new LearningPath
@@ -82,9 +129,12 @@ public sealed partial class LearningPathService
             HasPreTest = template.HasPreTest,
             AdvancedTests = template.AdvancedTests
         };
-        LearningPathTemplates.BuildTree(path, LearningPathTemplates.Deserialize(template.SnapshotJson), start, weekdays);
-        return LearningPathMapping.ToDetail(path, forStudent: false);
+        LearningPathTemplates.BuildTree(path, LearningPathTemplates.Deserialize(template.SnapshotJson), start, weekdays, template.TemplateId);
+        return path;
     }
+
+    public async Task<LearningPathDetailDto> GetTemplateDetailAsync(Guid templateId, CancellationToken cancellationToken = default) =>
+        LearningPathMapping.ToDetail(BuildTemplatePath(await LoadTemplateAsync(templateId, cancellationToken)), forStudent: false);
 
     public async Task<LearningPathTemplateDto> RenameTemplateAsync(
         Guid templateId, SaveLearningPathTemplateInput input, CancellationToken cancellationToken = default)
