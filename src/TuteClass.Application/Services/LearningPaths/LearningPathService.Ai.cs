@@ -41,7 +41,7 @@ public sealed partial class LearningPathService
             ct => client.GenerateContentAsync(aiRequest, ct), cancellationToken);
         ApplyAiResponse(path, lessons, response);
 
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        await SaveEditsAsync(cancellationToken);
         return LearningPathMapping.ToDetail(path, forStudent: false);
     }
 
@@ -110,7 +110,7 @@ public sealed partial class LearningPathService
 
         if (updated > 0)
             path.AiEnriched = true;
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        await SaveEditsAsync(cancellationToken);
         return new LearningPathAiFillResultDto(
             updated, hintsByKey.Values.Sum(h => h.Count), rejected, LearningPathMapping.ToDetail(path, forStudent: false));
     }
@@ -154,7 +154,7 @@ public sealed partial class LearningPathService
         var (updated, added, rejected) = await TopUpQuestionsWithAiAsync(path, context, client, subject, grade, cancellationToken);
         if (updated > 0)
             path.AiEnriched = true;
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        await SaveEditsAsync(cancellationToken);
         logger.LogInformation(
             "Learning path AI questions: PathId={PathId}, Added={Added}, Rejected={Rejected}", path.LearningPathId, added, rejected);
         return new LearningPathAiFillResultDto(updated, added, rejected, LearningPathMapping.ToDetail(path, forStudent: false));

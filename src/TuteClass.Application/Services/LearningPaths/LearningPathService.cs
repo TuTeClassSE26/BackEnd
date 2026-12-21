@@ -550,6 +550,9 @@ public sealed partial class LearningPathService(
 
     private async Task<LearningPath> LoadForTeacherAsync(Guid learningPathId, CancellationToken cancellationToken)
     {
+        // Inside a template scope the whole-path operations (AI, bank, cards) work on the template's draft path.
+        if (TemplateEdit.Value is { } scope)
+            return scope.Path;
         var teacherId = await RequireTeacherIdAsync(cancellationToken);
         var path = await learningPathRepository.GetTreeAsync(learningPathId, cancellationToken)
                    ?? throw new NotFoundException("LearningPath", learningPathId);

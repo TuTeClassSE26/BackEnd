@@ -71,22 +71,25 @@ public sealed class LearningPathsController(ILearningPathService learningPathSer
         Ok(await learningPathService.GetForTeacherAsync(learningPathId, cancellationToken));
 
     [HttpPost("learning-paths/{learningPathId:guid}/ai-enrich")]
+    [HttpPost("learning-path-templates/{templateId:guid}/ai-enrich")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
-    public async Task<ActionResult<LearningPathDetailDto>> EnrichWithAi(Guid learningPathId, CancellationToken cancellationToken) =>
-        Ok(await learningPathService.EnrichWithAiAsync(learningPathId, cancellationToken));
+    public async Task<ActionResult<LearningPathDetailDto>> EnrichWithAi(Guid learningPathId, CancellationToken cancellationToken, Guid? templateId = null) =>
+        Ok(await InScope(templateId, () => learningPathService.EnrichWithAiAsync(learningPathId, cancellationToken), cancellationToken));
 
     [HttpPost("learning-paths/{learningPathId:guid}/ai-hints")]
+    [HttpPost("learning-path-templates/{templateId:guid}/ai-hints")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(LearningPathAiFillResultDto), StatusCodes.Status200OK)]
-    public async Task<ActionResult<LearningPathAiFillResultDto>> GenerateHints(Guid learningPathId, CancellationToken cancellationToken) =>
-        Ok(await learningPathService.GenerateHintsWithAiAsync(learningPathId, cancellationToken));
+    public async Task<ActionResult<LearningPathAiFillResultDto>> GenerateHints(Guid learningPathId, CancellationToken cancellationToken, Guid? templateId = null) =>
+        Ok(await InScope(templateId, () => learningPathService.GenerateHintsWithAiAsync(learningPathId, cancellationToken), cancellationToken));
 
     [HttpPost("learning-paths/{learningPathId:guid}/ai-fill-questions")]
+    [HttpPost("learning-path-templates/{templateId:guid}/ai-fill-questions")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(LearningPathAiFillResultDto), StatusCodes.Status200OK)]
-    public async Task<ActionResult<LearningPathAiFillResultDto>> FillQuestions(Guid learningPathId, CancellationToken cancellationToken) =>
-        Ok(await learningPathService.FillMissingQuestionsWithAiAsync(learningPathId, cancellationToken));
+    public async Task<ActionResult<LearningPathAiFillResultDto>> FillQuestions(Guid learningPathId, CancellationToken cancellationToken, Guid? templateId = null) =>
+        Ok(await InScope(templateId, () => learningPathService.FillMissingQuestionsWithAiAsync(learningPathId, cancellationToken), cancellationToken));
 
     [HttpPatch("learning-paths/activities/{activityId:guid}")]
     [HttpPatch("learning-path-templates/{templateId:guid}/activities/{activityId:guid}")]
@@ -133,10 +136,11 @@ public sealed class LearningPathsController(ILearningPathService learningPathSer
         Ok(await InScope(templateId, () => learningPathService.FillActivityFromBankAsync(activityId, cancellationToken), cancellationToken));
 
     [HttpPost("learning-paths/{learningPathId:guid}/fill-from-bank")]
+    [HttpPost("learning-path-templates/{templateId:guid}/fill-from-bank")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(BankFillResultDto), StatusCodes.Status200OK)]
-    public async Task<ActionResult<BankFillResultDto>> FillPathFromBank(Guid learningPathId, CancellationToken cancellationToken) =>
-        Ok(await learningPathService.FillPathFromBankAsync(learningPathId, cancellationToken));
+    public async Task<ActionResult<BankFillResultDto>> FillPathFromBank(Guid learningPathId, CancellationToken cancellationToken, Guid? templateId = null) =>
+        Ok(await InScope(templateId, () => learningPathService.FillPathFromBankAsync(learningPathId, cancellationToken), cancellationToken));
 
     [HttpPut("learning-paths/activities/{activityId:guid}/flashcards")]
     [HttpPut("learning-path-templates/{templateId:guid}/activities/{activityId:guid}/flashcards")]
@@ -171,10 +175,11 @@ public sealed class LearningPathsController(ILearningPathService learningPathSer
 
     /// <summary>Rebuilds untouched flashcard / matching activities from the teacher's approved knowledge cards.</summary>
     [HttpPost("learning-paths/{learningPathId:guid}/refresh-cards")]
+    [HttpPost("learning-path-templates/{templateId:guid}/refresh-cards")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(KnowledgeCardRefreshResultDto), StatusCodes.Status200OK)]
-    public async Task<ActionResult<KnowledgeCardRefreshResultDto>> RefreshCards(Guid learningPathId, CancellationToken cancellationToken) =>
-        Ok(await learningPathService.RefreshCardsAsync(learningPathId, cancellationToken));
+    public async Task<ActionResult<KnowledgeCardRefreshResultDto>> RefreshCards(Guid learningPathId, CancellationToken cancellationToken, Guid? templateId = null) =>
+        Ok(await InScope(templateId, () => learningPathService.RefreshCardsAsync(learningPathId, cancellationToken), cancellationToken));
 
     /// <summary>
     /// Publishes a draft. Missing content is filled first (knowledge cards → bank → AI, best effort); activities still

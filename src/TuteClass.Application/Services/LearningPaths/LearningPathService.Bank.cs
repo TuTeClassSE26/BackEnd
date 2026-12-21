@@ -140,7 +140,7 @@ public sealed partial class LearningPathService
         }
 
         if (updated > 0)
-            await unitOfWork.SaveChangesAsync(cancellationToken);
+            await SaveEditsAsync(cancellationToken);
         var stillMissing = LearningProgressEngine.OrderedActivities(path)
             .Where(a => LearningActivityKinds.UsesQuestions(a.Kind))
             .Sum(a => a.MissingItemCount);
