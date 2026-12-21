@@ -80,6 +80,8 @@ public interface ILearningPathService
     Task<LearningPathDetailDto> SetQuestionMatchTextAsync(
         Guid activityId, Guid questionId, string? matchText, CancellationToken cancellationToken = default);
 
+    Task<LearningPathDetailDto> RenameAsync(Guid learningPathId, string title, CancellationToken cancellationToken = default);
+
     /// <summary>Brings a hidden (ARCHIVED) path back: PUBLISHED, or COMPLETED when it had been finished.</summary>
     Task<LearningPathDetailDto> UnarchiveAsync(Guid learningPathId, CancellationToken cancellationToken = default);
 

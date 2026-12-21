@@ -99,6 +99,17 @@ public sealed partial class LearningPathService
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
+    public async Task<LearningPathDetailDto> RenameAsync(Guid learningPathId, string title, CancellationToken cancellationToken = default)
+    {
+        var path = await LoadForTeacherAsync(learningPathId, cancellationToken);
+        if (string.IsNullOrWhiteSpace(title))
+            throw new BadRequestException("Tên lộ trình không được để trống.");
+        path.Title = Clip(title, MaxTitleLength)!;
+        path.UpdatedAt = DateTime.UtcNow;
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return LearningPathMapping.ToDetail(path, forStudent: false);
+    }
+
     public async Task<LearningPathDetailDto> UnarchiveAsync(Guid learningPathId, CancellationToken cancellationToken = default)
     {
         var path = await LoadForTeacherAsync(learningPathId, cancellationToken);

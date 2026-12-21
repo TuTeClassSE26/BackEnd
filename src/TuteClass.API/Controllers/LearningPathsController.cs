@@ -199,6 +199,14 @@ public sealed class LearningPathsController(ILearningPathService learningPathSer
     public async Task<ActionResult<LearningPathDetailDto>> Archive(Guid learningPathId, CancellationToken cancellationToken) =>
         Ok(await learningPathService.ArchiveAsync(learningPathId, cancellationToken));
 
+    /// <summary>Changes the title of a path (any status).</summary>
+    [HttpPatch("learning-paths/{learningPathId:guid}")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathDetailDto>> Rename(
+        Guid learningPathId, [FromBody] SaveLearningPathTemplateRequest request, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.RenameAsync(learningPathId, request.Name, cancellationToken));
+
     /// <summary>Brings a hidden path back for the student.</summary>
     [HttpPost("learning-paths/{learningPathId:guid}/unarchive")]
     [Authorize(Roles = RoleNames.Teacher)]
