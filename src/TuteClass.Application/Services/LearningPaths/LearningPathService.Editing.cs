@@ -63,7 +63,7 @@ public sealed partial class LearningPathService
         }
 
         Touch(path, activity);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        await SaveEditsAsync(cancellationToken);
         return LearningPathMapping.ToDetail(path, forStudent: false);
     }
 
@@ -114,7 +114,7 @@ public sealed partial class LearningPathService
         activity.MissingItemCount = Math.Max(0, Math.Min(missing, activity.RequestedItemCount));
         activity.ContentSource = LearningContentSources.Teacher;
         Touch(path, activity);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        await SaveEditsAsync(cancellationToken);
         return LearningPathMapping.ToDetail(path, forStudent: false);
     }
 
@@ -152,7 +152,7 @@ public sealed partial class LearningPathService
         activity.MissingItemCount = 0;
         activity.ContentSource = LearningContentSources.Teacher;
         Touch(path, activity);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        await SaveEditsAsync(cancellationToken);
         return LearningPathMapping.ToDetail(path, forStudent: false);
     }
 
@@ -191,7 +191,7 @@ public sealed partial class LearningPathService
         activity.MissingItemCount = 0;
         activity.ContentSource = LearningContentSources.Teacher;
         Touch(path, activity);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        await SaveEditsAsync(cancellationToken);
         return LearningPathMapping.ToDetail(path, forStudent: false);
     }
 
@@ -241,13 +241,21 @@ public sealed partial class LearningPathService
                 bankQuestion.MatchingText = text;
         }
 
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        await SaveEditsAsync(cancellationToken);
         return LearningPathMapping.ToDetail(path, forStudent: false);
     }
 
     private async Task<(LearningPath Path, LearningPathActivity Activity)> LoadEditableActivityAsync(
         Guid activityId, CancellationToken cancellationToken)
     {
+        // Inside a template scope the "path" is the template shown as a draft path; its activities are edited the same way.
+        if (TemplateEdit.Value is { } scope)
+        {
+            var inTemplate = LearningProgressEngine.OrderedActivities(scope.Path).FirstOrDefault(a => a.ActivityId == activityId)
+                             ?? throw new NotFoundException("LearningPathActivity", activityId);
+            return (scope.Path, inTemplate);
+        }
+
         var pathId = await learningPathRepository.GetPathIdOfActivityAsync(activityId, cancellationToken)
                      ?? throw new NotFoundException("LearningPathActivity", activityId);
         var path = await LoadForTeacherAsync(pathId, cancellationToken);

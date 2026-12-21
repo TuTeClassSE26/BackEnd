@@ -94,7 +94,7 @@ public sealed partial class LearningPathService
         var context = await LoadPlanningContextAsync(path, cancellationToken);
         var updated = RefreshFromCards(path, context);
         if (updated > 0)
-            await unitOfWork.SaveChangesAsync(cancellationToken);
+            await SaveEditsAsync(cancellationToken);
         return new KnowledgeCardRefreshResultDto(updated, LearningPathMapping.ToDetail(path, forStudent: false));
     }
 
