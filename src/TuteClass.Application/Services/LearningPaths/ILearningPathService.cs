@@ -59,6 +59,10 @@ public interface ILearningPathService
     Task<LearningPathDetailDto> SetFlashcardsAsync(
         Guid activityId, IReadOnlyList<FlashcardInput> cards, CancellationToken cancellationToken = default);
 
+    /// <summary>Replaces the pairs of an untouched matching activity; the activity then has exactly these pairs.</summary>
+    Task<LearningPathDetailDto> SetMatchingAsync(
+        Guid activityId, IReadOnlyList<MatchingPairInput> pairs, CancellationToken cancellationToken = default);
+
     /// <summary>
     /// Fills what is missing (knowledge cards → bank → AI, best effort), drops activities that are still empty and
     /// publishes. Never refuses because of missing questions: the result lists what went out short.

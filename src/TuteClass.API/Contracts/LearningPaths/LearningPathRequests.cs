@@ -36,9 +36,15 @@ public sealed record FlashcardRequest(
     string Back,
     string? Example,
     string? CommonMistake,
-    string? Hint);
+    string? Hint,
+    string? Keyword = null,
+    Guid? SourceCardId = null);
 
 public sealed record SetFlashcardsRequest(IReadOnlyList<FlashcardRequest> Cards);
+
+public sealed record MatchingPairRequest(Guid? KnowledgeNodeId, string Left, string Right, Guid? SourceCardId = null);
+
+public sealed record SetMatchingRequest(IReadOnlyList<MatchingPairRequest> Pairs);
 
 public sealed record ReviewFlashcardRequest(Guid CardId, bool Remembered);
 

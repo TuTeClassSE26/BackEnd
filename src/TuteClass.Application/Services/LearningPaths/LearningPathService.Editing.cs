@@ -143,10 +143,50 @@ public sealed partial class LearningPathService
                 throw new BadRequestException($"Thẻ {index + 1} gắn kiến thức không thuộc bài.");
             return new FlashcardItem(
                 Guid.NewGuid(), card.KnowledgeNodeId, front, back,
-                Clip(card.Example, MaxCardTextLength), Clip(card.CommonMistake, MaxCardTextLength), Clip(card.Hint, MaxCardTextLength));
+                Clip(card.Example, MaxCardTextLength), Clip(card.CommonMistake, MaxCardTextLength), Clip(card.Hint, MaxCardTextLength),
+                LearningContentBuilder.KeywordOf(back, card.Keyword), card.SourceCardId);
         }).ToList();
 
         activity.ContentJson = LearningContentJson.Serialize(new FlashcardContent(items));
+        activity.RequestedItemCount = items.Count;
+        activity.MissingItemCount = 0;
+        activity.ContentSource = LearningContentSources.Teacher;
+        Touch(path, activity);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return LearningPathMapping.ToDetail(path, forStudent: false);
+    }
+
+    public async Task<LearningPathDetailDto> SetMatchingAsync(
+        Guid activityId, IReadOnlyList<MatchingPairInput> pairs, CancellationToken cancellationToken = default)
+    {
+        var (path, activity) = await LoadEditableActivityAsync(activityId, cancellationToken);
+        if (activity.Kind != LearningActivityKinds.Matching)
+            throw new BadRequestException("Chỉ sửa cặp cho hoạt động nối câu.");
+        if (pairs is not { Count: >= 2 } || pairs.Count > LearningPathPlanner.MaxItemsPerActivity)
+            throw new BadRequestException($"Cần từ 2 đến {LearningPathPlanner.MaxItemsPerActivity} cặp.");
+
+        var stage = StageOf(path, activity);
+        HashSet<Guid>? allowed = null;
+        if (stage.CurriculumNodeId is Guid lessonId)
+        {
+            var lessons = await LoadLessonsAsync(path.SubjectId, [lessonId], cancellationToken);
+            allowed = lessons.SelectMany(l => l.Knowledge).Select(k => k.NodeId).ToHashSet();
+        }
+
+        // Right-hand texts must differ, otherwise the student cannot tell which one belongs to which term.
+        var rights = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var items = pairs.Select((pair, index) =>
+        {
+            var left = Clip(pair.Left, MaxCardTextLength) ?? throw new BadRequestException($"Cặp {index + 1} thiếu vế trái.");
+            var right = Clip(pair.Right, MaxCardTextLength) ?? throw new BadRequestException($"Cặp {index + 1} thiếu vế phải.");
+            if (pair.KnowledgeNodeId is Guid node && allowed is not null && !allowed.Contains(node))
+                throw new BadRequestException($"Cặp {index + 1} gắn kiến thức không thuộc bài.");
+            if (!rights.Add(right))
+                throw new BadRequestException($"Cặp {index + 1} có vế phải trùng với cặp khác.");
+            return new MatchingPair(Guid.NewGuid(), Guid.NewGuid(), pair.KnowledgeNodeId, left, right, pair.SourceCardId);
+        }).ToList();
+
+        activity.ContentJson = LearningContentJson.Serialize(new MatchingContent(items));
         activity.RequestedItemCount = items.Count;
         activity.MissingItemCount = 0;
         activity.ContentSource = LearningContentSources.Teacher;

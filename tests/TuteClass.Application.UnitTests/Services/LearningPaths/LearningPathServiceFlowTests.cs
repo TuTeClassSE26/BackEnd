@@ -604,6 +604,60 @@ public sealed class LearningPathServiceFlowTests
     }
 
     [Fact]
+    public async Task Teacher_keeps_fewer_cards_and_pairs_than_requested()
+    {
+        UseMixedHistory();
+        var created = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input(preTest: false)));
+        var flash = All(created).First(a => a.Kind == LearningActivityKinds.Flashcard);
+        var node = _knowledgeA[0].CurriculumNodeId;
+        var sourceCard = Guid.NewGuid();
+
+        // Saving fewer cards than asked for is allowed: the activity then has exactly those and is no longer "missing".
+        await AsTeacher(s => s.SetFlashcardsAsync(flash.ActivityId,
+        [
+            new FlashcardInput(node, "Δ là gì?", "Δ = b² − 4ac", null, null, null, "b² − 4ac", sourceCard),
+            new FlashcardInput(node, "Nghiệm kép", "Δ = 0", null, null, null),
+        ]));
+        var stored = StoredActivity(flash.ActivityId);
+        stored.RequestedItemCount.Should().Be(2);
+        stored.MissingItemCount.Should().Be(0);
+        stored.ContentSource.Should().Be(LearningContentSources.Teacher);
+        var cards = LearningContentJson.Deserialize<FlashcardContent>(stored.ContentJson)!.Cards;
+        cards[0].Keyword.Should().Be("b² − 4ac");
+        cards[0].SourceCardId.Should().Be(sourceCard);
+        await FluentActions.Awaiting(() => AsTeacher(s => s.SetFlashcardsAsync(flash.ActivityId, []))).Should().ThrowAsync<BadRequestException>();
+
+        var matching = All(created).FirstOrDefault(a => a.Kind == LearningActivityKinds.Matching);
+        matching.Should().NotBeNull("the plan has a matching task for the lesson");
+        var id = matching!.ActivityId;
+
+        await AsTeacher(s => s.SetMatchingAsync(id,
+        [
+            new MatchingPairInput(node, "Δ > 0", "Hai nghiệm"),
+            new MatchingPairInput(node, "Δ = 0", "Nghiệm kép", sourceCard),
+        ]));
+        var pairs = StoredActivity(id);
+        pairs.RequestedItemCount.Should().Be(2);
+        pairs.MissingItemCount.Should().Be(0);
+        pairs.ContentSource.Should().Be(LearningContentSources.Teacher);
+        LearningContentJson.Deserialize<MatchingContent>(pairs.ContentJson)!.Pairs.Select(p => p.Right)
+            .Should().Equal("Hai nghiệm", "Nghiệm kép");
+
+        // At least two pairs, distinct right sides, and the knowledge must belong to the lesson.
+        await FluentActions.Awaiting(() => AsTeacher(s => s.SetMatchingAsync(id, [new MatchingPairInput(node, "A", "x")])))
+            .Should().ThrowAsync<BadRequestException>();
+        await FluentActions.Awaiting(() => AsTeacher(s => s.SetMatchingAsync(id,
+                [new MatchingPairInput(node, "A", "Cùng"), new MatchingPairInput(node, "B", " cùng ")])))
+            .Should().ThrowAsync<BadRequestException>();
+        await FluentActions.Awaiting(() => AsTeacher(s => s.SetMatchingAsync(id,
+                [new MatchingPairInput(_knowledgeB[0].CurriculumNodeId, "A", "x"), new MatchingPairInput(node, "B", "y")])))
+            .Should().ThrowAsync<BadRequestException>();
+        await FluentActions.Awaiting(() => AsTeacher(s => s.SetMatchingAsync(flash.ActivityId,
+                [new MatchingPairInput(node, "A", "x"), new MatchingPairInput(node, "B", "y")])))
+            .Should().ThrowAsync<BadRequestException>();
+    }
+
+    [Fact]
     public async Task Bank_fill_follows_blueprint_and_manual_picks()
     {
         var created = await AsTeacher(s => s.CreateAsync(_classId, _studentId, Input(preTest: false)));
