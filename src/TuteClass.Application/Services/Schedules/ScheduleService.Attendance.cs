@@ -115,7 +115,6 @@ public sealed partial class ScheduleService
                 }
                 record.Status = item.Status!;
                 record.CheckedAt = now;
-                record.UpdatedAt = now;
             }
             reason = AttendancePolicy.LockReason(session, sheet.HasOpened, dateTime.UtcNow);
             if (reason is not null) throw AttendanceLocked(reason);

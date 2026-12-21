@@ -55,6 +55,8 @@ app.UseStaticFiles(new StaticFileOptions
 app.UseCors();
 
 app.UseAuthentication();
+app.UseMiddleware<AccountStatusMiddleware>();
+app.UseMiddleware<ClassStatusMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers();

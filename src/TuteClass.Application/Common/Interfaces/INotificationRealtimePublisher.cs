@@ -9,4 +9,7 @@ public interface INotificationRealtimePublisher
     Task PublishEssayGradingChangedAsync(object payload, CancellationToken cancellationToken = default);
 
     Task PublishRubricBatchCompletedAsync(object payload, CancellationToken cancellationToken = default);
+
+    /// <summary>Tells every open session of the user that an administrator has locked the account.</summary>
+    Task PublishAccountLockedAsync(Guid userId, string message, CancellationToken cancellationToken = default);
 }

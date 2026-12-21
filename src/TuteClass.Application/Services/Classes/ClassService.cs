@@ -43,7 +43,8 @@ public sealed class ClassService(
     INotificationOutboxWriter notificationOutboxWriter,
     ICommunicationService communicationService,
     TuteClass.Application.Services.Tuition.ITuitionService? tuitionService = null,
-    IStudentAssessmentService? studentAssessmentService = null) : IClassService
+    IStudentAssessmentService? studentAssessmentService = null,
+    IClassTermRepository? termRepository = null) : IClassService
 {
     private const long MaxClassImageSizeBytes = 5 * 1024 * 1024; // 5 MB
     private const string DuplicateClassNameCode = "Class.DuplicateName";
@@ -105,25 +106,7 @@ public sealed class ClassService(
         string? status = null,
         CancellationToken cancellationToken = default)
     {
-        string? validatedStatus = null;
-        if (status is not null)
-        {
-            var activeStr = ClassStatus.Active.ToString();
-            var completedStr = ClassStatus.Completed.ToString();
-
-            if (string.Equals(status, activeStr, StringComparison.Ordinal))
-            {
-                validatedStatus = activeStr;
-            }
-            else if (string.Equals(status, completedStr, StringComparison.Ordinal))
-            {
-                validatedStatus = completedStr;
-            }
-            else
-            {
-                throw new BadRequestException("Status filter must be Active or Completed.", "ClassStatus.Invalid");
-            }
-        }
+        var validatedStatus = ParseClassStatusFilter(status);
 
         if (!currentUser.IsAuthenticated || currentUser.UserId is null)
         {
@@ -229,6 +212,15 @@ public sealed class ClassService(
                 DuplicateClassNameCode);
         }
 
+        if (input.TermId is { } requestedTermId)
+        {
+            if (termRepository is null
+                || await termRepository.GetOwnedAsync(requestedTermId, teacherProfile.TeacherId, cancellationToken) is null)
+            {
+                throw new NotFoundException("ClassTerm", requestedTermId);
+            }
+        }
+
         var settingsInput = input.Settings ?? new ClassSettingsInput();
 
         var classEntity = new ClassEntity
@@ -244,6 +236,7 @@ public sealed class ClassService(
             FeeType = ClassFeeType.Free.ToString(),
             FeeAmount = 0m,
             Status = ClassStatus.Active.ToString(),
+            TermId = input.TermId,
             ClassSettings = new ClassSettings
             {
                 RequireStudentApproval = settingsInput.RequireStudentApproval,
@@ -399,25 +392,7 @@ public sealed class ClassService(
             throw new ForbiddenException("Only students can view the student class overview.");
         }
 
-        string? validatedStatus = null;
-        if (input.Status is not null)
-        {
-            var activeStr = ClassStatus.Active.ToString();
-            var completedStr = ClassStatus.Completed.ToString();
-
-            if (string.Equals(input.Status, activeStr, StringComparison.Ordinal))
-            {
-                validatedStatus = activeStr;
-            }
-            else if (string.Equals(input.Status, completedStr, StringComparison.Ordinal))
-            {
-                validatedStatus = completedStr;
-            }
-            else
-            {
-                throw new BadRequestException("Status filter must be Active or Completed.", "ClassStatus.Invalid");
-            }
-        }
+        var validatedStatus = ParseClassStatusFilter(input.Status);
 
         var studentId = user.StudentProfile.StudentId;
         var enrollments = await classRepository.GetActiveEnrollmentsForStudentAsync(studentId, validatedStatus, cancellationToken);
@@ -488,7 +463,8 @@ public sealed class ClassService(
             GradeLevel: cls.GradeLevel,
             TeacherDisplayName: teacherUser.FullName,
             EnrollmentStatus: ClassStudentStatus.Active.ToString(),
-            ClassStatus: cls.Status);
+            ClassStatus: cls.Status,
+            CancelReason: cls.CancelReason);
     }
 
     private static StudentClassOverviewDetailDto MapOverview(
@@ -2252,6 +2228,17 @@ public sealed class ClassService(
         }
     }
 
+    private static string? ParseClassStatusFilter(string? status)
+    {
+        if (status is null) return null;
+        foreach (var allowed in new[] { ClassStatus.Active, ClassStatus.Completed, ClassStatus.Cancelled })
+        {
+            if (string.Equals(status, allowed.ToString(), StringComparison.Ordinal)) return allowed.ToString();
+        }
+
+        throw new BadRequestException("Status filter must be Active, Completed or Cancelled.", "ClassStatus.Invalid");
+    }
+
     private static void EnsureClassCanBeJoined(ClassEntity classEntity)
     {
         if (!string.Equals(classEntity.Status, ClassStatus.Active.ToString(), StringComparison.Ordinal))
@@ -2515,7 +2502,8 @@ public sealed class ClassService(
                 settings.AllowStudentLeave,
                 settings.AllowFeedActivity,
                 settings.SessionDurationMinutes, settings.TuitionCycleMonths, settings.TuitionStartMonth, settings.TuitionCycleSessions, settings.TuitionPerSessionPricing,
-                settings.TuitionStartDate, settings.TuitionEndDate, settings.TuitionEffectiveFrom));
+                settings.TuitionStartDate, settings.TuitionEndDate, settings.TuitionEffectiveFrom),
+            CancelReason: classEntity.CancelReason);
     }
 
     public async Task<ClassMembersDto> GetClassMembersAsync(

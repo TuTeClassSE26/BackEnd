@@ -7,8 +7,11 @@ public sealed class ForbiddenException : Exception
     {
     }
 
-    public ForbiddenException(string message)
+    public ForbiddenException(string message, string code = "Forbidden")
         : base(message)
     {
+        Code = code;
     }
+
+    public string Code { get; } = "Forbidden";
 }

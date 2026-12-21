@@ -462,6 +462,8 @@ public static class DependencyInjection
             };
         });
 
+        services.AddMemoryCache();
+        services.AddSingleton<IUserAccessCache, UserAccessCache>();
         services.AddHttpContextAccessor();
         services.AddSingleton<IDateTime, SystemDateTime>();
         services.AddSingleton<IPasswordHasher, PasswordHasher>();
@@ -528,6 +530,7 @@ public static class DependencyInjection
 
         // Module skeletons — extend these types; do not register duplicates.
         services.AddScoped<IClassRepository, ClassRepository>();
+        services.AddScoped<IClassTermRepository, ClassTermRepository>();
         services.AddScoped<IScheduleRepository, ScheduleRepository>();
         services.AddScoped<ISubjectRepository, SubjectRepository>();
         services.AddScoped<ICurriculumRepository, CurriculumRepository>();

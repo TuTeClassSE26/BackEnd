@@ -11,7 +11,8 @@ public sealed record UserProfileDto(
     string Provider,
     TeacherBankDto? TeacherBank,
     StudentProfileDto? StudentProfile,
-    TeachingWindowDto? TeachingWindow);
+    TeachingWindowDto? TeachingWindow,
+    bool PasswordChangeSuggested = false);
 
 public sealed record TeacherBankDto(
     string? BankAccountNumber,

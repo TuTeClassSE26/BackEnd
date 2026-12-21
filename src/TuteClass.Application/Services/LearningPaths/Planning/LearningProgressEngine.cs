@@ -34,7 +34,6 @@ public static class LearningProgressEngine
         activity.LastScorePercent = scorePercent;
         activity.BestScorePercent = Math.Max(activity.BestScorePercent ?? 0m, scorePercent);
         activity.LastResultJson = resultJson;
-        activity.UpdatedAt = nowUtc;
 
         var gated = activity.PassThresholdPercent > 0m;
         var passed = !gated || scorePercent >= activity.PassThresholdPercent;

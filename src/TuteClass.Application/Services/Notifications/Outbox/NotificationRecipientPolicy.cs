@@ -34,7 +34,8 @@ public static class NotificationRecipientPolicy
                 => Intersect(snapshot, teacherUserId is null ? [] : [teacherUserId.Value]),
             NotificationEventTypes.ChatMentioned
                 => snapshot.ToList(),
-            NotificationEventTypes.SessionCommentCreated
+            NotificationEventTypes.SessionCommentCreated or NotificationEventTypes.ClassCancelled
+                or NotificationEventTypes.ClassReopened
                 => Intersect(
                     snapshot,
                     teacherUserId is null ? activeStudentUserIds : activeStudentUserIds.Append(teacherUserId.Value)),

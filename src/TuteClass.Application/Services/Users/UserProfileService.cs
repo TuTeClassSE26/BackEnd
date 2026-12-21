@@ -275,6 +275,7 @@ public sealed class UserProfileService(
         }
 
         user.PasswordHash = passwordHasher.Hash(input.NewPassword);
+        user.PasswordChangeSuggested = false;
 
         if (string.IsNullOrWhiteSpace(input.CurrentRefreshToken))
         {
@@ -469,7 +470,8 @@ public sealed class UserProfileService(
             user.Provider,
             teacherBank,
             studentProfile,
-            teachingWindow);
+            teachingWindow,
+            user.PasswordChangeSuggested);
     }
 
     private static string? Normalize(string? value)

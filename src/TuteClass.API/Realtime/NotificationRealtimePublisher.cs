@@ -25,6 +25,10 @@ public sealed class NotificationRealtimePublisher(
                 cancellationToken);
     }
 
+    public Task PublishAccountLockedAsync(Guid userId, string message, CancellationToken cancellationToken = default)
+        => hubContext.Clients.User(userId.ToString())
+            .SendAsync("AccountLocked", new { message }, cancellationToken);
+
     public async Task PublishRubricBatchCompletedAsync(
         object payload,
         CancellationToken cancellationToken = default)

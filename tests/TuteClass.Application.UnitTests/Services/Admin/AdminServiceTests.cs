@@ -19,6 +19,7 @@ public sealed class AdminServiceTests
 
     private readonly Mock<IUserRepository> _users = new();
     private readonly Mock<IClassRepository> _classes = new();
+    private readonly Mock<INotificationOutboxWriter> _outbox = new();
     private readonly Mock<ISubjectRepository> _subjects = new();
     private readonly Mock<ISubscriptionOrderRepository> _orders = new();
     private readonly Mock<ITeacherSubscriptionRepository> _teacherSubscriptions = new();
@@ -28,6 +29,8 @@ public sealed class AdminServiceTests
     private readonly Mock<IUnitOfWork> _unitOfWork = new();
     private readonly Mock<ICurrentUser> _currentUser = new();
     private readonly Mock<IDateTime> _clock = new();
+    private readonly Mock<IUserAccessCache> _accessCache = new();
+    private readonly Mock<INotificationRealtimePublisher> _realtime = new();
     private readonly Guid _adminId = Guid.NewGuid();
 
     public AdminServiceTests()
@@ -55,7 +58,10 @@ public sealed class AdminServiceTests
         _currentUser.Object,
         _clock.Object,
         Microsoft.Extensions.Options.Options.Create(new TuteClass.Application.Services.AiCredits.AiCreditOptions { UsdToVndRate = 25_000m }),
-        _auth.Object);
+        _auth.Object,
+        _accessCache.Object,
+        _realtime.Object,
+        _outbox.Object);
 
     [Fact]
     public async Task GetOverview_BuildsRevenueAndCumulativeGrowthFromRealData()
@@ -143,6 +149,113 @@ public sealed class AdminServiceTests
         await act.Should().ThrowAsync<BadRequestException>();
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("quá ngắn")]
+    public async Task UpdateClassStatus_CancelWithoutValidReason_ThrowsBadRequest(string? reason)
+    {
+        var act = () => CreateSut().UpdateClassStatusAsync(Guid.NewGuid(), "Cancelled", reason);
+
+        await act.Should().ThrowAsync<BadRequestException>().Where(e => e.Code == "Class.CancelReasonRequired");
+        _classes.Verify(r => r.UpdateClassStatusAsync(It.IsAny<Guid>(), It.IsAny<string>(), It.IsAny<string?>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateClassStatus_CancelWithReason_StoresTrimmedReasonAndNotifiesTeacherAndStudents()
+    {
+        var classId = Guid.NewGuid();
+        var teacherUserId = Guid.NewGuid();
+        var studentIds = new List<Guid> { Guid.NewGuid(), Guid.NewGuid() };
+        _classes.Setup(r => r.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TuteClass.Domain.Entities.Classes.ClassEntity { ClassId = classId, ClassName = "Toán 9A", Status = "Active" });
+        _classes.Setup(r => r.GetActiveStudentUserIdsForClassAsync(classId, It.IsAny<CancellationToken>())).ReturnsAsync(studentIds);
+        _classes.Setup(r => r.GetTeacherUserIdForClassAsync(classId, It.IsAny<CancellationToken>())).ReturnsAsync(teacherUserId);
+        _classes.Setup(r => r.UpdateClassStatusAsync(classId, "Cancelled", "Vi phạm nội dung", It.IsAny<CancellationToken>())).ReturnsAsync(true);
+
+        var result = await CreateSut().UpdateClassStatusAsync(classId, "Cancelled", "  Vi phạm nội dung  ");
+
+        result.Should().BeTrue();
+        _outbox.Verify(o => o.EnqueueAsync(
+            It.Is<NotificationOutboxEnqueueCommand>(c =>
+                c.EventType == NotificationEventTypes.ClassCancelled
+                && c.ClassId == classId
+                && c.Content.Contains("Vi phạm nội dung")
+                && c.RecipientUserIds.Count == 3
+                && c.RecipientUserIds.Contains(teacherUserId)
+                && studentIds.All(id => c.RecipientUserIds.Contains(id))),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateClassStatus_AlreadyCancelled_UpdatesReasonWithoutNotifyingAgain()
+    {
+        var classId = Guid.NewGuid();
+        _classes.Setup(r => r.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TuteClass.Domain.Entities.Classes.ClassEntity { ClassId = classId, ClassName = "Toán 9A", Status = "Cancelled" });
+        _classes.Setup(r => r.UpdateClassStatusAsync(classId, "Cancelled", "Lý do được sửa lại", It.IsAny<CancellationToken>())).ReturnsAsync(true);
+
+        (await CreateSut().UpdateClassStatusAsync(classId, "Cancelled", "Lý do được sửa lại")).Should().BeTrue();
+
+        _outbox.Verify(o => o.EnqueueAsync(It.IsAny<NotificationOutboxEnqueueCommand>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateClassStatus_CancelUnknownClass_ReturnsFalseWithoutNotifying()
+    {
+        _classes.Setup(r => r.GetByIdAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((TuteClass.Domain.Entities.Classes.ClassEntity?)null);
+
+        (await CreateSut().UpdateClassStatusAsync(Guid.NewGuid(), "Cancelled", "Lớp không còn tồn tại")).Should().BeFalse();
+
+        _outbox.Verify(o => o.EnqueueAsync(It.IsAny<NotificationOutboxEnqueueCommand>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateClassStatus_Reopen_ClearsReasonAndNotifiesTeacherAndStudents()
+    {
+        var classId = Guid.NewGuid();
+        var teacherUserId = Guid.NewGuid();
+        var studentId = Guid.NewGuid();
+        _classes.Setup(r => r.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TuteClass.Domain.Entities.Classes.ClassEntity { ClassId = classId, ClassName = "Toán 9A", Status = "Cancelled" });
+        _classes.Setup(r => r.GetActiveStudentUserIdsForClassAsync(classId, It.IsAny<CancellationToken>())).ReturnsAsync(new List<Guid> { studentId });
+        _classes.Setup(r => r.GetTeacherUserIdForClassAsync(classId, It.IsAny<CancellationToken>())).ReturnsAsync(teacherUserId);
+        _classes.Setup(r => r.UpdateClassStatusAsync(classId, "Active", null, It.IsAny<CancellationToken>())).ReturnsAsync(true);
+
+        (await CreateSut().UpdateClassStatusAsync(classId, "Active", "bị bỏ qua")).Should().BeTrue();
+
+        _outbox.Verify(o => o.EnqueueAsync(
+            It.Is<NotificationOutboxEnqueueCommand>(c =>
+                c.EventType == NotificationEventTypes.ClassReopened
+                && c.ClassId == classId
+                && c.RecipientUserIds.Count == 2
+                && c.RecipientUserIds.Contains(teacherUserId)
+                && c.RecipientUserIds.Contains(studentId)),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateClassStatus_ActiveOnAlreadyActiveClass_DoesNotNotify()
+    {
+        var classId = Guid.NewGuid();
+        _classes.Setup(r => r.GetByIdAsync(classId, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TuteClass.Domain.Entities.Classes.ClassEntity { ClassId = classId, ClassName = "Toán 9A", Status = "Active" });
+        _classes.Setup(r => r.UpdateClassStatusAsync(classId, "Active", null, It.IsAny<CancellationToken>())).ReturnsAsync(true);
+
+        (await CreateSut().UpdateClassStatusAsync(classId, "Active")).Should().BeTrue();
+
+        _outbox.Verify(o => o.EnqueueAsync(It.IsAny<NotificationOutboxEnqueueCommand>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateClassStatus_AdminCannotComplete_ThrowsBadRequest()
+    {
+        var act = () => CreateSut().UpdateClassStatusAsync(Guid.NewGuid(), "Completed");
+
+        await act.Should().ThrowAsync<BadRequestException>().Where(e => e.Code == "Class.AdminStatusNotAllowed");
+    }
+
     [Fact]
     public async Task SendPasswordReset_UnknownUser_ReturnsNull()
     {
@@ -178,6 +291,62 @@ public sealed class AdminServiceTests
         result.Should().Be(response);
         user.PasswordHash.Should().Be("old");
         _passwordHasher.Verify(h => h.Hash(It.IsAny<string>()), Times.Never);
+    }
+
+    [Theory]
+    [InlineData("Banned")]
+    [InlineData("Inactive")]
+    public async Task UpdateUserStatus_Locked_InvalidatesCacheAndNotifiesUser(string status)
+    {
+        var userId = Guid.NewGuid();
+        _users.Setup(r => r.UpdateUserStatusAsync(userId, status, It.IsAny<CancellationToken>())).ReturnsAsync(true);
+
+        await CreateSut().UpdateUserStatusAsync(userId, status);
+
+        _accessCache.Verify(c => c.Invalidate(userId), Times.Once);
+        _realtime.Verify(r => r.PublishAccountLockedAsync(
+            userId,
+            It.Is<string>(m => m.Contains("quản trị viên") && m.Contains("liên hệ")),
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateUserStatus_Inactive_RevokesActiveSessions()
+    {
+        var userId = Guid.NewGuid();
+        var token = new RefreshToken { UserId = userId };
+        _users.Setup(r => r.UpdateUserStatusAsync(userId, "Inactive", It.IsAny<CancellationToken>())).ReturnsAsync(true);
+        _users.Setup(r => r.GetActiveRefreshTokensAsync(userId, Now, It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new List<RefreshToken> { token });
+
+        await CreateSut().UpdateUserStatusAsync(userId, nameof(UserStatus.Inactive));
+
+        token.RevokedAt.Should().Be(Now);
+    }
+
+    [Fact]
+    public async Task UpdateUserStatus_Reactivated_InvalidatesCacheWithoutLockNotice()
+    {
+        var userId = Guid.NewGuid();
+        _users.Setup(r => r.UpdateUserStatusAsync(userId, "Active", It.IsAny<CancellationToken>())).ReturnsAsync(true);
+
+        await CreateSut().UpdateUserStatusAsync(userId, nameof(UserStatus.Active));
+
+        _accessCache.Verify(c => c.Invalidate(userId), Times.Once);
+        _realtime.Verify(r => r.PublishAccountLockedAsync(
+            It.IsAny<Guid>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task UpdateUserStatus_UnknownUser_DoesNotTouchCacheOrSessions()
+    {
+        var userId = Guid.NewGuid();
+        _users.Setup(r => r.UpdateUserStatusAsync(userId, "Banned", It.IsAny<CancellationToken>())).ReturnsAsync(false);
+
+        var result = await CreateSut().UpdateUserStatusAsync(userId, nameof(UserStatus.Banned));
+
+        result.Should().BeFalse();
+        _accessCache.Verify(c => c.Invalidate(It.IsAny<Guid>()), Times.Never);
     }
 
     [Fact]
@@ -382,7 +551,7 @@ public sealed class AdminServiceTests
         new("  Nguyễn Văn A ", " Teacher.New@Example.com ", "Password123", role, " 0901234567 ");
 
     [Fact]
-    public async Task CreateUser_Teacher_CreatesVerifiedActiveAccountWithTeacherProfile()
+    public async Task CreateUser_Teacher_CreatesUnverifiedAccountAndSendsVerificationEmail()
     {
         var role = new Role { RoleId = RoleNames.TeacherRoleId, RoleName = RoleNames.Teacher };
         _users.Setup(r => r.GetRoleByNameAsync(RoleNames.Teacher, It.IsAny<CancellationToken>())).ReturnsAsync(role);
@@ -399,7 +568,10 @@ public sealed class AdminServiceTests
         added.Phone.Should().Be("0901234567");
         added.PasswordHash.Should().Be("hashed");
         added.Status.Should().Be(nameof(UserStatus.Active));
-        added.EmailVerified.Should().BeTrue();
+        added.EmailVerified.Should().BeFalse();
+        _auth.Verify(a => a.RequestEmailVerificationAsync(
+            It.Is<RequestEmailVerificationInput>(i => i.Email == "teacher.new@example.com"),
+            It.IsAny<CancellationToken>()), Times.Once);
         added.TeacherProfile.Should().NotBeNull();
         added.StudentProfile.Should().BeNull();
         result.RoleName.Should().Be(RoleNames.Teacher);

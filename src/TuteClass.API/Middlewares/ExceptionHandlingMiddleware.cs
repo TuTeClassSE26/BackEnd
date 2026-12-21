@@ -90,12 +90,12 @@ public sealed class ExceptionHandlingMiddleware(
             UnauthorizedException unauthorizedException => (
                 (int)HttpStatusCode.Unauthorized,
                 unauthorizedException.Message,
-                "Unauthorized",
+                unauthorizedException.Code,
                 (IDictionary<string, string[]>?)null),
             ForbiddenException forbiddenException => (
                 (int)HttpStatusCode.Forbidden,
                 forbiddenException.Message,
-                "Forbidden",
+                forbiddenException.Code,
                 (IDictionary<string, string[]>?)null),
             NotFoundException notFoundException => (
                 (int)HttpStatusCode.NotFound,

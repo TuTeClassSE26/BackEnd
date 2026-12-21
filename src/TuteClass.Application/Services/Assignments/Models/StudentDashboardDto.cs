@@ -12,7 +12,20 @@ public sealed record StudentDashboardDto(
     IReadOnlyList<StudentDashboardScoreRowDto> Scores,
     decimal? AverageScore,
     decimal? PreviousAverageScore,
-    int VisibleScoreCount);
+    int VisibleScoreCount,
+    IReadOnlyList<StudentDashboardSubjectGroupDto> SubjectGroups);
+
+/// <summary>Average of one subject in one grade level (e.g. Toán · Lớp 9). Scores are never pooled across grade levels or subjects.</summary>
+public sealed record StudentDashboardSubjectGroupDto(
+    Guid SubjectId,
+    string SubjectName,
+    string GradeLevel,
+    string GradeLabel,
+    decimal AverageScore,
+    int ScoreCount,
+    IReadOnlyList<StudentDashboardGroupClassDto> Classes);
+
+public sealed record StudentDashboardGroupClassDto(Guid ClassId, string ClassName, decimal AverageScore, int ScoreCount);
 
 public sealed record StudentDashboardClassOptionDto(Guid ClassId, string ClassName);
 

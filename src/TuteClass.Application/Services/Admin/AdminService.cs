@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Net.Mail;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Common.Interfaces;
@@ -8,6 +8,7 @@ using TuteClass.Application.Services.AiCredits;
 using TuteClass.Application.Services.Auth;
 using TuteClass.Application.Services.Auth.Models;
 using TuteClass.Application.Services.Admin.Models;
+using TuteClass.Application.Services.Notifications.Outbox;
 using TuteClass.Application.Services.Subscriptions.Helpers;
 using TuteClass.Domain.Entities.Subscriptions;
 using TuteClass.Domain.Entities.Users;
@@ -27,7 +28,10 @@ public sealed class AdminService(
     ICurrentUser currentUser,
     IDateTime clock,
     IOptions<AiCreditOptions> creditOptions,
-    IAuthService authService
+    IAuthService authService,
+    IUserAccessCache userAccessCache,
+    INotificationRealtimePublisher realtime,
+    INotificationOutboxWriter notificationOutbox
 ) : IAdminService
 {
     private const int ChartMonths = 6;
@@ -115,6 +119,9 @@ public sealed class AdminService(
             totalAiCostVnd
         );
     }
+
+    public Task<AdminUserStatsDto> GetUserStatsAsync(string? role = null, CancellationToken cancellationToken = default)
+        => userRepository.GetAdminUserStatsAsync(clock.UtcNow, role?.Trim(), cancellationToken);
 
     public async Task<AdminPagedResult<AdminUserDto>> GetUsersAsync(
         int page,
@@ -238,13 +245,7 @@ public sealed class AdminService(
             user.EmailVerified,
             user.CreatedAt,
             user.LastLoginAt,
-            user.TeacherProfile?.BankName,
-            user.TeacherProfile?.BankAccountNumber,
-            user.TeacherProfile?.BankAccountHolderName,
             totalClassesTaught,
-            user.StudentProfile?.SchoolName,
-            user.StudentProfile?.ParentName,
-            user.StudentProfile?.ParentPhone,
             totalClassesEnrolled
         );
     }
@@ -256,10 +257,16 @@ public sealed class AdminService(
         if (currentUser.UserId == userId)
             throw new BadRequestException("Không thể tự thay đổi trạng thái tài khoản của chính mình.");
 
+        // The status change and the session revocation commit together, so a failure cannot leave a locked
+        // user with live refresh tokens.
+        await using var transaction = await unitOfWork.BeginTransactionAsync(cancellationToken);
         var updated = await userRepository.UpdateUserStatusAsync(userId, parsed.ToString(), cancellationToken);
-        if (updated && parsed == UserStatus.Banned)
+        if (!updated)
+            return false;
+
+        if (parsed != UserStatus.Active)
         {
-            // A locked user is signed out everywhere right away instead of when the session next refreshes.
+            // A locked or deactivated user is signed out everywhere right away instead of when the session next refreshes.
             var utcNow = clock.UtcNow;
             foreach (var token in await userRepository.GetActiveRefreshTokensAsync(userId, utcNow, cancellationToken))
             {
@@ -269,7 +276,25 @@ public sealed class AdminService(
             await unitOfWork.SaveChangesAsync(cancellationToken);
         }
 
-        return updated;
+        await transaction.CommitAsync(cancellationToken);
+
+        // The API checks the cached status on every request: drop it so the change applies immediately.
+        userAccessCache.Invalidate(userId);
+
+        if (parsed != UserStatus.Active)
+        {
+            // Open tabs learn about it now and show the warning, instead of failing on their next request.
+            try
+            {
+                await realtime.PublishAccountLockedAsync(userId, AccountMessages.Locked(parsed.ToString()), cancellationToken);
+            }
+            catch (Exception)
+            {
+                // Realtime is best effort: the middleware still blocks the next request.
+            }
+        }
+
+        return true;
     }
 
     /// <summary>
@@ -326,9 +351,11 @@ public sealed class AdminService(
             Phone = phone,
             Provider = "Local",
             Status = nameof(UserStatus.Active),
-            // The admin vouches for the address, so the account can sign in immediately.
-            EmailVerified = true,
+            // Ownership of the address is not vouched for by the admin: the user must verify it
+            // through the emailed link before signing in, exactly like self-registration.
+            EmailVerified = false,
             PasswordHash = passwordHasher.Hash(input.Password),
+            PasswordChangeSuggested = true,
         };
 
         if (isTeacher)
@@ -338,6 +365,8 @@ public sealed class AdminService(
 
         await userRepository.AddAsync(user, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+
+        await authService.RequestEmailVerificationAsync(new RequestEmailVerificationInput(user.Email), cancellationToken);
 
         return new AdminUserDto(
             user.UserId,
@@ -357,11 +386,16 @@ public sealed class AdminService(
         int pageSize,
         string? search,
         string? status,
+        int? year = null,
+        int? month = null,
+        string? subject = null,
         CancellationToken cancellationToken = default)
     {
         AdminPaging.EnsureValid(page, pageSize);
+        if (month is < 1 or > 12 || year is < 2000 or > 2100 || (month.HasValue && !year.HasValue))
+            throw new BadRequestException("Năm hoặc tháng không hợp lệ.");
 
-        var (classes, totalCount) = await classRepository.GetAdminPagedClassesAsync(page, pageSize, search, status, cancellationToken);
+        var (classes, totalCount) = await classRepository.GetAdminPagedClassesAsync(page, pageSize, search, status, year, month, subject, cancellationToken);
 
         var dtos = classes.Select(c => new AdminClassDto(
             c.ClassId,
@@ -382,10 +416,108 @@ public sealed class AdminService(
         return AdminPagedResult<AdminClassDto>.Create(dtos, totalCount, page, pageSize);
     }
 
-    public async Task<bool> UpdateClassStatusAsync(Guid classId, string status, CancellationToken cancellationToken = default)
+    public async Task<AdminClassStatsDto> GetClassStatsAsync(int? year, CancellationToken cancellationToken = default)
+    {
+        var rows = await classRepository.GetAdminClassStatRowsAsync(cancellationToken);
+        var thisYear = DateTime.UtcNow.Year;
+        var selected = year ?? thisYear;
+        if (selected < 2000 || selected > thisYear + 1)
+            throw new BadRequestException("Năm không hợp lệ.");
+
+        var years = rows.Select(r => r.CreatedAt.Year).Append(thisYear).Distinct().OrderByDescending(y => y).ToList();
+        var inYear = rows.Where(r => r.CreatedAt.Year == selected).ToList();
+
+        var subjects = inYear
+            .GroupBy(r => string.IsNullOrWhiteSpace(r.SubjectName) ? "Khác" : r.SubjectName!)
+            .Select(g => new AdminClassSubjectStatDto(
+                g.Key,
+                Enumerable.Range(1, 12).Select(m => g.Count(r => r.CreatedAt.Month == m)).ToList(),
+                g.Count()))
+            .OrderByDescending(s => s.Total)
+            .ThenBy(s => s.SubjectName)
+            .ToList();
+
+        var grades = inYear
+            .GroupBy(r => r.GradeLevel)
+            .Select(g => new AdminClassGradeStatDto(g.Key, g.Count(), g.Sum(r => r.StudentCount)))
+            .OrderByDescending(g => g.Count)
+            .ToList();
+
+        return new AdminClassStatsDto(
+            selected,
+            years,
+            BuildMonthStats(rows, selected),
+            BuildMonthStats(rows, selected - 1),
+            subjects,
+            grades,
+            inYear.Count == 0 ? 0 : Math.Round(inYear.Average(r => r.StudentCount), 1),
+            inYear.Select(r => r.TeacherId).Distinct().Count());
+    }
+
+    private static IReadOnlyList<AdminClassMonthStatDto> BuildMonthStats(IReadOnlyList<AdminClassStatRow> rows, int year)
+    {
+        static bool Is(AdminClassStatRow r, ClassStatus s) => string.Equals(r.Status, s.ToString(), StringComparison.OrdinalIgnoreCase);
+        // Lớp đã đóng (Completed/Cancelled) tính vào tháng cập nhật cuối; nếu thiếu UpdatedAt thì lấy tháng tạo.
+        static DateTime ClosedAt(AdminClassStatRow r) => r.UpdatedAt ?? r.CreatedAt;
+
+        return Enumerable.Range(1, 12).Select(month =>
+        {
+            var monthEnd = new DateTime(year, month, 1, 0, 0, 0, DateTimeKind.Utc).AddMonths(1);
+            var opened = rows.Count(r => r.CreatedAt.Year == year && r.CreatedAt.Month == month);
+            var completed = rows.Count(r => Is(r, ClassStatus.Completed) && ClosedAt(r).Year == year && ClosedAt(r).Month == month);
+            var cancelled = rows.Count(r => Is(r, ClassStatus.Cancelled) && ClosedAt(r).Year == year && ClosedAt(r).Month == month);
+            var activeAtEnd = rows.Count(r => r.CreatedAt < monthEnd
+                && (!(Is(r, ClassStatus.Completed) || Is(r, ClassStatus.Cancelled)) || ClosedAt(r) >= monthEnd));
+            return new AdminClassMonthStatDto(month, opened, completed, cancelled, activeAtEnd);
+        }).ToList();
+    }
+
+    public async Task<bool> UpdateClassStatusAsync(
+        Guid classId,
+        string status,
+        string? reason = null,
+        CancellationToken cancellationToken = default)
     {
         var parsed = ParseEnum<ClassStatus>(status, "Trạng thái lớp học không hợp lệ.");
-        return await classRepository.UpdateClassStatusAsync(classId, parsed.ToString(), cancellationToken);
+
+        // Admin chỉ huỷ lớp (kèm lý do) hoặc mở lại lớp đã huỷ; "hoàn thành" là quyết định của giáo viên.
+        if (parsed == ClassStatus.Completed)
+            throw new BadRequestException("Quản trị viên chỉ có thể huỷ hoặc mở lại lớp học.", "Class.AdminStatusNotAllowed");
+
+        string? cancelReason = null;
+        if (parsed == ClassStatus.Cancelled)
+        {
+            cancelReason = reason?.Trim();
+            if (string.IsNullOrEmpty(cancelReason) || cancelReason.Length < 10)
+                throw new BadRequestException("Vui lòng nhập lý do huỷ lớp (tối thiểu 10 ký tự).", "Class.CancelReasonRequired");
+            if (cancelReason.Length > 500)
+                throw new BadRequestException("Lý do huỷ lớp tối đa 500 ký tự.", "Class.CancelReasonTooLong");
+        }
+
+        var existing = await classRepository.GetByIdAsync(classId, cancellationToken);
+        if (existing is null) return false;
+
+        // Chỉ báo khi trạng thái thật sự đổi: huỷ lớp đang hoạt động, hoặc mở lại lớp đang huỷ.
+        // Sửa lại lý do của lớp đã huỷ, hay bấm "Hoạt động" trên lớp đang hoạt động, thì không báo.
+        var wasCancelled = string.Equals(existing.Status, nameof(ClassStatus.Cancelled), StringComparison.Ordinal);
+        var newlyCancelled = parsed == ClassStatus.Cancelled && !wasCancelled;
+        var reopened = parsed == ClassStatus.Active && wasCancelled;
+
+        if (newlyCancelled || reopened)
+        {
+            var recipients = (await classRepository.GetActiveStudentUserIdsForClassAsync(classId, cancellationToken)).ToList();
+            var teacherUserId = await classRepository.GetTeacherUserIdForClassAsync(classId, cancellationToken);
+            if (teacherUserId is { } teacher) recipients.Add(teacher);
+
+            // Chỉ tracked, chưa lưu: được lưu cùng lần SaveChanges đổi trạng thái bên dưới nên hai việc nguyên tử.
+            await notificationOutbox.EnqueueAsync(
+                newlyCancelled
+                    ? NotificationEvents.ClassCancelled(classId, existing.ClassName, cancelReason!, clock.UtcNow, recipients)
+                    : NotificationEvents.ClassReopened(classId, existing.ClassName, clock.UtcNow, recipients),
+                cancellationToken);
+        }
+
+        return await classRepository.UpdateClassStatusAsync(classId, parsed.ToString(), cancelReason, cancellationToken);
     }
 
     public async Task<AdminPagedResult<AdminSubscriptionOrderDto>> GetSubscriptionOrdersAsync(

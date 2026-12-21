@@ -135,8 +135,8 @@ public sealed class SubscriptionAndAdminTests
         var classId = await Scenario.CreateClassAsync(teacher, "IT AdminClass");
         using var admin = await ApiClient.LoginAsync(TestEnv.AdminEmail);
 
-        (await admin.PutAsync($"/api/admin/classes/{classId}/status", new { status = "Archived" })).ShouldBeSuccess();
-        (await TestDb.ScalarAsync<string>("""SELECT "Status" FROM "Classes" WHERE "ClassId" = @c""", ("c", classId))).Should().Be("Archived");
+        (await admin.PutAsync($"/api/admin/classes/{classId}/status", new { status = "Cancelled" })).ShouldBeSuccess();
+        (await TestDb.ScalarAsync<string>("""SELECT "Status" FROM "Classes" WHERE "ClassId" = @c""", ("c", classId))).Should().Be("Cancelled");
 
         (await admin.PutAsync($"/api/admin/classes/{classId}/status", new { status = "Active" })).ShouldBeSuccess();
         (await TestDb.ScalarAsync<string>("""SELECT "Status" FROM "Classes" WHERE "ClassId" = @c""", ("c", classId))).Should().Be("Active");

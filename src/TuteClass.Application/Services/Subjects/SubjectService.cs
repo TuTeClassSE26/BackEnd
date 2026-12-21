@@ -87,7 +87,6 @@ public sealed partial class SubjectService(
         subject.NormalizedName = normalized;
         subject.Description = input.Description;
         subject.Status = status.ToString();
-        subject.UpdatedAt = clock.UtcNow;
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
@@ -194,7 +193,6 @@ public sealed partial class SubjectService(
         request.ApprovedSubjectId = subject.SubjectId;
         request.ReviewedByAdminId = currentUser.UserId;
         request.ReviewedAt = utcNow;
-        request.UpdatedAt = utcNow;
 
         // Subject creation and request approval are saved together.
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -212,7 +210,6 @@ public sealed partial class SubjectService(
         request.ReviewNote = reviewNote;
         request.ReviewedByAdminId = currentUser.UserId;
         request.ReviewedAt = utcNow;
-        request.UpdatedAt = utcNow;
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return true;

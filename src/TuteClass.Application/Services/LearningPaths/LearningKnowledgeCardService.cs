@@ -84,7 +84,6 @@ public sealed class LearningKnowledgeCardService(
         }
 
         Apply(card, input);
-        card.UpdatedAt = DateTime.UtcNow;
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return ToDto(card);
     }
@@ -111,7 +110,6 @@ public sealed class LearningKnowledgeCardService(
             if (card.IsApproved)
                 continue;
             card.IsApproved = true;
-            card.UpdatedAt = DateTime.UtcNow;
             changed++;
         }
 

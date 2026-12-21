@@ -30,9 +30,17 @@ public class ClassEntity : AuditableEntity
 
     public string Status { get; set; } = string.Empty;
 
+    /// <summary>Lý do quản trị viên huỷ lớp; chỉ có giá trị khi <see cref="Status"/> là Cancelled.</summary>
+    public string? CancelReason { get; set; }
+
+    /// <summary>Kỳ chứa lớp (null = chưa xếp kỳ).</summary>
+    public Guid? TermId { get; set; }
+
     public TeacherProfile Teacher { get; set; } = null!;
 
     public Subject Subject { get; set; } = null!;
+
+    public ClassTerm? Term { get; set; }
 
     public ClassSettings? ClassSettings { get; set; }
 

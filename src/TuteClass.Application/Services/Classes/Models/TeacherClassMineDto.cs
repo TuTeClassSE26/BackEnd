@@ -11,4 +11,6 @@ public sealed record TeacherClassMineDto(
     string? ImageUrl,
     string Status,
     Guid SubjectId = default,
-    string GradeLevel = "");
+    string GradeLevel = "",
+    Guid? TermId = null,
+    string? CancelReason = null);

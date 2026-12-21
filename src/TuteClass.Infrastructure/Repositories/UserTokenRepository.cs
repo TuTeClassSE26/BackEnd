@@ -119,6 +119,7 @@ public sealed class UserTokenRepository(ApplicationDbContext context) : IUserTok
                 .Where(user => user.UserId == target.UserId)
                 .ExecuteUpdateAsync(setters => setters
                     .SetProperty(user => user.PasswordHash, newPasswordHash)
+                    .SetProperty(user => user.PasswordChangeSuggested, false)
                     .SetProperty(user => user.UpdatedAt, utcNow),
                     cancellationToken);
 

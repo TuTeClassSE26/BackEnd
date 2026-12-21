@@ -64,6 +64,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<SubjectRequest> SubjectRequests => Set<SubjectRequest>();
     public DbSet<ClassEntity> Classes => Set<ClassEntity>();
     public DbSet<ClassSettings> ClassSettings => Set<ClassSettings>();
+    public DbSet<ClassTerm> ClassTerms => Set<ClassTerm>();
     public DbSet<ClassStudent> ClassStudents => Set<ClassStudent>();
     public DbSet<ClassInvitation> ClassInvitations => Set<ClassInvitation>();
     public DbSet<ClassNote> ClassNotes => Set<ClassNote>();

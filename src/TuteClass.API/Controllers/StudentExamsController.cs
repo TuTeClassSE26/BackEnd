@@ -60,7 +60,7 @@ public sealed class StudentExamsController(IAssignmentService studentExamService
             AvailableFrom: e.AvailableFrom,
             AvailableUntil: e.AvailableUntil,
             AttemptStatus: e.AttemptStatus,
-            LatestAttemptId: e.LatestAttemptId, AllStudentsCompleted: e.AllStudentsCompleted, CanViewScore: e.CanViewScore)).ToList();
+            LatestAttemptId: e.LatestAttemptId, AllStudentsCompleted: e.AllStudentsCompleted, CanViewScore: e.CanViewScore, Score: e.Score)).ToList();
 
         return Ok(response);
     }

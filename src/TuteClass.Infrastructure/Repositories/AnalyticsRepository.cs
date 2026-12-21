@@ -72,15 +72,22 @@ public sealed class AnalyticsRepository(ApplicationDbContext context) : IAnalyti
                 ids.Contains(a.StudentId)
                 && (a.Status == AttemptStatuses.Graded || a.Status == AttemptStatuses.Expired)
                 && a.SubmittedAt != null
-                && a.Assignment.ClassId == classId)
+                && a.Assignment.ClassId == classId
+                && a.Assignment.IsExam
+                && a.GradesPublishedAt != null)
             .OrderBy(a => a.SubmittedAt)
             .ToListAsync(cancellationToken);
 
+        // Same rule as the student's own dashboard: only released scores, and one (the latest) attempt per assignment.
         return attempts
             .GroupBy(a => a.StudentId)
             .ToDictionary(
                 g => g.Key,
-                g => (IReadOnlyList<AssignmentAttempt>)g.ToList());
+                g => (IReadOnlyList<AssignmentAttempt>)g
+                    .GroupBy(a => a.AssignmentId)
+                    .Select(byAssignment => byAssignment.OrderByDescending(a => a.StartedAt).First())
+                    .OrderBy(a => a.SubmittedAt)
+                    .ToList());
     }
 
     public async Task<IReadOnlyDictionary<Guid, CurriculumNode>> GetCurriculumNodesByIdsAsync(

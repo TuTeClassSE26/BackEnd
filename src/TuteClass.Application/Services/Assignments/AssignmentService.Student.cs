@@ -63,7 +63,8 @@ public sealed partial class AssignmentService
             summaries.Add(new StudentExamSummaryDto(assignment.AssignmentId, assignment.Title, assignment.Description,
                 assignment.Class?.ClassName ?? string.Empty, assignment.Class?.Subject?.SubjectName ?? string.Empty,
                 assignment.Questions.Count, assignment.DurationMinutes, assignment.TotalScore, assignment.CreatedAt,
-                assignment.Deadline, latest?.Status ?? "NotStarted", latest?.AttemptId, assignment.ClassId, completed, canViewScore));
+                assignment.Deadline, latest?.Status ?? "NotStarted", latest?.AttemptId, assignment.ClassId, completed, canViewScore,
+                canViewScore && AttemptStatuses.HasFinalScore(latest!.Status) ? latest.Score : null));
         }
         return summaries;
     }

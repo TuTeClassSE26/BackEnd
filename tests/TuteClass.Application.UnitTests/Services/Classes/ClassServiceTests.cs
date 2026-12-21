@@ -303,7 +303,7 @@ public sealed class ClassServiceTests
         var act = () => CreateSut(currentUser).GetMyClassesAsync(invalidStatus);
 
         await act.Should().ThrowAsync<BadRequestException>()
-            .WithMessage("Status filter must be Active or Completed.");
+            .WithMessage("Status filter must be Active, Completed or Cancelled.");
     }
 
     [Fact]

@@ -12,7 +12,8 @@ public sealed record StudentEnrolledClassDto(
     string GradeLevel,
     string TeacherDisplayName,
     string EnrollmentStatus,
-    string ClassStatus);
+    string ClassStatus,
+    string? CancelReason = null);
 
 public sealed record StudentClassOverviewDetailDto(
     Guid ClassId,

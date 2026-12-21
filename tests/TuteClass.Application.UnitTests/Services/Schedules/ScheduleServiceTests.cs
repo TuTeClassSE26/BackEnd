@@ -1,4 +1,4 @@
-﻿using FluentAssertions;
+using FluentAssertions;
 using FluentValidation;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
@@ -3228,19 +3228,18 @@ public sealed class ScheduleServiceTests
         var userId = Guid.NewGuid();
         var done = StatsClass("A - đã xong", ClassStatus.Completed);
         var active = StatsClass("Z - đang dạy", ClassStatus.Active);
-        var draft = StatsClass("B - nháp", ClassStatus.Draft);
-        var (sut, _) = CreateStatsSut(userId, [done, active, draft], []);
+        var cancelled = StatsClass("B - đã hủy", ClassStatus.Cancelled);
+        var (sut, _) = CreateStatsSut(userId, [done, active, cancelled], []);
 
         var result = await sut.GetTeacherSessionStatsAsync(Utc(2026, 9, 1, 0, 0), Utc(2026, 9, 8, 0, 0));
 
-        result.Classes.Select(x => x.ClassName).Should().Equal("Z - đang dạy", "A - đã xong", "B - nháp");
+        result.Classes.Select(x => x.ClassName).Should().Equal("Z - đang dạy", "A - đã xong", "B - đã hủy");
         result.Classes.Should().OnlyContain(x => x.CourseTotal == 0 && x.RangeTotal == 0 && x.RangeCancelled == 0);
         result.Classes[0].SubjectName.Should().Be("Toán");
         result.Summary.ClassCount.Should().Be(3);
         result.Summary.ActiveClassCount.Should().Be(1);
         result.Summary.CompletedClassCount.Should().Be(1);
-        result.Summary.DraftClassCount.Should().Be(1);
-        result.Summary.ArchivedClassCount.Should().Be(0);
+        result.Summary.CancelledClassCount.Should().Be(1);
     }
 
     [Fact]

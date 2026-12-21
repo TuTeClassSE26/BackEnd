@@ -1,3 +1,4 @@
+using TuteClass.API.Contracts.Admin;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.Application.Services.Admin;
@@ -19,6 +20,11 @@ public sealed class AdminController(IAdminService adminService) : ControllerBase
         var result = await adminService.GetOverviewAsync(cancellationToken);
         return Ok(result);
     }
+
+    [HttpGet("users/stats")]
+    [ProducesResponseType(typeof(AdminUserStatsDto), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetUserStats([FromQuery] string? role = null, CancellationToken cancellationToken = default)
+        => Ok(await adminService.GetUserStatsAsync(role, cancellationToken));
 
     [HttpGet("users")]
     [ProducesResponseType(typeof(AdminPagedResult<AdminUserDto>), StatusCodes.Status200OK)]
@@ -108,6 +114,12 @@ public sealed class AdminController(IAdminService adminService) : ControllerBase
         CancellationToken cancellationToken)
         => Ok(await credits.SetLimitForUserAsync(userId, request.Limit, cancellationToken));
 
+    [HttpGet("classes/stats")]
+    [ProducesResponseType(typeof(AdminClassStatsDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> GetClassStats([FromQuery] int? year = null, CancellationToken cancellationToken = default)
+        => Ok(await adminService.GetClassStatsAsync(year, cancellationToken));
+
     [HttpGet("classes")]
     [ProducesResponseType(typeof(AdminPagedResult<AdminClassDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetClasses(
@@ -115,9 +127,12 @@ public sealed class AdminController(IAdminService adminService) : ControllerBase
         [FromQuery] int pageSize = 10,
         [FromQuery] string? search = null,
         [FromQuery] string? status = null,
+        [FromQuery] int? year = null,
+        [FromQuery] int? month = null,
+        [FromQuery] string? subject = null,
         CancellationToken cancellationToken = default)
     {
-        var result = await adminService.GetClassesAsync(page, pageSize, search, status, cancellationToken);
+        var result = await adminService.GetClassesAsync(page, pageSize, search, status, year, month, subject, cancellationToken);
         return Ok(result);
     }
 
@@ -130,7 +145,7 @@ public sealed class AdminController(IAdminService adminService) : ControllerBase
         [FromBody] UpdateClassStatusRequest request,
         CancellationToken cancellationToken)
     {
-        var success = await adminService.UpdateClassStatusAsync(classId, request.Status, cancellationToken);
+        var success = await adminService.UpdateClassStatusAsync(classId, request.Status, request.Reason, cancellationToken);
         if (!success) return NotFound();
         return Ok(new { success = true });
     }
@@ -183,7 +198,4 @@ public sealed class AdminController(IAdminService adminService) : ControllerBase
     }
 }
 
-public sealed record UpdateUserStatusRequest(string Status);
-public sealed record UpdateClassStatusRequest(string Status);
-public sealed record SetAiCreditLimitRequest(int Limit);
 
