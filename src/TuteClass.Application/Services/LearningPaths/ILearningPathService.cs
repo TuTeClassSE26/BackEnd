@@ -93,6 +93,9 @@ public interface ILearningPathService
     Task<IReadOnlyList<LearningPathTemplateDto>> ListTemplatesAsync(
         Guid? subjectId, Guid? classId, CancellationToken cancellationToken = default);
 
+    /// <summary>The template as a read-only path (stages, sessions, tasks) for the "Chi tiết" popup; nothing is saved.</summary>
+    Task<LearningPathDetailDto> GetTemplateDetailAsync(Guid templateId, CancellationToken cancellationToken = default);
+
     Task DeleteTemplateAsync(Guid templateId, CancellationToken cancellationToken = default);
 
     /// <summary>New DRAFT path for the student from a template (same subject as the class).</summary>

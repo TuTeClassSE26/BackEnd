@@ -42,10 +42,12 @@ public sealed class LearningPathRepository(ApplicationDbContext context) : ILear
         await context.LearningPathTemplates.AddAsync(template, cancellationToken);
 
     public async Task<IReadOnlyList<LearningPathTemplate>> ListTemplatesAsync(
-        Guid teacherId, Guid? subjectId, CancellationToken cancellationToken = default) =>
+        Guid teacherId, Guid? subjectId, string? gradeLevel, CancellationToken cancellationToken = default) =>
         await context.LearningPathTemplates
             .AsNoTracking()
-            .Where(t => t.TeacherId == teacherId && (subjectId == null || t.SubjectId == subjectId))
+            .Where(t => t.TeacherId == teacherId
+                        && (subjectId == null || t.SubjectId == subjectId)
+                        && (gradeLevel == null || t.GradeLevel == "" || t.GradeLevel == gradeLevel))
             .OrderByDescending(t => t.CreatedAt)
             .ToListAsync(cancellationToken);
 

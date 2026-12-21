@@ -14,6 +14,8 @@ public sealed partial class LearningPathService
         Guid learningPathId, SaveLearningPathTemplateInput input, CancellationToken cancellationToken = default)
     {
         var path = await LoadForTeacherAsync(learningPathId, cancellationToken);
+        var classEntity = await classRepository.GetByIdWithDetailsAsync(path.ClassId, cancellationToken)
+                          ?? throw new NotFoundException("Class", path.ClassId);
         var snapshot = LearningPathTemplates.Snapshot(path);
         if (snapshot.Stages.Count == 0 || snapshot.Stages.All(s => s.Sessions.Count == 0))
             throw new BadRequestException("Lộ trình chưa có nội dung để lưu vào kho.");
@@ -22,6 +24,7 @@ public sealed partial class LearningPathService
         {
             TeacherId = path.TeacherId,
             SubjectId = path.SubjectId,
+            GradeLevel = classEntity.GradeLevel,
             Name = Clip(string.IsNullOrWhiteSpace(input.Name) ? path.Title : input.Name, MaxTitleLength)!,
             Description = Clip(input.Description ?? path.Description, MaxDescriptionLength),
             Goal = path.Goal,
@@ -47,10 +50,40 @@ public sealed partial class LearningPathService
         Guid? subjectId, Guid? classId, CancellationToken cancellationToken = default)
     {
         var teacherId = await RequireTeacherIdAsync(cancellationToken);
+        string? gradeLevel = null;
         if (classId is { } id)
-            subjectId = (await EnsureTeacherOwnsClassAsync(id, cancellationToken)).Class.SubjectId;
-        var templates = await learningPathRepository.ListTemplatesAsync(teacherId, subjectId, cancellationToken);
+        {
+            var (classEntity, _) = await EnsureTeacherOwnsClassAsync(id, cancellationToken);
+            subjectId = classEntity.SubjectId;
+            gradeLevel = classEntity.GradeLevel;
+        }
+
+        var templates = await learningPathRepository.ListTemplatesAsync(teacherId, subjectId, gradeLevel, cancellationToken);
         return templates.Select(t => ToTemplateDto(t, LearningPathTemplates.Deserialize(t.SnapshotJson))).ToList();
+    }
+
+    public async Task<LearningPathDetailDto> GetTemplateDetailAsync(Guid templateId, CancellationToken cancellationToken = default)
+    {
+        var template = await LoadTemplateAsync(templateId, cancellationToken);
+        var start = VietnamToday().AddDays(1);
+        var weekdays = ParseWeekdays(template.Weekdays).ToList();
+        var path = new LearningPath
+        {
+            TeacherId = template.TeacherId,
+            SubjectId = template.SubjectId,
+            Title = template.Name,
+            Description = template.Description,
+            Goal = template.Goal,
+            Status = LearningPathStatuses.Draft,
+            StartDate = start,
+            Weeks = template.Weeks,
+            Weekdays = template.Weekdays,
+            SessionMinutes = template.SessionMinutes,
+            HasPreTest = template.HasPreTest,
+            AdvancedTests = template.AdvancedTests
+        };
+        LearningPathTemplates.BuildTree(path, LearningPathTemplates.Deserialize(template.SnapshotJson), start, weekdays);
+        return LearningPathMapping.ToDetail(path, forStudent: false);
     }
 
     public async Task DeleteTemplateAsync(Guid templateId, CancellationToken cancellationToken = default)
@@ -70,6 +103,8 @@ public sealed partial class LearningPathService
         var (classEntity, teacherId) = await EnsureTeacherOwnsClassAsync(classId, cancellationToken);
         if (classEntity.SubjectId != template.SubjectId)
             throw new BadRequestException("Lộ trình mẫu này thuộc môn khác với lớp đã chọn.");
+        if (template.GradeLevel.Length > 0 && template.GradeLevel != classEntity.GradeLevel)
+            throw new BadRequestException("Lộ trình mẫu này thuộc khối lớp khác với lớp đã chọn.");
 
         var weekdays = (input.Weekdays is { Count: > 0 } ? input.Weekdays : ParseWeekdays(template.Weekdays)).ToList();
         if (weekdays.Count == 0 || weekdays.Any(d => d is < 1 or > 7) || weekdays.Distinct().Count() != weekdays.Count)
@@ -127,5 +162,5 @@ public sealed partial class LearningPathService
     private static LearningPathTemplateDto ToTemplateDto(LearningPathTemplate t, TemplateSnapshot snapshot) =>
         new(t.TemplateId, t.SubjectId, t.Name, t.Description, t.Goal, t.Weeks, ParseWeekdays(t.Weekdays), t.SessionMinutes,
             t.HasPreTest, t.AdvancedTests, t.StageCount, t.SessionCount, t.ActivityCount,
-            snapshot.Stages.Select(s => s.Title).ToList(), t.SourceLearningPathId, t.CreatedAt);
+            snapshot.Stages.Select(s => s.Title).ToList(), t.SourceLearningPathId, t.CreatedAt, t.GradeLevel);
 }

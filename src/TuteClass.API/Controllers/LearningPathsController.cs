@@ -214,6 +214,12 @@ public sealed class LearningPathsController(ILearningPathService learningPathSer
         [FromQuery] Guid? subjectId, [FromQuery] Guid? classId, CancellationToken cancellationToken) =>
         Ok(await learningPathService.ListTemplatesAsync(subjectId, classId, cancellationToken));
 
+    [HttpGet("learning-path-templates/{templateId:guid}")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathDetailDto>> GetTemplateDetail(Guid templateId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.GetTemplateDetailAsync(templateId, cancellationToken));
+
     [HttpDelete("learning-path-templates/{templateId:guid}")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

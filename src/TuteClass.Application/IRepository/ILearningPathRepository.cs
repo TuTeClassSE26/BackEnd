@@ -62,9 +62,9 @@ public interface ILearningPathRepository
 
     Task AddTemplateAsync(LearningPathTemplate template, CancellationToken cancellationToken = default);
 
-    /// <summary>No tracking, newest first.</summary>
+    /// <summary>No tracking, newest first. A grade filter also lets templates without a grade (old rows) through.</summary>
     Task<IReadOnlyList<LearningPathTemplate>> ListTemplatesAsync(
-        Guid teacherId, Guid? subjectId, CancellationToken cancellationToken = default);
+        Guid teacherId, Guid? subjectId, string? gradeLevel, CancellationToken cancellationToken = default);
 
     /// <summary>Tracked.</summary>
     Task<LearningPathTemplate?> GetTemplateAsync(Guid templateId, CancellationToken cancellationToken = default);
