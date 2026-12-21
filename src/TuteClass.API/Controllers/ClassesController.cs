@@ -89,7 +89,8 @@ public sealed class ClassesController(IClassService service) : ControllerBase
             request.SubjectId,
             request.GradeLevel,
             request.Description,
-            settingsInput);
+            settingsInput,
+            request.TermId);
 
         var result = await service.CreateClassAsync(input, cancellationToken);
 

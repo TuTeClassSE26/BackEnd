@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using TuteClass.Application.IRepository;
 using TuteClass.Application.Services.Classes.Models;
 using TuteClass.Domain.Entities.Classes;
@@ -53,7 +53,9 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
                 c.ImageUrl,
                 c.Status,
                 c.SubjectId,
-                c.GradeLevel))
+                c.GradeLevel,
+                c.TermId,
+                c.CancelReason))
             .ToListAsync(cancellationToken);
     }
 
@@ -576,6 +578,9 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
         int pageSize,
         string? search,
         string? status,
+        int? year = null,
+        int? month = null,
+        string? subject = null,
         CancellationToken cancellationToken = default)
     {
         IQueryable<ClassEntity> query = context.Classes
@@ -597,6 +602,19 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
             query = query.Where(c => c.Status.ToLower() == st);
         }
 
+        if (year.HasValue)
+        {
+            var from = new DateTime(year.Value, month ?? 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            var to = month.HasValue ? from.AddMonths(1) : from.AddYears(1);
+            query = query.Where(c => c.CreatedAt >= from && c.CreatedAt < to);
+        }
+
+        if (!string.IsNullOrWhiteSpace(subject))
+        {
+            var sub = subject.Trim();
+            query = query.Where(c => c.Subject.SubjectName == sub);
+        }
+
         var totalCount = await query.CountAsync(cancellationToken);
 
         var classes = await query
@@ -615,9 +633,27 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
         return (total, active);
     }
 
+    public async Task<IReadOnlyList<TuteClass.Application.Services.Admin.Models.AdminClassStatRow>> GetAdminClassStatRowsAsync(
+        CancellationToken cancellationToken = default)
+    {
+        return await context.Classes
+            .AsNoTracking()
+            .Select(c => new TuteClass.Application.Services.Admin.Models.AdminClassStatRow(
+                c.ClassId,
+                c.TeacherId,
+                c.Subject.SubjectName,
+                c.GradeLevel,
+                c.Status,
+                c.ClassStudents.Count(cs => cs.Status == nameof(ClassStudentStatus.Active)),
+                c.CreatedAt,
+                c.UpdatedAt))
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<bool> UpdateClassStatusAsync(
         Guid classId,
         string status,
+        string? cancelReason,
         CancellationToken cancellationToken = default)
     {
         var entity = await context.Classes.FirstOrDefaultAsync(c => c.ClassId == classId, cancellationToken);
@@ -625,8 +661,21 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
             return false;
 
         entity.Status = status;
+        entity.CancelReason = cancelReason;
         await context.SaveChangesAsync(cancellationToken);
         return true;
+    }
+
+    public async Task<(string Status, string? CancelReason)?> GetStatusAsync(
+        Guid classId,
+        CancellationToken cancellationToken = default)
+    {
+        var row = await context.Classes
+            .AsNoTracking()
+            .Where(c => c.ClassId == classId)
+            .Select(c => new { c.Status, c.CancelReason })
+            .FirstOrDefaultAsync(cancellationToken);
+        return row is null ? null : (row.Status, row.CancelReason);
     }
 
     public async Task<int> GetClassCountByTeacherAsync(Guid teacherId, CancellationToken cancellationToken = default)
@@ -645,6 +694,6 @@ public sealed class ClassRepository(ApplicationDbContext context) : IClassReposi
     {
         return await context.Classes
             .CountAsync(c => c.TeacherId == teacherId
-                && (c.Status == nameof(ClassStatus.Draft) || c.Status == nameof(ClassStatus.Active)), cancellationToken);
+                && c.Status == nameof(ClassStatus.Active), cancellationToken);
     }
 }

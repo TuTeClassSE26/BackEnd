@@ -141,7 +141,7 @@ public sealed class AuthService(
                 "Login rejected for {UserId} because account status is {Status}",
                 user.UserId,
                 user.Status);
-            throw new UnauthorizedException("Account is inactive or banned.");
+            throw new UnauthorizedException(AccountMessages.Locked(user.Status), AccountMessages.LockedCode);
         }
 
         if (!user.EmailVerified)
@@ -228,7 +228,7 @@ public sealed class AuthService(
         if (user is null || user.IsDeleted || !user.Status.Equals("Active", StringComparison.OrdinalIgnoreCase))
         {
             logger.LogWarning("Refresh token request rejected because the user account is inactive or disabled");
-            throw new UnauthorizedException("User account is inactive or disabled.");
+            throw new UnauthorizedException(AccountMessages.Locked(user?.Status), AccountMessages.LockedCode);
         }
 
         var roleName = user.Role?.RoleName ?? "Student";
@@ -520,7 +520,7 @@ public sealed class AuthService(
         {
             if (!user.Status.Equals("Active", StringComparison.OrdinalIgnoreCase))
             {
-                throw new UnauthorizedException("Account is inactive or banned.");
+                throw new UnauthorizedException(AccountMessages.Locked(user.Status), AccountMessages.LockedCode);
             }
 
             role = await userRepository.GetRoleByIdAsync(user.RoleId, cancellationToken)

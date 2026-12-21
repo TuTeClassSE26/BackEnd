@@ -18,4 +18,7 @@ public sealed class NoOpNotificationRealtimePublisher : INotificationRealtimePub
         object payload,
         CancellationToken cancellationToken = default)
         => Task.CompletedTask;
+
+    public Task PublishAccountLockedAsync(Guid userId, string message, CancellationToken cancellationToken = default)
+        => Task.CompletedTask;
 }

@@ -311,7 +311,6 @@ public sealed class StudentAssessmentService(
             existing.InputHash = hash;
             existing.OutputJson = outputJson;
             existing.GeneratedAt = now;
-            existing.UpdatedAt = now;
             analyticsRepository.UpdateAssessmentComment(existing);
         }
 
@@ -494,7 +493,6 @@ public sealed class StudentAssessmentService(
         var (title, content) = ValidateNoteInput(input);
         note.Title = title;
         note.Content = content;
-        note.UpdatedAt = DateTime.UtcNow;
         analyticsRepository.UpdateStudentClassNote(note);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         return MapNote(note);

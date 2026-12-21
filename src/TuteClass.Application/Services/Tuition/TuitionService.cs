@@ -184,7 +184,7 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
             var published = studentInvoices.Where(i => !TuitionInvoiceStatus.IsUnpublished(i.Status)).ToList();
             var drafts = studentInvoices.Where(i => TuitionInvoiceStatus.IsUnpublished(i.Status))
                 .OrderBy(i => i.PeriodNumber).ToList();
-            var final = member.Status != "Active" || classroom.Status is "Completed" or "Archived";
+            var final = member.Status != "Active" || classroom.Status is "Completed" or "Cancelled";
             var memberStart = member.TuitionStartDate?.ToDateTime(TimeOnly.MinValue) ?? LocalDate(member.JoinedAt);
             var memberEnd = member.TuitionEndDate?.ToDateTime(TimeOnly.MinValue).AddDays(1)
                 ?? (member.Status != "Active" ? LocalDate(member.UpdatedAt ?? now).AddDays(1) : DateTime.MaxValue);
@@ -760,7 +760,7 @@ public sealed class TuitionService(ITuitionRepository repository, IUserRepositor
             var published = studentInvoices.Where(i => !TuitionInvoiceStatus.IsUnpublished(i.Status)).ToList();
             var drafts = studentInvoices.Where(i => TuitionInvoiceStatus.IsUnpublished(i.Status))
                 .OrderBy(i => i.PeriodNumber).ToList();
-            var final = member.Status != "Active" || classroom.Status is "Completed" or "Archived";
+            var final = member.Status != "Active" || classroom.Status is "Completed" or "Cancelled";
             var firstDate = member.TuitionStartDate?.ToDateTime(TimeOnly.MinValue) ?? LocalDate(member.JoinedAt);
             var lastDate = member.TuitionEndDate?.ToDateTime(TimeOnly.MinValue)
                 ?? (member.Status != "Active" ? LocalDate(member.UpdatedAt ?? now) : LocalDate(now));

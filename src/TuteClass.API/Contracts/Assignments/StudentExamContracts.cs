@@ -17,7 +17,8 @@ public sealed record StudentExamSummaryResponse(
     Guid? LatestAttemptId,
     Guid ClassId = default,
     bool AllStudentsCompleted = false,
-    bool CanViewScore = false);
+    bool CanViewScore = false,
+    decimal? Score = null);
 
 public sealed record StudentExamDetailResponse(
     Guid ExamId,

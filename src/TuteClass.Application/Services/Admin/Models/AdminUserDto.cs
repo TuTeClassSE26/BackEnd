@@ -40,14 +40,8 @@ public sealed record AdminUserDetailDto(
     DateTime CreatedAt,
     DateTime? LastLoginAt,
     // Teacher specific
-    string? BankName,
-    string? BankAccountNumber,
-    string? BankAccountHolderName,
     int? TotalClassesTaught,
     // Student specific
-    string? SchoolName,
-    string? ParentName,
-    string? ParentPhone,
     int? TotalClassesEnrolled
 );
 
@@ -58,3 +52,16 @@ public sealed record AdminCreateUserInput(
     string Role,
     string? Phone
 );
+
+/// <summary>Headline numbers of the admin user directory: per-role counts, 30-day trend and newest members.</summary>
+public sealed record AdminUserStatsDto(
+    AdminRoleStatDto Teachers,
+    AdminRoleStatDto Students,
+    int Unverified,
+    int Banned);
+
+public sealed record AdminRoleStatDto(
+    int Count,
+    int NewThisWeek,
+    IReadOnlyList<int> Trend,
+    IReadOnlyList<string> Recent);

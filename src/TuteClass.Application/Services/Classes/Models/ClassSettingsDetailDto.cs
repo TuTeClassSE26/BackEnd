@@ -10,4 +10,5 @@ public record ClassSettingsDetailDto(
     string FeeType,
     decimal FeeAmount,
     string Status,
-    ClassSettingsDto Settings);
+    ClassSettingsDto Settings,
+    string? CancelReason = null);

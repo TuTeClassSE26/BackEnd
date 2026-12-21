@@ -65,6 +65,45 @@ public static class NotificationEvents
             classId,
             studentUserIds);
 
+    /// <summary>Báo cho giáo viên và học sinh đang học khi quản trị viên huỷ lớp, kèm lý do.</summary>
+    public static NotificationOutboxEnqueueCommand ClassCancelled(
+        Guid classId,
+        string className,
+        string reason,
+        DateTime cancelledAtUtc,
+        IReadOnlyList<Guid> recipientUserIds)
+        => new(
+            NotificationEventTypes.ClassCancelled,
+            $"class.cancelled:{classId:D}:{cancelledAtUtc.Ticks}",
+            NotificationCategory.Membership,
+            "Lớp học đã bị huỷ",
+            $"Lớp {className} đã bị quản trị viên huỷ.",
+            $"Quản trị viên đã huỷ lớp {className}. Lý do: {reason} Bạn vẫn có thể xem lại thông tin của lớp nhưng không thể chỉnh sửa.",
+            className,
+            "Class",
+            classId,
+            classId,
+            recipientUserIds);
+
+    /// <summary>Báo cho giáo viên và học sinh đang học khi quản trị viên mở lại lớp đã huỷ.</summary>
+    public static NotificationOutboxEnqueueCommand ClassReopened(
+        Guid classId,
+        string className,
+        DateTime reopenedAtUtc,
+        IReadOnlyList<Guid> recipientUserIds)
+        => new(
+            NotificationEventTypes.ClassReopened,
+            $"class.reopened:{classId:D}:{reopenedAtUtc.Ticks}",
+            NotificationCategory.Membership,
+            "Lớp học đã được mở lại",
+            $"Lớp {className} đã được quản trị viên mở lại.",
+            $"Quản trị viên đã mở lại lớp {className}. Lớp hoạt động trở lại bình thường.",
+            className,
+            "Class",
+            classId,
+            classId,
+            recipientUserIds);
+
     public static NotificationOutboxEnqueueCommand ScheduleChanged(
         string eventType,
         string operationKey,

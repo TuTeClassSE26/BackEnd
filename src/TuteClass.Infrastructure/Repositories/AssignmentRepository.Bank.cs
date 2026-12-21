@@ -97,7 +97,7 @@ public sealed partial class AssignmentRepository
     {
         var classes = await context.Classes.AsNoTracking()
             .Where(c => c.TeacherId == teacherId && c.SubjectId == subjectId && c.GradeLevel == gradeLevel
-                        && c.Status != nameof(ClassStatus.Archived) && c.Status != nameof(ClassStatus.Completed))
+                        && c.Status != nameof(ClassStatus.Cancelled) && c.Status != nameof(ClassStatus.Completed))
             .OrderBy(c => c.ClassName)
             .Select(c => new { c.ClassId, c.ClassName })
             .ToListAsync(cancellationToken);

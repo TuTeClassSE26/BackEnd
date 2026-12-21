@@ -1,3 +1,4 @@
+using TuteClass.API.Contracts.Analytics;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.Application.Services.Analytics;
@@ -12,8 +13,6 @@ namespace TuteClass.API.Controllers;
 [Route("api/classes")]
 public sealed class StudentAssessmentController(IStudentAssessmentService assessmentService) : ControllerBase
 {
-    public sealed record UpsertNoteRequest(string Title, string Content);
-
     [HttpGet("{classId:guid}/students/{studentId:guid}/overview")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(typeof(StudentOverviewDto), StatusCodes.Status200OK)]

@@ -16,6 +16,8 @@ public interface IAdminService
         string? plan = null,
         CancellationToken cancellationToken = default);
 
+    Task<AdminUserStatsDto> GetUserStatsAsync(string? role = null, CancellationToken cancellationToken = default);
+
     /// <summary>Paid revenue of <paramref name="month"/> (yyyy-MM, default: this month) per plan, against AI cost.</summary>
     Task<AdminRevenueReportDto> GetRevenueReportAsync(string? month, CancellationToken cancellationToken = default);
 
@@ -32,9 +34,15 @@ public interface IAdminService
         int pageSize,
         string? search,
         string? status,
+        int? year = null,
+        int? month = null,
+        string? subject = null,
         CancellationToken cancellationToken = default);
 
-    Task<bool> UpdateClassStatusAsync(Guid classId, string status, CancellationToken cancellationToken = default);
+    /// <summary>Số lớp mở/hoàn thành/huỷ theo từng tháng của <paramref name="year"/> (mặc định: năm nay), kèm năm trước, môn và khối.</summary>
+    Task<AdminClassStatsDto> GetClassStatsAsync(int? year, CancellationToken cancellationToken = default);
+
+    Task<bool> UpdateClassStatusAsync(Guid classId, string status, string? reason = null, CancellationToken cancellationToken = default);
 
     Task<AdminPagedResult<AdminSubscriptionOrderDto>> GetSubscriptionOrdersAsync(
         int page,

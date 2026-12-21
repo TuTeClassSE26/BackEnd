@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using TuteClass.API.Contracts.Subjects;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TuteClass.Application.Services.Admin.Models;
 using TuteClass.Application.Services.Subjects;
@@ -118,4 +119,3 @@ public sealed class SubjectsController(ISubjectService service) : ControllerBase
     }
 }
 
-public sealed record RejectSubjectRequestPayload(string? ReviewNote);

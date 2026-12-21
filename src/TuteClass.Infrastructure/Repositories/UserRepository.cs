@@ -240,7 +240,9 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
         if (!string.IsNullOrWhiteSpace(status))
         {
             var st = status.Trim().ToLower();
-            query = query.Where(u => u.Status.ToLower() == st);
+            query = st == "unverified"
+                ? query.Where(u => !u.EmailVerified)
+                : query.Where(u => u.Status.ToLower() == st);
         }
 
         query = ApplyPlanFilter(query, plan, now ?? DateTime.UtcNow);
@@ -257,9 +259,70 @@ public sealed class UserRepository(ApplicationDbContext context) : IUserReposito
         return (users, totalCount);
     }
 
+    private const int StatsTrendDays = 14;
+    private const int StatsRecentMembers = 3;
+
+    public async Task<AdminUserStatsDto> GetAdminUserStatsAsync(DateTime now, string? roleName = null, CancellationToken cancellationToken = default)
+    {
+        var weekAgo = now.AddDays(-7);
+        var trendStart = now.Date.AddDays(-(StatsTrendDays - 1));
+
+        var users = context.Users.AsNoTracking();
+        // The status chips follow the role filter; the role tiles always show the whole directory.
+        var chipScope = string.IsNullOrWhiteSpace(roleName)
+            ? users
+            : users.Where(u => u.Role.RoleName.ToLower() == roleName.ToLower());
+        var unverified = await chipScope.CountAsync(u => !u.EmailVerified, cancellationToken);
+        var banned = await chipScope.CountAsync(u => u.Status == nameof(UserStatus.Banned), cancellationToken);
+
+        async Task<AdminRoleStatDto> ForRole(string roleName)
+        {
+            var roleUsers = users.Where(u => u.Role.RoleName == roleName);
+            var count = await roleUsers.CountAsync(cancellationToken);
+            var newThisWeek = await roleUsers.CountAsync(u => u.CreatedAt >= weekAgo, cancellationToken);
+            var recentDates = await roleUsers
+                .Where(u => u.CreatedAt >= trendStart)
+                .Select(u => u.CreatedAt)
+                .ToListAsync(cancellationToken);
+            var recent = await roleUsers
+                .OrderByDescending(u => u.CreatedAt)
+                .Select(u => u.FullName)
+                .Take(StatsRecentMembers)
+                .ToListAsync(cancellationToken);
+
+            // Cumulative headcount at the end of each of the last days.
+            var trend = new List<int>(StatsTrendDays);
+            for (var i = 0; i < StatsTrendDays; i++)
+            {
+                var dayEnd = trendStart.AddDays(i + 1);
+                trend.Add(count - recentDates.Count(d => d >= dayEnd));
+            }
+
+            return new AdminRoleStatDto(count, newThisWeek, trend, recent);
+        }
+
+        var teachers = await ForRole(RoleNames.Teacher);
+        var students = await ForRole(RoleNames.Student);
+        return new AdminUserStatsDto(teachers, students, unverified, banned);
+    }
+
     // Reuses the per-profile loading above: a one-to-one Include returns no profile under the soft-delete filter.
     public Task<User?> GetForAdminUpdateAsync(Guid userId, CancellationToken cancellationToken = default)
         => GetByIdWithProfilesAsync(userId, asNoTracking: false, cancellationToken);
+
+    public async Task<(string Status, bool IsDeleted)?> GetAccessStateAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default)
+    {
+        var row = await context.Users
+            .IgnoreQueryFilters()
+            .AsNoTracking()
+            .Where(u => u.UserId == userId)
+            .Select(u => new { u.Status, u.IsDeleted })
+            .FirstOrDefaultAsync(cancellationToken);
+
+        return row is null ? null : (row.Status, row.IsDeleted);
+    }
 
     public async Task<bool> UpdateUserStatusAsync(
         Guid userId,

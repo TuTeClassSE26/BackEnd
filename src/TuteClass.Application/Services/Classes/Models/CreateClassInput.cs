@@ -6,4 +6,5 @@ public record CreateClassInput(
     Guid SubjectId,
     string GradeLevel,
     string? Description = null,
-    ClassSettingsInput? Settings = null);
+    ClassSettingsInput? Settings = null,
+    Guid? TermId = null);

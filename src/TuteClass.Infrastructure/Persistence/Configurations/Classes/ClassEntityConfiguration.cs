@@ -20,6 +20,16 @@ public class ClassEntityConfiguration : IEntityTypeConfiguration<ClassEntity>
         builder.Property(c => c.FeeType).HasMaxLength(30).IsRequired();
         builder.Property(c => c.FeeAmount).HasPrecision(12, 2);
         builder.Property(c => c.Status).HasMaxLength(30).IsRequired();
+        builder.Property(c => c.CancelReason).HasMaxLength(500);
+
+        builder.HasOne(c => c.Term)
+            .WithMany(t => t.Classes)
+            .HasForeignKey(c => c.TermId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        builder.HasIndex(c => c.TermId)
+            .HasDatabaseName("IX_Classes_TermId")
+            .HasFilter("\"IsDeleted\" = false");
 
         builder.HasOne(c => c.ClassSettings)
             .WithOne(s => s.Class)

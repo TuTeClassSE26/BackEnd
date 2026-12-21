@@ -24,4 +24,6 @@ public static class NotificationEventTypes
     public const string AttendanceAbsenceWarning = "attendance.absence_warning";
     public const string AttendanceAbsenceExceeded = "attendance.absence_exceeded";
     public const string ClassCompleted = "class.completed";
+    public const string ClassCancelled = "class.cancelled";
+    public const string ClassReopened = "class.reopened";
 }

@@ -182,19 +182,32 @@ public interface IClassRepository
         int pageSize,
         string? search,
         string? status,
+        int? year = null,
+        int? month = null,
+        string? subject = null,
         CancellationToken cancellationToken = default);
 
     Task<(int TotalClasses, int ActiveClasses)> GetClassStatsAsync(CancellationToken cancellationToken = default);
 
+    /// <summary>Mọi lớp ở dạng gọn (không phân trang) để admin tổng hợp theo năm/tháng.</summary>
+    Task<IReadOnlyList<TuteClass.Application.Services.Admin.Models.AdminClassStatRow>> GetAdminClassStatRowsAsync(
+        CancellationToken cancellationToken = default);
+
     Task<bool> UpdateClassStatusAsync(
         Guid classId,
         string status,
+        string? cancelReason,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Status and cancel reason of a class, or null when it does not exist. Read-only, used by the write guard.</summary>
+    Task<(string Status, string? CancelReason)?> GetStatusAsync(
+        Guid classId,
         CancellationToken cancellationToken = default);
 
     Task<int> GetClassCountByTeacherAsync(Guid teacherId, CancellationToken cancellationToken = default);
 
     Task<int> GetClassCountByStudentAsync(Guid studentId, CancellationToken cancellationToken = default);
 
-    /// <summary>Classes of a teacher that are still Draft or Active.</summary>
+    /// <summary>Classes of a teacher that are still Active.</summary>
     Task<int> CountOpenClassesByTeacherAsync(Guid teacherId, CancellationToken cancellationToken = default);
 }

@@ -6,4 +6,5 @@ public record CreateClassRequest(
     Guid SubjectId,
     string GradeLevel,
     string? Description,
-    ClassSettingsRequest? Settings);
+    ClassSettingsRequest? Settings,
+    Guid? TermId = null);

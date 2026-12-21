@@ -1,3 +1,4 @@
+using TuteClass.Application.Services.Admin.Models;
 using TuteClass.Domain.Entities.Users;
 
 namespace TuteClass.Application.IRepository;
@@ -76,8 +77,15 @@ public interface IUserRepository
         DateTime? now = null,
         CancellationToken cancellationToken = default);
 
+    Task<AdminUserStatsDto> GetAdminUserStatsAsync(DateTime now, string? roleName = null, CancellationToken cancellationToken = default);
+
     /// <summary>Tracked user with role and both profiles, for admin mutations.</summary>
     Task<User?> GetForAdminUpdateAsync(Guid userId, CancellationToken cancellationToken = default);
+
+    /// <summary>Status and soft-delete flag only, untracked; null when the user does not exist.</summary>
+    Task<(string Status, bool IsDeleted)?> GetAccessStateAsync(
+        Guid userId,
+        CancellationToken cancellationToken = default);
 
     Task<bool> UpdateUserStatusAsync(
         Guid userId,

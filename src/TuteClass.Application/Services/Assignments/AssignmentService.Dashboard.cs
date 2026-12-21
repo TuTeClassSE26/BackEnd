@@ -81,14 +81,19 @@ public sealed partial class AssignmentService
             if (!IsScoreReleased(latest))
                 continue;
 
-            var scoredAt = latest.GradesPublishedAt ?? latest.SubmittedAt ?? assignment.Deadline;
+            // Place a score on the day the student took the exam, not the day the teacher released grades:
+            // releasing many grades at once would otherwise collapse them all into a single month.
+            var scoredAt = latest.SubmittedAt ?? latest.GradesPublishedAt ?? assignment.Deadline;
             var visibleScore = new VisibleScore(
                 assignment.Title,
                 assignment.Class?.ClassName ?? string.Empty,
                 decimal.Round(score / total * 10m, 2, MidpointRounding.AwayFromZero),
                 scoredAt ?? now,
                 latest.AttemptId,
-                assignment.ClassId);
+                assignment.ClassId,
+                assignment.Class?.SubjectId ?? Guid.Empty,
+                assignment.Class?.Subject?.SubjectName ?? string.Empty,
+                assignment.Class?.GradeLevel ?? string.Empty);
             if (from is DateTime start)
             {
                 if (scoredAt is null || scoredAt < previousFrom) continue;
@@ -119,8 +124,51 @@ public sealed partial class AssignmentService
                 .ToList(),
             AverageOf(visibleScores),
             normalizedRange == "all" ? PreviousMonthAverage(visibleScores) : AverageOf(previousScores),
-            visibleScores.Count);
+            visibleScores.Count,
+            BuildSubjectGroups(visibleScores));
     }
+
+    /// <summary>
+    /// One group per (subject, grade level). Each group's average pools every graded exam of all its classes,
+    /// so a class with more exams weighs more; classes stay listed separately inside the group.
+    /// </summary>
+    private static IReadOnlyList<StudentDashboardSubjectGroupDto> BuildSubjectGroups(IReadOnlyList<VisibleScore> scores)
+        => scores
+            .GroupBy(item => (item.SubjectId, item.GradeLevel))
+            .Select(group => new StudentDashboardSubjectGroupDto(
+                group.Key.SubjectId,
+                group.First().SubjectName,
+                group.Key.GradeLevel,
+                GradeLabel(group.Key.GradeLevel),
+                AverageOf(group.ToList())!.Value,
+                group.Count(),
+                group
+                    .GroupBy(item => item.ClassId)
+                    .Select(byClass => new StudentDashboardGroupClassDto(
+                        byClass.Key,
+                        byClass.First().ClassName,
+                        AverageOf(byClass.ToList())!.Value,
+                        byClass.Count()))
+                    .OrderBy(item => item.ClassName, StringComparer.CurrentCultureIgnoreCase)
+                    .ToList()))
+            .OrderBy(group => group.SubjectName, StringComparer.CurrentCultureIgnoreCase)
+            .ThenBy(group => GradeSortKey(group.GradeLevel))
+            .ToList();
+
+    private static string GradeLabel(string gradeLevel)
+        => gradeLevel switch
+        {
+            ClassGradeLevels.University => "Đại học",
+            ClassGradeLevels.College => "Cao đẳng",
+            "" or ClassGradeLevels.Other => "Khác",
+            _ when gradeLevel.StartsWith("Grade", StringComparison.Ordinal) => $"Lớp {gradeLevel["Grade".Length..]}",
+            _ => gradeLevel,
+        };
+
+    private static int GradeSortKey(string gradeLevel)
+        => gradeLevel.StartsWith("Grade", StringComparison.Ordinal) && int.TryParse(gradeLevel["Grade".Length..], out var grade)
+            ? grade
+            : 100;
 
     /// <summary>Present / Absent as marked; Cancelled; Upcoming before it ends; Unmarked when it ended without a record.</summary>
     private static string SessionAttendanceStatus(StudentSessionAttendanceDto session, DateTime now)
@@ -203,5 +251,5 @@ public sealed partial class AssignmentService
         return TimeZoneInfo.Utc;
     }
 
-    private sealed record VisibleScore(string Title, string ClassName, decimal Score, DateTime ScoredAt, Guid AttemptId, Guid ClassId);
+    private sealed record VisibleScore(string Title, string ClassName, decimal Score, DateTime ScoredAt, Guid AttemptId, Guid ClassId, Guid SubjectId, string SubjectName, string GradeLevel);
 }
