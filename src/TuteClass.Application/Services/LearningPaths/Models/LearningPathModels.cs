@@ -374,7 +374,8 @@ public sealed record LearningPathTemplateDto(
     int ActivityCount,
     IReadOnlyList<string> StageTitles,
     Guid? SourceLearningPathId,
-    DateTime CreatedAt);
+    DateTime CreatedAt,
+    string GradeLevel = "");
 
 /// <param name="Name">Defaults to the path title.</param>
 public sealed record SaveLearningPathTemplateInput(string? Name, string? Description);

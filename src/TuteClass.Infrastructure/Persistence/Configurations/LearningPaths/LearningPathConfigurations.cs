@@ -216,6 +216,7 @@ public class LearningPathTemplateConfiguration : IEntityTypeConfiguration<Learni
         builder.HasKey(t => t.TemplateId);
         builder.Property(t => t.TemplateId).ValueGeneratedNever();
 
+        builder.Property(t => t.GradeLevel).HasMaxLength(30).IsRequired();
         builder.Property(t => t.Name).HasMaxLength(200).IsRequired();
         builder.Property(t => t.Description).HasMaxLength(2000);
         builder.Property(t => t.Goal).HasMaxLength(20).IsRequired();

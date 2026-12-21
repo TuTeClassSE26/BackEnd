@@ -13,6 +13,9 @@ public class LearningPathTemplate : AuditableEntity
     public Guid TeacherId { get; set; }
     public Guid SubjectId { get; set; }
 
+    /// <summary>Grade of the class the template was saved from (<c>ClassGradeLevels</c>); empty = any (old rows).</summary>
+    public string GradeLevel { get; set; } = string.Empty;
+
     public string Name { get; set; } = string.Empty;
     public string? Description { get; set; }
 
