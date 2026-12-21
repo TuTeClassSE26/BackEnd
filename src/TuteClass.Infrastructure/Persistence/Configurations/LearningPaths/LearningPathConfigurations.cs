@@ -207,3 +207,22 @@ public class LearningFlashcardReviewConfiguration : IEntityTypeConfiguration<Lea
             .OnDelete(DeleteBehavior.Cascade);
     }
 }
+
+public class LearningPathTemplateConfiguration : IEntityTypeConfiguration<LearningPathTemplate>
+{
+    public void Configure(EntityTypeBuilder<LearningPathTemplate> builder)
+    {
+        builder.ToTable("LearningPathTemplates");
+        builder.HasKey(t => t.TemplateId);
+        builder.Property(t => t.TemplateId).ValueGeneratedNever();
+
+        builder.Property(t => t.Name).HasMaxLength(200).IsRequired();
+        builder.Property(t => t.Description).HasMaxLength(2000);
+        builder.Property(t => t.Goal).HasMaxLength(20).IsRequired();
+        builder.Property(t => t.Weekdays).HasMaxLength(20).IsRequired();
+        builder.Property(t => t.SnapshotJson).HasColumnType("jsonb").IsRequired();
+
+        builder.HasIndex(t => new { t.TeacherId, t.SubjectId })
+            .HasDatabaseName("IX_LearningPathTemplates_TeacherId_SubjectId");
+    }
+}

@@ -193,6 +193,54 @@ public sealed class LearningPathsController(ILearningPathService learningPathSer
 
     // ── Teacher or student ──────────────────────────────────────────────────
 
+    // ── Templates ("Kho lộ trình mẫu") ──────────────────────────────────────
+
+    /// <summary>Saves a path (any status) to the teacher's library: content only, no student, dates or progress.</summary>
+    [HttpPost("learning-paths/{learningPathId:guid}/template")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathTemplateDto), StatusCodes.Status201Created)]
+    public async Task<ActionResult<LearningPathTemplateDto>> SaveAsTemplate(
+        Guid learningPathId, [FromBody] SaveLearningPathTemplateRequest request, CancellationToken cancellationToken)
+    {
+        var result = await learningPathService.SaveAsTemplateAsync(
+            learningPathId, new SaveLearningPathTemplateInput(request.Name, request.Description), cancellationToken);
+        return Created($"api/learning-path-templates/{result.TemplateId}", result);
+    }
+
+    [HttpGet("learning-path-templates")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(IReadOnlyList<LearningPathTemplateDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<LearningPathTemplateDto>>> ListTemplates(
+        [FromQuery] Guid? subjectId, [FromQuery] Guid? classId, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.ListTemplatesAsync(subjectId, classId, cancellationToken));
+
+    [HttpDelete("learning-path-templates/{templateId:guid}")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> DeleteTemplate(Guid templateId, CancellationToken cancellationToken)
+    {
+        await learningPathService.DeleteTemplateAsync(templateId, cancellationToken);
+        return NoContent();
+    }
+
+    /// <summary>Gives a template to a student: creates a new DRAFT path with the template's content.</summary>
+    [HttpPost("learning-path-templates/{templateId:guid}/classes/{classId:guid}/students/{studentId:guid}/learning-paths")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status201Created)]
+    public async Task<ActionResult<LearningPathDetailDto>> ApplyTemplate(
+        Guid templateId,
+        Guid classId,
+        Guid studentId,
+        [FromBody] ApplyLearningPathTemplateRequest request,
+        CancellationToken cancellationToken)
+    {
+        var result = await learningPathService.ApplyTemplateAsync(
+            templateId, classId, studentId,
+            new ApplyLearningPathTemplateInput(request.StartDate, request.Weekdays, request.Title),
+            cancellationToken);
+        return CreatedAtAction(nameof(GetForTeacher), new { learningPathId = result.Summary.LearningPathId }, result);
+    }
+
     [HttpGet("learning-paths/{learningPathId:guid}/report")]
     [ProducesResponseType(typeof(LearningPathReportDto), StatusCodes.Status200OK)]
     public async Task<ActionResult<LearningPathReportDto>> GetReport(Guid learningPathId, CancellationToken cancellationToken) =>

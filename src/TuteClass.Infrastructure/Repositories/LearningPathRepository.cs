@@ -38,6 +38,20 @@ public sealed class LearningPathRepository(ApplicationDbContext context) : ILear
         IEnumerable<LearningFlashcardReview> reviews, CancellationToken cancellationToken = default) =>
         context.LearningFlashcardReviews.AddRangeAsync(reviews, cancellationToken);
 
+    public async Task AddTemplateAsync(LearningPathTemplate template, CancellationToken cancellationToken = default) =>
+        await context.LearningPathTemplates.AddAsync(template, cancellationToken);
+
+    public async Task<IReadOnlyList<LearningPathTemplate>> ListTemplatesAsync(
+        Guid teacherId, Guid? subjectId, CancellationToken cancellationToken = default) =>
+        await context.LearningPathTemplates
+            .AsNoTracking()
+            .Where(t => t.TeacherId == teacherId && (subjectId == null || t.SubjectId == subjectId))
+            .OrderByDescending(t => t.CreatedAt)
+            .ToListAsync(cancellationToken);
+
+    public Task<LearningPathTemplate?> GetTemplateAsync(Guid templateId, CancellationToken cancellationToken = default) =>
+        context.LearningPathTemplates.FirstOrDefaultAsync(t => t.TemplateId == templateId, cancellationToken);
+
     public async Task<IReadOnlyList<LearningPath>> ListForStudentInClassAsync(
         Guid classId, Guid studentId, CancellationToken cancellationToken = default) =>
         await WithTree(context.LearningPaths.AsNoTracking())

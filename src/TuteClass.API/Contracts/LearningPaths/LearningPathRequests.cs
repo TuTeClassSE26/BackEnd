@@ -79,3 +79,10 @@ public sealed record SubmitActivityRequest(
     IReadOnlyList<QuizAnswerRequest>? Answers,
     IReadOnlyList<MatchRequest>? Matches,
     IReadOnlyList<Guid>? KnownCardIds);
+
+/// <param name="Name">Defaults to the path title.</param>
+public sealed record SaveLearningPathTemplateRequest(string? Name, string? Description);
+
+/// <param name="StartDate">yyyy-MM-dd.</param>
+/// <param name="Weekdays">1 = Thứ 2 … 7 = Chủ nhật. Empty = the weekdays the template was saved with.</param>
+public sealed record ApplyLearningPathTemplateRequest(DateOnly StartDate, IReadOnlyList<int>? Weekdays, string? Title);

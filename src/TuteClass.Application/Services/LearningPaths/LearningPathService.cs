@@ -218,7 +218,7 @@ public sealed partial class LearningPathService(
     {
         var path = await LoadForTeacherAsync(learningPathId, cancellationToken);
         if (path.Status is not (LearningPathStatuses.Published or LearningPathStatuses.Completed))
-            throw new BadRequestException("Chỉ lưu trữ lộ trình đã công bố hoặc đã hoàn thành.");
+            throw new BadRequestException("Chỉ ẩn được lộ trình đã công bố hoặc đã hoàn thành.");
         path.Status = LearningPathStatuses.Archived;
         path.UpdatedAt = DateTime.UtcNow;
         await unitOfWork.SaveChangesAsync(cancellationToken);
