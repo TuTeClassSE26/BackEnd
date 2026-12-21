@@ -220,6 +220,14 @@ public sealed class LearningPathsController(ILearningPathService learningPathSer
     public async Task<ActionResult<LearningPathDetailDto>> GetTemplateDetail(Guid templateId, CancellationToken cancellationToken) =>
         Ok(await learningPathService.GetTemplateDetailAsync(templateId, cancellationToken));
 
+    [HttpPatch("learning-path-templates/{templateId:guid}")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathTemplateDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathTemplateDto>> RenameTemplate(
+        Guid templateId, [FromBody] SaveLearningPathTemplateRequest request, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.RenameTemplateAsync(
+            templateId, new SaveLearningPathTemplateInput(request.Name, request.Description), cancellationToken));
+
     [HttpDelete("learning-path-templates/{templateId:guid}")]
     [Authorize(Roles = RoleNames.Teacher)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]

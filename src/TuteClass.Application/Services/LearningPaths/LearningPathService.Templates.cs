@@ -86,6 +86,21 @@ public sealed partial class LearningPathService
         return LearningPathMapping.ToDetail(path, forStudent: false);
     }
 
+    public async Task<LearningPathTemplateDto> RenameTemplateAsync(
+        Guid templateId, SaveLearningPathTemplateInput input, CancellationToken cancellationToken = default)
+    {
+        var template = await LoadTemplateAsync(templateId, cancellationToken);
+        if (string.IsNullOrWhiteSpace(input.Name))
+            throw new BadRequestException("Tên lộ trình mẫu không được để trống.");
+        template.Name = Clip(input.Name, MaxTitleLength)!;
+        if (input.Description is not null)
+            template.Description = Clip(input.Description, MaxDescriptionLength);
+        template.UpdatedAt = DateTime.UtcNow;
+        template.UpdatedByUserId = currentUser.UserId;
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return ToTemplateDto(template, LearningPathTemplates.Deserialize(template.SnapshotJson));
+    }
+
     public async Task DeleteTemplateAsync(Guid templateId, CancellationToken cancellationToken = default)
     {
         var template = await LoadTemplateAsync(templateId, cancellationToken);
