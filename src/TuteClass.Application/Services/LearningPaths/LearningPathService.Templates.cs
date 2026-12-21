@@ -44,9 +44,11 @@ public sealed partial class LearningPathService
     }
 
     public async Task<IReadOnlyList<LearningPathTemplateDto>> ListTemplatesAsync(
-        Guid? subjectId, CancellationToken cancellationToken = default)
+        Guid? subjectId, Guid? classId, CancellationToken cancellationToken = default)
     {
         var teacherId = await RequireTeacherIdAsync(cancellationToken);
+        if (classId is { } id)
+            subjectId = (await EnsureTeacherOwnsClassAsync(id, cancellationToken)).Class.SubjectId;
         var templates = await learningPathRepository.ListTemplatesAsync(teacherId, subjectId, cancellationToken);
         return templates.Select(t => ToTemplateDto(t, LearningPathTemplates.Deserialize(t.SnapshotJson))).ToList();
     }

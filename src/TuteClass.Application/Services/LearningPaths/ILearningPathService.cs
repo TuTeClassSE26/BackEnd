@@ -89,7 +89,9 @@ public interface ILearningPathService
     Task<LearningPathTemplateDto> SaveAsTemplateAsync(
         Guid learningPathId, SaveLearningPathTemplateInput input, CancellationToken cancellationToken = default);
 
-    Task<IReadOnlyList<LearningPathTemplateDto>> ListTemplatesAsync(Guid? subjectId, CancellationToken cancellationToken = default);
+    /// <param name="classId">When given, only the templates of that class's subject (the ones that can be given to it).</param>
+    Task<IReadOnlyList<LearningPathTemplateDto>> ListTemplatesAsync(
+        Guid? subjectId, Guid? classId, CancellationToken cancellationToken = default);
 
     Task DeleteTemplateAsync(Guid templateId, CancellationToken cancellationToken = default);
 
