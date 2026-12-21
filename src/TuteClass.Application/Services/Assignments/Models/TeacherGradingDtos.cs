@@ -96,7 +96,8 @@ public sealed record TeacherGradingStudentDto(
     decimal EssayMax = 0,
     int PendingEssayCount = 0,
     Guid Version = default,
-    DateTime? GradesPublishedAt = null);
+    DateTime? GradesPublishedAt = null,
+    int ViolationCount = 0);
 
 public sealed record TeacherGradingAnswerDto(
     Guid QuestionId,

@@ -22,19 +22,19 @@ public sealed class TuitionController(ITuitionService service) : ControllerBase
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    public Task<TuitionDatesDto> Dates(Guid classId, Guid studentId, CancellationToken ct) => service.GetDatesAsync(classId, studentId, ct);
+    public Task<TuitionDatesDto> Dates(Guid classId, Guid studentId, [FromQuery] Guid? invoiceId, CancellationToken ct) => service.GetDatesAsync(classId, studentId, ct, invoiceId);
     [HttpPost("classes/{classId:guid}/students/{studentId:guid}/preview-dates")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public Task<TuitionDatesPreview> PreviewDates(Guid classId, Guid studentId, TuitionDatesRequest input, CancellationToken ct) =>
-        service.ChangeDatesAsync(classId, studentId, new(input.StartDate, input.EndDate, input.Reason), true, ct);
+        service.ChangeDatesAsync(classId, studentId, new(input.StartDate, input.EndDate, input.Reason, InvoiceId: input.InvoiceId), true, ct);
     [HttpPut("classes/{classId:guid}/students/{studentId:guid}/dates")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public Task<TuitionDatesPreview> ChangeDates(Guid classId, Guid studentId, TuitionDatesRequest input, CancellationToken ct) =>
-        service.ChangeDatesAsync(classId, studentId, new(input.StartDate, input.EndDate, input.Reason, input.ExpectedFingerprint), false, ct);
+        service.ChangeDatesAsync(classId, studentId, new(input.StartDate, input.EndDate, input.Reason, input.ExpectedFingerprint, input.InvoiceId), false, ct);
     [HttpGet("banks")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
