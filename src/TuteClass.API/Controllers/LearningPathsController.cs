@@ -136,7 +136,18 @@ public sealed class LearningPathsController(ILearningPathService learningPathSer
         Guid activityId, [FromBody] SetFlashcardsRequest request, CancellationToken cancellationToken) =>
         Ok(await learningPathService.SetFlashcardsAsync(
             activityId,
-            (request.Cards ?? []).Select(c => new FlashcardInput(c.KnowledgeNodeId, c.Front, c.Back, c.Example, c.CommonMistake, c.Hint)).ToList(),
+            (request.Cards ?? []).Select(c => new FlashcardInput(
+                c.KnowledgeNodeId, c.Front, c.Back, c.Example, c.CommonMistake, c.Hint, c.Keyword, c.SourceCardId)).ToList(),
+            cancellationToken));
+
+    [HttpPut("learning-paths/activities/{activityId:guid}/matching")]
+    [Authorize(Roles = RoleNames.Teacher)]
+    [ProducesResponseType(typeof(LearningPathDetailDto), StatusCodes.Status200OK)]
+    public async Task<ActionResult<LearningPathDetailDto>> SetMatching(
+        Guid activityId, [FromBody] SetMatchingRequest request, CancellationToken cancellationToken) =>
+        Ok(await learningPathService.SetMatchingAsync(
+            activityId,
+            (request.Pairs ?? []).Select(p => new MatchingPairInput(p.KnowledgeNodeId, p.Left, p.Right, p.SourceCardId)).ToList(),
             cancellationToken));
 
     [HttpPut("learning-paths/activities/{activityId:guid}/questions/{questionId:guid}/match-text")]

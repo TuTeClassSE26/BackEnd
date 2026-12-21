@@ -20,7 +20,8 @@ public sealed record ClassItemDto(
     string ClassName,
     string SubjectName,
     bool IsFocused,
-    string? ClassStatus = null
+    string? ClassStatus = null,
+    string? GradeLevel = null
 );
 
 public sealed record CalendarSessionDto(

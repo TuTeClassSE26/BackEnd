@@ -1044,7 +1044,9 @@ public sealed partial class ScheduleService(
                 c.ClassId,
                 c.ClassName,
                 c.Subject?.SubjectName ?? string.Empty,
-                IsFocused: classId.HasValue && c.ClassId == classId.Value))
+                IsFocused: classId.HasValue && c.ClassId == classId.Value,
+                ClassStatus: c.Status,
+                GradeLevel: c.GradeLevel))
             .ToList();
 
         List<Guid> targetClassIds;
@@ -1131,7 +1133,8 @@ public sealed partial class ScheduleService(
                 c.ClassName,
                 c.Subject?.SubjectName ?? string.Empty,
                 IsFocused: false,
-                ClassStatus: c.Status))
+                ClassStatus: c.Status,
+                GradeLevel: c.GradeLevel))
             .ToList();
     }
 

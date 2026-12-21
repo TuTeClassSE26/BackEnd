@@ -31,7 +31,12 @@ public sealed record FlashcardInput(
     string Back,
     string? Example,
     string? CommonMistake,
-    string? Hint);
+    string? Hint,
+    string? Keyword = null,
+    Guid? SourceCardId = null);
+
+/// <summary>One pair of a matching activity written by the teacher (left term ↔ right short text).</summary>
+public sealed record MatchingPairInput(Guid? KnowledgeNodeId, string Left, string Right, Guid? SourceCardId = null);
 
 // ── Teacher suggestion (step "Chọn nội dung" of the wizard) ─────────────────
 
