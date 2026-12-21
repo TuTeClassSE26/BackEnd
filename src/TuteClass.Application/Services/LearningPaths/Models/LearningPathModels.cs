@@ -355,3 +355,32 @@ public sealed record LearningPathTrackingDto(
     decimal? AverageScorePercent,
     DateTime? LastActivityAt,
     bool NeedsAttention);
+
+// ── Templates ("Kho lộ trình mẫu") ──────────────────────────────────────────
+
+public sealed record LearningPathTemplateDto(
+    Guid TemplateId,
+    Guid SubjectId,
+    string Name,
+    string? Description,
+    string Goal,
+    int Weeks,
+    IReadOnlyList<int> Weekdays,
+    int SessionMinutes,
+    bool HasPreTest,
+    bool AdvancedTests,
+    int StageCount,
+    int SessionCount,
+    int ActivityCount,
+    IReadOnlyList<string> StageTitles,
+    Guid? SourceLearningPathId,
+    DateTime CreatedAt);
+
+/// <param name="Name">Defaults to the path title.</param>
+public sealed record SaveLearningPathTemplateInput(string? Name, string? Description);
+
+/// <param name="Weekdays">Null / empty = the weekdays the template was saved with.</param>
+public sealed record ApplyLearningPathTemplateInput(
+    DateOnly StartDate,
+    IReadOnlyList<int>? Weekdays,
+    string? Title);

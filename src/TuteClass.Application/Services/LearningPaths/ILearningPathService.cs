@@ -84,6 +84,20 @@ public interface ILearningPathService
 
     Task DeleteAsync(Guid learningPathId, CancellationToken cancellationToken = default);
 
+    // ── Templates ("Kho lộ trình mẫu") ──────────────────────────────────────
+
+    Task<LearningPathTemplateDto> SaveAsTemplateAsync(
+        Guid learningPathId, SaveLearningPathTemplateInput input, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<LearningPathTemplateDto>> ListTemplatesAsync(Guid? subjectId, CancellationToken cancellationToken = default);
+
+    Task DeleteTemplateAsync(Guid templateId, CancellationToken cancellationToken = default);
+
+    /// <summary>New DRAFT path for the student from a template (same subject as the class).</summary>
+    Task<LearningPathDetailDto> ApplyTemplateAsync(
+        Guid templateId, Guid classId, Guid studentId, ApplyLearningPathTemplateInput input,
+        CancellationToken cancellationToken = default);
+
     // ── Student ─────────────────────────────────────────────────────────────
 
     Task<IReadOnlyList<LearningPathSummaryDto>> ListMineAsync(CancellationToken cancellationToken = default);

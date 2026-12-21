@@ -104,6 +104,7 @@ public class ApplicationDbContext : DbContext, IUnitOfWork
     public DbSet<LearningPathStage> LearningPathStages => Set<LearningPathStage>();
     public DbSet<LearningPathSession> LearningPathSessions => Set<LearningPathSession>();
     public DbSet<LearningPathActivity> LearningPathActivities => Set<LearningPathActivity>();
+    public DbSet<LearningPathTemplate> LearningPathTemplates => Set<LearningPathTemplate>();
     public DbSet<LearningFlashcardReview> LearningFlashcardReviews => Set<LearningFlashcardReview>();
     public DbSet<LearningKnowledgeCard> LearningKnowledgeCards => Set<LearningKnowledgeCard>();
     public DbSet<LearningSharedQuestion> LearningSharedQuestions => Set<LearningSharedQuestion>();
