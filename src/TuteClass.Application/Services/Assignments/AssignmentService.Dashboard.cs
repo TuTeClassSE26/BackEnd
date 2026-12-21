@@ -1,3 +1,4 @@
+using System.Globalization;
 using TuteClass.Application.Common.Exceptions;
 using TuteClass.Application.Services.Assignments.Models;
 using TuteClass.Application.Services.Classes.Models;
@@ -47,7 +48,9 @@ public sealed partial class AssignmentService
                 enrollment.ClassId,
                 enrollment.Class?.ClassName ?? string.Empty,
                 completed.Count(session => session.AttendanceStatus == "Present"),
-                completed.Count,
+                // Only sessions that were actually marked count towards the attendance rate; ones nobody took
+                // attendance for are neither present nor absent and would otherwise silently lower it.
+                completed.Count(session => session.AttendanceStatus is "Present" or "Absent"),
                 inRange.Count(session => session.AttendanceStatus == "Absent"),
                 inRange.Count,
                 inRange
@@ -117,10 +120,10 @@ public sealed partial class AssignmentService
             SumAttendance(scopeRows),
             SumAttendance(classRows),
             classRows,
-            BuildScoreMonths(visibleScores, from, now),
+            BuildScoreMonths(visibleScores, from, now, normalizedRange),
             visibleScores
                 .OrderByDescending(item => item.ScoredAt)
-                .Select(item => new StudentDashboardScoreRowDto(item.Title, item.ClassName, item.Score, MonthLabel(item.ScoredAt), item.AttemptId, item.ClassId))
+                .Select(item => new StudentDashboardScoreRowDto(item.Title, item.ClassName, item.Score, BucketLabel(ToLocal(item.ScoredAt), normalizedRange), item.AttemptId, item.ClassId))
                 .ToList(),
             AverageOf(visibleScores),
             normalizedRange == "all" ? PreviousMonthAverage(visibleScores) : AverageOf(previousScores),
@@ -185,39 +188,64 @@ public sealed partial class AssignmentService
             rows.Sum(row => row.AbsentSessions),
             rows.Sum(row => row.TotalSessions));
 
+    /// <summary>
+    /// Chart buckets follow the selected range: 30d → one point per day, 90d → per week (Monday), all → per month.
+    /// Labels are shared with <see cref="StudentDashboardScoreRowDto.Month"/> so the client can split a bucket by class.
+    /// </summary>
     private static IReadOnlyList<StudentDashboardScoreMonthDto> BuildScoreMonths(
         IReadOnlyList<VisibleScore> scores,
         DateTime? from,
-        DateTime now)
+        DateTime now,
+        string range)
     {
         if (scores.Count == 0 && from is null) return [];
 
-        var zone = VietnamTimeZone();
-        var localNow = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(now, DateTimeKind.Utc), zone);
-        var start = from is DateTime rangeStart
-            ? TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(rangeStart, DateTimeKind.Utc), zone)
-            : scores.Min(item => TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(item.ScoredAt, DateTimeKind.Utc), zone));
-        var cursor = new DateTime(start.Year, start.Month, 1);
-        var end = new DateTime(localNow.Year, localNow.Month, 1);
-        var months = new List<StudentDashboardScoreMonthDto>();
+        var localNow = ToLocal(now);
+        var start = from is DateTime rangeStart ? ToLocal(rangeStart) : scores.Min(item => ToLocal(item.ScoredAt));
+        var cursor = range switch
+        {
+            "30d" => start.Date,
+            "90d" => StartOfWeek(start),
+            _ => new DateTime(start.Year, start.Month, 1),
+        };
+        var end = range == "all" ? new DateTime(localNow.Year, localNow.Month, 1) : localNow.Date;
+
+        var byLabel = scores
+            .GroupBy(item => BucketLabel(ToLocal(item.ScoredAt), range))
+            .ToDictionary(group => group.Key, group => group.Select(item => item.Score).ToList());
+        var buckets = new List<StudentDashboardScoreMonthDto>();
         while (cursor <= end)
         {
-            var values = scores
-                .Where(item =>
-                {
-                    var local = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(item.ScoredAt, DateTimeKind.Utc), zone);
-                    return local.Year == cursor.Year && local.Month == cursor.Month;
-                })
-                .Select(item => item.Score)
-                .ToList();
-            months.Add(new StudentDashboardScoreMonthDto(
-                cursor.ToString("MM/yyyy"),
-                values.Count == 0 ? null : decimal.Round(values.Average(), 2, MidpointRounding.AwayFromZero)));
-            cursor = cursor.AddMonths(1);
+            var label = BucketLabel(cursor, range);
+            buckets.Add(new StudentDashboardScoreMonthDto(
+                label,
+                byLabel.TryGetValue(label, out var values)
+                    ? decimal.Round(values.Average(), 2, MidpointRounding.AwayFromZero)
+                    : null));
+            cursor = range switch
+            {
+                "30d" => cursor.AddDays(1),
+                "90d" => cursor.AddDays(7),
+                _ => cursor.AddMonths(1),
+            };
         }
 
-        return months;
+        return buckets;
     }
+
+    private static string BucketLabel(DateTime local, string range)
+        => range switch
+        {
+            "30d" => local.ToString("dd/MM", CultureInfo.InvariantCulture),
+            "90d" => StartOfWeek(local).ToString("dd/MM", CultureInfo.InvariantCulture),
+            _ => local.ToString("MM/yyyy", CultureInfo.InvariantCulture),
+        };
+
+    private static DateTime StartOfWeek(DateTime local)
+        => local.Date.AddDays(-(((int)local.DayOfWeek + 6) % 7));
+
+    private static DateTime ToLocal(DateTime utc)
+        => TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), VietnamTimeZone());
 
     private static decimal? AverageOf(IReadOnlyList<VisibleScore> scores)
         => scores.Count == 0
