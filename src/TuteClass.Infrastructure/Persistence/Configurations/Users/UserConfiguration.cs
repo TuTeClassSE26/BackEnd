@@ -17,6 +17,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.GoogleId).HasMaxLength(128);
         builder.Property(u => u.Provider).HasMaxLength(30).IsRequired();
         builder.Property(u => u.PasswordHash).HasMaxLength(512);
+        builder.Property(u => u.PasswordChangeSuggested).HasDefaultValue(false);
         builder.Property(u => u.Phone).HasMaxLength(20);
         builder.Property(u => u.AvatarUrl).HasMaxLength(500);
         builder.Property(u => u.Status).HasMaxLength(30).IsRequired();
@@ -48,6 +49,11 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.HasMany(u => u.RefreshTokens)
             .WithOne(r => r.User)
             .HasForeignKey(r => r.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasMany(u => u.UserTokens)
+            .WithOne(t => t.User)
+            .HasForeignKey(t => t.UserId)
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasMany(u => u.Notifications)

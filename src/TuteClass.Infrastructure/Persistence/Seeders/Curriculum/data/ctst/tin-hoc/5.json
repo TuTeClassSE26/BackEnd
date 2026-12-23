@@ -1,0 +1,249 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tin-hoc",
+  "grade": 5,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề A: Máy tính và em",
+      "lessons": [
+        {
+          "name": "Bài 1: Máy tính có thể giúp em làm những việc gì?",
+          "knowledge": [
+            {
+              "name": "Nêu được ví dụ máy tính giúp giải trí, học tập, tìm, trao đổi thông tin, hợp tác với bạn bè và tạo ra sản phẩm số theo ý tưởng của bản thân.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thể hiện được mong muốn biết sử dụng máy tính thành thạo để làm được nhiều việc hơn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề B: Mạng máy tính và Internet",
+      "lessons": [
+        {
+          "name": "Bài 2: Tìm thông tin trên website",
+          "knowledge": [
+            {
+              "name": "Tìm được trên website cho trước những thông tin phù hợp và có ích cho nhiệm vụ đặt ra.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hợp tác, chia sẻ được thông tin với các bạn trong nhóm để hoàn thành công việc được giao.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề C: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 3: Thông tin trong giải quyết vấn đề",
+          "knowledge": [
+            {
+              "name": "Giải thích được sự cần thiết, tầm quan trọng của việc thu thập và tìm kiếm thông tin trong giải quyết vấn đề.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tìm kiếm và chọn được thông tin phù hợp với vấn đề cần giải quyết.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thể hiện được sự hợp tác với người khác để giải quyết vấn đề cụ thể.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Tổ chức, lưu trữ và tìm tệp, thư mục trong máy tính",
+          "knowledge": [
+            {
+              "name": "Tạo được cây thư mục với cấu trúc hợp lí.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng được công cụ tìm kiếm trên máy tính để tìm tệp, thư mục.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 5: Bản quyền nội dung thông tin",
+          "knowledge": [
+            {
+              "name": "Giải thích được một số khái niệm liên quan đến bản quyền nội dung thông tin.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết và giải thích sơ lược được một số vấn đề đạo đức và tính hợp lệ của việc truy cập nội dung, việc bảo mật thông tin.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thể hiện được sự tôn trọng tính riêng tư và bản quyền nội dung thông tin.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thể hiện được sự không đồng tình với hiện tượng sai trái, gian dối trong học tập và đời sống như xem thư riêng hay sao chép tệp của người khác khi chưa được sự đồng ý.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 6: Chỉnh sửa văn bản",
+          "knowledge": [
+            {
+              "name": "Thực hiện thành thạo các thao tác chọn, xoá, sao chép, di chuyển một phần văn bản.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đưa được hình ảnh vào trong văn bản một cách thành thạo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Định dạng kí tự",
+          "knowledge": [
+            {
+              "name": "Định dạng được kí tự để trình bày văn bản đẹp hơn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8A: Thực hành tạo thiệp chúc mừng",
+          "knowledge": [
+            {
+              "name": "Tạo được sản phẩm số đơn giản nhờ sử dụng phần mềm đồ hoạ, ví dụ thiệp chúc mừng để tặng bạn bè, người thân nhân dịp đặc biệt.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8B: Thực hành tạo sản phẩm thủ công theo video hướng dẫn",
+          "knowledge": [
+            {
+              "name": "Thực hành tạo sản phẩm thủ công theo video hướng dẫn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 9: Cấu trúc tuần tự",
+          "knowledge": [
+            {
+              "name": "Cấu trúc tuần tự.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Sử dụng cấu trúc tuần tự, biến nhớ trong một số chương trình đơn giản.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Cấu trúc rẽ nhánh",
+          "knowledge": [
+            {
+              "name": "Cấu trúc rẽ nhánh.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Sử dụng cấu trúc rẽ nhánh trong một số chương trình đơn giản.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Cấu trúc lặp",
+          "knowledge": [
+            {
+              "name": "Cấu trúc lặp.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Sử dụng cấu trúc lặp trong một số chương trình đơn giản.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Viết chương trình để tính toán",
+          "knowledge": [
+            {
+              "name": "Biểu thức trong một số chương trình đơn giản.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Chạy thử chương trình",
+          "knowledge": [
+            {
+              "name": "Lỗi chương trình không hoạt động.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Lỗi chương trình hoạt động không như mong muốn.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Viết kịch bản chương trình máy tính",
+          "knowledge": [
+            {
+              "name": "Đề xuất ý tưởng về trò chơi, câu chuyện trên máy tính.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Viết kịch bản của trò chơi, câu chuyện trên máy tính.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Thực hành tạo chương trình theo kịch bản",
+          "knowledge": [
+            {
+              "name": "Thực hành tạo chương trình theo kịch bản đã viết.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

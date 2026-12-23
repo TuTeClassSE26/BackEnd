@@ -12,31 +12,105 @@ services:
       - "8080:8080"
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=TuteClassDb;Username=postgres;Password=12345678"
-      ConnectionStrings__Redis: "redis:6379"
-      AiService__BaseUrl: "http://host.docker.internal:5100"
-      AiService__TimeoutSeconds: "60"
+      PayOS__Enabled: "${PayOS__Enabled:-false}"
+      PayOS__ClientId: "${PayOS__ClientId:-}"
+      PayOS__ApiKey: "${PayOS__ApiKey:-}"
+      PayOS__ChecksumKey: "${PayOS__ChecksumKey:-}"
+      PayOS__ReturnUrl: "${PayOS__ReturnUrl:-http://localhost:8081/teacher/subscriptions/result}"
+      PayOS__CancelUrl: "${PayOS__CancelUrl:-http://localhost:8081/teacher/subscriptions/cancel}"
+      ConnectionStrings__DefaultConnection: "${DOCKER_CONNECTION_STRING}"
+      ConnectionStrings__Redis: "${DOCKER_REDIS_CONNECTION}"
+      AiService__BaseUrl: "${DOCKER_AI_SERVICE_BASE_URL}"
+      AiService__TimeoutSeconds: "${AiService__TimeoutSeconds}"
+      Email__Host: "${Email__Host}"
+      Email__Port: "${Email__Port}"
+      Email__Username: "${Email__Username}"
+      Email__Password: "${Email__Password}"
+      Email__FromEmail: "${Email__FromEmail}"
+      Email__FromName: "${Email__FromName}"
+      Email__UseSsl: "${Email__UseSsl}"
+      AuthLinks__FrontendBaseUrl: "${AuthLinks__FrontendBaseUrl}"
+      AuthLinks__EmailVerificationPath: "${AuthLinks__EmailVerificationPath}"
+      AuthLinks__PasswordResetPath: "${AuthLinks__PasswordResetPath}"
+      GoogleOAuth__ClientId: "${GoogleOAuth__ClientId}"
+      JwtSettings__SecretKey: "${JwtSettings__SecretKey}"
+      Database__ApplyMigrationsOnStartup: "${Database__ApplyMigrationsOnStartup:-false}"
+      Database__SeedOnStartup: "${Database__SeedOnStartup:-false}"
+      Database__AllowReseed: "${Database__AllowReseed:-false}"
+      Assessment__UsePipelineV2: "${Assessment__UsePipelineV2:-true}"
+      Assessment__ShadowCompareV2: "${Assessment__ShadowCompareV2:-false}"
+      Assessment__InsightModelId: "${Assessment__InsightModelId:-gpt-4o-mini}"
+      ExamImport__MaxFileSizeMb: "${EXAM_IMPORT_MAX_FILE_SIZE_MB:-50}"
+      ObjectStorage__BucketName: "${AWS_S3_BUCKET}"
+      ObjectStorage__Region: "${AWS_REGION:-ap-southeast-1}"
+      ObjectStorage__ServiceUrl: ""
+      ObjectStorage__AccessKey: "${AWS_ACCESS_KEY_ID}"
+      ObjectStorage__SecretKey: "${AWS_SECRET_ACCESS_KEY}"
+      ObjectStorage__ForcePathStyle: "false"
+      ChatStorage__BucketName: "${CHAT_STORAGE_BUCKET:-}"
+      ChatStorage__Region: "${CHAT_STORAGE_REGION:-ap-southeast-1}"
+      ChatStorage__KeyPrefix: "${CHAT_STORAGE_KEY_PREFIX:-chat/}"
+      ChatStorage__TemporaryUploadTtlHours: "24"
+      RabbitMQ__HostName: rabbitmq
+      RabbitMQ__Port: "5672"
+      RabbitMQ__UserName: "${RABBITMQ_USERNAME:-guest}"
+      RabbitMQ__Password: "${RABBITMQ_PASSWORD:-guest}"
+      RabbitMQ__Enabled: "true"
+      StemVisual__Enabled: "${STEM_VISUAL_ENABLED:-true}"
+      StemVisual__ProfilesAccepted: "${STEM_VISUAL_PROFILES_ACCEPTED:-true}"
+      StemVisual__Policy: "${STEM_VISUAL_POLICY:-auto}"
+      StemVisual__AcceptedTemplates__right_triangle_two_legs_hypotenuse_v1: "1"
+      StemVisual__AcceptedTemplates__general_triangle_v1: "1"
+      StemVisual__AcceptedTemplates__function_graph_v1: "1"
+      StemVisual__AcceptedTemplates__variation_table_v1: "1"
+      StemVisual__AcceptedTemplates__solid_geometry_v1: "1"
+      StemVisual__AcceptedTemplates__coordinate_plane_v1: "1"
+      StemVisual__AcceptedTemplates__vector_coordinate_v1: "1"
+      StemVisual__AcceptedTemplates__coordinate_space_v1: "1"
+      StemVisual__AcceptedTemplates__coordinate_motion_v1: "1"
+      StemVisual__AcceptedTemplates__linear_region_v1: "1"
+      StemVisual__AcceptedTemplates__schematic_geometry_v1: "1"
+      StemVisual__AcceptedTemplates__round_schematic_v1: "1"
+      StemVisual__AcceptedTemplates__linear_system_v1: "1"
+      StemVisual__AcceptedTemplates__conic_standard_v1: "1"
+      StemVisual__AcceptedTemplates__extended_graph_v1: "1"
+      StemVisual__AcceptedTemplates__number_line_v1: "1"
+      StemVisual__AcceptedTemplates__pyramid_relations_v1: "1"
+      StemVisual__AcceptedTemplates__quadratic_sign_table_v1: "1"
+      StemVisual__AcceptedTemplates__rational_sign_table_v1: "1"
+      StemVisual__AcceptedTemplates__piecewise_graph_v1: "1"
+      StemVisual__AcceptedTemplates__transformed_conic_v1: "1"
+      StemVisual__AcceptedTemplates__tetrahedron_arbitrary_section_v1: "1"
+      StemVisual__AcceptedTemplates__tetrahedron_section_v1: "1"
+      StemVisual__AcceptedTemplates__plane_construction_v1: "1"
+      StemVisual__AcceptedTemplates__figure_ir_v1: "1"
+      StemVisual__AcceptedTemplates__coordinate_v2: "1"
+      StemVisual__AcceptedTemplates__round_v2: "1"
+      StemVisual__AcceptedTemplates__solid_v2: "1"
+      InvitationExpiration__IntervalMinutes: "${InvitationExpiration__IntervalMinutes:-1}"
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_started
+      rabbitmq:
+        condition: service_healthy
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
   postgres:
-    image: postgres:17.10
+    image: pgvector/pgvector:pg17
     container_name: tuteclass-postgres
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 12345678
-      POSTGRES_DB: TuteClassDb
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_DB: "${POSTGRES_DB}"
     ports:
-      - "5433:5432"
+      - "5434:5432"
     volumes:
       - tuteclass-postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d TuteClassDb"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -49,6 +123,58 @@ services:
     volumes:
       - tuteclass-redis-data:/data
 
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: tuteclass-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: "${RABBITMQ_USERNAME:-guest}"
+      RABBITMQ_DEFAULT_PASS: "${RABBITMQ_PASSWORD:-guest}"
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - tuteclass-rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: tuteclass-minio
+    profiles:
+      - local-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: "${OBJECT_STORAGE_ACCESS_KEY:-minioadmin}"
+      MINIO_ROOT_PASSWORD: "${OBJECT_STORAGE_SECRET_KEY:-minioadmin}"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - tuteclass-minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  minio-createbucket:
+    image: minio/mc:latest
+    profiles:
+      - local-minio
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >-
+      /bin/sh -c "mc alias set local http://minio:9000
+      '${OBJECT_STORAGE_ACCESS_KEY:-minioadmin}' '${OBJECT_STORAGE_SECRET_KEY:-minioadmin}'
+      && mc mb --ignore-existing 'local/${OBJECT_STORAGE_BUCKET:-tuteclass-exam-imports}'"
+
 volumes:
   tuteclass-postgres-data:
   tuteclass-redis-data:
+  tuteclass-rabbitmq-data:
+  tuteclass-minio-data:
+

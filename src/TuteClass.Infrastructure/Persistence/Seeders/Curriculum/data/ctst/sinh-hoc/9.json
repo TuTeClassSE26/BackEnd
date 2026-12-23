@@ -1,0 +1,250 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "sinh-hoc",
+  "grade": 9,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 11: Di truyền",
+      "lessons": [
+        {
+          "name": "Bài 35: Khái quát về di truyền học",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Nêu được khái niệm di truyền, biến dị.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Nêu được gene quy định di truyền và biến dị ở sinh vật, qua đó gene được xem là trung tâm của di truyền học.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Phân tích và đặt được câu hỏi liên quan đến vị trí của gene trong di truyền học. Lấy được ví dụ di truyền/biến dị ở người.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng được hiểu biết về bài học để nhận ra được các đặc điểm di truyền, biến dị trên cơ thể em. Giải thích được một số câu hỏi thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Bài 36: Các quy luật di truyền của Mendel",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Nêu được ý tưởng của Mendel là cơ sở cho những nghiên cứu về nhân tố di truyền (gene).",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Dựa vào thí nghiệm lai một cặp tính trạng, nêu được các thuật ngữ trong nghiên cứu các quy luật di truyền.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Phân biệt, sử dụng được một số kí hiệu trong nghiên cứu di truyền học.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "+ Dựa vào công thức lai một cặp tính trạng và kết quả lai trong thí nghiệm của Mendel, phát biểu được quy luật phân li; giải thích được kết quả thí nghiệm theo Mendel.",
+              "cognitiveLevel": "Understand",
+              "index": 11
+            },
+            {
+              "name": "+ Trình bày được thí nghiệm lai phân tích. Nêu được vai trò của phép lai phân tích.",
+              "cognitiveLevel": "Understand",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 37: Nucleic acid và ứng dụng",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Nêu được khái niệm nucleic acid. Kể tên được các loại nucleic acid: DNA và RNA.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Nêu được chức năng của DNA trong việc lưu trữ, bảo quản, truyền đạt thông tin di truyền.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Nêu được khái niệm gene.",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            },
+            {
+              "name": "+ Nêu được sơ lược về tính đặc trưng cá thể của hệ gene và một số ứng dụng của phân tích DNA trong xác định huyết thống, truy tìm tội phạm,…",
+              "cognitiveLevel": "Recognize",
+              "index": 11
+            },
+            {
+              "name": "+ Trình bày được RNA có cấu trúc 1 mạch, chứa 4 loại ribonucleotide.",
+              "cognitiveLevel": "Understand",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 38: Đột biến gene",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Chủ động đề ra kế hoạch, cách thức giải quyết vấn đề, cách thức xử lí các vấn đề trong học tập và thực tiễn liên quan đến đột biến gene.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 39: Quá trình tái bản, phiên mã và dịch mã",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 40: Từ gene đến tính trạng",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 41: Cấu trúc nhiễm sắc thể và đột biến nhiễm sắc thể",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 42: Thực hành: Quan sát tiêu bản nhiễm sắc thể",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng để giải quyết vấn đề liên quan trong thực tiễn và trong giải quyết các nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 43: Di truyền nhiễm sắc thể",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 44: Di truyền học với con người",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 45: Ứng dụng công nghệ di truyền vào đời sống",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 11",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo; Đề xuất, phân tích, thiết kế được sơ đồ tư duy về các nội dung về di truyền học; Vận dụng linh hoạt các kiến thức, kĩ năng đã được học để giải quyết các vấn đề liên quan…",
+              "requirement": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo; Đề xuất, phân tích, thiết kế được sơ đồ tư duy về các nội dung về di truyền học; Vận dụng linh hoạt các kiến thức, kĩ năng đã được học để giải quyết các vấn đề liên quan trong học tập và cuộc sống.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 12: Tiến hóa",
+      "lessons": [
+        {
+          "name": "Bài 46: Khái niệm về tiến hoá và các hình thức chọn lọc",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 47: Cơ chế tiến hoá",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 48: Phát sinh và phát triển của sự sống trên Trái Đất",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 12",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo; Đề xuất, phân tích, thiết kế được sơ đồ tư duy về các nội dung tiến hoá; Vận dụng linh hoạt các kiến thức, kĩ năng đã được học để giải quyết các vấn đề liên quan trong họ…",
+              "requirement": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo; Đề xuất, phân tích, thiết kế được sơ đồ tư duy về các nội dung tiến hoá; Vận dụng linh hoạt các kiến thức, kĩ năng đã được học để giải quyết các vấn đề liên quan trong học tập và trong cuộc sống.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1232 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "ngu-van",
+  "grade": 2,
+  "programLabel": "Tiếng Việt",
+  "chapters": [
+    {
+      "name": "Tập 1 – Bài 1: Cuộc sống quanh em",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Làm việc thật là vui",
+          "knowledge": [
+            {
+              "name": "Chia sẻ và đọc: Làm việc thật là vui",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tập chép Đôi bàn tay bé. Chữ hoa A",
+          "knowledge": [
+            {
+              "name": "Viết: Tập chép Đôi bàn tay bé. Chữ hoa A",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Mỗi người một việc",
+          "knowledge": [
+            {
+              "name": "Đọc: Mỗi người một việc",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Chào hỏi, tự giới thiệu",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Chào hỏi, tự giới thiệu",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập chào hỏi, tự giới thiệu",
+          "knowledge": [
+            {
+              "name": "Viết: Luyện tập chào hỏi, tự giới thiệu",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc mục lục sách",
+          "knowledge": [
+            {
+              "name": "Tự đọc sách báo: Đọc mục lục sách",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 2: Thời gian của em",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Ngày hôm qua đâu rồi?",
+          "knowledge": [
+            {
+              "name": "Chia sẻ và đọc: Ngày hôm qua đâu rồi?",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Nghe – viết Đồng hồ báo thức. Chữ hoa Ă, Â",
+          "knowledge": [
+            {
+              "name": "Viết: Nghe – viết Đồng hồ báo thức. Chữ hoa Ă, Â",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Một ngày hoài phí",
+          "knowledge": [
+            {
+              "name": "Đọc: Một ngày hoài phí",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể chuyện Một ngày hoài phí",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Kể chuyện Một ngày hoài phí",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết tự thuật",
+          "knowledge": [
+            {
+              "name": "Viết: Viết tự thuật",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Bạn là ai?",
+          "knowledge": [
+            {
+              "name": "Góc sáng tạo: Bạn là ai?",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 3: Bạn bè của em",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Chơi bán hàng",
+          "knowledge": [
+            {
+              "name": "Chia sẻ và đọc: Chơi bán hàng",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tập chép Ếch con và bạn. Chữ hoa B",
+          "knowledge": [
+            {
+              "name": "Viết: Tập chép Ếch con và bạn. Chữ hoa B",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Mít làm thơ",
+          "knowledge": [
+            {
+              "name": "Đọc: Mít làm thơ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể chuyện Mít làm thơ",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Kể chuyện Mít làm thơ",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết tên riêng theo thứ tự bảng chữ cái",
+          "knowledge": [
+            {
+              "name": "Viết: Viết tên riêng theo thứ tự bảng chữ cái",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo viết về tình bạn",
+          "knowledge": [
+            {
+              "name": "Tự đọc sách báo: Đọc sách báo viết về tình bạn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 4: Em yêu bạn bè",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Giờ ra chơi",
+          "knowledge": [
+            {
+              "name": "Chia sẻ và đọc: Giờ ra chơi",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Nghe – viết Giờ ra chơi. Chữ hoa C",
+          "knowledge": [
+            {
+              "name": "Viết: Nghe – viết Giờ ra chơi. Chữ hoa C",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Phần thưởng",
+          "knowledge": [
+            {
+              "name": "Đọc: Phần thưởng",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể chuyện Phần thưởng",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Kể chuyện Phần thưởng",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Lập danh sách học sinh",
+          "knowledge": [
+            {
+              "name": "Viết: Lập danh sách học sinh",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Thơ tặng bạn",
+          "knowledge": [
+            {
+              "name": "Góc sáng tạo: Thơ tặng bạn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 5: Ngôi nhà thứ hai",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Cái trống trường em",
+          "knowledge": [
+            {
+              "name": "Chia sẻ và đọc: Cái trống trường em",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Nghe – viết Ngôi trường mới. Chữ hoa D",
+          "knowledge": [
+            {
+              "name": "Viết: Nghe – viết Ngôi trường mới. Chữ hoa D",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Trường em",
+          "knowledge": [
+            {
+              "name": "Đọc: Trường em",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Nói lời chào, lời chia tay. Giới thiệu về trường em",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Nói lời chào, lời chia tay. Giới thiệu về trường em",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết tên riêng, nội quy",
+          "knowledge": [
+            {
+              "name": "Viết: Luyện tập viết tên riêng, nội quy",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo nói về trường học",
+          "knowledge": [
+            {
+              "name": "Tự đọc sách báo: Đọc sách báo nói về trường học",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 6: Em yêu trường em",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Cô giáo lớp em",
+          "knowledge": [
+            {
+              "name": "Chia sẻ và đọc: Cô giáo lớp em",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Nghe – viết Ngôi trường mới. Chữ hoa Đ",
+          "knowledge": [
+            {
+              "name": "Viết: Nghe – viết Ngôi trường mới. Chữ hoa Đ",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Chậu hoa",
+          "knowledge": [
+            {
+              "name": "Đọc: Chậu hoa",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể chuyện Chậu hoa",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Kể chuyện Chậu hoa",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết về một lần mắc lỗi",
+          "knowledge": [
+            {
+              "name": "Viết: Viết về một lần mắc lỗi",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Ngôi nhà mơ ước",
+          "knowledge": [
+            {
+              "name": "Góc sáng tạo: Ngôi nhà mơ ước",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 7: Thầy cô của em",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Cô giáo lớp em",
+          "knowledge": [
+            {
+              "name": "Chia sẻ và đọc: Cô giáo lớp em",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Nghe – viết Cô giáo lớp em. Chữ hoa E, Ê",
+          "knowledge": [
+            {
+              "name": "Viết: Nghe – viết Cô giáo lớp em. Chữ hoa E, Ê",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Một tiết học vui",
+          "knowledge": [
+            {
+              "name": "Đọc: Một tiết học vui",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Nghe kể Mẩu giấy vụn",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Nghe kể Mẩu giấy vụn",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết về một tiết học em thích",
+          "knowledge": [
+            {
+              "name": "Viết: Viết về một tiết học em thích",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo viết về thầy cô",
+          "knowledge": [
+            {
+              "name": "Tự đọc sách báo: Đọc sách báo viết về thầy cô",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 8: Em yêu thầy cô",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Bức tranh bàn tay",
+          "knowledge": [
+            {
+              "name": "Chia sẻ và đọc: Bức tranh bàn tay",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tập chép Nghe thầy đọc thơ. Chữ hoa G",
+          "knowledge": [
+            {
+              "name": "Viết: Tập chép Nghe thầy đọc thơ. Chữ hoa G",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Những cây sen đá",
+          "knowledge": [
+            {
+              "name": "Đọc: Những cây sen đá",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể chuyện Những cây sen đá",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Kể chuyện Những cây sen đá",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết về thầy cô",
+          "knowledge": [
+            {
+              "name": "Viết: Viết về thầy cô",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Thầy cô của em",
+          "knowledge": [
+            {
+              "name": "Góc sáng tạo: Thầy cô của em",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 9: Ôn tập giữa học kì I",
+      "lessons": [
+        {
+          "name": "Ôn tập giữa học kì I",
+          "knowledge": [
+            {
+              "name": "Ôn tập giữa học kì I",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 10: Vui đến trường",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Bài hát tới trường",
+          "knowledge": [
+            {
+              "name": "Chia sẻ và đọc: Bài hát tới trường",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Nghe – viết Bài hát tới trường. Chữ hoa H",
+          "knowledge": [
+            {
+              "name": "Viết: Nghe – viết Bài hát tới trường. Chữ hoa H",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Đến trường",
+          "knowledge": [
+            {
+              "name": "Đọc: Đến trường",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Thời khoá biểu",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Thời khoá biểu",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết về một ngày đi học của em",
+          "knowledge": [
+            {
+              "name": "Viết: Viết về một ngày đi học của em",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo viết về học tập",
+          "knowledge": [
+            {
+              "name": "Tự đọc sách báo: Đọc sách báo viết về học tập",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 11: Học chăm, học giỏi",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Có chuyện này",
+          "knowledge": [
+            {
+              "name": "Chia sẻ và đọc: Có chuyện này",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Nghe – viết Các nhà toán học của mùa xuân. Chữ hoa I",
+          "knowledge": [
+            {
+              "name": "Viết: Nghe – viết Các nhà toán học của mùa xuân. Chữ hoa I",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Ươm mầm",
+          "knowledge": [
+            {
+              "name": "Đọc: Ươm mầm",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Nghe – kể Cậu bé đứng ngoài lớp học",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Nghe – kể Cậu bé đứng ngoài lớp học",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết về một đồ vật yêu thích",
+          "knowledge": [
+            {
+              "name": "Viết: Viết về một đồ vật yêu thích",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Câu đố về đồ dùng học tập",
+          "knowledge": [
+            {
+              "name": "Góc sáng tạo: Câu đố về đồ dùng học tập",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 12: Vòng tay yêu thương",
+      "lessons": [
+        {
+          "name": "Viết: Nghe – viết Ông và cháu. Chữ hoa K",
+          "knowledge": [
+            {
+              "name": "Viết: Nghe – viết Ông và cháu. Chữ hoa K",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Sáng kiến của bé Hà",
+          "knowledge": [
+            {
+              "name": "Đọc: Sáng kiến của bé Hà",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi về bài hát Bà cháu",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Trao đổi về bài hát Bà cháu",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết về ông bà",
+          "knowledge": [
+            {
+              "name": "Viết: Viết về ông bà",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo viết về ông bà",
+          "knowledge": [
+            {
+              "name": "Tự đọc sách báo: Đọc sách báo viết về ông bà",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 13: Yêu kính ông bà",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Bà nội, bà ngoại",
+          "knowledge": [
+            {
+              "name": "Chia sẻ và đọc: Bà nội, bà ngoại",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Nghe – viết Bà nội, bà ngoại. Chữ hoa L",
+          "knowledge": [
+            {
+              "name": "Viết: Nghe – viết Bà nội, bà ngoại. Chữ hoa L",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Vầng trăng của ngoại",
+          "knowledge": [
+            {
+              "name": "Đọc: Vầng trăng của ngoại",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể chuyện Vầng trăng của ngoại",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Kể chuyện Vầng trăng của ngoại",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết về một việc em đã làm để quan tâm, chăm sóc ông bà",
+          "knowledge": [
+            {
+              "name": "Viết: Viết về một việc em đã làm để quan tâm, chăm sóc ông bà",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Quà tặng ông bà",
+          "knowledge": [
+            {
+              "name": "Góc sáng tạo: Quà tặng ông bà",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 14: Công cha nghĩa mẹ",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Con chả biết được đâu",
+          "knowledge": [
+            {
+              "name": "Chia sẻ và đọc: Con chả biết được đâu",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Nghe – viết Cho con. Chữ hoa M",
+          "knowledge": [
+            {
+              "name": "Viết: Nghe – viết Cho con. Chữ hoa M",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Con nuôi",
+          "knowledge": [
+            {
+              "name": "Đọc: Con nuôi",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi về bài hát Ba ngọn nến lung linh",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Trao đổi về bài hát Ba ngọn nến lung linh",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết về một việc bố mẹ đã làm để chăm sóc em",
+          "knowledge": [
+            {
+              "name": "Viết: Viết về một việc bố mẹ đã làm để chăm sóc em",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo viết về bố mẹ",
+          "knowledge": [
+            {
+              "name": "Tự đọc sách báo: Đọc sách báo viết về bố mẹ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 15: Con cái thảo hiền",
+      "lessons": [
+        {
+          "name": "Chia sẻ và đọc: Nấu bữa cơm đầu tiên",
+          "knowledge": [
+            {
+              "name": "Chia sẻ và đọc: Nấu bữa cơm đầu tiên",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Nghe – viết Mai con đi nhà trẻ. Chữ hoa N",
+          "knowledge": [
+            {
+              "name": "Viết: Nghe – viết Mai con đi nhà trẻ. Chữ hoa N",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Sự tích cây vú sữa",
+          "knowledge": [
+            {
+              "name": "Đọc: Sự tích cây vú sữa",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể chuyện Sự tích cây vú sữa",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Kể chuyện Sự tích cây vú sữa",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết về một việc em đã làm để biết ơn bố mẹ",
+          "knowledge": [
+            {
+              "name": "Viết: Viết về một việc em đã làm để biết ơn bố mẹ",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Trao tặng yêu thương",
+          "knowledge": [
+            {
+              "name": "Góc sáng tạo: Trao tặng yêu thương",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 16: Anh em thuận hoà",
+      "lessons": [
+        {
+          "name": "Viết: Nghe – viết Bé Hoa. Chữ hoa O",
+          "knowledge": [
+            {
+              "name": "Viết: Nghe – viết Bé Hoa. Chữ hoa O",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Đón em",
+          "knowledge": [
+            {
+              "name": "Đọc: Đón em",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Quan sát tranh ảnh anh chị em",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Quan sát tranh ảnh anh chị em",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết về anh chị em của em",
+          "knowledge": [
+            {
+              "name": "Viết: Viết về anh chị em của em",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tự đọc sách báo: Đọc sách báo viết về anh chị em",
+          "knowledge": [
+            {
+              "name": "Tự đọc sách báo: Đọc sách báo viết về anh chị em",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 17: Chị ngã em nâng",
+      "lessons": [
+        {
+          "name": "Viết: Nghe – viết Tiếng võng kêu. Chữ hoa Ô, Ơ",
+          "knowledge": [
+            {
+              "name": "Viết: Nghe – viết Tiếng võng kêu. Chữ hoa Ô, Ơ",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Câu chuyện bó đũa",
+          "knowledge": [
+            {
+              "name": "Đọc: Câu chuyện bó đũa",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể chuyện Câu chuyện bó đũa",
+          "knowledge": [
+            {
+              "name": "Nói và nghe: Kể chuyện Câu chuyện bó đũa",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tập viết tin nhắn",
+          "knowledge": [
+            {
+              "name": "Viết: Tập viết tin nhắn",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Góc sáng tạo: Chúng tôi là anh chị em",
+          "knowledge": [
+            {
+              "name": "Góc sáng tạo: Chúng tôi là anh chị em",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 18: Ôn tập cuối học kì I",
+      "lessons": [
+        {
+          "name": "Ôn tập cuối học kì I",
+          "knowledge": [
+            {
+              "name": "Ôn tập cuối học kì I",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bảng tra cứu từ ngữ",
+      "lessons": [
+        {
+          "name": "Bảng tra cứu từ ngữ",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 19: Bạn trong nhà",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 19: Bạn trong nhà",
+          "knowledge": [
+            {
+              "name": "Bạn trong nhà",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 20: Gắn bó với con người",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 20: Gắn bó với con người",
+          "knowledge": [
+            {
+              "name": "Gắn bó với con người",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 21: Lá phổi xanh",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 21: Lá phổi xanh",
+          "knowledge": [
+            {
+              "name": "Lá phổi xanh",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 22: Chuyện cây, chuyện người",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 22: Chuyện cây, chuyện người",
+          "knowledge": [
+            {
+              "name": "Chuyện cây, chuyện người",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 23: Thế giới loài chim",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 23: Thế giới loài chim",
+          "knowledge": [
+            {
+              "name": "Thế giới loài chim",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 24: Những người bạn nhỏ",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 24: Những người bạn nhỏ",
+          "knowledge": [
+            {
+              "name": "Những người bạn nhỏ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 25: Thế giới rừng xanh",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 25: Thế giới rừng xanh",
+          "knowledge": [
+            {
+              "name": "Thế giới rừng xanh",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 26: Muôn loài sống chung",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 26: Muôn loài sống chung",
+          "knowledge": [
+            {
+              "name": "Muôn loài sống chung",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 27: Ôn tập giữa học kì II",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 27: Ôn tập giữa học kì II",
+          "knowledge": [
+            {
+              "name": "Ôn tập giữa học kì II",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 28: Các mùa trong năm",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 28: Các mùa trong năm",
+          "knowledge": [
+            {
+              "name": "Các mùa trong năm",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 29: Con người với thiên nhiên",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 29: Con người với thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Con người với thiên nhiên",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 30: Quê hương của em",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 30: Quê hương của em",
+          "knowledge": [
+            {
+              "name": "Quê hương của em",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 31: Em yêu quê hương",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 31: Em yêu quê hương",
+          "knowledge": [
+            {
+              "name": "Em yêu quê hương",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 32: Người Việt Nam",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 32: Người Việt Nam",
+          "knowledge": [
+            {
+              "name": "Người Việt Nam",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 33: Những người quanh ta",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 33: Những người quanh ta",
+          "knowledge": [
+            {
+              "name": "Những người quanh ta",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 34: Thiếu nhi đất Việt",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 34: Thiếu nhi đất Việt",
+          "knowledge": [
+            {
+              "name": "Thiếu nhi đất Việt",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 35: Ôn tập cuối năm",
+      "lessons": [
+        {
+          "name": "Tập 2 – Bài 35: Ôn tập cuối năm",
+          "knowledge": [
+            {
+              "name": "Ôn tập cuối năm",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

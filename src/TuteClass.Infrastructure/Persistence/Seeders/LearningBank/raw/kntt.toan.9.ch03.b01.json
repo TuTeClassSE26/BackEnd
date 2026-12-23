@@ -1,0 +1,330 @@
+{
+ "code": "kntt.toan.9.ch03.b01",
+ "number": 7,
+ "name": "Bài 7: Căn bậc hai và căn thức bậc hai",
+ "chapter": "Chương 3: Căn bậc hai và căn bậc ba",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch03.b01.k01",
+   "name": "Nhận biết căn bậc hai của số thực không âm. Tính được giá trị (đúng hoặc gần đúng) căn bậc hai của một số thực không âm bằng máy tính cầm tay.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch03.b01.k02",
+   "name": "Nhận biết căn thức bậc hai của một biểu thức đại số, điều kiện xác định của căn thức bậc hai; tính được giá trị căn thức bậc hai tại những giá trị đã cho của biến.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch03.b01.k03",
+   "name": "Sử dụng được hằng đẳng thức căn bậc hai của một bình phương để đơn giản căn thức bậc hai.",
+   "level": "Apply"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-7-can-bac-hai-va-can-thuc-bac-hai.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Căn bậc hai của một số a không âm là",
+   "options": [
+    {
+     "label": "A",
+     "content": "a.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\sqrt{a}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$-\\sqrt{a}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\sqrt{a}$ và $-\\sqrt{a}$.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-7-can-bac-hai-va-can-thuc-bac-hai.jsp",
+   "explanation": "Đáp án: D\nCăn bậc hai của một số a không âm (hay $a\\ge 0$) là $\\sqrt{a}$ và $-\\sqrt{a}$."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Giá trị biểu thức $\\sqrt{64}$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "64.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "8.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "- 8",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "8 và -8",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-7-can-bac-hai-va-can-thuc-bac-hai.jsp",
+   "explanation": "Đáp án: B\nTa có $\\sqrt{64}=\\sqrt{{8}^{2}}=8$.\nVậy giá trị của biểu thức $\\sqrt{64}$ là 8.",
+   "flag": "key B but explanation ends on A"
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Căn bậc hai của ${(-5)}^{2}$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "25.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "5.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "–5.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "5 và –5.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-7-can-bac-hai-va-can-thuc-bac-hai.jsp",
+   "explanation": "Đáp án: D\nTa có ${\\left(-5\\right)}^{2}=25$.\nDo ${5}^{2}=25$ nên 25 có hai căn bậc hai là 5 và –5.\nVậy căn bậc hai của ${(-5)}^{2}$ là 5 và –5."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Đẳng thức nào sau đây đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\sqrt{81}=9$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\sqrt{81}=-9$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\sqrt{81}=81$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$-\\sqrt{81}=9$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-7-can-bac-hai-va-can-thuc-bac-hai.jsp",
+   "explanation": "Đáp án: A\nTa có $\\sqrt{81}=\\sqrt{{9}^{2}}=9$.\nVậy đáp án đúng là A."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Điều kiện xác định của biểu thức $\\sqrt{-12x+5}$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$x<\\frac{5}{12}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$x\\le \\frac{5}{12}$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$x>\\frac{5}{12}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$x\\ge \\frac{5}{12}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-7-can-bac-hai-va-can-thuc-bac-hai.jsp",
+   "explanation": "Đáp án: B\nĐể biểu thức $\\sqrt{-12x+5}$ xác định thì $-12x+5\\ge 0$.\n$-12x\\ge -5$\n$x\\le \\frac{5}{12}$\nVậy biểu thức $\\sqrt{-12x+5}$ xác định khi $x\\le \\frac{5}{12}$."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Giá trị của biểu thức $\\sqrt{{\\left(-6\\right)}^{2}{.3}^{2}}$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "9.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "–9.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "18.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "–18.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-7-can-bac-hai-va-can-thuc-bac-hai.jsp",
+   "explanation": "Đáp án: C\n\nVậy giá trị của biểu thức $\\sqrt{{\\left(-6\\right)}^{2}{.3}^{2}}$ bằng 18.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Rút gọn biểu thức $\\sqrt{{a}^{2}{\\left(5-a\\right)}^{2}}$ với $a>5$ ta được",
+   "options": [
+    {
+     "label": "A",
+     "content": "$a\\left(5-a\\right)$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$a\\left(5+a\\right)$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$a\\left(a-5\\right)$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$-a\\left(5+a\\right)$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-7-can-bac-hai-va-can-thuc-bac-hai.jsp",
+   "explanation": "Đáp án: C\n\nVậy $\\sqrt{{a}^{2}{\\left(5-a\\right)}^{2}}=a\\left(a-5\\right)$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Rút gọn của biểu thức $\\sqrt{{x}^{2}}+x-2024$ với $x<0$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$x-2024$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$-x-2024$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "2024.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "–2024.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-7-can-bac-hai-va-can-thuc-bac-hai.jsp",
+   "explanation": "Đáp án: C\n\nDo $x<0$ nên $\\left(x\\right)=-x$.\nDo đó $\\sqrt{{x}^{2}}+x-2024=-x+x-2024=-2024$.\nVậy với $x<0$ thì $\\sqrt{{x}^{2}}+x-2024=-2024$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Đại Kim tự tháp Giza là Kim tự tháp Ai Cập lớn nhất và là lăng mộ của Vương triều thứ Tư của pharaoh Khufu. Nền kim tự tháp có dạng hình vuông với diện tích khoảng $53 052{\\text{ m}}^{\\text{2}}\\text{.}$\n(Nguồn: https://vi.wikipedia.org)\nĐộ dài cạnh của nền kim tự tháp đó là bao nhiêu? (làm tròn kết quả đến hàng phần mười)",
+   "options": [
+    {
+     "label": "A",
+     "content": "$230,3\\text{ m}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$230,4\\text{ m}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$230,5\\text{ m}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$230,6\\text{ m}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-7-can-bac-hai-va-can-thuc-bac-hai.jsp",
+   "explanation": "Đáp án: A\nGọi $a \\left(\\text{m}\\right)$ là độ dài cạnh của nền kim tự tháp dạng hình vuông $\\left(a>0\\right)$.\nDiện tích của nền kim tự tháp đó là ${a}^{2} \\left({\\text{m}}^{\\text{2}}\\right)\\text{.}$\nTheo bài ra, ta có: ${a}^{2}=53 052$\nSuy ra $a=\\sqrt{53052}\\approx 230,3$ (m).\nVậy độ dài cạnh của nền kim tự tháp đó là khoảng $230,3\\text{ m}.$"
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Cho biểu thức $M=6-\\sqrt{9{x}^{2}-12xy+4{y}^{2}}$, khi đó:",
+   "options": [
+    {
+     "label": "a",
+     "content": "Biểu thức M xác định với mọi giá trị x, y",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "$M=6-\\sqrt{{\\left(2x-3y\\right)}^{2}}$",
+     "correct": false
+    },
+    {
+     "label": "c",
+     "content": "$M\\le 6.$",
+     "correct": true
+    },
+    {
+     "label": "d",
+     "content": "Giá trị lớn nhất của M bằng 6 khi $x=\\frac{3}{2}y$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-7-can-bac-hai-va-can-thuc-bac-hai.jsp",
+   "explanation": "a) Đúng.\nVì $9{x}^{2}-12xy+4{y}^{2}={\\left(3x-2y\\right)}^{2}\\ge 0$ với mọi $x, y\\in \\mathbb{R}$ nên biểu thức M xác định với mọi giá trị x, y.\nb) Sai.\nTa có: $M=6-\\sqrt{9{x}^{2}-12xy+4{y}^{2}}$ $=6-\\sqrt{{\\left(3x-2y\\right)}^{2}}$.\nVậy $M=6-\\sqrt{{\\left(2x-3y\\right)}^{2}}$.\nc) Đúng.\nVì $6-\\sqrt{{\\left(2x-3y\\right)}^{2}}\\le 0$ với mọi $x, y\\in \\mathbb{R}$ nên $6-\\sqrt{{\\left(2x-3y\\right)}^{2}}\\le 6$ với mọi $x, y\\in \\mathbb{R}$.\nVậy $M\\le 6.$\nd) Sai.\nDấu “=” xảy ra khi 3x - 2y = 0, suy ra $y=\\frac{3}{2}x$.\nVậy giá trị lớn nhất của biểu thức M = 6 khi $y=\\frac{3}{2}x$."
+  }
+ ]
+}

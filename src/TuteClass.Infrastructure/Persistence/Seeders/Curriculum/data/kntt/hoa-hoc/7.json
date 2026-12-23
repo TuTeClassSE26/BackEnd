@@ -1,0 +1,100 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "hoa-hoc",
+  "grade": 7,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chương 1: Nguyên tử. Sơ lược về bảng tuần hoàn các nguyên tố hóa học",
+      "lessons": [
+        {
+          "name": "Bài 2: Nguyên tử",
+          "knowledge": [
+            {
+              "name": "Trình bày được mô hình nguyên tử của Rutherford – Bohr (mô hình sắp xếp electron trong các lớp electron ở vỏ nguyên tử).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khối lượng nguyên tử theo đơn vị quốc tế amu (đơn vị khối lượng nguyên tử).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Nguyên tố hóa học",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm về nguyên tố hóa học và kí hiệu nguyên tố hóa học.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được kí hiệu hóa học và đọc tên của 20 nguyên tố đầu tiên.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Sơ lược về bảng tuần hoàn các nguyên tố hóa học",
+          "knowledge": [
+            {
+              "name": "Nêu được nguyên tắc xây dựng bảng tuần hoàn các nguyên tố hoá học.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Mô tả được cấu tạo của bảng tuần hoàn gồm: ô, chu kì, nhóm.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định được vị trí của các nhóm nguyên tố kim loại, phi kim, khí hiếm trong bảng tuần hoàn các nguyên tố hóa học.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Phân tử. Liên kết hóa học",
+      "lessons": [
+        {
+          "name": "Bài 5: Phân tử - Đơn chất - Hợp chất",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Phân tử - Đơn chất - Hợp chất.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Giới thiệu về liên kết hóa học",
+          "knowledge": [
+            {
+              "name": "Nêu được mô hình sắp xếp electron trong vỏ nguyên tử của một số nguyên tố khí hiếm.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được sự hình thành liên kết cộng hoá trị theo nguyên tắc dùng chung electron để tạo ra lớp vỏ electron ngoài cùng giống nguyên tử của nguyên tố khí hiếm (Áp dụng được cho các phân tử đơn giản như H 2 , Cl 2 , NH 3 , H 2 O, CO 2 , N 2 ,… . ).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được được sự hình thành liên kết ion theo nguyên tắc cho và nhận electron để tạo raion có lớp vỏ electron ngoài cùng giống nguyên tử của nguyên tố khí hiếm (Áp dụng cho phân tử đơn giản như NaCl, MgO,…).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định đượcsự khác nhau về một số tính chất của hợp chất ion và hợp chất cộng hóa trị.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Hóa trị và công thức hóa học",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Hóa trị và công thức hóa học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

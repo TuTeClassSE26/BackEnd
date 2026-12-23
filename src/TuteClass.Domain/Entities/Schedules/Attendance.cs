@@ -1,4 +1,5 @@
 ﻿using TuteClass.Domain.Common;
+using TuteClass.Domain.Enums;
 
 namespace TuteClass.Domain.Entities.Schedules;
 
@@ -10,7 +11,7 @@ public class Attendance : SoftDeletableEntity
 
     public Guid StudentId { get; set; }
 
-    public string Status { get; set; } = string.Empty;
+    public string Status { get; set; } = AttendanceStatus.Present.ToString();
 
     public string? Reason { get; set; }
 

@@ -1,0 +1,239 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "vat-ly",
+  "grade": 9,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Năng lượng cơ học",
+      "lessons": [
+        {
+          "name": "Bài 2: Cơ năng",
+          "knowledge": [
+            {
+              "name": "Viết được biểu thức tính động năng của vật.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Viết được biểu thức tính thế năng của vật ở gần mặt đất.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được cơ năng là tổng động năng và thế năng của vật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng khái niệm cơ năng phân tích được sự chuyển hóa năng lượng trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Công và công suất",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến công và công suất.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 1",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Ánh sáng",
+      "lessons": [
+        {
+          "name": "Bài 4: Khúc xạ ánh sáng",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến khúc xạ ánh sáng.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Tán sắc ánh sáng qua lăng kính. Màu sắc của vật",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến sự tán sắc ánh sáng và màu sắc ánh sáng.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Phản xạ toàn phần",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến phản xạ toàn phần.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thấu kính. Kính lúp",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến thấu kính và kính lúp.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 2",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Điện",
+      "lessons": [
+        {
+          "name": "Bài 8: Điện trở. Định luật Ohm",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến ứng dụng của điện trở.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Đoạn mạch nối tiếp",
+          "knowledge": [
+            {
+              "name": "‒ Giao tiếp và hợp tác: Thực hành theo nhóm, tích cực tham gia thảo luận nhóm, làm việc tập thể, trao đổi và chia sẻ ý tưởng của nội dung học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến đoạn mạch mắc nối tiếp.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Đoạn mạch song song",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến đoạn mạch mắc song song.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Năng lượng điện. Công suất điện",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến năng lượng điện và công suất điện.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 3",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Điện từ",
+      "lessons": [
+        {
+          "name": "Bài 12: Cảm ứng điện từ",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến điều kiện xuất hiện dòng điện cảm ứng.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Dòng điện xoay chiều",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến dòng điện xoay chiều.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 4",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Năng lượng với cuộc sống",
+      "lessons": [
+        {
+          "name": "Bài 14: Năng lượng của Trái Đất. Năng lượng hoá thạch",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến năng lượng hoá thạch.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Năng lượng tái tạo",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất vấn đề, nêu giả thuyết, lập kế hoạch, sáng tạo nhiều cách để giải quyết các tình huống thực tế liên quan đến năng lượng tái tạo.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 5",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất được cách giải bài tập hợp lí và sáng tạo.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

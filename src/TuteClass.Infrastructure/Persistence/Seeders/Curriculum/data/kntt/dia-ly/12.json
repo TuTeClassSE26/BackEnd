@@ -1,0 +1,561 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "dia-ly",
+  "grade": 12,
+  "programLabel": "Địa lý",
+  "chapters": [
+    {
+      "name": "Phần 1: Địa lí tự nhiên",
+      "lessons": [
+        {
+          "name": "Bài 1: Vị trí địa lí và phạm vi lãnh thổ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Vị trí địa lí và phạm vi lãnh thổ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thiên nhiên nhiệt đới ẩm gió mùa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Thiên nhiên nhiệt đới ẩm gió mùa.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Sự phân hoá đa dạng của thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Sự phân hoá đa dạng của thiên nhiên.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thực hành: Viết báo cáo về sự phân hóa tự nhiên Việt Nam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Thực hành: Viết báo cáo về sự phân hóa tự nhiên Việt Nam.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Vấn đề sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Vấn đề sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phần 2: Địa lí dân cư",
+      "lessons": [
+        {
+          "name": "Bài 6: Dân số Việt Nam",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm dân số, phân tích các thế mạnh và hạn chế về dân số.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được chiến lược và giải pháp phát triển dân số, liên hệ được một số vấn đề dân số ở địa phương.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vẽ được biểu đồ về dân số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng được bản đồ dân cư Việt Nam, số liệu thống kê để nhận xét, giải thích về đặc điểm dân số Việt Nam.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải thích được một số vấn đề thực tế liên quan đến dân số nước ta.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Lao động và việc làm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Lao động và việc làm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Đô thị hoá",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Đô thị hoá.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Thực hành: Viết báo cáo về một chủ đề dân cư ở Việt Nam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Thực hành: Viết báo cáo về một chủ đề dân cư ở Việt Nam.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phần 3: Địa lí các ngành kinh tế",
+      "lessons": [
+        {
+          "name": "Bài 10: Chuyển dịch cơ cấu kinh tế",
+          "knowledge": [
+            {
+              "name": "Phân tích được ý nghĩa của sự chuyển dịch cơ cấu kinh tế ở nước ta.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Chứng minh và giải thích được sự chuyển dịch cơ cấu kinh tế của nước ta theo hướng công nghiệp hoá, hiện đại hoá; chuyển dịch cơ cấu theo ngành, theo thành phần kinh tế, theo lãnh thổ ở nước ta.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu và đánh giá được vai trò của mỗi thành phần kinh tế trong nền kinh tế đất nước hiện nay.",
+              "cognitiveLevel": "ApplyHigh"
+            },
+            {
+              "name": "Vẽ được biểu đồ, phân tích biểu đồ và số liệu thống kê liên quan đến chuyển dịch cơ cấu kinh tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Vấn đề phát triển ngành nông nghiệp",
+          "knowledge": [
+            {
+              "name": "Phân tích được các thế mạnh, hạn chế đối với phát triển nền nông nghiệp ở nước ta.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được sự chuyển dịch cơ cấu nông nghiệp và sự phát triển, phân bố nông nghiệp (trồng trọt, chăn nuôi) thông qua bản đồ, bảng số liệu, tư liệu…",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được xu hướng phát triển trong nông nghiệp nước ta.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Vấn đề phát triển ngành lâm nghiệp và ngành thuỷ sản",
+          "knowledge": [
+            {
+              "name": "Phân tích được các thế mạnh, hạn chế đối với phát triển nền lâm nghiệp, thuỷ sản ở nước ta.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được sự chuyển dịch cơ cấu lâm nghiệp, thuỷ sản và sự phát triển, phân bố lâm nghiệp, thuỷ sản thông qua bản đồ, bảng số liệu, tư liệu…",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được xu hướng phát triển trong lâm nghiệp và thuỷ sản nước ta.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được vấn đề quản lí và bảo vệ tài nguyên rừng.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Tổ chức lãnh thổ nông nghiệp",
+          "knowledge": [
+            {
+              "name": "Phân tích được một số hình thức tổ chức lãnh thổ nông nghiệp ở Việt Nam: trang trại, vùng chuyên canh, vùng nông nghiệp.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Thực hành: Tìm hiểu vai trò ngành nông nghiệp, lâm nghiệp và thuỷ sản; vẽ biểu đồ và nhận xét về ngành nông nghiệp, lâm nghiệp và thuỷ sản",
+          "knowledge": [
+            {
+              "name": "Khái quát được vai trò của nông nghiệp, lâm nghiệp, thuỷ sản trong quá trình công nghiệp hoá, hiện đại hoá đất nước và xây dựng nông thôn mới.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vẽ được biểu đồ, nhận xét, giải thích về tình hình phát triển và chuyển dịch cơ cấu ngành của các ngành nông nghiệp, lâm nghiệp và thuỷ sản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Chuyển dịch cơ cấu ngành công nghiệp",
+          "knowledge": [
+            {
+              "name": "Trình bày và giải thích được sự chuyển dịch cơ cấu công nghiệp theo ngành, theo thành phần kinh tế, theo lãnh thổ.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Một số ngành công nghiệp",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm phát triển và phân bố của một số ngành: Khai thác than, dầu, khí; sản xuất điện; sản xuất sản phẩm điện tử, máy vi tính; sản xuất, chế biến thực phẩm; sản xuất đồ uống; dệt, may; giày dép thông qua bản đồ, bảng số liệu, tư liệu,…",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Tổ chức lãnh thổ công nghiệp",
+          "knowledge": [
+            {
+              "name": "Phân tích được một số hình thức tổ chức lãnh thổ công nghiệp ở Việt Nam: khu công nghiệp, khu công nghệ cao, trung tâm công nghiệp.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Thực hành: Vẽ biểu đồ, nhận xét và giải thích tình hình phát triển ngành công nghiệp",
+          "knowledge": [
+            {
+              "name": "Vẽ được biểu đồ, nhận xét và giải thích tình hình phát triển và chuyển dịch cơ cấu ngành công nghiệp.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Vai trò, các nhân tố ảnh hưởng đến sự phát triển và phân bố các ngành dịch vụ",
+          "knowledge": [
+            {
+              "name": "Khái quát được vai trò của các ngành dịch vụ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được các nhân tố ảnh hưởng của các ngành dịch vụ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Giao thông vận tải và bưu chính viễn thông",
+          "knowledge": [
+            {
+              "name": "Trình bày được sự phát triển và phân bố ngành giao thông vận tải, bưu chính viễn thông ở Việt Nam.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vẽ được biểu đồ và sử dụng bản đồ, số liệu để nhận xét, giải thích liên quan đến các ngành giao thông vận tải, bưu chính viễn thông.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Thương mại và du lịch",
+          "knowledge": [
+            {
+              "name": "Trình bày được sự phát triển và phân bố ngành thương mại, du lịch ở Việt Nam.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được sự phân hoá lãnh thổ du lịch (các trung tâm, vùng du lịch), du lịch với sự phát triển bền vững.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vẽ được biểu đồ và sử dụng bản đồ, số liệu để nhận xét, giải thích liên quan đến thương mại và du lịch.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Thực hành: Tìm hiểu sự phát triển một số ngành dịch vụ",
+          "knowledge": [
+            {
+              "name": "Tìm hiểu thực tế, viết được đoạn văn ngắn giới thiệu, quảng bá về một số hoạt động và sản phẩm dịch vụ độc đáo của địa phương, nhất là về du lịch.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phần 4: Địa lí các vùng kinh tế",
+      "lessons": [
+        {
+          "name": "Bài 23: Khai thác thế mạnh ở Trung du và miền núi Bắc Bộ",
+          "knowledge": [
+            {
+              "name": "Trình bày được vị trí địa lí, phạm vi lãnh thổ và dân số của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Chứng minh được các thế mạnh để phát triển kinh tế của vùng về khoáng sản và thuỷ điện, cây trồng có nguồn gốc cận nhiệt và ôn đới (cây công nghiệp, rau quả), chăn nuôi gia súc lớn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được việc khai thác các thế mạnh phát triển kinh tế của vùng và nêu được hướng phát triển.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được ý nghĩa của phát triển kinh tế - xã hội đối với quốc phòng an ninh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sử dụng được bản đồ và bảng số liệu để trình bày về thế mạnh và việc khai thác các thế mạnh phát triển kinh tế của vùng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Phát triển kinh tế - xã hội ở Đồng bằng sông Hồng",
+          "knowledge": [
+            {
+              "name": "Trình bày được vị trí địa lí, phạm vi lãnh thổ và dân số của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được các thế mạnh, hạn chế đối với việc phát triển kinh tế - xã hội của đồng bằng sông Hồng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân tích được một số vấn đề về phát triển kinh tế - xã hội của vùng: Vấn đề phát triển công nghiệp, vấn đề phát triển dịch vụ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng được bản đồ và bảng số liệu để trình bày về các thế mạnh của vùng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Phát triển nông nghiệp, lâm nghiệp và thuỷ sản ở Bắc Trung Bộ",
+          "knowledge": [
+            {
+              "name": "Trình bày được vị trí địa lí, phạm vi lãnh thổ và dân số của Bắc Trung Bộ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được các thế mạnh, hạn chế đối với việc hình thành và phát triển nông nghiệp, lâm nghiệp và thuỷ sản của Bắc Trung Bộ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được một số đặc điểm nổi bật về nông nghiệp, lâm nghiệp và thuỷ sản của Bắc Trung Bộ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sử dụng được bản đồ và bảng số liệu để trình bày về các thế mạnh và hạn chế của Bắc Trung Bộ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Phát triển kinh tế biển ở Duyên hải Nam Trung Bộ",
+          "knowledge": [
+            {
+              "name": "Trình bày được vị trí địa lí, phạm vi lãnh thổ và dân số của Duyên hải Nam Trung Bộ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được các thế mạnh và hạn chế đối với phát triển các ngành kinh tế biển: khai thác tài nguyên sinh vật biển, giao thông vận tải biển, du lịch biển, khai thác khoáng sản biển ở Duyên hải Nam Trung Bộ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được việc phát triển các ngành kinh tế biển và nêu được hướng phát triển kinh tế biển của Duyên hải Nam Trung Bộ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sử dụng được bản đồ và bảng số liệu để trình bày về thế mạnh phát triển các ngành kinh tế biển của Duyên hải Nam Trung Bộ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Thực hành: Tìm hiểu và viết báo cáo về ý nghĩa của phát triển kinh tế biển đối với quốc phòng an ninh ở Duyên hải Nam Trung Bộ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: Thực hành: Tìm hiểu và viết báo cáo về ý nghĩa của phát triển kinh tế biển đối với quốc phòng an ninh ở Duyên hải Nam Trung Bộ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Khai thác thế mạnh để phát triển kinh tế ở Tây Nguyên",
+          "knowledge": [
+            {
+              "name": "Trình bày được vị trí địa lí, phạm vi lãnh thổ và dân số của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được các thế mạnh và hạn chế đối với phát triển kinh tế ở Tây Nguyên về cây công nghiệp lâu năm, thuỷ điện, lâm nghiệp, khoáng sản (bô-xit), du lịch.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được sự phát triển và phân bố của cây công nghiệp lâu năm, phát triển thuỷ điện, hoạt động lâm nghiệp và bảo vệ rừng, khai thác bô xit, phát triển du lịch.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được ý nghĩa của phát triển kinh tế - xã hội đối với quốc phòng an ninh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sử dụng được bản đồ và bảng số liệu để trình bày về thế mạnh và việc khai thác các thế mạnh của vùng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Phát triển kinh tế - xã hội ở Đông Nam Bộ",
+          "knowledge": [
+            {
+              "name": "Trình bày được vị trí địa lí, phạm vi lãnh thổ và dân số của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được các thế mạnh và hạn chế đối với phát triển kinh tế của vùng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được tình hình phát triển các ngành kinh tế: công nghiệp, dịch vụ; nông nghiệp, lâm nghiệp và thuỷ sản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được mối quan hệ giữa phát triển kinh tế - xã hội với bảo vệ môi trường.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sử dụng được bản đồ và bảng số liệu để trình bày về thế mạnh và hiện trạng phát triển các ngành kinh tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Sử dụng hợp lí tự nhiên để phát triển kinh tế ở Đồng bằng sông Cửu Long",
+          "knowledge": [
+            {
+              "name": "Trình bày được vị trí địa lí, phạm vi lãnh thổ và dân số của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Chứng minh được các thế mạnh, hạn chế để phát triển kinh tế của vùng, trình bay được hướng sử dụng hợp lí tự nhiên của vùng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải thích tại sao phải sử dụng hợp lí tự nhiên ở Đồng bằng sông Cửu Long.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được vai trò, tình hình phát triển sản xuất lương thực và thực phẩm của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được tài nguyên du lịch và tình hình phát triển du dịch của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sử dụng được bản đồ và bảng số liệu để trình bày được các thế mạnh, tình hình phát triển sản xuất lương thực, thực phẩm, du lịch của vùng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vẽ được biểu đồ kinh tế - xã hội, nhận xét và giải thích.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Thực hành: Viết báo cáo về biến đổi khí hậu ở Đồng bằng sông Cửu Long",
+          "knowledge": [
+            {
+              "name": "Thu thập được tài liệu và viết báo cáo về ảnh hưởng của biến đổi khí hậu đối với vùng Đồng bằng sông Cửu Long, các giải pháp ứng phó.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Phát triển các vùng kinh tế trọng điểm",
+          "knowledge": [
+            {
+              "name": "Phân tích được đặc điểm chung của các vùng kinh tế trọng điểm ở nước ta.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được quá trình hình thành và phát triển, các nguồn lực, thực trạng và định hướng phát triển của các vùng kinh tế trọng điểm: Vùng kinh tế trọng điểm Bắc Bộ, Vùng kinh tế trọng điểm miền Trung, Vùng kinh tế trọng điểm phía Nam, Vùng kinh tế tr…",
+              "requirement": "Trình bày được quá trình hình thành và phát triển, các nguồn lực, thực trạng và định hướng phát triển của các vùng kinh tế trọng điểm: Vùng kinh tế trọng điểm Bắc Bộ, Vùng kinh tế trọng điểm miền Trung, Vùng kinh tế trọng điểm phía Nam, Vùng kinh tế trọng điểm vùng Đồng bằng sông Cửu Long.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vẽ được biểu đồ, nhận xét và giải thích được nội dung liên quan đến các vùng kinh tế trọng điểm.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng số liệu, bản đồ và các nguồn tài liệu khác, nhận xét và giải thích được những vấn đề liên quan đến các vùng kinh tế trọng điểm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 33: Phát triển kinh tế và đảm bảo quốc phòng an ninh ở Biển Đông và các đảo, quần đảo",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái quát về Biển Đông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được vùng biển Việt Nam, các đảo và quần đảo là một bộ phận quan trọng của nước ta.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Chứng minh được vùng biển nước ta, các đảo và quần đảo có nguồn tài nguyên thiên nhiên phong phú, đa dạng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được tình hình khai thác tổng hợp tài nguyên biển - đảo (khai thác sinh vật, khai thác khoáng sản, giao thông vận tải và du lịch biển); giải thích được sự cần thiết phải bảo vệ môi trường biển ở nước ta.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được ý nghĩa chiến lược của Biển Đông trong việc phát triển kinh tế và đảm bảo an ninh cho đất nước; trình bày được hướng chung trong việc giải quyết các tranh chấp vùng biển, đảo ở Biển Đông.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng được bản đồ, số liệu thống kê để trình bày về các tài nguyên thiên nhiên và việc khai thác tổng hợp tài nguyên biển, đảo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Thực hành: Viết báo cáo tuyên truyền về bảo vệ chủ quyền biển, đảo của Việt Nam",
+          "knowledge": [
+            {
+              "name": "Thu thập được tài liệu, tranh ảnh, video,... để viết và trình bày báo cáo tuyên truyền về bảo vệ chủ quyền biển đảo của Việt Nam.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phần 5: Địa lí địa phương",
+      "lessons": [
+        {
+          "name": "Bài 35: Thực hành: Tìm hiểu địa lí địa phương",
+          "knowledge": [
+            {
+              "name": "Tìm hiểu địa lí địa phương (tỉnh, thành phố trực thuộc Trung ương) theo các chủ đề.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Viết báo cáo giới thiệu Địa lí địa phương theo một số chủ đề.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

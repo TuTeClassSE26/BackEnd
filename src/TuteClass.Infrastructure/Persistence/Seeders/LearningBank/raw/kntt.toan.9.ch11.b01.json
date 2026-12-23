@@ -1,0 +1,336 @@
+{
+ "code": "kntt.toan.9.ch11.b01",
+ "number": 31,
+ "name": "Bài 31: Hình trụ và hình nón",
+ "chapter": "Chương 10: Một số hình khối trong thực tiễn",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch11.b01.k01",
+   "name": "Mô tả đường sinh, chiều cao, bán kính đáy của hình trụ; mô tả đỉnh, đường sinh, chiều cao, bán kính đáy của hình nón.",
+   "level": "Understand"
+  },
+  {
+   "code": "kntt.toan.9.ch11.b01.k02",
+   "name": "Tạo lập hình trụ, hình nón.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch11.b01.k03",
+   "name": "Tính diện tích xung quanh và thể tích của hình trụ, hình nón.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch11.b01.k04",
+   "name": "Giải quyết một số vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình trụ, hình nón.",
+   "level": "Apply"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Hình chữ nhật có chiều dài $8\\text{ cm},$ chiều rộng $6\\text{ cm.}$ Quay hình chữ nhật đó một vòng quanh chiều dài của nó ta được một hình trụ có chiều cao $h$ và bán kính đáy $r$\nKết luận nào sau đâylà đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$r=8\\text{ cm}; h=6\\text{ cm}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$r=4\\text{ cm}; h=3\\text{ cm}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$r=3\\text{ cm}; h=4\\text{ cm}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$r=6\\text{ cm}; h=8\\text{ cm}.$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "explanation": "Đáp án: D\n\nTa có chiều cao của hình trụ là chiều dài của hình chữ nhật. Suy ra $h=8\\text{ cm}.$\nLại có bán kính của hình trụ là chiều rộng của hình chữ nhật. Suy ra $r=6\\text{ cm}.$\nVậy ta chọn phương án D.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Gọi $h, r$ lần lượt là chiều cao và bán kính đáy của hình trụ $\\left(T\\right).$ Thể tích $V$ của hình trụ $\\left(T\\right)$ có công thức là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$V=\\frac{4}{3}\\pi {r}^{2}h.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$V=\\frac{2}{3}\\pi {r}^{2}h.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$V=\\pi {r}^{2}h.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$V=\\frac{1}{3}\\pi {r}^{2}h.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "explanation": "Đáp án: C\nThể tích $V$ của hình trụ $\\left(T\\right)$ có công thức là: $V=\\pi {r}^{2}h.$\nDo đó ta chọn phương án C."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Gọi $l,h,r$ lần lượt là độ dài đường sinh, chiều cao và bán kính đáy của hình trụ $\\left(T\\right)$. Diện tích toàn phần ${S}_{tp}$ của hình trụ $\\left(T\\right)$ có công thức là",
+   "options": [
+    {
+     "label": "A",
+     "content": "${S}_{tp}=\\pi rl+\\pi {r}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "${S}_{tp}=2\\pi rh+2\\pi {r}^{2}.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "${S}_{tp}=\\pi rh+\\pi {r}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "${S}_{tp}=\\pi rl+2\\pi {r}^{2}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "explanation": "Đáp án: B\nDiện tích toàn phần ${S}_{tp}$ của hình trụ $\\left(T\\right)$ có công thức là: ${S}_{tp}=2\\pi rh+2\\pi {r}^{2}.$\nDo đó ta chọn phương án B."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Diện tích xung quanh của hình nón có bán kính đáy $r$ và chiều cao $h$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "${S}_{xq}=\\pi rh.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "${S}_{xq}=\\pi r\\sqrt{{r}^{2}+{h}^{2}}.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "${S}_{xq}=\\frac{1}{3}\\pi {r}^{2}h.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "${S}_{xq}=\\pi r\\sqrt{{r}^{2}-{h}^{2}}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "explanation": "Đáp án: B\nTa có: ${l}^{2}={h}^{2}+{r}^{2}$, suy ra $l=\\sqrt{{h}^{2}+{r}^{2}}.$\nDiện tích xung quanh của hình nón là: ${S}_{xq}=\\pi rl=\\pi r\\sqrt{{h}^{2}+{r}^{2}}.$\nVậy ta chọn phương án B."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Thể tích của hình nón có bán kính $r$ và chiều cao $h$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$V=\\frac{1}{3}\\pi {r}^{2}h$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$V=\\pi {r}^{2}h$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$V=\\frac{4}{3}\\pi {r}^{2}h$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$V=3\\pi {r}^{2}h$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "explanation": "Đáp án: A\nThể tích của hình nón có bán kính bán kính $r$ và chiều cao $h$ là: $V=\\frac{1}{3}\\pi {r}^{2}h$"
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho hình chữ nhật có chiều dài $3\\text{ cm},$ chiều rộng $2\\text{ cm}$ Quay hình chữ nhật đó một vòng quanh chiều dài của nó ta được một hình trụ có diện tích xung quanh bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$6\\pi {\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$12{\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$12\\pi {\\text{ cm}}^{2}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$18\\pi {\\text{ cm}}^{2}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "explanation": "Đáp án: C\nTa mô tả như hình vẽ sau với $AB=3\\text{ cm},BC=2\\text{ cm}.$\n\nDiện tích xung quanh của hình trụ tạo thành là:\n${S}_{xq}=2\\pi rh=2\\pi \\cdot BC\\cdot AB=2\\pi \\cdot 2\\cdot 3=12\\pi {\\text{ (cm}}^{2}\\text{).}$\nVậy ta chọn phương án C.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho hình chữ nhật $MNPQ$ có $MN=16\\text{ cm},NP=12\\text{ cm}.$ Khi quay hình chữ nhật đã cho một vòng quanh cạnh $MN$ ta được một hình trụ có diện tích toàn phần (lấy $\\pi \\approx 3,14)$ khoảng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$2 813,44{\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$1 055,04{\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$2 110,08{\\text{ cm}}^{2}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$1 205,76{\\text{ cm}}^{2}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "explanation": "Đáp án: C\n\nDiện tích toàn phần của hình trụ tạo thành là:\n${S}_{tp}=2\\pi rh+2\\pi {r}^{2}=2\\pi \\cdot NP\\cdot MN+2\\pi \\cdot N{P}^{2}=2\\pi \\cdot 12\\cdot 16+2\\pi \\cdot {12}^{2}=672\\pi \\approx 2 110,08{\\text{ (cm}}^{2}).$\nVậy ta chọn phương án C.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho hình chữ nhật có chiều dài $10\\text{ cm},$ chiều rộng $7\\text{ cm}$. Quay hình chữ nhật đó một vòng quanh chiều dài của nó ta được một hình trụ có thể tích bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$700\\pi {\\text{ cm}}^{3}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$490\\pi {\\text{ cm}}^{3}.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$980\\pi {\\text{ cm}}^{3}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{490\\pi }{3}{\\text{ cm}}^{3}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "explanation": "Đáp án: B\n\nTheo đề, ta có $AB=10\\text{ cm},BC=7\\text{ cm}.$\nThể tích của hình trụ đó là:\n$V=\\pi {r}^{2}h=\\pi \\cdot B{C}^{2}\\cdot AB=\\pi \\cdot {7}^{2}\\cdot 10=490\\pi {\\text{ (cm}}^{3}\\text{).}$\nVậy thể tích của hình trụ đó bằng $490\\pi {\\text{ cm}}^{3}.$\nDo đó ta chọn phương án B.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho hình trụ có bán kính đáy $r=8\\text{ cm}$ và diện tích toàn phần $564\\pi {\\text{ cm}}^{2}.$ Chiều cao của hình trụ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$27,25\\text{ cm}.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$32,25\\text{ cm}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$70,5\\text{ cm}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\text{54,5 cm}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "explanation": "Đáp án: A\nGọi chiều cao của hình trụ là $h\\text{ (cm).}$\nCông thức tính diện tích toàn phần của hình trụ là ${S}_{tp}=2\\pi r\\left(h+r\\right)$\nSuy ra: $2\\pi \\cdot 8\\left(h+8\\right)=564\\pi$\nNên $h+8=35,25$\nDo đó $h=27,25\\text{ (cm).}$\nVậy ta chọn phương án A."
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Một hình trụ $\\left(T\\right)$ được tạo ra khi quay hình chữ nhật $ABCD$ một vòng quanh cạnh $AB$. Biết $AC=2a\\sqrt{2}$ và $\\widehat{ACB}=45^{\\circ}.$ Thể tích $V$ của hình trụ $\\left(T\\right)$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$V=16\\pi {a}^{3}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$V=8\\pi {a}^{3}.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$V=4\\pi {a}^{3}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$V=12\\pi {a}^{3}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-31-hinh-tru-va-hinh-tron.jsp",
+   "explanation": "Đáp án: B\n\nVì $ABCD$ là hình chữ nhật nên $AB\\perp BC.$\nVì tam giác $ABC$ vuông tại $B$ nên:\n⦁ $AB=AC\\cdot \\sin \\widehat{ACB}=2a\\sqrt{2}\\cdot \\sin 45^{\\circ}=2a.$\n⦁ $BC=AC\\cdot \\cos \\widehat{ACB}=2a\\sqrt{2}\\cdot \\cos 45^{\\circ}=2a.$\nThể tích $V$ của hình trụ $\\left(T\\right)$ là:\n$V=\\pi {r}^{2}h=\\pi \\cdot B{C}^{2}\\cdot AB=\\pi \\cdot {\\left(2a\\right)}^{2}\\cdot 2a=8\\pi {a}^{3}.$\nVậy ta chọn phương án B.",
+   "explanationHasImage": true
+  }
+ ]
+}

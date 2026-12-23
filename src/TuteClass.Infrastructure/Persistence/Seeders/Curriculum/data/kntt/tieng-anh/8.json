@@ -1,0 +1,1040 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "tieng-anh",
+  "grade": 8,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: Leisure time",
+      "lessons": [
+        {
+          "name": "Unit 1 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Getting Started.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 A Closer Look 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 A Closer Look 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Communication.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Skills 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Skills 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Looking Back.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Project.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: Life in the countryside",
+      "lessons": [
+        {
+          "name": "Unit 2 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Getting Started.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 A Closer Look 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 A Closer Look 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Communication.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Skills 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Skills 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Looking Back.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Project.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Teenagers",
+      "lessons": [
+        {
+          "name": "Unit 3 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Getting Started.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 A Closer Look 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 A Closer Look 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Communication.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Skills 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Skills 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Looking Back.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Project.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 1 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 1 Language.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 1 Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 1 Skills.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: Ethnic groups of Viet Nam",
+      "lessons": [
+        {
+          "name": "Unit 4 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Getting Started.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 A Closer Look 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 A Closer Look 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Communication.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Skills 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Skills 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Looking Back.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Project.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Our customs and traditions",
+      "lessons": [
+        {
+          "name": "Unit 5 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Getting Started.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 A Closer Look 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 A Closer Look 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Communication.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Skills 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Skills 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Looking Back.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Project.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Lifestyles",
+      "lessons": [
+        {
+          "name": "Unit 6 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Getting Started.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 A Closer Look 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 A Closer Look 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Communication.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Skills 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Skills 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Looking Back.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Project.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 2 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 2 Language.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 2 Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 2 Skills.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Environmental protection",
+      "lessons": [
+        {
+          "name": "Unit 7 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Getting Started.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 A Closer Look 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 A Closer Look 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Communication.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Skills 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Skills 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Looking Back.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Project.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Shopping",
+      "lessons": [
+        {
+          "name": "Unit 8 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Getting Started.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 A Closer Look 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 A Closer Look 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Communication.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Skills 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Skills 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Looking Back.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Project.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: Natural disasters",
+      "lessons": [
+        {
+          "name": "Unit 9 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Getting Started.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 A Closer Look 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 A Closer Look 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Communication.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Skills 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Skills 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Looking Back.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Project.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 3 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 3 Language.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 3 Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 3 Skills.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: Communication in the future",
+      "lessons": [
+        {
+          "name": "Unit 10 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Getting Started.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 A Closer Look 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 A Closer Look 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Communication.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Skills 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Skills 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Looking Back.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Project.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 11: Science and technology",
+      "lessons": [
+        {
+          "name": "Unit 11 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Getting Started.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 A Closer Look 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 A Closer Look 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Communication.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Skills 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Skills 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Looking Back.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Project.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 12: Life on other planets",
+      "lessons": [
+        {
+          "name": "Unit 12 Getting Started",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Getting Started.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 A Closer Look 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 A Closer Look 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 A Closer Look 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 A Closer Look 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Communication",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Communication.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Skills 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Skills 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Skills 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Skills 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Looking Back",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Looking Back.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Project",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Project.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 4.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 4 Language",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 4 Language.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 4 Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 4 Skills.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

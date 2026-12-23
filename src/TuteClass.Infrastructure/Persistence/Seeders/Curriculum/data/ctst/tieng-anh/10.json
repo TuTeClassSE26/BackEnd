@@ -1,0 +1,768 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tieng-anh",
+  "grade": 10,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: Feelings",
+      "lessons": [
+        {
+          "name": "Unit 1A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1A Vocabulary.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1B Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1C Listening.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1D Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1E Word Skills.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1F Reading.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1G Speaking.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1H Writing.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1I Culture.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: Adventure",
+      "lessons": [
+        {
+          "name": "Unit 2A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2A Vocabulary.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2B Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2C Listening.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2D Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2E Word Skills.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2F Reading.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2G Speaking.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2H Writing.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2I Culture.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: On screen",
+      "lessons": [
+        {
+          "name": "Unit 3A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3A Vocabulary.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3B Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3C Listening.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3D Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3E Word Skills.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3F Reading.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3G Speaking.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3H Writing.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3I Culture.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: Our planet",
+      "lessons": [
+        {
+          "name": "Unit 4A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4A Vocabulary.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4B Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4C Listening.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4D Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4E Word Skills.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4F Reading.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4G Speaking.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4H Writing.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4I Culture.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 4.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Ambition",
+      "lessons": [
+        {
+          "name": "Unit 5A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5A Vocabulary.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5B Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5C Listening.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5D Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5E Word Skills.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5F Reading.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5G Speaking.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5H Writing.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5I Culture.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 5",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 5.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Money",
+      "lessons": [
+        {
+          "name": "Unit 6A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6A Vocabulary.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6B Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6C Listening.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6D Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6E Word Skills.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6F Reading.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6G Speaking.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6H Writing.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6I Culture.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 6",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 6.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Tourism",
+      "lessons": [
+        {
+          "name": "Unit 7A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7A Vocabulary.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7B Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7C Listening.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7D Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7E Word Skills.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7F Reading.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7G Speaking.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7H Writing.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7I Culture.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 7",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 7.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Science",
+      "lessons": [
+        {
+          "name": "Unit 8A Vocabulary",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8A Vocabulary.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8B Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8B Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8C Listening",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8C Listening.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8D Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8D Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8E Word Skills",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8E Word Skills.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8F Reading",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8F Reading.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8G Speaking",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8G Speaking.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8H Writing",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8H Writing.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8I Culture",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8I Culture.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review Unit 8",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review Unit 8.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

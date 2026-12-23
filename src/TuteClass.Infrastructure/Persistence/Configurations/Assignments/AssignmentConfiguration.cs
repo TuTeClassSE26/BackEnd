@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TuteClass.Domain.Entities.Assignments;
 
@@ -11,11 +11,18 @@ public class AssignmentConfiguration : IEntityTypeConfiguration<Assignment>
         builder.ToTable("Assignments");
 
         builder.HasKey(a => a.AssignmentId);
+        // Preserve the unfiltered owner FK index for non-bank queries and FK checks.
+        builder.HasIndex(a => a.CreatedByTeacherId);
+        builder.Property(a => a.ConcurrencyToken).IsConcurrencyToken();
+        builder.Property(a => a.IsRemovedFromBank).HasDefaultValue(false);
+        builder.HasOne(a => a.Folder).WithMany().HasForeignKey(a => a.FolderId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(a => new { a.CreatedByTeacherId, a.FolderId, a.CreatedAt, a.AssignmentId })
+            .HasDatabaseName("IX_Assignments_BankListing")
+            .HasFilter("\"IsDeleted\" = false AND \"IsRemovedFromBank\" = false");
 
         builder.Property(a => a.Title).HasMaxLength(255).IsRequired();
         builder.Property(a => a.Description);
         builder.Property(a => a.AssignmentType).HasMaxLength(50);
-        builder.Property(a => a.Rubric);
         builder.Property(a => a.AIGenerated)
             .HasColumnName("AI_Generated");
         builder.Property(a => a.TotalScore).HasPrecision(5, 2);
@@ -32,6 +39,23 @@ public class AssignmentConfiguration : IEntityTypeConfiguration<Assignment>
         builder.HasIndex(a => a.SourceBankItemId)
             .HasDatabaseName("IX_Assignments_SourceBankItemId")
             .HasFilter("\"SourceBankItemId\" IS NOT NULL AND \"IsDeleted\" = false");
+
+        builder.HasIndex(a => new { a.ClassId, a.SessionId })
+            .HasDatabaseName("IX_Assignments_ClassId_SessionId")
+            .HasFilter("\"IsDeleted\" = false");
+
+        builder.HasOne(a => a.Session)
+            .WithMany()
+            .HasForeignKey(a => a.SessionId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(a => a.SourceAssignment)
+            .WithMany()
+            .HasForeignKey(a => a.SourceAssignmentId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(a => a.SourceAssignmentId)
+            .HasDatabaseName("IX_Assignments_SourceAssignmentId")
+            .HasFilter("\"SourceAssignmentId\" IS NOT NULL");
 
         builder.HasOne(a => a.SourceBankItem)
             .WithMany(q => q.SourceAssignments)

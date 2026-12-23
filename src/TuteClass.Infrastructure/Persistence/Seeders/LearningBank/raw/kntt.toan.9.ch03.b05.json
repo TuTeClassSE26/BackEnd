@@ -1,0 +1,331 @@
+{
+ "code": "kntt.toan.9.ch03.b05",
+ "number": 10,
+ "name": "Bài 10: Căn bậc ba và căn thức bậc ba",
+ "chapter": "Chương 3: Căn bậc hai và căn bậc ba",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch03.b05.k01",
+   "name": "Nhận biết căn bậc ba của một số thực.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch03.b05.k02",
+   "name": "Nhận biết căn thức bậc ba của một biểu thức đại số.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch03.b05.k03",
+   "name": "Tính được giá trị (đúng hoặc gần đúng) căn bậc ba của một số thực bằng MTCT.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch03.b05.k04",
+   "name": "Tính được giá trị cảu một số căn thức bậc ba tại những giá trị đã cho của biến (trường hợp đơn giản). Sử dụng được các tính chất A 3 3 = A = A 3 3 để rút gọn, tính số trị một số biểu thức chứa căn bậc ba.",
+   "level": "Apply"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Căn bậc ba của 64 là",
+   "options": [
+    {
+     "label": "A",
+     "content": "16.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "4.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "1.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "–4.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "explanation": "Đáp án: B\nTa thấy $64={4}^{3}$ nên căn bậc 3 của 64 là 4."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Khẳng định nào sau đây đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\sqrt[3]{a}=x$ thì ${a}^{3}=x$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\sqrt[3]{a}=-x$ thì ${a}^{3}=-x$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\sqrt[3]{a}=x$ thì $a={x}^{3}$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$\\sqrt[3]{a}=-x$ thì $a=-{x}^{3}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "explanation": "Đáp án: C\nLập phương hai vế của biểu thức $\\sqrt[3]{a}=x$ ta được ${\\left(\\sqrt[3]{a}\\right)}^{3}={x}^{3}$ hay $a={x}^{3}$."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho $A=\\sqrt[3]{12}$ và $B=\\sqrt[3]{15}$. Khẳng định đúng trong các khẳng định sau là:",
+   "options": [
+    {
+     "label": "A",
+     "content": "$A>B$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$A<B$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$A=B$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$A+B=0$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "explanation": "Đáp án: B\nDo $12<15$ nên $\\sqrt[3]{12}<\\sqrt[3]{15}$ hay $A<B$."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Khẳng định đúng trong các khẳng định sau là:",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\sqrt[3]{ab}=\\sqrt[3]{a}.\\sqrt[3]{b}$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\sqrt[3]{ab}=\\sqrt{a}.\\sqrt{b}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "${\\left(\\sqrt[3]{a}\\right)}^{3}=-a,a>0$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{\\sqrt[3]{a}}{\\sqrt[3]{b}}=\\frac{a}{b}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "explanation": "Đáp án: A\nKhẳng định A đúng.\nKhẳng định B sai vì $\\sqrt[3]{ab}=\\sqrt[3]{a}.\\sqrt[3]{b}$.\nKhẳng định C sai vì ${\\left(\\sqrt[3]{a}\\right)}^{3}=a$.\nKhẳng định D sai vì $\\frac{\\sqrt[3]{a}}{\\sqrt[3]{b}}=\\sqrt[3]{\\frac{a}{b}}$."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho hai biểu thức:\n$M=\\sqrt[3]{{\\left(17\\sqrt{5}+38\\right)}^{3}}-\\sqrt[3]{{\\left(17\\sqrt{5}-38\\right)}^{3}}$ và $N=\\sqrt[3]{{\\left(17\\sqrt{5}-38\\right)}^{3}}-\\sqrt[3]{{\\left(17\\sqrt{5}+38\\right)}^{3}}$.\nKhẳng định đúng trong các khẳng định sau là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$M>N$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$M<N$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$M=N$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Không có đáp án đúng.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "explanation": "Đáp án: A\nTa có $M=\\sqrt[3]{{\\left(17\\sqrt{5}+38\\right)}^{3}}-\\sqrt[3]{{\\left(17\\sqrt{5}-38\\right)}^{3}}$\n$=\\left(17\\sqrt{5}+38\\right)-\\left(17\\sqrt{5}-38\\right)$\n$=17\\sqrt{5}+38-17\\sqrt{5}+38=76$.\n$N=\\sqrt[3]{{\\left(17\\sqrt{5}-38\\right)}^{3}}-\\sqrt[3]{{\\left(17\\sqrt{5}+38\\right)}^{3}}$\n$=\\left(17\\sqrt{5}-38\\right)-\\left(17\\sqrt{5}+38\\right)$\n$=17\\sqrt{5}-38-17\\sqrt{5}-38=-76$.\nVậy $M>N$."
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Giá trị biểu thức $5\\sqrt{144}-\\sqrt[3]{125}+7$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "62.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "-72.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "-62.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "-58. $x\\ne 0$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "explanation": "Đáp án: A\n$5\\sqrt{144}-\\sqrt[3]{125}+7$\n$=5\\sqrt{{12}^{2}}-\\sqrt[3]{{5}^{3}}+7$\n$=5\\cdot 12-5+7$\n$=62-5+7=62.$"
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Giá trị của x để biểu thức $\\sqrt[3]{\\frac{-2}{x-1}}$ có nghĩa là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$x>1$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$x<1$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$x\\ne 1$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$x\\ne 0$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "explanation": "Đáp án: C\nBiểu thức $\\sqrt[3]{\\frac{-2}{x-1}}$ có nghĩa khi $x-1\\ne 0$ hay $x\\ne 1$."
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Giá trị biểu thức $\\sqrt[3]{\\frac{343{a}^{3}{b}^{6}}{-216}}$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{7}{6}a{b}^{2}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$-\\frac{7}{6}a{b}^{2}$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$-\\frac{6}{7}a{b}^{2}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{6}{7}a{b}^{2}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "explanation": "Đáp án: B\nTa có $\\sqrt[3]{\\frac{343{a}^{3}{b}^{6}}{-216}}=\\sqrt[3]{\\frac{{\\left(7a{b}^{2}\\right)}^{3}}{{\\left(-6\\right)}^{3}}}=\\sqrt[3]{{\\left(-\\frac{7}{6}a{b}^{2}\\right)}^{3}}=-\\frac{7}{6}a{b}^{2}$ >."
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Thể tích của một khối bê tông có dạng hình lập phương là khoảng $220 348{\\text{ cm}}^{\\text{3}}$. Độ dài cạnh của khối bê tông đó là bao nhiêu? (làm tròn kết quả đến hàng phần mười)",
+   "options": [
+    {
+     "label": "A",
+     "content": "$60,1\\text{ cm}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "60,2 cm.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "60,3 cm.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "60,4 cm.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "explanation": "Đáp án: D\nGọi $a \\left(\\text{cm}\\right)$ là độ dài cạnh của khối bê tông dạng hình lập phương ( $a>0$).\nThể tích của khối bê tông đó là ${a}^{3} \\left({\\text{cm}}^{\\text{3}}\\right)\\text{.}$\nTheo bài, ta có: ${a}^{3}=220 348$\nSuy ra $a=\\sqrt{22 0348}\\approx 60,4$\nVậy độ dài cạnh của khối bê tông đó là khoảng 60,4 cm."
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Cho $A=\\sqrt[3]{7+5\\sqrt{2}}$ và $B=\\sqrt[3]{7-5\\sqrt{2}}$. Ta có:",
+   "options": [
+    {
+     "label": "a",
+     "content": "$A=1+\\sqrt{2}$",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "B < 1.",
+     "correct": true
+    },
+    {
+     "label": "c",
+     "content": "A > B.",
+     "correct": true
+    },
+    {
+     "label": "d",
+     "content": "A + B > 2.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+   "explanation": "a) Đúng.\nTa có: $A=\\sqrt[3]{7+5\\sqrt{2}}=$ $\\sqrt[3]{1+{3.1}^{2}.\\sqrt{2}+3.2.1+2\\sqrt{2}}$ $=\\sqrt[3]{{\\left(1+\\sqrt{2}\\right)}^{3}}=1+\\sqrt{2}$.\nVậy $A=1+\\sqrt{2}$.\nb) Đúng.\nTa có: $B=\\sqrt[3]{7-5\\sqrt{2}}=\\sqrt[3]{{\\left(1-\\sqrt{2}\\right)}^{3}}$ $=1-\\sqrt{2}<1$.\nDo đó, B < 1.\nc) Đúng.\nTa có: $A=1+\\sqrt{2}>1$ và B < 1 nên A > B\nd) Sai.\nTa có : $A+B=1+\\sqrt{2}+1-\\sqrt{2}=2$.\nVậy A + B = 2."
+  }
+ ]
+}

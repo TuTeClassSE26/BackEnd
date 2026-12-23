@@ -1,0 +1,331 @@
+{
+ "code": "kntt.toan.9.ch05.b02",
+ "number": 14,
+ "name": "Bài 14: Cung và dây của một đường tròn",
+ "chapter": "Chương 5: Đường tròn",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch05.b02.k01",
+   "name": "Nhận biết cung, dây cung, đường kính của đường tròn và quen hệ giữa độ dài dây và đường kính.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch05.b02.k02",
+   "name": "Nhận biết góc ở tâm, cung bị chắn.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch05.b02.k03",
+   "name": "Nhận biết và xác định số đo của một cung.",
+   "level": "Recognize"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho đường tròn $\\left(O\\right)$ đường kính AB và dây CD không đi qua tâm. Khẳng định nào sau đây là đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$AB<CD.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$AB>CD.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$AB=CD.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$AB\\ge CD.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "explanation": "Đáp án: B\nTa có trong một đường tròn, đường kính là dây cung lớn nhất.\nTrong đường tròn $\\left(O\\right)$ đường kính AB và dây CD không đi qua tâm nên $AB>CD.$\nVậy ta chọn phương án B."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Khẳng định nào sau đây là sai?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Khi dây AB không là đường kính của đường tròn $\\left(O;R\\right)$ thì $AB\\le 2R.$",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "Đoạn thẳng nối hai điểm tuỳ ý của một đường tròn gọi là một dây cung của đường tròn.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Khi dây AB là đường kính của đường tròn tâm O bán kính R ta có $AB=AO+OB=2R.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Mỗi dây đi qua tâm là một đường kính của đường tròn.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "explanation": "Đáp án: A\n⦁ Các phương án B, C, D đúng.\n⦁ Ta thấy đường kính của đường tròn bán kính R có độ dài bằng 2R\nVì dây AB không là đường kính của đường tròn $\\left(O;R\\right)$ nên độ dài dây AB luôn nhỏ hơn đường kính của đường tròn $\\left(O;R\\right)$ Tức là, $AB\\le 2R.$\nDo đó phương án A là khẳng định sai.\nVậy ta chọn phương án A."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Góc ở tâm là góc",
+   "options": [
+    {
+     "label": "A",
+     "content": "có hai cạnh là hai đường kính của đường tròn.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "có đỉnh nằm trên đường tròn.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "có đỉnh trùng với tâm đường tròn.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "có đỉnh nằm trên bán kính của đường tròn.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "explanation": "Đáp án: C\nGóc ở tâm là góc có đỉnh trùng với tâm của đường tròn.\nDo đó ta chọn phương án C."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Trong một đường tròn, số đo cung nhỏ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "số đo của góc ở tâm chắn cung đó.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "số đo của nửa đường tròn.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "nửa số đo của góc ở tâm chắn cung lớn.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "hai lần số đo của góc ở tâm chắn cung lớn.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "explanation": "Đáp án: A\nTrong một đường tròn, số đo cung nhỏ bằng số đo của góc ở tâm chắn cung đó.\nDo đó ta chọn phương án A."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Trong một đường tròn, số đo cung lớn bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "số đo cung nhỏ.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "số đo của nửa đường tròn.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "hiệu giữa $360^{\\circ}$ và số đo của cung nhỏ (có chung hai mút với cung lớn).",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "tổng giữa $360^{\\circ}$ và số đo của cung nhỏ (có chung hai mút với cung lớn).",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "explanation": "Đáp án: C\nTrong một đường tròn, số đo cung lớn bằng hiệu giữa $360^{\\circ}$ và số đo của cung nhỏ có chung hai mút.\nDo đó ta chọn phương án C."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho đường tròn $\\left(O\\right)$ đi qua hai điểm A, B . Biết $\\widehat{AOB}=100^{\\circ}$ thì số đo của cung lớn là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$50^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$80^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$100^{\\circ}$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$260^{\\circ}$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "explanation": "Đáp án: D\n\nTa có số đo cung lớn AB là $360^{\\circ}-\\widehat{AOB}=360^{\\circ}-100^{\\circ}=260^{\\circ}.$",
+   "explanationHasImage": true
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho đường tròn $\\left(O\\right)$ có bán kính $R=5\\text{ cm}.$ Khoảng cách từ tâm đến dây AB là 3cm. Độ dài dây AB bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "4 cm",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "6 cm",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "8 cm",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "12 cm",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "explanation": "Đáp án đúng là: C\n\nKẻ $OH\\perp AB$ tại H\nVì khoảng cách từ tâm đến dây AB là 3 cm nên ta có\nÁp dụng định lí Pythagore cho tam giác OHB vuông tại H ta được: $O{H}^{2}+H{B}^{2}=O{B}^{2}.$\nSuy ra $H{B}^{2}=O{B}^{2}-O{H}^{2}={R}^{2}-O{H}^{2}={5}^{2}-{3}^{2}=16$. Do đó $HB=4\\text{ (cm).}$\nTam giác OAB cân tại O (do $OA=OB=R$) có OH là đường cao nên cũng là đường trung tuyến của tam giác. Do đó H là trung điểm AB\nSuy ra $AB=2\\cdot HB=2\\cdot 4=8\\text{ (cm).}$\nVậy ta chọn phương án B.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho đường tròn $\\left(O;R\\right)$ và dây cung $MN=R\\sqrt{3}.$ Kẻ $OI\\perp MN$ tại I. Số đo cung nhỏ MNbằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$90^{\\circ}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$145^{\\circ}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$120^{\\circ}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$150^{\\circ}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "explanation": "Đáp án: C\n\nTam giác OMN cân tại O (do $OM=ON=R$) có $OI$ là đường cao nên $OI$ cũng là đường trung tuyến.Do đó I là trung điểm MN. Vì vậy $IN=\\frac{MN}{2}=\\frac{R\\sqrt{3}}{2}.$\nVì tam giác OIN vuông tại I nên $\\sin \\widehat{ION}=\\frac{IN}{ON}=\\frac{\\frac{R\\sqrt{3}}{2}}{R}=\\frac{\\sqrt{3}}{2}.$ Suy ra $\\widehat{ION}=60^{\\circ}.$\nTam giác OMN cân tại O (do $OM=ON=R$) có $OI$ là đường cao nên $OI$ cũng là đường phân giác của tam giác. Do đó $\\widehat{MON}=2\\cdot \\widehat{ION}=2\\cdot 60^{\\circ}=120^{\\circ}.$\nVì vậy $\\text{sđ}\\overset{\\frown}{MN}=\\widehat{MON}=120^{\\circ}.$\nVậy ta chọn phương án C.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho tam giác ABC cân tại A. Vẽ đường tròn tâm O đường kính BC Đường tròn $\\left(O\\right)$ cắt $AB,AC$ lần lượt tại $I,K.$ Biết $\\widehat{BAC}=40^{\\circ}.$ Số đo của cung nhỏ IK bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$30^{\\circ}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$40^{\\circ}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$60^{\\circ}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$100^{\\circ}.$",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "explanation": "Đáp án: D\n\nVì tam giác ABC cân tại A nên $\\widehat{ABC}=\\widehat{ACB}.$\nTam giác ABC có: $\\widehat{BAC}+\\widehat{ABC}+\\widehat{ACB}=180^{\\circ}$ (định lí tổng ba góc của một tam giác)\nSuy ra $2\\widehat{ACB}=180^{\\circ}-\\widehat{BAC}=180^{\\circ}-40^{\\circ}=140^{\\circ}.$\nDo đó $\\widehat{ACB}=70^{\\circ}.$ Vì vậy $\\widehat{ABC}=\\widehat{ACB}=70^{\\circ}.$\nVì tam giác OBI cân tại O (do $OI=OB$) nên $\\widehat{IBO}=\\widehat{BIO}=70^{\\circ}.$\nTam giác OBI có: $\\widehat{BOI}+\\widehat{IBO}+\\widehat{BIO}=180^{\\circ}$ (định lí tổng ba góc của một tam giác)\nSuy ra $\\widehat{BOI}=180^{\\circ}-\\left(\\widehat{IBO}+\\widehat{BIO}\\right)=180^{\\circ}-\\left(70^{\\circ}+70^{\\circ}\\right)=40^{\\circ}.$\nThực hiện tương tự, ta thu được $\\widehat{COK}=40^{\\circ}.$\nĐường tròn $\\left(O\\right)$ có BC là đường kính hay ba điểm B, O , C thằng hàng, đo đó $\\widehat{BOC}=180^{\\circ}$ nên $\\widehat{BOI}+\\widehat{IOK}+\\widehat{COK}=180^{\\circ}$\nSuy ra $\\widehat{IOK}=180^{\\circ}-\\left(\\widehat{BOI}+\\widehat{COK}\\right)=180^{\\circ}-\\left(40^{\\circ}+40^{\\circ}\\right)=100^{\\circ}.$\nVậy $\\text{sđ}\\overset{\\frown}{IK}=\\widehat{IOK}=100^{\\circ}.$\nDo đó ta chọn phương án D.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Cho đường tròn $\\left(O ;R\\right)$ có hai dây $AB,CD$ vuông góc với nhau tại M. Giả sử $AB=16\\text{ cm},CD=12\\text{ cm},MC=2\\text{ cm}.$ Kẻ $OH\\perp AB$ tại H, $OK\\perp CD$ tại K. Khi đó diện tích tứ giác $OHMK$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$2+\\sqrt{11}{\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$4+2\\sqrt{11}{\\text{ cm}}^{2}.$",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$8\\sqrt{11}{\\text{ cm}}^{2}.$",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$4\\sqrt{11}{\\text{ cm}}^{2}.$",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+   "explanation": "Đáp án: C\n\nTam giác $OAB$ cân tại O (do $OA=OB=R)$ có OH là đường cao nên OH cũng là đường trung tuyến của tam giác. Do đó H là trung điểm AB.\nVì vậy $HA=HB=\\frac{AB}{2}=\\frac{16}{2}=8\\text{ (cm).}$\nChứng minh tương tự, ta được $KC=KD=\\frac{CD}{2}=\\frac{12}{2}=6\\text{ (cm).}$\nTa có $KC=KM+MC.$ Suy ra $KM=KC-MC=6-2=4\\text{ (cm).}$\nTứ giác $OHMK$ có: $\\widehat{OKM}=\\widehat{KMH}=\\widehat{OHM}=90^{\\circ}$ nên tứ giác $OHMK$ là hình chữ nhật.\nDo đó $OH=KM=4\\text{ (cm).}$\nÁp dụng định lí Pythagore cho tam giác OHB vuông tại H ta được:\n$O{B}^{2}=O{H}^{2}+H{B}^{2}={4}^{2}+{8}^{2}=80$. Suy ra $R=OB=4\\sqrt{5}\\text{ (cm).}$\nÁp dụng định lí Pythagore cho tam giác OKD vuông tại K ta được: $O{D}^{2}=O{K}^{2}+K{D}^{2}.$\nSuy ra $O{K}^{2}=O{D}^{2}-K{D}^{2}={R}^{2}-K{D}^{2}={\\left(4\\sqrt{5}\\right)}^{2}-{6}^{2}=44$\nDo đó $OK=2\\sqrt{11}\\text{ (cm).}$\nVậy diện tích hình chữ nhật $OHMK$ là: $S=KM\\cdot OK=4\\cdot 2\\sqrt{11}=8\\sqrt{11}{\\text{ (cm}}^{2}\\text{).}$\nDo đó ta chọn phương án C.",
+   "explanationHasImage": true
+  }
+ ]
+}

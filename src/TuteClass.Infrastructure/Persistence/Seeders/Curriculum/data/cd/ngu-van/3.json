@@ -1,0 +1,2429 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "ngu-van",
+  "grade": 3,
+  "programLabel": "Tiếng Việt",
+  "chapters": [
+    {
+      "name": "Tuần 1",
+      "lessons": [
+        {
+          "name": "Chào năm học mới",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinhđịa phương dễ viết sai (là, nắng mới, lá cờ, năm xưa,...)",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc dộc đọc khoảng 70 tiếng/phút.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (hớn hở, tay bắt mặt mừng, ôm vai bá cổ, gióng giả,...)",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Bài thơi miêu tả niềm vui của học sinh trong ngày khai trường)",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Biết bày tỏ sự yếu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "+ Biết chia sẻ với cảm giác vui mừng, phấn khởi của các bạn nhỏ trong ngày khai trường.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Biết sử dụng các từ ngữ chỉ đặc điểm.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Lễ chào cờ đặc biệt",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài,. Phát ấm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. ( lễ , nắng, lớn, nhạc nền,...)",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo cá dấu câu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng / phút. Đọc thầm nhanh hơn lớp 2",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Trả lời được các câu hỏi về nội dung bài.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Lễ chào cờ đặc biệt hướng về biển, đảo được tổ chức long trọng , thể hiện tình yêu tổ quốc và ý thức về chủ quyền biển đảo của Việt Nam.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết cách sắp xếp ý theo trình tự thời gian.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết tác dụng của dấu hai chấm; bước đầu biết sử dụng dấu hai chấm báo hiệu phần giải thích, liệt kê.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 2",
+      "lessons": [
+        {
+          "name": "Bạn mới",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các tên riêng nước ngoài đã",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "được phiên âm (4-i-a, Tét-su-ô) và các từ ngữ có âm, vần, thanh mà HS địa phương",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "dễ viết sai, VD: lớp, khích lệ, nên, đến lượt, lúng túng, vào lớp, hành lang, ... (MB);",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "thơ thẩn, khích lệ, một lần nữa, bức vẽ, hành lang, xôn xao,... (MT, MN).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng/ phút. Đọc thầm nhanh hơn lớp 2.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài: thơ thẩn, khích lệ, quan sát, hành lang, bàn tán,...",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Mỗi một người có một điểm mạnh riêng mà người khác không có được, khi chơi với bạn nên hoà đồng và nhìn vào điểm mạnh của bạn để có thể học hỏi; không nên kì thị khi thấy bạn không giống mình.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trả lời được các CH về nội dung bài.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết các đoạn văn được sắp xếp theo trình tự thời gian.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết tác dụng của dấu ngoặc kép: Dấu ngoặc kép được dùng để đánh dấu",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "lời nói của nhân vật.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Mùa thu của em",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, VD: là, màu lá sen, rằm, lật trang vở,... (MB); con mắt, mở, xanh, màu lá sen, rước đèn, trang vớ... (MT, MN); ngắt nghỉ hơi đúng giữa các dòng…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, VD: là, màu lá sen, rằm, lật trang vở,... (MB); con mắt, mở, xanh, màu lá sen, rước đèn, trang vớ... (MT, MN); ngắt nghỉ hơi đúng giữa các dòng thơ, khổ thơ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tốc độ đọc khoảng 70 tiếng/phút. Đọc thầm nhanh hơn lớp 2,",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu ý nghĩa của bài thơ: Tình cảm yêu mến của bạn nhỏ với vẻ đẹp của mùa thu – mùa bắt đầu năm học mới.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Luyện tập về dấu hai chấm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 3",
+      "lessons": [
+        {
+          "name": "Nhớ lại buổi đầu đi học",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, VD: lòng tôi, nao nức, tựu trường, trong sáng, nảy",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "nở, rụt rè,... (MB); nảy nở, mỉm cười, quang đãng, âu yếm, bỡ ngỡ,... (MT, MN).",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 70 tiếng/phút. Đọc thầm nhanh hơn lớp 2.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài văn (Bài văn là những hồi tưởng đẹp của nhà văn Thanh Tịnh về buổi đầu ông được mẹ dắt tới trường).",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Biết các dấu hiệu để nhận ra đoạn văn trong bài văn.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Biết chia sẻ với cảm giác bỡ ngỡ, rụt rè của nhân vật trong buổi đầu đi học.",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Con đã lớn thật rồi",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS lễ viết sai, VD: buồn thiu, nóng hổi, dịu dàng, cơm nóng, lặng im, xin lỗi, lớn ,... Ngắt nghỉ hơi đúng theo các dấu cấu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng/ phút…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS lễ viết sai, VD: buồn thiu, nóng hổi, dịu dàng, cơm nóng, lặng im, xin lỗi, lớn ,... Ngắt nghỉ hơi đúng theo các dấu cấu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng/ phút. Đọc thầm nhanh hơn lớp 2.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Trả lời được các CH về nội dung bài, Hiểu ý nghĩa của bài: Khi em ngoan, không hay giận dỗi và biết nhận ra lỗi của mình thì điều đó chứng tỏ em đã lớn.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Biết dùng dấu gạch ngang để đánh dấu lời nói trực tiếp của nhân vật trong đối thoại.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Biết nói đúng lượt lời trong đối thoại để thể hiện phép lịch sự.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích đối với các chỉ tiết hay trong câu chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "+ Biết đặt tên khác cho câu chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 4",
+      "lessons": [
+        {
+          "name": "Giặt áo",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ trong bài, thanh mà học sinh địa phương dễ viết sai (giặt quần, giặt áo, rộn, chuối,...).",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc dộc đọc khoảng 70 tiếng/phút.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (rộn, xà phòng, đốm,...).",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Khen bạn nhỏ ngoan, biết làm việc nhà; ca ngợi vẻ đẹp của công việc giặt quần áo.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Hiểu và biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "+ Biết chia sẻ với cảm giác vui thích của bạn nhỏ khi làm được việc nhà, tự phục vụ minh và giúp đỡ cha mẹ.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Biết các dấu hiệu để nhận ra khổ thơ trong bài thơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài tập làm văn",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng tên riêng Liu-xi-a, Cô-li-a và các từ ngữ có âm, vần, thanh mà HS dễ viết sai: đã nhiều lần, giúp đỡ, quả thật, thỉnh thoảng, chẳng lẽ,... Ngắt nghỉ hơi đúng giữa các cụm từ, các câu. Tốc độ đọc khoảng 70 tiếng/phút…",
+              "requirement": "Đọc trôi chảy toàn bài. Phát âm đúng tên riêng Liu-xi-a, Cô-li-a và các từ ngữ có âm, vần, thanh mà HS dễ viết sai: đã nhiều lần, giúp đỡ, quả thật, thỉnh thoảng, chẳng lẽ,... Ngắt nghỉ hơi đúng giữa các cụm từ, các câu. Tốc độ đọc khoảng 70 tiếng/phút. Đọc thầm nhanh hơn lớp 2.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong câu chuyện(khăn mùi soa, bí, viết lia lịa, ngắn ngủn). Trả lời được các CH về nội dung câu chuyện.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Hiểu ý nghĩa của câu chuyện: Học phải đi đôi với hành.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết cách dùng dấu ngoặc kép để đánh dấu lời nói trực tiếp của nhân vật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 5",
+      "lessons": [
+        {
+          "name": "Con heo đất",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (rô bốt, lưng nó, tiền lẻ, mát lạnh,...)",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc dộc đọc khoảng 70 tiếng/phút.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (con heo đất, thấm thoắt, năn nỉ...)",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài: Tình cảm thân thiết, gắn bó giữa bạn nhỏ và heo đất.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Nhận diện được bài văn xuôi kể chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Biết sử dụng các từ ngữ chỉ đặc điểm.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Thả diều",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài thơ. Phát âm đúng các từ ngữ trong bài.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc dộc đọc khoảng 70 tiếng/phút.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (trong ngần, chơi vơi, Sông Ngân...)",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài: Ca ngợi vẻ đẹp của những cánh diều; nói về niềm vui và những khát vọng đẹp mà trò chơi thả diều mang lại cho trẻ thơ.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Tiếp tục làm quen với biện pháp tu từ so sánh: nhận biết từ so sánh trong các",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp trong bài thơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 6",
+      "lessons": [
+        {
+          "name": "Chú gấu Mi-sa",
+          "knowledge": [
+            {
+              "name": "HS đọc trôi chảy toàn bài.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Phát âm đúng các từ ngữ có âm, vần, thanh mà HS dễ viết sai.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng giữa các cụm từ, các câu.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài, trả lời được các câu hỏi về nội dung bài đọc.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài đọc: Gấu bông Mi-sa tốt bụng, nhân hậu. Chú bỏ đi vì cô chủ không quý trọng đồ chơi nhưng lại quyết định ở lại nhà cậu bé nghèo đang ốm vì muốn mang lại niềm vui cho cậu bé vào ngày Giáng sinh.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "HS nhận biết các từ ngữ chỉ sự vật; biết đặt câu với các từ ngữ đó.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Biết bày tỏ sự yêu thích với nhân vật và hành động đẹp của nhân vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Hai bàn tay em",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ, ngắt nghỉ hơi đúng sau mỗi dòng thơ và khổ thơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (ánh mai, siêng năng, giăng giăng, thủ thỉ).",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung từng câu thơ và ý nghĩa của bài thơ: Hai bàn tay là bạn của em. Hai bàn tay rất đẹp, rất dễ thương, rất có ích và đáng yêu.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Học thuộc lòng 3 khổ thơ đầu.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết từ so sánh, trường hợp ẩn từ so sánh.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Nhận biết được bài thơ 4 chữ.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Biết bày tỏ sự yêu thích với một số từ ngữ hay hình ảnh đẹp, đặc biệt là hình ảnh so sánh.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 7",
+      "lessons": [
+        {
+          "name": "Ngưỡng cửa",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (nơi ấy, lúc nào, xa tắp, ...)",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Biết ngắt nhịp đúng giữa các dòng thơ, nghỉ hơi đúng sau mỗi dòng thơ và giữa các khổ thơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Ngưỡng cửa là nơi thân quen với mọi người trong gia đình, là nơi chúng ta bắt đầu đến trường và đi xa hơn nữa.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết từ ngữ có nghĩa giống nhau; đặt câu với những từ này.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Biết chia sẻ tình cảm yêu quý ngôi nhà và gia đình của mình.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Cha sẽ luôn ở bên con",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "mà HS địa phương dễ viết sai: hỗn loạn, lặng đi, luôn, đáp lại, động đất, đã, giữa, sẽ, nữa, ... Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Tình yêu của người cha dành cho con và sự tin tưởng tuyệt",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "đối của cậu bé đối với cha mình.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Trả lời được các CH về nội dung bài.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Nhận biết tác dụng của dấu chấm hỏi: Câu hỏi được dùng để hỏi về một điều chưa biết .",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Biết sử dụng các từ ngữ chỉ đặc điểm.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 8",
+      "lessons": [
+        {
+          "name": "Quạt cho bà ngủ",
+          "knowledge": [
+            {
+              "name": "+ Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai, VD: chích choè, vẫy, quạt, (MT, MN). Biết ngắt nhịp đúng giữa các dòng thơ; nghỉ hơi đúng sau mỗi dòng thơ và giữa các khổ thơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "+ Hiểu nghĩa của các từ ngữ trong bài (ngẩn nắng, thìu thìu, lim dim,...). Hiểu nội dung và ý nghĩa của bài thơ (Tình cảm yêu thương, hiếu thảo của bạn nhỏ đổi với bà.).",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "+ Biết đặt câu nói về hoạt động; ôn tập mẫu câu Ai làm gì?",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "+ Biết chia sẻ cảm giác yêu thương của bạn nhỏ với bà.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Ba con búp bê",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai: bảo, hãy, gỗ, mũm mĩm, chắp, mảnh vải, ... . Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Trả lời được các CH về nội dung bài.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Tình cảm giữa những người trong gia đình luôn là tình cảm đẹp nhất. Hiểu được tại sao gia đình lại được gọi là “mái ấm”.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mở rộng vốn từ về gia đình,",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Ôn tập mẫu câu Ai làm gì?.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 9",
+      "lessons": [
+        {
+          "name": "Tuần 9",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tuần 9.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 10",
+      "lessons": [
+        {
+          "name": "Bảy sắc cầu vồng",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vẫn, thanh mà HS địa phương dễ viết sai, VD: say sưa, lên tiếng, xanh lục, xanh lam, vi ô lết hiện lên... (MB); hoạ sĩ, phong cảnh, vẽ dở, nổi tiếng, tranh cãi, sắc biếc, vi ô lét, vut…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vẫn, thanh mà HS địa phương dễ viết sai, VD: say sưa, lên tiếng, xanh lục, xanh lam, vi ô lết hiện lên... (MB); hoạ sĩ, phong cảnh, vẽ dở, nổi tiếng, tranh cãi, sắc biếc, vi ô lét, vut tạnh, rực rỡ,... (MT, MN). Ngắt nghỉ hơi đúng; bước đầu phân biệt được lời nhân vật trong đối thoại và lời người kể chuyện để đọc với giọng phủ hợp.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Hiếu nội dung và ý nghĩa của bải (mỗi",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "người không nên kiêu căng, chi nghĩ đến riêng minh; cần đoàn kết, chan hoả để",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "cùng làm cho nhau thêm đẹp và toả sáng trong cộng đồng).",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Biết mở rộng vốn tử ngữ i đặc điểm, bước đầu sử dụng từ chỉ đặc điểm của hoạt động trong câu; nắm được các từ có nghĩa giống nhau để sử dụng trong giao tiếp.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "gợi cảm.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Cảm nhận được vẻ đẹp của tỉnh đoàn kết, yêu thương qua hình ảnh có ý nghĩa: cầu vồng.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bận",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS dễ phát âm sai và viết sai, VD: lịch, làm lửa, cấy lúa, thổi nấu,.. (MB); bận, chảy, vẫy gió, làm lửa, thổi nấu, vui nhỏ,.. (MT, MN).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Hiểu nội dung bài thơ: Mọi người, mọi vật và cả em bé đều bận rộn làm những công việc có ích, đem niềm vui nhỏ góp vào cuộc đời chung.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Luyện tập nhận biết các từ đồng nghĩa, đặt được câu với từ đồng nghĩa; đặt và trả lời CH về vật hoặc người (trong câu có từ nêu đặc điểm của hoạt động).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 11",
+      "lessons": [
+        {
+          "name": "Chia sẻ niềm vui",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh dễ viết sai (liên tục, đổ nát, sốt sắng, sắp xếp, trở ra, xúc động, niềm vui...).",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 70 tiếng/phút.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (thẫn thờ, sốt sắng, quyên góp, các tông,...)",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của câu chuyện: Sự sẻ chia trong lúc khó khăn đáng trân quý và tấm lòng tốt bụng của người em.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Biết cảm nhận những chi tiết, hình ảnh chân thực trong truyện nói lên vẻ đẹp của tình yêu thương, chia sẻ của con người trong cộng đồng.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Nhà rông",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (nhà rông, cao lớn, làng nào, vót nan, đan lát...)",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc dộc đọc khoảng 70 tiếng/phút.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (cỏ tranh, bề thế, già làng, vót, nan...)",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung bài: Tả đặc điểm của nhà rông ở Tây nguyên và những sinh hoạt cộng đồng của người Tây nguyên gắn với nhà rông.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích những nét đẹp và độc đáo của nhà rông Tây nguyên.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "+ Cảm nhận được tinh thần đoàn kết cộng đồng và bản sắc văn hóa của các dân tộc ở Tây Nguyên – Một biểu tượng của văn hóa dân tộc Việt Nam.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "+ Biết sử dụng các từ ngữ chỉ đặc điểm.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 12",
+      "lessons": [
+        {
+          "name": "Ông Trạng giỏi tính toán",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (nể phục, sai lính, nặng, Việt Nam, mỗi, tóm tắt,...). Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Ca ngợi ông Lương Thế Vinh, vị Trạng Nguyên giỏi tính toán, đo lường, có đầu óc thực tế.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết các từ có ý nghĩa trái ngược nhau.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "+ Biết bày tỏ sự yếu thích với các chi tiết hay trong câu chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Cái cầu",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài,. Phát ấm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. ( xe lửa, lá tre, sâu, sắp, sang sông...)",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo cá dấu câu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng / phút. Đọc thầm nhanh hơn lớp 2",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Trả lời được các câu hỏi về nội dung bài.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Thể hiện tình yêu và niềm tự hào của một bạn nhỏ về người cha và chiếc cầu mà cha vừa bắc qua dòng sông sâu.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Tìm được ừ trái ngược nhau; đặt được câu với một trong các từ đó.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "HTL 2 khổ thơ cuối.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Biét chia sẻ với tình yêu và niềm tự hào của bạn nhỏ về người cha và chiếc cầu.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 13",
+      "lessons": [
+        {
+          "name": "Người trí thức yêu nước",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy câu chuyện. Phát âm đúng các từ ngữ có âm, vần dễ lẫn trong bài (rừng rậm, suối sâu, va li, nấm, pê-ni-xê-lin, sốt rét); ngắt nghỉ hơi đúng; bước đầu biết thể hiện tình cảm, cảm xúc qua giọng đọc.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài (trí thức, nấm pê-ni-xê-lin, gây, khổ công, nghiên cứu). Hiểu ý nghĩa của bài đọc: Ca ngợi tấm gương yêu nước, tinh thần làm việc hết mình và lòng dũng cảm của bác sĩ Đặng Văn Ngữ.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết các từ ngữ chỉ thời gian (trả lời cho câu hỏi Khi nào?) trong bài đọc.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Biết thêm vốn từ ngữ về nghề nghiệp, hoạt động của nghề nghiệp đó.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Biết nêu nhận xét khái quát về nhân vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Biết sử dụng các từ ngữ chỉ nghề nghiệp, các từ chỉ hoạt động nghề nghiệp.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Từ cậu bé làm thuê",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài,. Phát ấm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. ( làng , sản xuất sơn, giá rẻ, ,...)",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo cá dấu câu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng / phút. Đọc thầm nhanh hơn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Trả lời được các câu hỏi về nội dung bài.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Ca ngợi tấm gương lao động sáng tạo, lòng yêu nước của ông Nguyễn Sơn Hà.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết các từ ngữ chỉ địa điểm (trả lời cho CH Ở đâu?) trong bài đọc..",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết tác dụng của dấu hai chấm; Biết sử dụng dấu hai chấm để báo hiệu bộ phận liệt kê.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 14",
+      "lessons": [
+        {
+          "name": "Cùng vui chơi",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (đẹp lắm, nắng vàng, khắp nơi, bóng lá, bay lên, lộn xuống, ...)",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Học sinh chơi đá cầu trên sân trường; chơi thể thao cho khoẻ; chơi vui, học càng vui.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Mở rộng vốn từ: từ ngữ chỉ hoạt động( tìm từ ngữ chỉ hoạt động; đặt câu)",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Biết chia sẻ với cảm giác vui vẻ, thoải mái của các bạn HS khi đang chơi đá cầu.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Lời kêu gọi toàn dân tập thể dục",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài,. Phát ấm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. ( tức là, cả nước, nên làm,...)",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Trả lời được các câu hỏi về nội dung bài.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Bác Hồ kêu gọi toàn dân tập thể dục để rèn luyện sức khoẻ, xây dựng đất nước.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được câu khiến.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm được các cặp từ có nghĩa trái ngược nhau.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 15",
+      "lessons": [
+        {
+          "name": "Trong nắng chiều",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy bài thơ. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai: ruộng làng, ngồi lên, bắt lỗi, gió lốc, Pê-lê, no cỏ, giữa sân.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng ngắt nghỉ hơi đúng giữa các dòng thơ, khổ thơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài thơ : ( gôn, trọng tài, phản công , pê – lê, thủ môn )",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung bài thơ: Miêu tả cảnh các bạn nhỏ nông thôn chơi thể thao trên đồng ruộng. Cảm nhận được niềm vui của các bạn nhỏ và vẻ đẹp của nông thôn thanh bình.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Ôn luyện về câu khiến: Tìm được câu khiến; đặt được câu khiến.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Hiểu và biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "+ Biết chia sẻ với cảm giác vui thích của bạn nhỏ khi được chơi bóng giữa đồng quê thanh bình.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Người chạy cuối cùng",
+          "knowledge": [
+            {
+              "name": "+ Đọc trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS dễ",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "viết sai: ma ra tông, diễn ra, nín thở, reo hò, ruy băng, động lực, ...",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "+ Ngắt nghỉ hơi đúng giữa các cụm từ, các câu. Đọc các câu khiến, câu cảm với giọng phù hợp.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "+ Hiểu nghĩa các từ ngữ trong câu chuyện: ma ra tông, tăng tốc, chật vật, phấn khích.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "+ Trả lời được các CH về nội dung câu chuyện.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "+ Hiểu ý nghĩa của câu chuyện: Có ý chí, có quyết tâm thì sẽ thành công.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "+ Nhận biết các câu khiến trong bài đọc.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Hiểu được các hình ảnh so sánh trong bài đọc.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 16",
+      "lessons": [
+        {
+          "name": "Tiếng đàn",
+          "knowledge": [
+            {
+              "name": "+ Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vấn,",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "thanh mà HS dễ viết sai: vi ô lông, nốt nhạc, hắt lên, ắc sê, nước mưa, tung",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "lưới, lướt nhanh, sẫm màu, vũng nước,...",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "+ Hiểu nghĩa của các từ ngữ trong bải: lên dây, ác sê, dân chài",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "+ Trả lời được các CH về nội dung bài.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "+ Hiểu ý nghĩa của bài: Bài đọc miêu tả vẻ đẹp của tiếng đản và cảm xúc của bạn nhỏ khi chơi đàn.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "+ Nhận biết và hoàn thành các hình ảnh so sánh (so sánh âm thanh với âm thanh)",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Biết bảy tỏ sự yêu thích đối với các chi tiết hay trong câu chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 11
+            },
+            {
+              "name": "+ Cảm nhận được giá trị văn học của các hình ảnh so sánh.",
+              "cognitiveLevel": "Understand",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Ông lão nhân hậu",
+          "knowledge": [
+            {
+              "name": "+ Đọc trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS dễ",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "viết sai: chẳng lẽ, chậm rãi, lắng nghe, nổi tiếng",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "+ Ngắt nghỉ hơi đúng giữa các cụm từ, các câu.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "+ Đọc các câu khiến, câu cảm với giọng phù hợp.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "+ Hiểu nghĩa các từ ngữ trong câu chuyện.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "+ Trả lời được các CH về nội dung câu chuyện.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "+ Hiểu ý nghĩa của câu chuyện: Những lời động viên xuất phát từ lòng nhân hậu có tác dụng to lớn đối với người khác.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "+ Nhận biết các câu cảm trong bài đọc; biết đặt câu cảm.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 17",
+      "lessons": [
+        {
+          "name": "Bàn tay cô giáo",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ phát âm sai (tia nắng, mặt nước, sóng lượn, màu nhiệm, điều lạ,...)",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Tốc độ đọc khoảng 70 tiếng/phút.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (thoắt, phô, màu nhiệm,...)",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Bài thơ miêu tả cảnh cô giáo đang cắt dán tranh giấy. Sự khéo léo và tài năng của cô đã mang lại niềm vui cho các bạn học sinh).",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "+ Biết chia sẻ với cảm giác ngạc nhiên, thán phục của các bạn nhỏ trước sự khéo léo của cô giáo và bức tranh đẹp mà cô tạo nên.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Nhận biết câu cảm, bước đầu biết đặt câu cảm để thể hiện sự ngạc nhiên, thích thú.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Quà tặng chú hề",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. ( kì lạ, không nổi, lại có lúc, bay lên, dừng lại, hôm nọ,...)",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng / phút. Đọc thầm nhanh hơn lớp 2.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài (mỏng manh, xiêu vẹo, ...). Trả lời được các câu hỏi về nội dung bài.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Bài đọc nói về niềm thích thú của bé Trang khi xem xiếc và lòng nhân hậu của cô bé.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết cách đặt và trả lời câu hỏi Vì sao?",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết cách đặt câu cảm để khen ngợi hoặc biểu hiện niềm vui.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 18",
+      "lessons": [
+        {
+          "name": "Tuần 18",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tuần 18.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 19",
+      "lessons": [
+        {
+          "name": "Trên hồ Ba Bể",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Trên hồ Ba Bể.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Sông Hương",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh ở địa phương dễ viết sai: xanh non, lung linh, trong lành, ...Ngắt nghỉ hơi đúng.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài: sắc độ, Hương Giang, lụa đào, hoàng hôn, đặc ân , ... Hiểu nội dung và ý nghĩa của bài đọc: Ca ngợi vẻ đẹp thơ mộng, thanh bình của dòng sông Hương, một đặc ân của thiên nhiên dành cho Huế, thể hiện tình yêu của tác…",
+              "requirement": "Hiểu nghĩa của các từ ngữ trong bài: sắc độ, Hương Giang, lụa đào, hoàng hôn, đặc ân , ... Hiểu nội dung và ý nghĩa của bài đọc: Ca ngợi vẻ đẹp thơ mộng, thanh bình của dòng sông Hương, một đặc ân của thiên nhiên dành cho Huế, thể hiện tình yêu của tác giả đối với quê hương, đất nước.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết hình ảnh so sánh: (sự vật với sự vật) và biết tạo hình ảnh so sánh.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Cảm nhận được nghệ thuật miêu tả phong cảnh của tác giả qua việc sử dụng các từ chỉ màu sắc, các hình ảnh so sánh để làm nổi bật vẻ đẹp và sự biến đổi của dòng sông.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 20",
+      "lessons": [
+        {
+          "name": "Chợ nổi Cà Mau",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "học sinh dễ viết sai do ảnh hưởng của âm địa phương : chợ nổi, lúc bình minh lên, sóng nước, cầm lòng,... Ngắt nghỉ hơi đúng.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài, VD: chợ nổi, ghe, miệt vườn, xanh riết,",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "khóm,...",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Hiểu được nội dung, ý nghĩa của bài đọc: Nói về những nét sinh động, độc đáo của chợ nổi Cà Mau và tình cảm của tác giả đối với vùng quê Nam bộ.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Nhận biết và sử dụng được phép so sánh sự vật với sự vật (so sánh vật và âm",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "thanh), với cấu trúc so sánh có 3 yếu tố: sự vật 1 – từ so sánh – sự vật 2.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Cảm nhận được nghệ thuật sử dụng từ láy, từ chỉ màu sắc trong tả cảnh sinh hoạt của tác giả; cảm nhận vẻ đẹp tâm hồn, tình yêu đối với vùng quê Nam bộ của tác giả.",
+              "cognitiveLevel": "Understand",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Sự tích thành Cổ Loa",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng từ ngữ chứa âm vần khó do ảnh hưởng âm địa phương: lập nên, nước Âu Lạc, xâm lược, lại đổ sập xuống, lập đàn, chẳng bao lâu, Loa Thành,... . Ngắt nghỉ hơi cho đúng.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài: thành Cổ Loa, An Dương Vương, Tần, đàn, phù hộ, lẫy nỏ,...",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung, ý nghĩa của bài: Giải thích nguồn gốc của thành Cổ Loa, nhắc nhở chúng ta nhớ về những người có công xây dựng và bảo vệ đất nước.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Biết tác dụng của dấu ngoặc kép; biết đặt câu có hình ảnh so sánh.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 21",
+      "lessons": [
+        {
+          "name": "Sông quê",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai, VD: rộn rã, rộn rã, lắt lẻo, trong trẻo, tuổi hoa",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài, chú ý các từ: xào sạt, nhã nhạc, lắt lẻo, lặng lờ, tuổi hoa. Hiểu nội dung và ý nghĩa của tuổi thơ: Dòng sông yên bình, tươi đẹp; tình cảm tha thiết của bạn nhỏ với dòng sông quê hương.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được các từ ngữ có nghĩa giống nhau trong bài thơ; biết đặt câu cảm để bày tỏ cảm xúc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Cảm nhận được vẽ đẹp yên bình của dòng sông Quê và tình cảm bạn nhỏ dành cho dòng sông quê mình; bước đầu cảm nhận được giá trị gợi tả của những từ ngữ miêu tả âm thanh, hình ảnh trong bài thơ.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Hương làng",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh, HS địa phương dễ viết sai: thoảng nhẹ, những, tưởng như, thơm mãi, chân đất, quen thuộc, đất quê, viên trứng cua, hít thở, quanh mâm, ngắt . Ngắt nghỉ hơi đúng theo các dấu…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh, HS địa phương dễ viết sai: thoảng nhẹ, những, tưởng như, thơm mãi, chân đất, quen thuộc, đất quê, viên trứng cua, hít thở, quanh mâm, ngắt . Ngắt nghỉ hơi đúng theo các dấu câu và theo ngữ nghĩa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài, VD: mộc mạc, chân đất , đượm, ... trả lời được các câu hỏi về nội dung bài. Hiểu được nội dung, ý nghĩa cảu bà: Vẽ đẹp của làng quê hiện lên qua mùi hương quen thuộc, giản dị, mộc mạc nhưng nồng nàn và tình cảm sâu…",
+              "requirement": "Hiểu nghĩa của các từ ngữ trong bài, VD: mộc mạc, chân đất , đượm, ... trả lời được các câu hỏi về nội dung bài. Hiểu được nội dung, ý nghĩa cảu bà: Vẽ đẹp của làng quê hiện lên qua mùi hương quen thuộc, giản dị, mộc mạc nhưng nồng nàn và tình cảm sâu sắc của tác giả đối với thô quê.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết và sử dụng được pháp tu từ so sánh ( so sánh hoạt động với hoạt động)",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghệ thuật sử dụng từ ngữ gợi tả , gợi cảm trong miêu tả Hương làng của tác giả; cảm nhận vẻ đẹp tâm hồn, tình yêu quê hương, làng xóm của tác giả.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 22",
+      "lessons": [
+        {
+          "name": "Làng em",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai: làng em, nằm lặng lẽ, dáng lúa, lưỡi liềm, lao xao, lầy lội, cần ăng ten, muốn hát, ... Ngắt nghỉ hơi đúng theo các dấu câu và theo ngữ nghĩa.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài: sông Diêm, ăng ten, ... Trả lời được các câu hỏi về nội dung bài.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Hiểu được nội dung, ý nghĩa của bài: Bài thơ nói về ngôi làng nên thơ, khang trang, hiện đại và cảm xúc của bạn nhỏ rất vui sướng, yêu quý ngôi làng của mình.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Cảm nhận được cái hay của việc sử dụng hình ảnh so sánh và các cặp từ có nghĩa trái ngược nhau trong bài; cảm nhận được tình cảm vui sướng, yêu quý làng mình của bạn nhỏ trong bài.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Phép mầu trên sa mạc",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng từ phiên âm tên riêng nước ngoài I-xra-en, các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai: núi đá, nước, xen lẫn, phép mầu, khắc nghiệt, kĩ thuật, nhỏ giọt, phát triển, phủ xanh, xen giữa, xuất khẩu thuỷ sản…",
+              "requirement": "Đọc trôi chảy toàn bài. Phát âm đúng từ phiên âm tên riêng nước ngoài I-xra-en, các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai: núi đá, nước, xen lẫn, phép mầu, khắc nghiệt, kĩ thuật, nhỏ giọt, phát triển, phủ xanh, xen giữa, xuất khẩu thuỷ sản...Ngắt nghỉ hơi đúng theo các dấu câu và theo ngữ nghĩa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài: I-xra-en, sa mạc, thuỷ sản, thu nhập",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "bình quân,... Trả lời được các câu hỏi về nội dung bài.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Trí thông minh và sự sáng tạo đã giúp người I-xra-en chiến thắng thiên nhiên khắc nghiệt, tạo nên những cánh đồng xanh tốt, những trang trại thuỷ sản trù phú trên sa mạc khô cằn, đưa I-xra-en trở thành một nước giàu mạnh.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mở rộng vốn từ về nông thôn. Nhận biết và sử dụng được bộ phận trả lời cho câu hỏi Bằng gì?.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 23",
+      "lessons": [
+        {
+          "name": "Phố phường Hà Nội",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai: Long Thành, rành rành, Hàng Giày, Hàng Lờ, Hàng Nón, thật là, rủ nhau, chẳng sai, Mã Vĩ, Hàng Giày, trải xem, cũng xinh, …Ngắt nghỉ hơi đúng.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài, VD: Long Thành, rành rành, trải, ...",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài ca dao: Ca ngợi sự phong phú, đa dạng của của phố phường Hà Nội, thể hiện nét đẹp văn hoá của Thủ đô.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Củng cố cách viết tên riêng Việt Nam.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với cách tạo nên một bài thơ (ghép tên các phố của Hà Nội).",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "+ Biết thể hiện ý kiến của em để nói về điều mình thích trong bài thơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Những tấm chân tình",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vẫn, thanh HS dễ viết sai: trở lại, không lăn nổi, nắng chói chang, nhiêu đó,mưa rào, rả rích, chủ quán, vẫy tay, loay hoay, nhiều lần nữa. Ngắt nghỉ hơi đúng theo các dấu câu và theo n…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vẫn, thanh HS dễ viết sai: trở lại, không lăn nổi, nắng chói chang, nhiêu đó,mưa rào, rả rích, chủ quán, vẫy tay, loay hoay, nhiều lần nữa. Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài: tấm chân tình, choáng ngợp, hủ tiếu,",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "tô, nhen, trông nhau, nhiêu... Trả lời được các CH về nội dung bài.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Những ấn tượng đẹp của tác giả khi đến với Thành phố Hồ Chí Minh, đặc biệt là ấn tượng về cách sống chân tình của con người nơi đây.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết các câu có sử dụng từ bằng. Biết đặt câu bày tỏ cảm xúc về một nội dung của bài đọc.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "hay, hình ảnh đẹp trong văn bản.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 24",
+      "lessons": [
+        {
+          "name": "Trận bóng trên đường phố",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy câu chuyện. Phát âm đúng cac từ ngữ khó trong bài, ví dụ: giây lát, sững lại, lần này, xích lô, cái lưng, xin lỗi (MB); cánh trái, sút, vỉa hè, lảo đảo, khuỵu xuống, xích tới ,...(MT, MN).",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng. Biết thể hiện tình cảm, cảm xúc qua giọng đọc.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu những từ ngữ khó (bấm, cánh phải, dốc bóng, đứng tuổi, ...)",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài đọc: Không được chơi bóng ở đường phố vì nguy hiểm cho bản thân và những người đi đường; phải tôn trọng luật giao thông; tôn trọng luật lệ, quy tắc chung của cộng đồng.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Nhận biết được những chi tiết và rút ra được ý nghĩa của câu chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "+ Hiểu cảm xúc của nhân vật trong câu chuyện.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "+ Tự rút ra được bài học cho bản thân.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Con kênh xanh giữa lòng thành phố",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng các từ khó (Ví dụ: Xơ-un, 1977, 2003, 6km) Từ ngữ có âm, vần, thanh HS dễ viết sai. (Ví dụ: là, nặng, làm sống lại, dòng nước,...(MB), rất thanh bình, đã từng, dỡ, đường dẫn nước thải, chuyển đi, hưởng, vẻ đẹp, thiê…",
+              "requirement": "Đọc trôi chảy toàn bài. Phát âm đúng các từ khó (Ví dụ: Xơ-un, 1977, 2003, 6km) Từ ngữ có âm, vần, thanh HS dễ viết sai. (Ví dụ: là, nặng, làm sống lại, dòng nước,...(MB), rất thanh bình, đã từng, dỡ, đường dẫn nước thải, chuyển đi, hưởng, vẻ đẹp, thiên nhiên (MT,MN).",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng giữa các cụm từ, các câu. Biết thể hiện tình cảm, cảm xúc qua giọng đọc.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu những từ ngữ khó (cống hoá, đường cao tốc, ...) . Trả lời được các câu hỏi về nội dung bài đọc.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài đọc: Ca ngợi những việc làm thiết thực của con người để góp phần làm cho môi trường sống thêm xanh, sạch, đẹp.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Biết trình bày bài viết có tính logic, hệ thống (ví dụ theo diễn biến thời gian)",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "+ Biết thể hiện suy nghĩ của bản thân về một vấn đề gợi ra văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 25",
+      "lessons": [
+        {
+          "name": "Rừng gỗ quý",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần HS dễ đọc sai: ông lão, nàng tiên, nào ngờ, quay lại, nằn nì, túp lều, gieo trồng, đồi trọc,.... Ngắt nghỉ hơi đúng giữa các cụm từ, các câu.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài đọc: nằn nì, đồi trọc.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Trả lời được các câu hỏi về nội dung bài đọc.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài đọc: Khuyên mọi người trồng cây gây rừng.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Trả lời được câu hỏi Để làm gì?; đặt được câu khiến.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Bên ô cửa đá",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy bài thơ. Phát âm đúng các từ ngữ trong bài có âm, vần, HS địa phương dễ đọc sai: leo dốc, lảnh lót, nắng lên, bao la, đỏ lửa,.. ngắt nghỉ hơi đúng giữa các dòng thơ, khổ thơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài thơ: Nói về vẻ đẹp yên bình, cuộc sống bình dị của bà con bản Mông và tình yêu của bạn HS người Mông dành cho bản mình.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Ôn luyện về câu: câu kể và câu cảm.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Hiểu và biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp. Hiểu và biết bày tỏ sự đồng cảm với tình yêu quê hương của bạn nhỏ.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 26",
+      "lessons": [
+        {
+          "name": "Hội đua ghe ngo",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (ghe ngo, lễ hội, hằng năm, lướt nhanh, sặc sỡ, phum, sóc, hiệu lệnh,...)",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng giữa các cụm từ, các câu. Tốc dộc đọc khoảng 70 tiếng/phút.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (phum, sóc, hạ thuỷ, tay đua,...).",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Trả lời được các câu hỏi về nội dung bài.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài: Mỗi dân tộc anh em đều có những phong tục, nét đẹp văn hoá cần trân trọng và gìn giữ.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Luyện tập: Đặt và trả lời câu hỏi Để làm gì?",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Biết bày tỏ sự thích thú với những điều thú vị, độc đáo ở hội đua ghe ngo.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Nhớ Việt Bắc",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài,. Phát ấm đúng các từ ngữ có âm, vần, thanh mà HS địa phương dễ viết sai. (nắng, thắt lưng, mơ nở, đan nón, sợi giang, rừng phách, lùng, luỹ sắt,...)",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo cá dấu câu và theo nghĩa. Tốc độ đọc khoảng 70 tiếng / phút. Đọc thầm nhanh hơn lớp 2",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài (đèo, chuốt, giang, phách,...). Trả lời được các câu hỏi về nội dung bài.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ; ca ngợi vẻ đẹp của thiên nhiên và con người Việt Bắc.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Biết dùng dấu hai chấm để đánh dấu phần liệt kê.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số câu thơ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Biết chia sẻ những cảm nhận tốt đẹp về đất và người Việt Bắc.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 27",
+      "lessons": [
+        {
+          "name": "Tuần 27",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tuần 27.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 28",
+      "lessons": [
+        {
+          "name": "Chú hải quân",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai, VD: nắng gió, trập trùng, lá cờ, mai này,... (MB); đảo nhỏ, biển trời, mỉm cười, dạt dào, sóng vỗ, bão tổ, tàu thuyền, giữ yên,... (MT, MN).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài, VD: hải quân, trập trùng, chơi vơi, dạt dào, hiên ngang,... Hiểu nội dung và ý nghĩa của bài thơ: ca ngợi chú hải quân luôn hiên ngang, bất chấp mọi khó khăn để bảo vệ biển đảo của Việt Nam.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Ôn luyện về câu (câu cảm), về dấu câu (dấu hai chấm, dấu chấm than, dấu ngoặc kép).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết bày tỏ sự yêu thích với một số câu thơ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết chia sẻ tình cảm yêu mến đối với chú hải quân và ước mơ được giữ yên biển quê hương như chú.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Hai Bà Trưng",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn truyện. Phát âm đúng các từ ngữ có âm, vần, thanh HS dễ viết sai: thuở xưa, dân lành, thủ lạ, lòng dân, Mê Linh, chỉ lớn, giành lại, non sông, lập mưu, Luy Lâu, lần lượt,... (MB); thuở xưa, giỏi võ nghệ, tin dữ, trẩy quân…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn truyện. Phát âm đúng các từ ngữ có âm, vần, thanh HS dễ viết sai: thuở xưa, dân lành, thủ lạ, lòng dân, Mê Linh, chỉ lớn, giành lại, non sông, lập mưu, Luy Lâu, lần lượt,... (MB); thuở xưa, giỏi võ nghệ, tin dữ, trẩy quân, ẩn hiện, sụp đổ,... (MT, MN). Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa. Thể hiện giọng đọc phù hợp với nhân vật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong truyện, VD: nhà Hản, đô hộ, Luy Lâu, trầy quân, giáp phục, lưu danh,... Trả lời được các CH về nội dung bài. Hiểu ý nghĩa câu chuyện: ca ngợi tinh thần bất khuất chống giặc ngoại xâm của Hai Bà Trưng và nhân dân ta. Qua…",
+              "requirement": "Hiểu nghĩa của các từ ngữ trong truyện, VD: nhà Hản, đô hộ, Luy Lâu, trầy quân, giáp phục, lưu danh,... Trả lời được các CH về nội dung bài. Hiểu ý nghĩa câu chuyện: ca ngợi tinh thần bất khuất chống giặc ngoại xâm của Hai Bà Trưng và nhân dân ta. Qua chú thích về nhà Hán, hiểu giặc ngoại xâm ở bài đọc này là một triều đại ở Trung Quốc ngày xưa.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tìm các tên người, tên địa lí trong bài; biết quy tắc viết tên người, tên địa lí Việt Nam.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết bày tỏ sự yêu thích đối với các chi tiết hay trong câu chuyện.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu thông điệp trong lời nói của nhân vật, biết chia sẻ suy nghĩ của bản thân",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "với người khác.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 29",
+      "lessons": [
+        {
+          "name": "Trận đánh trên không",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy câu chuyện. Đọc đúng từ ngữ : Mích, 12 cây số, công kích, vòng kính ngắm,kim khí, mi ca... Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai( lóa nắng, lộ rõ, dãy núi, lởm chởm, bay là là, đốm lửa đỏ…",
+              "requirement": "Đọc thành tiếng trôi chảy câu chuyện. Đọc đúng từ ngữ : Mích, 12 cây số, công kích, vòng kính ngắm,kim khí, mi ca... Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai( lóa nắng, lộ rõ, dãy núi, lởm chởm, bay là là, đốm lửa đỏ, ngoằn ngoèo,...)",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng; giọng đọc nhanh gọn, mạnh mẽ.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài, VD. Mích, cây (cây số), công kích, mảnh kim khi...",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung bài đọc: kể về một trận đánh trên cao, chiếc máy bay Mích của ta đã hạ gục máy bay Mỹ khiến các phi công Mỹ phải nhảy đủ.Bài đọc giới thiệu một mặt trận đặc biệt mặt trận trên cao .",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Ôn luyện về dấu hai chấm (đánh dấu phần giải thích), dấu gạch ngang (đánh",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "dấu lời nói trực tiếp).",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "+ Hiểu và biết bày tỏ lòng tự hào về tinh thần yêu nước và những chiến thắng hào hùng của nhân dân ta trong công cuộc chiến đấu bảo vệ đất nước.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Ở lại với chiến khu",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Phát âm đúng các từ ngữ có âm, vần, thanh HS dễ nói và viết sai.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng; thể hiện giọng đọc phù hợp lời kể và lời nhân vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài, trả lời được các câu hỏi về nội dung bài.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài đọc: Ca ngợi tinh thần yêu nước, không quản ngại khó khăn, gian khổ của các chiến sĩ nhỏ tuổi trong cuộc kháng chiến chống thực dân Pháp trước đây .",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Nhận biết câu khiến, biết chuyển câu kể thành câu khiến. Phân tích được hình",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "ảnh so sánh.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Biết bày tỏ tình cảm xúc động, khâm phục tinh thần yêu nước của các chiến sĩ",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            },
+            {
+              "name": "nhỏ tuổi trong câu chuyện.",
+              "cognitiveLevel": "Understand",
+              "index": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 30",
+      "lessons": [
+        {
+          "name": "Một mái nhà chung",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai, VD: lợp, xanh, lá, sâu, lòng, trong, tròn, chung, riêng, rực rỡ,... (MB); đất, biếc, xanh, nghiêng, đỏ, rực rỡ, bảy,... (MT, MN). Ngắt nghỉ hơi đún…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS địa phương dễ viết sai, VD: lợp, xanh, lá, sâu, lòng, trong, tròn, chung, riêng, rực rỡ,... (MB); đất, biếc, xanh, nghiêng, đỏ, rực rỡ, bảy,... (MT, MN). Ngắt nghỉ hơi đúng. Tốc dộc đọc khoảng 70 tiếng/phút.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. (dím, gấc, cầu vồng )",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Mỗi vật, mỗi người có cuộc sống riêng nhưng đều có mái nhà chung là bầu trời và ngôi nhà chung là Trái Đất. Hãy yêu và giữ gìn mái nhà chung, ngôi nhà chung của tất cả chúng ta.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Sắp xếp được các từ ngữ vào các nhóm thích hợp.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Đặt được 1 câu nói lên những việc cần làm để Trái Đất thực sự là ngôi nhà",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "chung hạnh phúc của mọi người.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần,",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Biết yêu và giữ gìn mái nhà chung, ngôi nhà chung của tất cả chúng ta.",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            },
+            {
+              "name": "+ Biết sử dụng các từ ngữ chỉ đặc điểm.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Chuyện của ông Biển",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS dễ viết sai, VD: khai thiên lập địa, đất liền, năm, lên đường, rì rầm, reo lên, sản vật, nảy nở,... (MB); khai thiên lập địa, đất liền, suốt đêm ngày, gió mát, mỗi năm, th…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS dễ viết sai, VD: khai thiên lập địa, đất liền, năm, lên đường, rì rầm, reo lên, sản vật, nảy nở,... (MB); khai thiên lập địa, đất liền, suốt đêm ngày, gió mát, mỗi năm, thải, nảy nở,... (MT, MN). Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài, VD: lúc khai thiên lập địa, sản vật, tấn, cứu tinh,... Trả lời được các câu hỏi về nội dung bài. Hiểu ý nghĩa của bài: không xả rác bẩn, góp phần bảo vệ môi trường.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Biết lựa chọn cách đề nghị, cách bày tỏ cảm xúc.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Hiểu ý nghĩa của các câu cảm trong bài đọc.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "+ Biết lựa chọn cách đề nghị, cách bày tỏ cảm xúc.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Hiểu ý nghĩa của các câu cảm trong bài đọc",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 31",
+      "lessons": [
+        {
+          "name": "Em nghĩ về Trái Đất",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Em nghĩ về Trái Đất.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Những bậc đá chạm mây",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh HS dễ viết sai: Hồng Lĩnh, yên lành, lên núi, lắc đầu, năm lần, ... Ngắt nghỉ hơi đúng giữa các cụm từ, các câu.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài đọc, VD: cổ, đảm đương, truông, núi Hồng Lĩnh,.. Trả lời được các câu hỏi về nội dung bài đọc.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài đọc: giải thích sự ra đời và tên gọi của Truông Ghép; ca ngợi ý chí, lỏng quyết tâm và tấm lòng vì cộng đồng của cố Đương. Đây còn là bài học ý nghĩa về việc con người biết dựa vào thiên nhiên và cải tạo thiên nhiên để có cuộc sống…",
+              "requirement": "Hiểu ý nghĩa của bài đọc: giải thích sự ra đời và tên gọi của Truông Ghép; ca ngợi ý chí, lỏng quyết tâm và tấm lòng vì cộng đồng của cố Đương. Đây còn là bài học ý nghĩa về việc con người biết dựa vào thiên nhiên và cải tạo thiên nhiên để có cuộc sống tốt.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Biết sử dụng câu hỏi Vì sao? Để hỏi đáp với bạn.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Biết đặt câu cảm.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Biết bày tỏ sự yêu thích những chi tiết thú vị và những hình ảnh đẹp trong bài đọc.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 32",
+      "lessons": [
+        {
+          "name": "Cu-ba tươi đẹp",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ có âm, vần, thanh mà học sinh địa phương dễ viết sai (rẽ, sáng, lụa, ngọt lịm, nông trại,...)",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng và đọc đúng nhịp thơ 7 tiếng (4 – 3, 2 – 2 – 3). Tốc độ đọc khoảng 70 tiếng/phút.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài (Cu-ba, mai mốt, e,...)",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nội dung và ý nghĩa của bài thơ: Ca ngợi thiên nhiên Cu-ba tươi đẹp và bày tỏ tình cảm với đất nước Cu-ba.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Cảm nhận được những hình ảnh đẹp về đất nước Cu-ba và tình cảm yêu quý, gắn bó của nhà thơ với đất nước Cu-ba anh em.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Gặp gỡ ở Lúc-xăm-bua",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Chú ý đọc đúng các tên riêng nước ngoài và",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "từ ngữ phiên âm: Lúc-xăm-bua, Mô-ni-ca, Giết-xá-ca, In-tơ-nét; các từ ngữ có âm, vần, thanh HS dễ viết sai: lần lượt, tơ rưng, xích lô, trò chơi, lưu luyến, hoa lệ,...",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng theo các dấu câu và theo nghĩa; biết đọc phân biệt lời kế có xen lời nhân vật trong câu chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ khó trong bài. Trả lời được các câu hỏi về nội dung bài.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Kể lại cuộc gặp gỡ thú vị, đầy bất ngờ của đoàn cán bộ",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Việt Nam với học sinh trường tiểu học ở Lúc-xăm-bua thể hiện tình hữu nghị, đoàn kết giữa các dân tộc.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Luyện tập về cách viết tên riêng người nước ngoài; biết viết tên riêng người",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "nước ngoài qua bài tập thực hành vận dụng.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "+ Cảm nhận được các chi tiết thể hiện thái độ thân thiện, tình cảm yêu mềm",
+              "cognitiveLevel": "Understand",
+              "index": 10
+            },
+            {
+              "name": "tộc Việt Nam.",
+              "cognitiveLevel": "Understand",
+              "index": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 33",
+      "lessons": [
+        {
+          "name": "Một kì quan",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ là tên riêng nước ngoài: Phnôm Pênh, Ăng-co, Ăng-co Vát, Ăng-co Thom, Bay-on, Cam-pu-chia, nói lên, niềm, kiến trúc,",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng và đọc đúng nhịp thơ 7 tiếng (4 – 3, 2 – 2 – 3). Tốc độ đọc khoảng 70 tiếng/phút.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa của các từ ngữ trong bài. Hiểu nội dung và ý nghĩa của bài đọc: Ca ngợi vẻ đẹp của khu di tích Ăng-co ở nước bạn Cam-pu-chia.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Biết viết hoa tên địa lí nước ngoài.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Xác định được trình tự miêu tả của bài văn: nội dung của bài văn được sắp xếp theo trình tự không gian.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "+ Nhận diện được bài văn miêu tả cảnh vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Nhập gia tùy tục",
+          "knowledge": [
+            {
+              "name": "Đọc rõ ràng, rành mạch, trôi chảy toàn bài. Phát âm đúng các tên riêng nước ngoài: Bru-nây, Ban-đa Xê-ri Bi-ga-oan; các từ ngữ: từ chối, tay trái, làm việc này, ...",
+              "cognitiveLevel": "Understand",
+              "index": 1
+            },
+            {
+              "name": "Ngắt nghỉ hơi đúng giữa các cụm từ, các câu.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong văn bản thông tin. Nắm được một số tập tục của",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "người dân Bru-nây. Trả lời được các câu hỏi về nội dung bài.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Hiểu ý nghĩa của bài: Nói về những tục lệ thú vị thể hiện văn hoá độc đáo của người dân Vương quốc Bru-nây; khuyên chúng ta tôn trọng phong tục tập quán của người dân những nơi chúng ta đến thăm.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Tìm được các câu khiến trong bài. Biết đặt câu khiến thể hiện lời khuyên, lời",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "đề nghị.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số chi tiết hay, hình ảnh có ý nghĩa.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 34",
+      "lessons": [
+        {
+          "name": "Bác sĩ Y-éc-xanh",
+          "knowledge": [
+            {
+              "name": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ dễ lẫn, VD: nghiên cứu, là ủi, thổ lộ, im lặng, vì trùng, toa, bị ẩn, băn khoăn, mãi mãi, vỡ vụn, … Ngắt nghỉ hơi đúng. Biết đọc phân biệt lời nhân vật và lời người kể chuyện với ngữ điệu phù…",
+              "requirement": "Đọc thành tiếng trôi chảy toàn bài. Phát âm đúng các từ ngữ dễ lẫn, VD: nghiên cứu, là ủi, thổ lộ, im lặng, vì trùng, toa, bị ẩn, băn khoăn, mãi mãi, vỡ vụn, … Ngắt nghỉ hơi đúng. Biết đọc phân biệt lời nhân vật và lời người kể chuyện với ngữ điệu phù hợp.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài, VD: ngưỡng mộ, dịch hạch, nhiệt đới, toa hạng ba, bí ẩn, ...",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Hiểu ý nghĩa câu chuyện: ca ngợi lẽ sống cao đẹp của bác sĩ Y-éc- xanh: sống để yêu thương và giúp đỡ đồng loại; sẵn sàng gắn bỏ cuộc đời với mảnh đất Nha Trang nói riêng và Việt Nam nói chung.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu và biết sử dụng dấu hai chấm để báo hiệu bộ phận giải thích trong câu.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Hiểu và biết bày tỏ sự yêu thích với những chi tiết cảm động, lời nói hay của bác sĩ Y-éc-xanh trong câu chuyện.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "+ Biết chia sẻ với những suy nghĩ mộc mạc, chân thành của người bác sĩ có lẽ sống cao đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Người hồi sinh di tích",
+          "knowledge": [
+            {
+              "name": "Đọc trôi chảy toàn bài. Phát âm đúng tên riêng nước ngoài, các từ ngữ có âm, vần, thanh HS dễ viết sai. Ngắt nghỉ hơi đúng ở các câu dài.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Hiểu nghĩa các từ ngữ trong bài. Trả lời được các câu hỏi về nội dung bài đọc.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Hiểu nội dung bài: Kiến trúc sư Ka-dichcó công lớn trong việc hồi sinh nhiều di tích lịch sử của Việt Nam, góp phần để thế giới công nhận những di tích ấy là Di sản văn hoá thế giới và trở thành những điểm du lịch nổi tiếng trong và ngoài nước.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết được các chi tiết chân thực, hấp dẫn, có giá trị thuyết phục về địa điểm, sự kiện và con người nói đến trong bài văn.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Luyện tập về so sánh: biết đặt câu có hình ảnh so sánh.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Biết bày tỏ thái độ yêu quý, tự hào về các di tích lịch sử đất nước.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Cảm nhận được niềm say mê giữ gìn di sản thế giới và hết lòng với đất nước Việt Nam của kiến trúc sư Ka-dích.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 35",
+      "lessons": [
+        {
+          "name": "Ôn tập cuối năm",
+          "knowledge": [
+            {
+              "name": "Đánh giá kĩ năng đọc thành tiếng, học thuộc lòng (HTL) của HS. HS đọc trôi chảy, đạt tốc độ 80 tiếng/phút, thuộc lòng các khổ thơ, dòng thơ đã HTL trong học kì 2.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Tìm và đặt được câu với từ đồng nghĩa. Chọn được từ có nghĩa trái ngược với từ đã cho để hoàn thành một số thành ngữ, tục ngữ",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "+ Biết bày tỏ sự yêu thích với một số từ ngữ hay, hình ảnh đẹp.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

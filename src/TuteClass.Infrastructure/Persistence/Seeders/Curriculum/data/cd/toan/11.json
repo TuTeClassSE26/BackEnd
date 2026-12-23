@@ -1,0 +1,877 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "toan",
+  "grade": 11,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Chương 1: Hàm số lượng giác và phương trình lượng giác",
+      "lessons": [
+        {
+          "name": "Bài 1: Góc lượng giác. Giá trị lượng giác của góc lượng giác",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các khái niệm cơ bản về góc lượng giác.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết khái niệm giá trị lượng giác của một góc lượng giác.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Mô tả bảng giá trị lượng giác của một số góc lượng giác thường gặp; hệ thức cơ bản giữa các giá trị lượng giác của một góc lượng giác; quan hệ giữa các giá trị lượng giác của các góc lượng giác có liên quan đặc biệt: bù nhau, phụ nhau, đối nhau, hơn ké…",
+              "requirement": "Mô tả bảng giá trị lượng giác của một số góc lượng giác thường gặp; hệ thức cơ bản giữa các giá trị lượng giác của một góc lượng giác; quan hệ giữa các giá trị lượng giác của các góc lượng giác có liên quan đặc biệt: bù nhau, phụ nhau, đối nhau, hơn kém nhau π.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Các phép biến đổi lượng giác",
+          "knowledge": [
+            {
+              "name": "Nhận biết, mô tả được các phép biến đổi lượng giác cơ bản: công thức cộng; công thức góc nhân đôi; công thức biến đổi tích thành tổng và công thức biến đổi tổng thành tích.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng được công thức cộng, công thức góc nhân đôi để giải các bài toán như tính giá trị lượng giác của một góc, rút gọn những biểu thức lượng giác đơn giản và chứng minh một số bất đẳng thức.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được công thức biến đổi tích thành tổng, công thức biến đổi tổng thành tích vào một số bài toán biến đổi, rút gọn biểu thức.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Hàm số lượng giác và đồ thị",
+          "knowledge": [
+            {
+              "name": "Nhận biết các khái niệm về hàm số chẵn, hàm số lẻ, hàm số tuần hoàn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết các đặc trưng hình học của đồ thị hàm số chẵn, hàm số lẻ, hàm số tuần hoàn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết các hàm số lượng giác y = sin x, y = cos x, y = tan x, y = cot x thông qua đường tròn lượng giác. Mô tả bảng giá trị của bốn hàm số lượng giác đó trên một chu kì.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được đồ thị các hàm số y = sin x, y = cos x, y = tan x, y = cot x.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Phương trình lượng giác cơ bản",
+          "knowledge": [
+            {
+              "name": "Nhận biết công thức nghiệm của phương trình lượng giác cơ bản bằng cách vận dụng đồ thị hàm số lượng giác tương ứng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được nghiệm gần đúng của phương trình lượng giác cơ bản bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải phương trình lượng giác ở dạng vận dụng trực tiếp phương trình lượng giác cơ bản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 1",
+          "knowledge": [
+            {
+              "name": "Góc lượng giác, số đo của góc lượng giác, hệ thức Chales cho các góc lượng giác, đường tròn lượng giác, giá trị lượng giác của góc lượng giác, hệ thức lượng giác cơ bản, mối quan hệ giữa các giá trị lượng giác: đối nhau, bù nhau, phụ nhau, hơn kém nhau π.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Các phép biến đổi lượng giác cơ bản: công thức cộng; công thức góc nhân đôi; công thức biến đổi tích thành tổng và công thức biến đổi tổng thành tích.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hàm số lượng giác và đồ thị.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phương trình lượng giác cơ bản và cách giải.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Dãy số. Cấp số cộng. Cấp số nhân",
+      "lessons": [
+        {
+          "name": "Bài 1: Dãy số",
+          "knowledge": [
+            {
+              "name": "Nhận biết được dãy số hữu hạn, dãy số vô hạn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thể hiện được cách cho dãy số bằng liệt kê các số hạng; bằng công thức tổng quát; bằng hệ thức truy hồi; bằng cách mô tả.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được tính chất tăng, giảm, bị chặn của dãy số trong những trường hợp đơn giản.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Cấp số cộng",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một dãy số là cấp số cộng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được công thức xác định số hạng tổng quát của cấp số cộng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tính được tổng của n số hạng đầu tiên của cấp số cộng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với cấp số cộng để giải một số bài toán liên quan đến thực tiễn (ví dụ: một số vấn đề trong Sinh học, trong Giáo dục dân số, ...).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Cấp số nhân",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một dãy số là cấp số nhân. Giải thích được công thức xác định số hạng tổng quát của cấp số nhân.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được tổng của n số hạng đầu tiên của cấp số nhân.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với cấp số nhân để giải một số bài toán liên quan đến thực tiễn (ví dụ: một số vấn đề trong Sinh học, trong Giáo dục dân số, ...).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 2",
+          "knowledge": [
+            {
+              "name": "HS ôn tập lại các kiến thức trọng tâm trong các bài: Dãy số, cấp số cộng, cấp số nhân.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng, giải quyết một số vấn đề toán học và thực tiễn gắn với các kiến thức có trong chương II.",
+              "cognitiveLevel": "ApplyHigh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Giới hạn. Hàm số liên tục",
+      "lessons": [
+        {
+          "name": "Bài 1: Giới hạn của dãy số",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm giới hạn của dãy số.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được một số giới hạn cơ bản như: l i m n → + ∞ 1 n k = 0 ( k ∈ ℕ * ) , l i m n → + ∞ q n = 0 ( | q | < 1 ) và l i m n → + ∞ c = c với c là hằng số.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng được các giới hạn cơ bản và các phép toán giới hạn dãy số để tìm giới hạn của một số dãy số đơn giản (ví dụ: l i m n → + ∞ 2 n + 1 n ; l i m n → + ∞ 4 n 2 + 1 n )",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính được tổng của một cấp số nhân lùi vô hạn và vận dụng được kết quả đó để giải quyết một số tình huống thực tiễn giả định hoặc liên quan đến thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Giới hạn của hàm số",
+          "knowledge": [
+            {
+              "name": "Nhận biết khái niệm giới hạn hữu hạn của hàm số, giới hạn hữu hạn một phía của hàm số tại một điểm.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết khái niệm giới hạn hữu hạn của hàm số tại vô cực và mô tả được một số giới hạn cơ bản như: l i m x → + ∞ c x k = 0 , l i m x → - ∞ c x k = 0 với c là hằng số và k là số nguyên dương.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết khái niệm giới hạn vô cực của hàm số tại một điểm và hiểu được một số giới hạn cơ bản như: l i m x → a + 1 x - a = + ∞ ; l i m x → a - 1 x - a = - ∞ .",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính một số dạng giới hạn của hàm số bằng cách vận dụng các phép toán trên giới hạn hàm số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết một số vấn đề thực tiến gắn với giới hạn của hàm số.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Hàm số liên tục",
+          "knowledge": [
+            {
+              "name": "Nhận biết hàm số liên tục tại một điểm, trên một khoảng, trên một đoạn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết tính liên tục của tổng, hiệu, tích, thương của hai hàm số liên tục.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết tính liên tục của một hàm sơ cấp cơ bản (như hàm đa thức, hàm phân thức, hàm căn thức, hàm lượng giác) trên tập xác định của chúng.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 3",
+          "knowledge": [
+            {
+              "name": "Giới hạn dãy số",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giới hạn hàm số",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hàm số liên tục.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Đường thẳng và mặt phẳng trong không gian. Quan hệ song song",
+      "lessons": [
+        {
+          "name": "Bài 1: Đường thẳng và mặt phẳng trong không gian",
+          "knowledge": [
+            {
+              "name": "Nhận biết các quan hệ liên thuộc cơ bản giữa điểm, đường thẳng, mặt phẳng trong không gian.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Mô tả được các cách xác định mặt phẳng (qua ba điểm không thẳng hàng; qua một đường thẳng và một điểm không thuộc đường thẳng đó; qua hai đường thẳng cắt nhau.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định giao tuyến của hai mặt phẳng, giao điểm của đường thẳng và mặt phẳng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng được các tính chất về giao tuyến của hai mặt phẳng; giao điểm của đường thẳng và mặt phẳng vào giải bài tập.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết hình chóp và hình tứ diện.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng được kiến thức về đường thẳng, mặt phẳng trong không gian để mô tả một số hình ảnh trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Hai đường thẳng song song trong không gian",
+          "knowledge": [
+            {
+              "name": "Nhận biết vị trí tương đối của hai đường thẳng trong không gian: hai đường thẳng trùng nhau, song song, cắt nhau, chéo nhau.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích tính chất cơ bản của hai đường thẳng song song trong không gian.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng kiến thức về hai đường thẳng song song để mô tả một số hình ảnh trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Đường thẳng và mặt phẳng song song",
+          "knowledge": [
+            {
+              "name": "Nhận biết đường thẳng song song với mặt phẳng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được điều kiện để đường thẳng song song với mặt phẳng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được tính chất cơ bản về đường thẳng song song với mặt phẳng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng điều kiện để chứng minh đường thẳng song song với mặt phẳng, vận dụng tính chất cơ bản của đường thẳng song song với mặt phẳng vào các bài toán chứng minh, tính toán, bài toán thực tế….",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Mô tả một số hình ảnh trong thực tiễn có liên quan đến đường thẳng song song với mặt phẳng.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Hai mặt phẳng song song",
+          "knowledge": [
+            {
+              "name": "Nhận biết hai mặt phẳng song song trong không gian.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được điều kiện để hai mặt phẳng song song.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được tính chất cơ bản về hai mặt phẳng song song.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được Định lí Thalès trong không gian.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng được kiến thức về quan hệ song song để mô tả một số hình ảnh trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Hình lăng trụ và hình hộp",
+          "knowledge": [
+            {
+              "name": "Nhận biết được hình lăng trụ, hình hộp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được những tính chất cơ bản của hình lăng trụ và hình hộp.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Phép chiếu song song. Hình biểu diễn của một hình không gian",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm và các tính chất cơ bản về phép chiếu song song.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được ảnh của một điểm, một đoạn thẳng, một tam giác, một đường tròn qua một phép chiếu song song.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vẽ hình biểu diễn của một số hình khối đơn giản.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng được kiến thức về phép chiếu song song để mô tả hình ảnh trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 4",
+          "knowledge": [
+            {
+              "name": "Điểm, đường thẳng và mặt phẳng trong không gian.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hai đường thẳng song song.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đường thẳng và mặt phẳng song song.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hai mặt phẳng song song.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hình lăng trụ và hình hộp.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phép chiếu song song.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Một số yếu tố thống kê và xác suất",
+      "lessons": [
+        {
+          "name": "Bài 1: Các số đặc trưng đo xu thế trung tâm cho mẫu số liệu ghép nhóm",
+          "knowledge": [
+            {
+              "name": "Tính được số đặc trưng đo xu thế trung tâm cho mẫu số liệu ghép nhóm: Số trung bình cộng (hay số trung bình), trung vị ( median ), tứ phân ( quartiles ), mốt ( mode ).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải thích được ý nghĩa và vai trò của các số đặc trưng nói trên của mẫu số liệu trong thực tiễn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Chỉ ra được những kết luận nhờ ý nghĩa của số đặc trưng nói trên của mẫu số liệu trong trường hợp đơn giản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được mối liên hệ giữa thống kê với những kiến thức của các môn học khác trong Chương trình lớp 11 và trong thực tiễn.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Biến cố hợp và biến cố giao. Biến cố độc lập. Các quy tắc tính xác suất",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số khái niệm về xác suất cổ điển: Hợp và giao cấc biến cố; biến cố độc lập.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được xác suất của biến cố hợp bằng cách sử dụng công thức cộng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính được xác suất của biến cố giao bằng cách sử dụng công thức nhân (cho trường hợp biến cố độc lập).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính được xác suất của biến cố trong một số bài toán đơn giản bằng phương pháp tổ hợp.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính được xác suất trong một số bài toán đơn giản bằng cách sử dụng sơ đồ hình cây.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 5",
+          "knowledge": [
+            {
+              "name": "Mẫu số liệu ghép nhóm, số trung bình cộng, trung vị, tứ phân vị, mốt.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phép toán trên các biến cố, biến cố độc lập, các quy tắc tính xác suất, tính xác suất của biến cố trong một số bài toán đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Hàm số mũ và hàm số lôgarit",
+      "lessons": [
+        {
+          "name": "Bài 1: Phép tính lũy thừa với số mũ thực",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm lũy thừa với số mũ nguyên của một số thực khác 0; lũy thừa với số mũ hữu tỉ và lũy thừa với số mũ thực của một số thực dương.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được các tính chất của phép tính lũy thừa với số mũ nguyên, lũy thừa với số mũ hữu tỉ và lũy thừa với số mũ thực.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sử dụng được tính chất của phép tính lũy thừa trong tính toán các biểu thức số và rút gọn các biểu thức chứa biến (tính viết và tính nhẩm, tính nhanh một cách hợp lí).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính được giá trị biểu thức số có chứa phép tính lũy thừa bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với phép tính lũy thừa (ví dụ: bài toán về lãi suất, sự tăng trưởng,…).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Phép tính lôgarit",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm lôgarit cơ số a ( a > 0 , a ≠ 1 ) của một số thực dương.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được các tính chất của phép tính lôgarit nhờ sử dụng định nghĩa hoặc các tính chất đã biết trước đó.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sử dụng được tính chất của phép tính loogarit trong tính toán các biểu thức số và rút gọn các biểu thức chứa biến (tính viết và tính nhẩm, tính nhanh một cách hợp lí).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính được giá trị (đúng hoặc gần đúng) của loogarit bằng cách sử dụng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với phép tính loogarit (ví dụ: bài toán liên quan đến độ pH trong hóa học,…)",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Hàm số mũ. Hàm số lôgarit",
+          "knowledge": [
+            {
+              "name": "Nhận biết được hàm số mũ và hàm số lôgarit. Nêu được một số ví dụ thực tế về hàm số mũ, hàm số lôgarit.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận dạng được đồ thị của các hàm số mũ, hàm số lôgarit.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được ác tính chất của hàm số mũ, hàm số lôgarit thông qua đồ thị của chúng chúng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với hàm số mũ và hàm số lôgarit (ví dụ: lãi suất, sự tăng trưởng,…).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Phương trình, bất phương trình mũ và lôgarit",
+          "knowledge": [
+            {
+              "name": "Nhận biết được phương trình, bất phương trình mũ và lôgarit cơ bản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải được phương trình, bất phương trình mũ và lôgarit ở dạng đơn giản.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với phương trình, bất phương trình mũ và lôgarit (ví dụ: bài toán liên quan đến độ pH, độ rung chấn,…).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 6",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm lũy thừa, khái niệm lôgarit cơ số a (a > 0, a ≠ 1) của một số thực dương, hàm số mũ, hàm số lôgarit, phương trình, bất phương trình mũ và lôgarit.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sử dụng được tính chất của lũy thừa và lôgarit để rút gọn biểu thức và giải phương trình, bất phương trình.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với lũy thừa, hàm số mũ và lôgarit, phương trình, bất phương trình mũ và lôgarit.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Đạo hàm",
+      "lessons": [
+        {
+          "name": "Bài 1: Định nghĩa đạo hàm. Ý nghĩa hình học của đạo hàm",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số bài toán dẫn đến khái niệm đạo hàm như: Xác định vận tốc tức thời của một vật chuyển động không đều, xác định tốc độ thay đổi của nhiệt độ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được định nghĩa đạo hàm. Tính được đạo hàm của một số hàm đơn giản bằng định nghĩa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được ý nghĩa hình học của đạo hàm.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thiết lập được phương trình tiếp tuyến của đồ thị hàm số tại một điểm thuộc đồ thị.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Các quy tắc tính đạo hàm",
+          "knowledge": [
+            {
+              "name": "Tính được đạo hàm của một số hàm sơ cấp cơ bản như hàm đa thức, hàm căn thức đơn giản, hàm số lượng giác, hàm số mũ, hàm số lôgarit.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng được các công thức tính đạo hàm của tổng, hiệu, tích, thương của các hàm số và đạo hàm của hàm hợp.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với đạo hàm (ví dụ: xác định vận tốc tức thời của một vật chuyển động không đều,…)",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Đạo hàm cấp hai",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm đạo hàm cấp hai của một hàm số.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được đạo hàm cấp hai của một số hàm số đơn giản.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề có liên quan đến môn học khác hoặc có liên quan đến thực tiễn gắn với đạo hàm cấp hai (ví dụ: xác định gia tốc từ đồ thị vận tốc theo thời gian của một chuyển động không đều,…).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 7",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các công thức tính đạo hàm, áp dụng được các công thức đạo hàm tổng, hiệu, tích, thương và hàm hợp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được đạo hàm và đạo hàm cấp hai của các hàm số tại một điểm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 8: Quan hệ vuông góc trong không gian. Phép chiếu vuông góc",
+      "lessons": [
+        {
+          "name": "Bài 1: Hai đường thẳng vuông góc",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm góc giữa hai đường thẳng trong không gian.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được hai đường thẳng vuông góc trong không gian.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Chứng minh được hai đường thẳng vuông góc trong không gian trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng được kiến thức về hai đường thẳng vuông góc để mô tả một số hình hành trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Đường thẳng vuông góc với mặt phẳng",
+          "knowledge": [
+            {
+              "name": "Nhận biết được thẳng vuông góc với mặt phẳng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định điều kiện để đưởng thẳng vuông góc với mặt phẳng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được định kí ba đường vuông góc.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được mối liên hệ giữa tính song song và tính vuông góc của đường thẳng và mặt phẳng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được khái niệm phép chiếu vuông góc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được hình chiếu vuông góc của một điểm, một đường thẳng, một tam giác.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng được kiến thức về đường thẳng vuông góc với mặt phẳng để mô tả một số hình ảnh trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Góc giữa đường thẳng và mặt phẳng. Góc nhị diện",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm góc giữa đường và mặt phẳng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định và tính đực góc giữa đường thẳng và mặt phẳng trong những trường hợp đơn giản (ví dụ: đã biết hình chiếu vuông góc của đường thẳng lên mặt phẳng).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được khái niệm nhị diện, gó phẳng nhị diện.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định và tính được số đo góc nhị diện, góc phẳng nhị diện trong những trường hợp đơn giản (ví dụ: nhận biết được mặt phẳng vuông góc với cạnh nhị diện).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng được kiến thức về góc giữa đường thẳng và mặt phẳng, góc nhị diện để mô tả một số hình ảnh trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Hai mặt phẳng vuông góc",
+          "knowledge": [
+            {
+              "name": "Nhận biết được hai mặt phẳng vuông góc trong không gian.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được điều kiện để hai mặt phẳng vuông góc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được tính chất cơ bản về hai mặt phẳng vuông góc.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng được kiến thức về hai mặt phẳng vuông góc để mô tả một số hình ảnh trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Khoảng cách",
+          "knowledge": [
+            {
+              "name": "Xác định được khoảng cách từ một điểm đến một đường thẳng; khoảng cách từ một điểm đến một mặt phẳng; khoảng cách giữa hai đường thẳng song song; khoảng cách giữa đường thẳng và mặt phẳng song song; khoảng cách giữa hai mặt phẳng song song trong những…",
+              "requirement": "Xác định được khoảng cách từ một điểm đến một đường thẳng; khoảng cách từ một điểm đến một mặt phẳng; khoảng cách giữa hai đường thẳng song song; khoảng cách giữa đường thẳng và mặt phẳng song song; khoảng cách giữa hai mặt phẳng song song trong những trường hợp đơn giản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được đường vuông góc chung của hai đường thẳng chéo nhau; tính được khoảng cách giữa hai đường thẳng chéo nhau trong những trường hợp đơn giản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sử dụng được kiến thức về khoảng cách trong không gian để mô tả một số hình ảnh trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Hình lăng trụ đứng. Hình chóp đều. Thể tích của một số hình khối",
+          "knowledge": [
+            {
+              "name": "Giải thích được tính chất cơ bản của hình lăng trụ đứng, lăng trụ đều, hình hộp đứng, hình hộp chữ nhật, hình lập phương, hình chóp đều.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được hình chóp cụt đều.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được thể tích của một số hình khối.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức về hình chóp cụt đều để mô tả một số hình ảnh trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 8",
+          "knowledge": [
+            {
+              "name": "Nhận biết được góc giữa hai đường thẳng, hai đường thẳng vuông góc, đường thẳng vuông góc với mặt phẳng, phép chiếu vuông góc, góc giữa đường thẳng và mặt phẳng, góc nhị diện, hai mặt phẳng vuông góc, hình lăng trụ đứng, hình chop đều, chop cụt đều, …",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Chứng minh được hai đường thẳng vuông góc, hai mặt phẳng vuông góc trong không gian.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải thích được mối quan hệ giữa tính song song và tính vuông góc của đường thẳng và mặt phẳng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định được hình chiếu của một điểm, một đường thẳng lên mặt phẳng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được góc giữa hai đường thẳng, giữa đường thẳng và mặt phẳng, tính được khoảng cách giữa điểm và đường thẳng, đường thẳng và mặt phẳng, giữa hai mặt phẳng song song, thể tích của một số hình khối.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hoạt động thực hành và trải nghiệm",
+      "lessons": [
+        {
+          "name": "Hoạt động thực hành và trải nghiệm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Hoạt động thực hành và trải nghiệm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Tính thể tích một số hình khối trong thực tiễn",
+      "lessons": [
+        {
+          "name": "Chủ đề 2: Tính thể tích một số hình khối trong thực tiễn",
+          "knowledge": [
+            {
+              "name": "Tính được thể tích một số hình khối trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Xác định được sản phẩm đảm bảo tính tối ưu theo tiêu chí đặt ra.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1325 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tieng-anh",
+  "grade": 3,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 0: Getting Started",
+      "lessons": [
+        {
+          "name": "Classroom language (A)",
+          "knowledge": [
+            {
+              "name": "Classroom language (A)",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Classroom language (B)",
+          "knowledge": [
+            {
+              "name": "Classroom language (B)",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Greetings (A)",
+          "knowledge": [
+            {
+              "name": "Greetings (A)",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Greetings (B)",
+          "knowledge": [
+            {
+              "name": "Greetings (B)",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Greetings (C)",
+          "knowledge": [
+            {
+              "name": "Greetings (C)",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Greetings (D)",
+          "knowledge": [
+            {
+              "name": "Greetings (D)",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "The Alphabet (A)",
+          "knowledge": [
+            {
+              "name": "The Alphabet (A)",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "The Alphabet (B)",
+          "knowledge": [
+            {
+              "name": "The Alphabet (B)",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Numbers (A)",
+          "knowledge": [
+            {
+              "name": "Numbers (A)",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Numbers (B)",
+          "knowledge": [
+            {
+              "name": "Numbers (B)",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Colors",
+          "knowledge": [
+            {
+              "name": "Colors",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 1: My classroom",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: My world",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Project 1",
+      "lessons": [
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 1A",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 1B",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: My family",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: My house",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Project 2",
+      "lessons": [
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 2A",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 2B",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 1-4 Review",
+      "lessons": [
+        {
+          "name": "Review",
+          "knowledge": [
+            {
+              "name": "Review",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Cool clothes",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: My toys",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Project 3",
+      "lessons": [
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 3A",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 3B",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: My body",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Good food",
+      "lessons": [
+        {
+          "name": "Unit opener",
+          "knowledge": [
+            {
+              "name": "Unit opener",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 1B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 1B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1A",
+          "knowledge": [
+            {
+              "name": "Language focus 1A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 1B",
+          "knowledge": [
+            {
+              "name": "Language focus 1B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2A",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Vocabulary 2B",
+          "knowledge": [
+            {
+              "name": "Vocabulary 2B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2A",
+          "knowledge": [
+            {
+              "name": "Language focus 2A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Language focus 2B",
+          "knowledge": [
+            {
+              "name": "Language focus 2B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English A",
+          "knowledge": [
+            {
+              "name": "The sound of English A",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "The sound of English B",
+          "knowledge": [
+            {
+              "name": "The sound of English B",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Text A",
+          "knowledge": [
+            {
+              "name": "Text A",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Text B",
+          "knowledge": [
+            {
+              "name": "Text B",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Project 4",
+      "lessons": [
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 4A",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 4B",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5-8 Review",
+      "lessons": [
+        {
+          "name": "Unit review",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Wordlist",
+      "lessons": [
+        {
+          "name": "Wordlist",
+          "knowledge": [
+            {
+              "name": "Wordlist",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

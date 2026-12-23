@@ -1,0 +1,381 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "vat-ly",
+  "grade": 12,
+  "programLabel": "Vật lí",
+  "chapters": [
+    {
+      "name": "Chương 1: Vật lí nhiệt",
+      "lessons": [
+        {
+          "name": "Bài 1: Sự chuyển thể",
+          "knowledge": [
+            {
+              "name": "Sự chuyển thể",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thang nhiệt độ",
+          "knowledge": [
+            {
+              "name": "Khi cho hai vật chênh lệch nhiệt độ tiếp xúc nhau, năng lượng nhiệt luôn truyền từ vật có nhiệt độ cao hơn sang vật có nhiệt độ thấp hơn. Quá trình truyền nhiệt kết thúc khi hai vật ở cùng nhiệt độ (trạng thái cân bằng nhiệt).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Nội năng. Định luật 1 của nhiệt động lực học",
+          "knowledge": [
+            {
+              "name": "Nội năng của một vật là tổng động năng và thế năng tương tác của các phân tử cấu tạo nên vật.",
+              "cognitiveLevel": "Understand",
+              "index": 1
+            },
+            {
+              "name": "Nội năng của vật phụ thuộc vào nhiệt độ T và thể tích V của vật.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Hoạt động 3: Thí nghiệm về mối liên hệ giữa nội năng và năng lượng của các phân tử cấu tạo nên vật",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "a) Mục tiêu: HS thực hiện thí nghiệm để rút ra mối liên hệ giữa nội năng của vật với năng lượng của các phân tử tạo nên vật.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "b) Nội dung: HS thực hiện thí nghiệm, từ đó rút ra mối liên hệ giữa nội năng của vật với năng lượng của các phân tử tạo nên vật.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Hoạt động của GV",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Hoạt động của HS",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            },
+            {
+              "name": "Đọc SGK, tìm hiểu các bước tiến hành thí nghiệm như Hình 3.2.",
+              "cognitiveLevel": "Understand",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thực hành đo nhiệt dung riêng, nhiệt nóng chảy riêng, nhiệt hoá hơi riêng",
+          "knowledge": [
+            {
+              "name": "Thực hành đo nhiệt dung riêng, nhiệt nóng chảy riêng, nhiệt hoá hơi riêng",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Khí lí tưởng",
+      "lessons": [
+        {
+          "name": "Bài 5: Thuyết động học phân tử chất khí",
+          "knowledge": [
+            {
+              "name": "Chuyển động Brown là chuyển động hỗn loạn, không ngừng, có quỹ đạo là những đường gấp khúc bất kì của các hạt nhẹ trong chất lỏng và chất khí.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Chuyển động Brown chứng tỏ các phân tử chất khí chuyển động hỗn loạn, không ngừng. Nhiệt độ càng cao, các phân tử khí chuyển động càng nhanh.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Định luật Boyle. Định luật Charles",
+          "knowledge": [
+            {
+              "name": "Trạng thái của một khối khí được xác định bởi ba thông số: áp suất p , thể tích V , nhiệt độ tuyệt đối T .",
+              "cognitiveLevel": "Understand",
+              "index": 1
+            },
+            {
+              "name": "Quá trình đẳng nhiệt: Quá trình biến đổi trạng thái trong đó nhiệt độ không đổi.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Quá trình đẳng áp: Quá trình biến đổi trạng thái trong đó áp suất không đổi.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Quá trình đẳng tích: Quá trình biến đổi trạng thái trong đó thể tích không đổi.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Trên đây tóm tắt một số nội dung miễn phí trong bộ Kế hoạch bài dạy (KHBD) hay Giáo án Vật Lí 12 Chân trời sáng tạo năm 2026 mới nhất, để mua tài liệu đầy đủ, Thầy/Cô vui lòng xem thử:",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Phương trình trạng thái của khí lí tưởng",
+          "knowledge": [
+            {
+              "name": "Phương trình trạng thái của khí lí tưởng",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Áp suất - động năng của phân tử khí",
+          "knowledge": [
+            {
+              "name": "Áp suất khí tác dụng lên thành bình càng lớn khi các phân tử khí chuyển động nhiệt càng nhanh, khối lượng và mật độ phân tử khí càng lớn.",
+              "cognitiveLevel": "Understand",
+              "index": 1
+            },
+            {
+              "name": "Trên đây tóm tắt một số nội dung miễn phí trong bộ Kế hoạch bài dạy (KHBD) hay Giáo án Vật Lí 12 Chân trời sáng tạo năm 2026 mới nhất, để mua tài liệu đầy đủ, Thầy/Cô vui lòng xem thử:",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Giáo án Vật Lí 12 Bài 11: Thực hành đo độ lớn cảm ứng từ",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Từ trường",
+      "lessons": [
+        {
+          "name": "Bài 9: Khái niệm từ trường",
+          "knowledge": [
+            {
+              "name": "Từ trường là trường lực gây ra bởi dòng điện hoặc nam châm, là một dạng của vật chất tồn tại xung quanh dòng điện hoặc nam châm mà biểu hiện cụ thể là sự xuất hiện của lực từ tác dụng lên một dòng điện hay một nam châm đặt trong đó.",
+              "cognitiveLevel": "Apply",
+              "index": 1
+            },
+            {
+              "name": "Hoạt động 3: Quan sát từ phổ",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "a) Mục tiêu: HS thực hiện được thí nghiệm tạo ra từ phổ của nam châm vĩnh cửu.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "b) Nội dung: HS thảo luận để thiết kế phương án thí nghiệm và tiến hành thí nghiệm tạo ra từ phổ của nam châm thẳng và nam châm chữ U.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Hoạt động của GV",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Hoạt động của HS",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Sau đó, GV yêu cầu các nhóm HS thảo luận và tiến hành thí nghiệm theo gợi ý của câu Thảo luận 2.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Lực từ. Cảm ứng từ",
+          "knowledge": [
+            {
+              "name": "Lực từ. Cảm ứng từ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thực hành đo độ lớn cảm ứng từ",
+          "knowledge": [
+            {
+              "name": "Thực hành đo độ lớn cảm ứng từ",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Hiện tượng cảm ứng điện từ",
+          "knowledge": [
+            {
+              "name": "Hiện tượng cảm ứng điện từ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Đại cương về dòng điện xoay chiều",
+          "knowledge": [
+            {
+              "name": "Dòng điện xoay chiều là dòng điện có cường độ biến thiên điều hoà theo thời gian.",
+              "cognitiveLevel": "Understand",
+              "index": 1
+            },
+            {
+              "name": "Có thể tạo ra dòng điện xoay chiều bằng cách cho khung dây dẫn quay đều với tốc độ góc ω trong một từ trường đều. Chu kì và tần số của dòng điện xoay chiều được xác định bởi các công thức:",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "T = 2 π ω ; f = 1 T = ω 2 π",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hoạt động 3: Xác định biểu thức điện áp xoay chiều và cường độ dòng điện xoay chiều",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "a) Mục tiêu: HS nêu được chu kì, tần số, giá trị cực đại của cường độ dòng điện và điện áp xoay chiều.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "b) Nội dung: HS đọc SGK và nêu được chu kì, tần số, giá trị cực đại của cường độ dòng điện và điện áp xoay chiều.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Trên đây tóm tắt một số nội dung miễn phí trong bộ Kế hoạch bài dạy (KHBD) hay Giáo án Vật Lí 12 Chân trời sáng tạo năm 2026 mới nhất, để mua tài liệu đầy đủ, Thầy/Cô vui lòng xem thử:",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Vật lí hạt nhân",
+      "lessons": [
+        {
+          "name": "Bài 14: Hạt nhân và mô hình nguyên tử",
+          "knowledge": [
+            {
+              "name": "Kết quả thí nghiệm tán xạ hạt alpha cho thấy phần lớn không gian bên trong nguyên tử là rỗng, toàn bộ điện tích dương trong nguyên tử chỉ tập trung tại một vùng có bán kính rất nhỏ nằm ở tâm của nguyên tử, được gọi là hạt nhân của nguyên tử.",
+              "cognitiveLevel": "Understand",
+              "index": 1
+            },
+            {
+              "name": "Hoạt động 3: Tìm hiểu mô hình đơn giản của nguyên tử",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "a) Mục tiêu: HS mô tả được mô hình đơn giản của nguyên tử gồm proton, neutron và electron.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "b) Nội dung: HS đọc SGK, thảo luận và mô tả mô hình đơn giản của nguyên tử gồm proton, neutron và electron.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Hoạt động của GV",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Hoạt động của HS",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Năng lượng liên kết hạt nhân",
+          "knowledge": [
+            {
+              "name": "Năng lượng liên kết hạt nhân",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Phản ứng phân hạch, phản ứng nhiệt hạch và ứng dụng",
+          "knowledge": [
+            {
+              "name": "Phản ứng hạt nhân là mọi quá trình dẫn đến sự biến đổi hạt nhân.",
+              "cognitiveLevel": "Apply",
+              "index": 1
+            },
+            {
+              "name": "Hoạt động 3: Tìm hiểu định luật bảo toàn điện tích và bảo toàn số khối trong phản ứng hạt nhân",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "a) Mục tiêu: HS viết được đúng phương trình phân rã hạt nhân đơn giản dựa vào định luật bảo toàn điện tích và bảo toàn số khối trong phản ứng hạt nhân.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "b) Nội dung: HS đọc SGK, thảo luận về định luật bảo toàn điện tích và bảo toàn số khối trong phản ứng hạt nhân và viết phương trình phân rã hạt nhân đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Hoạt động của GV",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Hoạt động của HS",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Sau đó, GV giao nhiệm vụ cho các nhóm HS trả lời câu Thảo luận 3 và câu Luyện tập trang 106 SGK.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Hiện tượng phóng xạ",
+          "knowledge": [
+            {
+              "name": "Hiện tượng phóng xạ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: An toàn phóng xạ",
+          "knowledge": [
+            {
+              "name": "An toàn phóng xạ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

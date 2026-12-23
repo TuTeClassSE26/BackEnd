@@ -1,0 +1,1854 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "toan",
+  "grade": 3,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Tuần 1",
+      "lessons": [
+        {
+          "name": "Ôn tập các số đến 1000",
+          "knowledge": [
+            {
+              "name": "Ôn tập các số đến 1 000:",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Đếm, lập số, đọc – viết số, cấu tạo số (viết số thành tổng các trăm, chục và đơn vị).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ So sánh số, sắp xếp các số theo thứ tự.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "+ Tia số.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập phép cộng, phép trừ",
+          "knowledge": [
+            {
+              "name": "Ôn tập phép cộng, phép trừ (không nhớ và có nhớ không quá một lượt) trong phạm vi 1 000.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết tính chất giao hoán, tính chất kết hợp của của phép cộng qua các trường hợp cụ thể, GV khái quát bằng lời (chưa nêu tên tính chất). Vận dụng tính chất giao hoán, tính chất kết hợp để tính toán hợp lí.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết ba số gia đình, quan hệ giữa phép cộng và phép trừ; dựa vào sơ đồ tách – gộp số.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Cộng nhẩm, trừ nhẩm",
+          "knowledge": [
+            {
+              "name": "Ôn tập phép cộng, phép trừ nhẩm các số trong phạm vi 10, 20, các số tròn chục, tròn trăm trong phạm vi 1000.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Cộng nhẩm, trừ nhẩm trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 2",
+      "lessons": [
+        {
+          "name": "Tìm số hạng",
+          "knowledge": [
+            {
+              "name": "Tìm số hạng chưa biết bằng cách: dựa vào sơ đồ tách - gộp số, quan hệ cộng trừ các bảng cộng trừ hoặc dựa vào quy tắc.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng vào giải toán cơ bản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tìm số bị trừ, tìm số trừ",
+          "knowledge": [
+            {
+              "name": "Tìm số bị trừ, số trừ bằng cách: dựa vào sơ đồ tách - gộp số, quan hệ cộng trừ, các bảng cộng trừ hoặc dựa vào quy tắc.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng vào giải toán đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập phép nhân",
+          "knowledge": [
+            {
+              "name": "Ôn tập ý nghĩa phép nhân: sự lặp lại, phép nhân là cách viết khác của tổng các số hạng bằng nhau; tên gọi các thành phần của phép nhân.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết tính chất giao hoán của phép nhân.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vai trò của số 0 trong phép nhân.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập phép chia",
+          "knowledge": [
+            {
+              "name": "Ôn tập ý nghĩa của phép chia tương ứng với các thao tác chia thành các phần bằng nhau và chia theo nhóm; gọi tên các thành phần của phép chia; quan hệ giữa phép nhân và phép chia.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tìm thừa số",
+          "knowledge": [
+            {
+              "name": "Tìm thừa số chưa biết bằng cách: dựa vào quan hệ nhân, chia; các bảng nhân chia hoặc dựa vào quy tắc.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng vào giải toán đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 3",
+      "lessons": [
+        {
+          "name": "Tìm số bị chia, tìm số chia",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Biết tên gọi của các thành phần trong phép chia. Vận dụng vào giải toán đơn giản.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Tìm được số bị chia, số chia.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Tìm được số bị chia, số cho trên các khối lập phương.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Dựa vào quan hệ nhân chia, các bảng nhân chia, quy tắc để tìm số bị chia, số chia",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: HS biết tìm một thành phần chưa biết của phép tính. Biết giá trị chữ số theo hàng, cấu tạo số, làm tròn, ước lượng, số liền trước, số liền sau.. Rèn kĩ năng tìm thành phần chưa biết trong bài toán",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Thực hiện được cộng, trừ trong phạm vi 1000 (nhẩm, viết). Biết làm tính nhân (chia)",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Biết sử dụng sơ đồ tách gộp, tranh ảnh để giải các bài toán liên quan",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Giải quyết vấn đề đơn giản liên quan đến ý nghĩa phép nhân, phép chia, quan hệ giữa phép nhân và phép chia",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Mi-li-mét",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Biết tên gọi, kí hiệu, cách đọc, cách viết, độ lớn của đơn vị đo độ dài mi – li - mét. Vận dụng vào giải toán đơn giản.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Nhận biết được đơn vị đo độ dài mi – li - mét. Thực hiện được việc ước lượng và đo dộ dài bằng thước có chia vạch mi – li - met",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Tìm được số bị chia, số cho trên các khối lập phương.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Giải quyết vấn đề đơn giản liên quan đến các đơn vị đo độ dài. Sử dụng mối quan hệ giữa các đơn vị mi – li – mét và đề - xi – mét, mi – li – mét và xăng – ti – mét để chuyển đổi đơn vị đo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 4",
+      "lessons": [
+        {
+          "name": "Hình tam giác. Hình tứ giác",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: gọi tên các đỉnh, các cạnh của hình tam giác, tứ giác.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Nhận biết hình tam giác, tứ giác qua trực giác và qua việc mô tả số đỉnh và số cạnh.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Biết thu nhận thông tin từ tình huống, xác định quy luật của dãy hình được lặp lại nhận ra những vấn đề đơn giản và giải quyết được vấn đề.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Khối hộp chữ nhật. Khối lập phương",
+          "knowledge": [
+            {
+              "name": "Gọi tên khối hộp chữ nhật, khối lập phương thông qua việc sử dụng đồ dùng học tập hoặc vật thật có trong cuộc sống",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Gọi tên khối hộp chữ nhật, khối hộp lập phương",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giao tiếp toán học: Trình bày, trao đổi được về các vấn đề trong bài.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Biết thu nhận thông tin từ tình huống, đếm hình, lắp ghép các mô hình nhận ra những vấn đề đơn giản và giải quyết được vấn đề.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Xếp hình",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Gọi tên các hình phẳng và hình khối đã học.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Biết thu nhận thông tin từ tình huống, đếm hình, lắp ghép các mô hình nhận ra những vấn đề đơn giản và giải quyết được vấn đề.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Xem đồng hồ",
+          "knowledge": [
+            {
+              "name": "Tư duy và lặp luận toán học: Biết đọc giờ hơn, giờ kém (khi kim phút chỉ chưa quá số 6 và khi kim phút chỉ quá số 6)",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Giao tiếp toán học: Biết đọc giờ ở các đồng hồ.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện học toán: Biết xoay kim đồng hồ theo yêu cầu.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 5",
+      "lessons": [
+        {
+          "name": "Bài toán giải bằng hai bước tính",
+          "knowledge": [
+            {
+              "name": "Làm quen với “Bài toán giả bằng hai bước tính”.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ôn tập: phương pháp (bốn bước) để gải bài toán có lời văn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng giải và trình bày bài giải.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Làm quen với biểu thức",
+          "knowledge": [
+            {
+              "name": "Làm quen với biểu thức , giá trị của biểu thức.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính giá trị của các biểu thức đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tính giá trị của biểu thức",
+          "knowledge": [
+            {
+              "name": "Tính giá trị của biểu thức số chỉ có phép tính cộng, trừ hoặc chỉ có phép tính nhân,chia và không có dấu ngoặc.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng để giải quyết vấn đề đơn giản liên quan đến tính toán.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 6",
+      "lessons": [
+        {
+          "name": "Tính giá trị của biểu thức (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Tính giá trị của biểu thức số có các phép tính cộng, trừ, nhân, chia có đến hai dấu phép tính và không có dấu ngoặc. - Vận dụng để giải quyết vấn đề đơn giản liên quan đến tính toán.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tính giá trị của biểu thức (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Nhận biết được biểu thức có dấu ngoặc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được giá trị của biểu thức số có đến hai dấu phép tính và có dấu ngoặc theo nguyên tắc thực hiện trong dấu ngoặc trước.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng để giải quyết vấn đề đơn giản liên quan đến tính toán.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Làm tròn số",
+          "knowledge": [
+            {
+              "name": "Làm quen với việc làm tròn số đến hàng chục, hàng trăm.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Làm quen với chữ số La Mã",
+          "knowledge": [
+            {
+              "name": "Nhận biết được ba chữ số La Mã: I, V, X.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc, viết các số tự nhiên trong phạm vi 20 bằng cách sử dụng chữ số La Mã.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Hệ thống hoá các kiến thức đã học về số, phép tính, giải toán.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 7",
+      "lessons": [
+        {
+          "name": "Thực hành và trải nghiệm: Làm hộp bút bằng vỏ hộp đã qua sử dụng",
+          "knowledge": [
+            {
+              "name": "Ôn tập: đo độ dài, khối lượng hình chữ nhật",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bảng nhân 3",
+          "knowledge": [
+            {
+              "name": "+ Thành lập bảng.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "+ Vận dụng bảng để tính nhẩm.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Nhắc lại các trường hợp nhân với 1, với 0 qua các ví dụ cụ thể, khái quát hoá.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Bảng chia 3",
+          "knowledge": [
+            {
+              "name": "+ Thành lập bảng.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng (đây là yêu cầu đối với các HS có khả năng dễ dàng thuộc bảng).",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Tìm kết quả của phép chia trong bảng chia 3 dựa vào bảng nhân 3 (yêu cầu đối với đa",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "số HS trong lớp).",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Vận dụng tình huống chia đều, chia theo nhóm vào giải toán.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 8",
+      "lessons": [
+        {
+          "name": "Bảng nhân 4",
+          "knowledge": [
+            {
+              "name": "+ Thành lập bảng nhân",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "+ Vận dụng bảng để tính nhẩm",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Làm quen với bài toán thể hiện dưới dạng bảng.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết tính chất kết hợp của phép nhân và biết vận dụng tính trong trường hợp cụ thể (chưa nêu tên tính chất)",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Bảng chia 4",
+          "knowledge": [
+            {
+              "name": "+ Thành lập bảng chia",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Tìm kết quả của phép chia trong bảng chia dựa vào bảng nhân.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Làm quen với bài toán thể hiện dưới dạng bảng.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Một phần hai, một phần ba, một phần tư, một phần năm",
+          "knowledge": [
+            {
+              "name": "+ Nhận biết được 1 2 ; 1 3 ; 1 4 ; 1 5 thông qua các hình ảnh trực quan.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Biết đọc 1 2 ; 1 3 ; 1 4 ; 1 5",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Xác định được 1 2 ; 1 3 ; 1 4 ; 1 5 của một nhóm đối tượng bằng việc chia thành các phần đều nhau qua hình ảnh trực quan.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nhân nhẩm, chia nhẩm",
+          "knowledge": [
+            {
+              "name": "Thực hiện được:",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Nhân nhẩm các số tròn trăm, tròn chục với số có một chữ số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Chia nhẩm các số tròn trăm, tròn chục với số có một chữ số.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 9",
+      "lessons": [
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Thực hiện các phép nhân, phép chia dựa vào các bảng nhân, chia đã học kết hợp với tính chất giao hoán của phép nhân.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Vận dụng nhân nhẩm, chia nhẩm để tìm các thành phần chưa biết trong phép nhân, phép chia.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Giải quyết các vấn đề đơn giản liên quan đến phép nhân, phép chia.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Nhân với số có một chữ số trong phạm vi 1000",
+          "knowledge": [
+            {
+              "name": "Tư duy và lập luận toán học: Thực hiện được phép nhân số có hai, ba chữ số với số có một chữ số (không nhớ).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Nhận biết cơ sở lí luận của biện pháp tính qua mô hình trực quan.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Tính giá trị biểu thức, giải toán.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Nhân với số có một chữ số trong phạm vi 1000 (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Tư duy và lập luận toán học: Thực hiện được phép nhân số có hai, ba chữ số với số có một chữ số (có nhớ); thực hiện nhân nhẩm số có hai chữ số với số có một chữ số (không nhớ).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Nhận biết cơ sở lí luận của biện pháp tính qua mô hình trực quan.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Tính giá trị biểu thức, giải toán.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 10",
+      "lessons": [
+        {
+          "name": "Phép chia hết và phép chia có dư",
+          "knowledge": [
+            {
+              "name": "Nhận biết và thực hiện được phép chia hết và phép chia có dư dưới dạng thuật toán (tính đọc).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hiện được việc nhẩm thương.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng giải toán.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Chia số có hai chữ số cho số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Nhận biết cơ sở lí luận của biện pháp tính qua mô hình trực quan.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Thực hiện được phép chia số có hai chữ số cho số có một chữ số (hai lượt chia)",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "+ Nhân, chia số tròn chục cho số cố một chữ số.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "+ Chia số có hai chữ số cho số có một chữ số (mỗi lượt chia đều là phép chia hết)",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Thực hiện nhân (chia) số có hai chữ số với (cho) số có một chữ số. Nhân, chia nhẩm các số tròn chục, tròn trăm.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng vào giải quyết vấn đề đơn giản liên quan đến dung tích, tính giá trị của biểu thức.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết phân số thông qua hình ảnh trực quan.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được giá trị phân số của một nhóm đồ vật qua hình ảnh trực quan.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 11",
+      "lessons": [
+        {
+          "name": "Bảng nhân 6",
+          "knowledge": [
+            {
+              "name": "+ Thành lập bảng.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "+ Vận dụng bảng để tính nhẩm.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Thực hiện tính giá trị của biểu thức.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến việc tính số mặt của khối lập phương.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Bảng chia 6",
+          "knowledge": [
+            {
+              "name": "+ Thành lập bảng",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng (đối với HS dễ dàng thuộc bảng).",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Tìm kết quả phép chia trong bảng chia 6 dựa vào bảng nhân 6 (yêu cầu đối với đa số HS trong lớp).",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết các phân số 1 2 ; 1 3 ; ....... ; 1 6 thông qua các hình ảnh trực quan.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Gấp một số lên một số lần",
+          "knowledge": [
+            {
+              "name": "Nhận biết đối tượng này gấp đối tượng kia bao nhiêu lần qua hình ảnh trực quan.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "+ Thực hiện phép tính",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "+ Thể hiện bằng sơ đồ đoạn thẳng",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Vận dụng để giải bài toán bằng hai bước tính.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 12",
+      "lessons": [
+        {
+          "name": "Bảng nhân 7",
+          "knowledge": [
+            {
+              "name": "Thành lập bảng nhân 7.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Bước đầu ghi nhớ bảng nhân 7.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng bảng để tính nhẩm.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến tính số ngày trong tuần, giải toán có nội dung thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bảng chia 7",
+          "knowledge": [
+            {
+              "name": "+ Thành lập bảng chia 7.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng (yêu cầu đối với các học sinh (HS) có khả năng dễ dàng thuộc bảng).",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Tính kết quả phép chia trong bảng chia 7 dựa vào bảng nhân 7 (yêu cầu đối với đa số HS trong lớp).",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Vận dụng để thực hiện chia số có hai chữ số cho 7, giải quyết vấn đề đơn giản qua việc giải toán.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Bảng nhân 8",
+          "knowledge": [
+            {
+              "name": "Thành lập bảng nhân 8.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Bước đầu ghi nhớ bảng nhân 8.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng bảng để tính nhẩm.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải toán có nội dung thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bảng chia 8",
+          "knowledge": [
+            {
+              "name": "+ Thành lập bảng chia 8.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "+ Bước đầu ghi nhớ bảng (yêu cầu đối với các học sinh (HS) có khả năng dễ dàng thuộc bảng).",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Tính kết quả phép chia trong bảng chia 8 dựa vào bảng nhân 8 (yêu cầu đối với đa số HS trong lớp).",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Vận dụng để thực hiện chia số có hai chữ số cho 8.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến nhận biết phân số.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Giảm một số đi một số lần",
+          "knowledge": [
+            {
+              "name": "Giảm một số đi một số lần bằng cách:",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Thực hiện phép tính.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Thực hiện bằng sơ đồ đoạn thẳng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân biệt giảm đi và ít hơn qua thực hành trên đồ dùng học tập.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng giải quyết vấn đề thực tế đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 13",
+      "lessons": [
+        {
+          "name": "Bảng nhân 9",
+          "knowledge": [
+            {
+              "name": "Bảng nhân 9",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bảng chia 9",
+          "knowledge": [
+            {
+              "name": "Bảng chia 9",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Em làm được những gì?",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Xem đồng hồ",
+          "knowledge": [
+            {
+              "name": "Xem đồng hồ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 14",
+      "lessons": [
+        {
+          "name": "Chia số có ba chữ số cho số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Thực hiện được phép chia số có ba chữ số cho số có một chữ số (cả trường hợp thương có chữ số 0). Thực hiện tính nhấm: Chia số tròn chục, tròn trăm có ba chữ số cho số có một chữ số (mỗi lượt chia đều là phép chia hết).",
+              "cognitiveLevel": "Apply",
+              "index": 1
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Nhận biết cơ sở lí luận của biện pháp tính qua mô hình trực quan.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Giải quyết các vấn đề đơn giản liên quan đến đo lường, phép chia.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "So sánh số lớn gấp mấy lần số bé",
+          "knowledge": [
+            {
+              "name": "So sánh số lớn gấp mấy lần số bé",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 15",
+      "lessons": [
+        {
+          "name": "Điểm ở giữa. Trung điểm của đoạn thẳng",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Hiểu thế nào là điểm giữa hai điểm cho trước. Trung điểm của một đoạn thẳng.",
+              "cognitiveLevel": "Understand",
+              "index": 1
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Thực hành đo đoạn thẳng",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Biết ứng dụng bài học vào thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Hình tròn",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Trình bày, trao đổi được về các vấn đề trong bài.",
+              "cognitiveLevel": "Apply",
+              "index": 1
+            },
+            {
+              "name": "+ Nhận biết biểu tượng về hình tròn",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "+ Một số yếu tố cơ bản của hình tròn: tâm, bán kính, đường kính của hình tròn.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Sử dụng com pa để vẽ được hình tròn .",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Biết ứng dụng bài học vào thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Nhiệt độ. Đo nhiệt độ",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Nhận biết nhiệt độ, đơn vị đo nhiệt độ ( o C). Sử dụng nhiệt kế đọc nhiệt độ.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Thực hành sử dụng nhiệt kế đọc nhiệt độ.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Biết ứng dụng bài học vào thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 16",
+      "lessons": [
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Em làm được những gì?.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành và trải nghiệm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Thực hành và trải nghiệm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập các số trong phạm vi 1000",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập các số trong phạm vi 1000.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 17",
+      "lessons": [
+        {
+          "name": "Tuần 17",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tuần 17.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 18",
+      "lessons": [
+        {
+          "name": "Ôn tập hình học và đo lường",
+          "knowledge": [
+            {
+              "name": "Biết xem giờ và đọc nhiệt kế. Ôn tập thống kê và xác suất: Hệ thống các kiến thức về thu thập, phân loại, kiểm đếm, biểu đồ tranh, cách sử dụng các thuật ngữ: có thể, chắc chắn, không thể.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Thực hành và trải nghiệm",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: ….",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 19",
+      "lessons": [
+        {
+          "name": "Chục nghìn",
+          "knowledge": [
+            {
+              "name": "Nhận biết các hàng từ đơn vị đến chục nghìn (vạn), quan hệ giữa các hàng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết số tròn nghìn.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Các số có bốn chữ số",
+          "knowledge": [
+            {
+              "name": "Đếm, lập số, đọc, viết số, cấu tạo thập phân của số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết số tròn chục, tròn trăm, tròn nghìn trong phạm vi 10000.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "So sánh các số có bốn chữ số",
+          "knowledge": [
+            {
+              "name": "Khái quát hoá cách so sánh các số có bốn chữ số theo hàng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện so sánh các số có bốn chữ số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Xếp thứ tự các số không quá 4 chữ số",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 20",
+      "lessons": [
+        {
+          "name": "Phép cộng các số trong phạm vi 10000",
+          "knowledge": [
+            {
+              "name": "Phép cộng các số trong phạm vi 10000",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Phép trừ các số trong phạm vi 10000",
+          "knowledge": [
+            {
+              "name": "Xây dựng biện pháp trừ các số có bốn chữ số (không nhớ, có nhớ không quá hai lượt, không liên tiếp).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trừ nhẩm trong phạm vi 10 000.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Củng cố mối quan hệ giữ phép cộng và phép trừ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến phép cộng, phép trừ trong phạm vi 10 000 và độ dài đường gấp khúc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 21",
+      "lessons": [
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Em làm được những gì?",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tháng, năm",
+          "knowledge": [
+            {
+              "name": "Tháng, năm",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Gam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Gam.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 22",
+      "lessons": [
+        {
+          "name": "Mi-li-lít",
+          "knowledge": [
+            {
+              "name": "Mi-li-lít",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nhân số có bốn chữ số với số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Khái quát hoá việc nhân số có bốn chữ số với số có một chữ số (không nhớ, có nhớ",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "không quá hai lần và nhớ không liên tiếp)",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hiện tính nhẩm, tính giá trị biểu thức, sử dụng mối quan hệ giữa phép nhân và phép chia.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến việc tính toán các số đo đại lượng",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 23",
+      "lessons": [
+        {
+          "name": "Chia số có bốn chữ số cho số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Thực hiện chia số có bốn chữ số cho số có một chữ số theo thuật tính (không tường minh các tích trong mỗi lượt chia).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hiện cộng, trừ, nhân, chia nhẩm các số tròn nghìn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập nhân, chia các số có bốn chữ số với số có một chữ số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng các kiến thức về phép nhân và phép chia để giải quyết vấn đề đơn giản.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến đo lường: khối lượng, dung tích",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 24",
+      "lessons": [
+        {
+          "name": "Góc vuông, góc không vuông",
+          "knowledge": [
+            {
+              "name": "Làm quen với biểu tượng về góc, góc vuông, góc không vuông; đọc tên góc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sử dụng ê-ke để kiểm tra góc vuông, góc không vuông.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng ê-ke vẽ được góc vuông trong trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết gấp tờ giấy để tạo hình góc vuông.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Hình chữ nhật",
+          "knowledge": [
+            {
+              "name": "Hình chữ nhật",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Hình vuông",
+          "knowledge": [
+            {
+              "name": "Nhận biết một số tính chất về cạnh và góc của hình vuông.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vẽ được hình vuông trên lưới ô vuông.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến hình vuông.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 25",
+      "lessons": [
+        {
+          "name": "Chu vi hình tam giác, chu vi hình tứ giác",
+          "knowledge": [
+            {
+              "name": "Nhận biết khái niệm chu vi của một hình.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được chu vi hình tam giác, chu vi hình tứ giác.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến chu vi hình tam giác, chu vi hình tứ giác.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Chu vi hình chữ nhật",
+          "knowledge": [
+            {
+              "name": "Hình thành quy tắc tính chu vi hình chữ nhật.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tính được chu vi hình chữ nhật ( biết chiều dài và chiều rộng).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến chu vi hình chữ nhật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Chu vi hình vuông",
+          "knowledge": [
+            {
+              "name": "Hình thành quy tắc tính chu vi hình vuông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tính được chu vi hình vuông ( biết độ dài một cạnh).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến chu vi hình vuông.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 26",
+      "lessons": [
+        {
+          "name": "Bảng thống kê số liệu",
+          "knowledge": [
+            {
+              "name": "Hình thành quy tắc tính chu vi hình vuông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tính được chu vi hình vuông ( biết độ dài một cạnh).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến chu vi hình vuông.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các khả năng xảy ra của một sự kiện",
+          "knowledge": [
+            {
+              "name": "Làm quen với các khả năng xảy ra (có tính ngẫu nhiên) của một sự kiện khi thực hiện thí nghiệm đơn giản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Làm quen với việc mô tả các khả năng xảy ra.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 27",
+      "lessons": [
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Giao tiếp toán học: Thực hiện các phép cộng, trừ, nhân, chia trong phạm vi 10 000.",
+              "cognitiveLevel": "Apply",
+              "index": 1
+            },
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Tranh ảnh SGK",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Giải quyết vấn đề toán học: Thực hiện các bài tập 1, 2, 3, 4",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Thực hành và trải nghiệm: Tính chu vi sàn phòng học, chu vi sân trường",
+          "knowledge": [
+            {
+              "name": "Ôn tập: ước lượng về đo độ dài, tính chu vi một hình.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 28",
+      "lessons": [
+        {
+          "name": "Trăm nghìn",
+          "knowledge": [
+            {
+              "name": "Nhận biết cá hàng từ hàng đơn vị đến hàng trăm nghìn, quan hệ giữa các hàng",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đếm, lập số, đọc, viết số, cấu tạo thập phân của các số có 5 chữ số, giới thiệu số tròn chục nghìn trong phạm vi 100 000",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các số có năm chữ số",
+          "knowledge": [
+            {
+              "name": "Lập số: Đếm, tổng hợp các chục nghìn, nghìn, trăm, chục, đơn vị",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc số, viết số, cấu tạo thập phân của số. Xác định vị trí các số trên tia số.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến giá trị các chữ số theo hàng",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "So sánh các số có năm chữ số",
+          "knowledge": [
+            {
+              "name": "Khái quát hoá cách so sánh các số có năm chữ số theo hàng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện so sánh các số có năm chữ số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Xếp thứ tự nhóm không quá bốn số trên tia số.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Làm tròn số đến hàng chục nghìn",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 29",
+      "lessons": [
+        {
+          "name": "Phép cộng các số trong phạm vi 100000",
+          "knowledge": [
+            {
+              "name": "Xây dựng biện pháp cộng các số có năm chữ số (không nhớ, có nhớ không quá 2 lần, không liên tiếp).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Cộng nhẩm trong phạm vi 10000, tính giá trị của biểu thức.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến phép cộng trong phạm vi 10000.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép trừ các số trong phạm vi 100000",
+          "knowledge": [
+            {
+              "name": "Biết trừ các số trong phạm vi 100 000 (đặt tính và tính đúng).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải bài toán có phép trừ gắn với mối quan hệ km và m.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 30",
+      "lessons": [
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Em làm được những gì?",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Nhân số có năm chữ số với số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Sử dụng công cụ, phương tiện học toán; mô hình hóa toán học",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 31",
+      "lessons": [
+        {
+          "name": "Chia số có năm chữ số cho số có một chữ số",
+          "knowledge": [
+            {
+              "name": "Khái quát, chia số có 5 chữ số cho số có một chữ số ( Chai hết, chia có dư, thương có chữ số 0).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên qua đến ý nghĩa phép tính và đo lường.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì?",
+          "knowledge": [
+            {
+              "name": "Ôn tập nhân, chia số có 5 chữ số cho số có một chữ số (nhẩm, viết).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính giá trị của biểu thức củng cố quan hệ giữa phép nhân và phép chia.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên qua đến ý nghĩa phép tính và đo lường.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 32",
+      "lessons": [
+        {
+          "name": "Diện tích của một hình",
+          "knowledge": [
+            {
+              "name": "Nhận biết “diện tích” thông qua hoạt động so sánh diện tích các hình cụ thể.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Bước đầu nhận biết “diện tích bằng nhau”, “tổng diện tích” qua các biểu tượng cụ thể.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Xăng-ti-mét vuông",
+          "knowledge": [
+            {
+              "name": "Nhận biết biểu tượng 1 cm 2 (diện tích của hình vuông có cạnh dài 1 cm). - Nhận biết độ lớn của 1 cm 2 , kí hiệu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Bước đầu phân biệt chu vi và diện tích của hình, thực hiện phép tính với số đo diện tích.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Diện tích hình chữ nhật",
+          "knowledge": [
+            {
+              "name": "Hình thành quy tắc tim diện tích hình chữ nhật.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng quy tắc:",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính diện tích hình chữ nhật khi biết chiều dài và chiều rộng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính chiều dài (hoặc chiều rộng) khi biết diện tích và chiều rộng (hoặc chiều dài).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân biệt cách tính chu vi và diện tích của hình chữ nhật.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến đo lường chu vi và diện tích hình chữ nhật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 33",
+      "lessons": [
+        {
+          "name": "Diện tích hình vuông",
+          "knowledge": [
+            {
+              "name": "Hình thành quy tắc tính diện tích hình vuông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng quy tắc tính diện tích hình vuông khi biết độ dài cạnh hình vuông.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân biệt cách tính chu vi và diện tích của hình vuông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải quyết vấn đề đơn giản liên quan đến đo lường chu vi và diện tích hình vuông.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tiền Việt Nam",
+          "knowledge": [
+            {
+              "name": "Nhận biết được mệnh gái các tờ tiền Việt Nam ( Trong phạm vi 100 000 đồng) nhận biết tờ tiền 200 000 đồng và 500 000 đồng ( không yêu cầu HS đọc, viết số chỉ mệnh giá)",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nắm được mối quan hệ trao đổi giữa giá trị( mệnh giá) của các loại giấy bạc đó, biết làm các phép tính cộng trừ trong các số với đơn vị là đồng",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thống kê được các tờ tiền theo mệnh giá",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải quyết các vấn đề liên quan đến tiền",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập các số trong phạm vi 100000",
+          "knowledge": [
+            {
+              "name": "Tạo lập số, viết số thành tổng theo các hàng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Khái quát hóa cách đọc và viết số trong phạm vi 100 000.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định vị trí các số trên tia số.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 34",
+      "lessons": [
+        {
+          "name": "Ôn tập các phép tính",
+          "knowledge": [
+            {
+              "name": "Tự giác thực hiện nhiệm vụ học tập theo sự phân công hướng dẫn, có ý thức tham gia vào các hoạt động. (Tự chủ và tự học)",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Biết trao đổi, thảo luận bày tỏ ý kiến với cô giáo, có thói quen trao đổi, giúp đỡ nhau trong học tập; biết cùng nhau hoàn thành nhiệm vụ học tập theo sự hướng dẫn của thầy cô. (Giao tiếp và hợp tác)",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Sử dụng các kiến thức đã học ứng dụng vào thực tế. (Năng lực giải quyết vấn đề và sáng tạo)",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Thực hiện phép tính cộng,trừ ,nhân,chia (có nhớ) trong phạm vi 100.000 . (Năng lực tư duy và lập luận toán học; Năng lực giải quyết vấn đề toán học; Năng lực sử dụng công cụ và phương tiện toán học)",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Củng cố ý nghĩa của phép trừ, tên gọi các thành phần trong các phép cộng, trừ, nhân, chia đã học. (Năng lực tư duy và lập luận toán học; Năng lực giải quyết vấn đề toán học; Năng lực sử dụng công cụ và phương tiện toán học)",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Bước đầu biết nhận xét (kiểm tra) các bài toán và sửa lại (nếu bài toán sai). (Năng lực tư duy và lập luận toán học; Năng lực giải quyết vấn đề toán học; Năng lực sử dụng công cụ và phương tiện toán học)",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập hình học và đo lường",
+          "knowledge": [
+            {
+              "name": "Tự giác thực hiện nhiệm vụ học tập theo sự phân công hướng dẫn, có ý thức tham gia vào các hoạt động. (Tự chủ và tự học)",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Biết trao đổi, thảo luận bày tỏ ý kiến với cô giáo, có thói quen trao đổi, giúp đỡ nhau trong học tập; biết cùng nhau hoàn thành nhiệm vụ học tập theo sự hướng dẫn của thầy cô. (Giao tiếp và hợp tác)",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Sử dụng các kiến thức đã học ứng dụng vào thực tế. (Năng lực giải quyết vấn đề và sáng tạo)",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Ôn tập về thực hiện phép tính về đổi các đơn vị đo, thời gian,hình học đã học. (Năng lực tư duy và lập luận toán học; Năng lực giải quyết vấn đề toán học; Năng lực sử dụng công cụ và phương tiện toán học)",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Biết nhận xét (kiểm tra) các bài toán và sửa lại (nếu bài toán sai). (Năng lực tư duy và lập luận toán học; Năng lực giải quyết vấn đề toán học; Năng lực sử dụng công cụ và phương tiện toán học)",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 35",
+      "lessons": [
+        {
+          "name": "Ôn tập về một số yếu tố thống kê và xác suất",
+          "knowledge": [
+            {
+              "name": "Ôn tập về một số yếu tố thống kê và xác suất",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành và trải nghiệm: Hội chợ",
+          "knowledge": [
+            {
+              "name": "Ôn tập: ước lượng về đo độ dài, tính chu vi một hình",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Kiểm tra cuối năm",
+          "knowledge": [
+            {
+              "name": "Giải quyết các vấn đề liên quan đến toán đã học.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hiện thành thạo các phép tính và các dạng toán đã học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

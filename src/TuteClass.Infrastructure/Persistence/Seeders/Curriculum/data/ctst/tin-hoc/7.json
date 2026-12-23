@@ -1,0 +1,337 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tin-hoc",
+  "grade": 7,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Máy tính và cộng đồng",
+      "lessons": [
+        {
+          "name": "Bài 1: Thiết bị vào và thiết bị ra",
+          "knowledge": [
+            {
+              "name": "Biết và nhận ra được các thiết bị vào – ra có nhiều loại, hình dạng khác nhau.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Biết được chức năng của mỗi loại thiết bị vào – ra trong thu thập, lưu trữ, xử lí và truyền thông tin.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Thực hiện đúng các thao tác với các thiết bị thông dụng của máy tính.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Nêu được ví dụ về thao tác không đúng cách sẽ gây ra lỗi cho máy tính.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Hệ điều hành và phần mềm ứng dụng",
+          "knowledge": [
+            {
+              "name": "Giải thích được sơ lược về chức năng điều khiển và quản lí của hệ điều hành, qua đó phân biệt được hệ điều hành với phần mềm ứng dụng.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Nêu được tên một số phần mềm ứng dụng đã sử dụng.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Biết tệp chương trình cũng là dữ liệu, được lưu trữ trong máy tính.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành thao tác với tệp và thư mục",
+          "knowledge": [
+            {
+              "name": "Thực hành thao tác với tệp và thư mục",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Phân loại tệp và bảo vệ dữ liệu trong máy tính",
+          "knowledge": [
+            {
+              "name": "Giải thích được phần mở rộng của tên tệp cho biết tệp thuộc loại nào, nêu được ví dụ minh họa.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Nêu được ví dụ về biện pháp bảo vệ dữ liệu như sao lưu, phòng chống virus.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 5: Mạng xã hội",
+          "knowledge": [
+            {
+              "name": "Nêu được một số chức năng cơ bản của mạng xã hội. Nhận biết được một số website là mạng xã hội.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nêu được tên của một kênh trao đổi thông tin thông dụng trên Internet và loại thông tin trao đổi trên kênh đó.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Sử dụng được một số chức năng cơ bản của mạng xã hội để giao lưu và chia sẻ thông tin.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Nêu được ví dụ cụ thể về hậu quả của việc sử dụng thông tin vào mục đích sai trái.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 6: Văn hóa ứng xử qua phương tiện truyền thông số",
+          "knowledge": [
+            {
+              "name": "Thực hiện được giao tiếp qua mạng một cách lịch sự, có văn hóa.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Nêu được cách ứng xử hợp lí khi gặp thông tin xấu, không phù hợp lứa tuổi.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Biết tìm đến sự giúp đỡ, tư vấn của người lớn đáng tin cậy khi gặp mâu thuẫn, xung đột, bị bắt nạt trên mạng.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nêu được một số ví dụ về truy cập thông tin không hợp lệ.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Biết được tác hại của bệnh nghiện Internet, từ đó có ý thức phòng tránh.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 7: Phần mềm bảng tính",
+          "knowledge": [
+            {
+              "name": "Biết được nhu cầu sử dụng bảng tính trong đời sống và trong học tập.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết được các thành phần cơ bản của màn hình bảng tính, trang tính.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết được hàng, cột, ô tính; hiểu được khái niệm địa chỉ ô tính.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Thực hiện được việc di chuyển trên trang tính và nhập dữ liệu vào trang tính.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận được một số kiểu dữ liệu khác nhau vào ô tính.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Trình bày được một số kiểu dữ liệu.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Sử dụng được công thức để tính toán.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Sử dụng địa chỉ ô tính trong công thức",
+          "knowledge": [
+            {
+              "name": "Sử dụng được địa chỉ trong công thức.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Giải thích được khả năng điều khiển tính toán tự động trên dữ liệu.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Hiểu được sự thay đổi của địa chỉ ô tính khi sao chép công thức.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Tạo được bảng tính đơn giản có số liệu tính toán bằng công thức.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Sử dụng được bảng tính điện tử để giải quyết công việc cụ thể đơn giản.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Định dạng trang tính, chèn thêm và xóa hàng, cột",
+          "knowledge": [
+            {
+              "name": "Thực hiện được các thao tác chọn phông chữ, căn chỉnh dữ liệu trong ô tính, thay đổi độ rộng cột, chiều cao hàng.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Thực hiện được các thao tác chèn thêm và xóa hàng, cột",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Sử dụng hàm để tính toán",
+          "knowledge": [
+            {
+              "name": "Sử dụng được một số hàm đơn giản như SUM, AVERAGE, MAX, MIN, COUNT.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Sử dụng được bảng tính điện tử để giải quyết công việc cụ thể đơn giản.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Tạo bài trình chiếu",
+          "knowledge": [
+            {
+              "name": "Tạo được bài trình chiếu có tiêu đề, cấu trúc phân cấp.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Sao chép được dữ liệu từ tệp văn bản sang trang trình chiếu.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Biết sử dụng các định dạng văn bản hợp lí cho trang trình chiếu.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Sử dụng ảnh minh họa, hiệu ứng động trong bài trình chiếu",
+          "knowledge": [
+            {
+              "name": "Sử dụng được ảnh minh họa, hiệu ứng động một cách hợp lí cho bài trình chiếu.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Nêu được một số chức năng cơ bản của phần mềm trình chiếu.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 13: Thuật toán tìm kiếm",
+          "knowledge": [
+            {
+              "name": "Giải thích được thuật toán tìm kiếm tuần tự, thuật toán tìm kiếm nhị phân.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Biểu diễn và mô phỏng được hoạt động của thuật toán tìm kiếm trên bộ dữ liệu vào có kích thước nhỏ.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Giải thích được mối liên quan giữa sắp xếp và tìm kiếm, nêu được ví dụ minh họa.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Nêu được ý nghĩa của việc chia một bài toán thành những bài toán nhỏ hơn.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Thuật toán sắp xếp",
+          "knowledge": [
+            {
+              "name": "Giải thích được thuật toán sắp xếp nổi bọt, thuật toán sắp xếp chọn.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Biểu diễn và mô phỏng được thuật toán sắp xếp trên bộ dữ liệu vào có kích thước nhỏ.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nêu được ý nghĩa của việc chia một bài toán thành những bài toán nhỏ hơn.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

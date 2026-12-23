@@ -1,0 +1,231 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "vat-ly",
+  "grade": 6,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Mở đầu",
+      "lessons": [
+        {
+          "name": "Bài 1: Giới thiệu về khoa học tự nhiên",
+          "knowledge": [
+            {
+              "name": "Bài 1: Giới thiệu về khoa học tự nhiên",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên",
+          "knowledge": [
+            {
+              "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Quy định an toàn trong phòng thực hành. Giới thiệu một số dụng cụ đo – Sử dụng kính lúp và kính hiển vi quang học",
+          "knowledge": [
+            {
+              "name": "Bài 3: Quy định an toàn trong phòng thực hành. Giới thiệu một số dụng cụ đo – Sử dụng kính lúp và kính hiển vi quang học",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 1: Các phép đo",
+      "lessons": [
+        {
+          "name": "Bài 4: Đo chiều dài",
+          "knowledge": [
+            {
+              "name": "Bài 4: Đo chiều dài",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Đo khối lượng",
+          "knowledge": [
+            {
+              "name": "Bài 5: Đo khối lượng",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Đo thời gian",
+          "knowledge": [
+            {
+              "name": "Bài 6: Đo thời gian",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thang nhiệt độ Celsius. Đo nhiệt độ",
+          "knowledge": [
+            {
+              "name": "Bài 7: Thang nhiệt độ Celsius. Đo nhiệt độ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập chủ đề 1",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 9: Lực",
+      "lessons": [
+        {
+          "name": "Bài 35: Lực và biểu diễn lực",
+          "knowledge": [
+            {
+              "name": "Bài 35: Lực và biểu diễn lực",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 36: Tác dụng của lực",
+          "knowledge": [
+            {
+              "name": "Bài 36: Tác dụng của lực",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 37: Lực hấp dẫn và trọng lượng",
+          "knowledge": [
+            {
+              "name": "Bài 37: Lực hấp dẫn và trọng lượng",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 38: Lực tiếp xúc và lực không tiếp xúc",
+          "knowledge": [
+            {
+              "name": "Bài 38: Lực tiếp xúc và lực không tiếp xúc",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 39: Biến dạng của lò xo. Phép đo lực",
+          "knowledge": [
+            {
+              "name": "Bài 39: Biến dạng của lò xo. Phép đo lực",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 40: Lực ma sát",
+          "knowledge": [
+            {
+              "name": "Bài 40: Lực ma sát",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 9",
+          "knowledge": [
+            {
+              "name": "Ôn tập chủ đề 9",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 10: Năng lượng và cuộc sống",
+      "lessons": [
+        {
+          "name": "Bài 41: Năng lượng",
+          "knowledge": [
+            {
+              "name": "Bài 41: Năng lượng",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 42: Bảo toàn năng lượng và sử dụng năng lượng",
+          "knowledge": [
+            {
+              "name": "Bài 42: Bảo toàn năng lượng và sử dụng năng lượng",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 10",
+          "knowledge": [
+            {
+              "name": "Ôn tập chủ đề 10",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 11: Trái Đất và bầu trời",
+      "lessons": [
+        {
+          "name": "Bài 43: Chuyển động nhìn thấy của Mặt Trời",
+          "knowledge": [
+            {
+              "name": "Bài 43: Chuyển động nhìn thấy của Mặt Trời",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 44: Chuyển động nhìn thấy của Mặt Trăng",
+          "knowledge": [
+            {
+              "name": "Bài 44: Chuyển động nhìn thấy của Mặt Trăng",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 45: Hệ Mặt Trời và Ngân Hà",
+          "knowledge": [
+            {
+              "name": "Bài 45: Hệ Mặt Trời và Ngân Hà",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 11",
+          "knowledge": [
+            {
+              "name": "Ôn tập chủ đề 11",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

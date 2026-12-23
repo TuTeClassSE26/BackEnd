@@ -1,0 +1,114 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "lich-su",
+  "grade": 5,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Bài 9: Triều Lý và việc định đô ở Thăng Long",
+      "lessons": [
+        {
+          "name": "Bài 9: Triều Lý và việc định đô ở Thăng Long",
+          "knowledge": [
+            {
+              "name": "Sưu tầm và giới thiệu được một số tư liệu lịch sử (câu chuyện, văn bản, tranh ảnh…) liên quan đến triều Lý.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được một số nét chính về lịch sử Việt Nam triều Lý thông qua các câu chuyện về một số nhân vật lịch sử như: Lý Công Uẩn, Lý Thường Kiệt, Nguyên phi Ỷ Lan, Từ Đạo Hạnh…",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đọc và nêu nhận xét về nội dung và ý nghĩa của Chiếu dời đô.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 10: Triều Trần và kháng chiến chống Mông-Nguyên",
+      "lessons": [
+        {
+          "name": "Bài 10: Triều Trần và kháng chiến chống Mông-Nguyên",
+          "knowledge": [
+            {
+              "name": "Sưu tầm và giới thiệu được một số tư liệu lịch sử (câu chuyện, văn bản, tranh ảnh…) liên quan đến Triều Trần và kháng chiến chống Mông – Nguyên.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được những nét chính về lịch sử Việt Nam Triều Trần thông qua các câu chuyện về một số nhân vật lịch sử.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Kể lại được chiến thắng Bạch Đằng có sử dụng tư liệu lịch sử (lược đồ, tranh ảnh, câu chuyện về Trần Quốc Tuấn đánh giặc trên sông Bạch Đằng….)",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 11: Khởi nghĩa Lam Sơn và Triều Hậu Lê",
+      "lessons": [
+        {
+          "name": "Bài 11: Khởi nghĩa Lam Sơn và Triều Hậu Lê",
+          "knowledge": [
+            {
+              "name": "Sưu tầm và giới thiệu được một số tư liệu lịch sử (câu chuyện, văn bản, tranh ảnh…) liên quan đến khởi nghĩa Lam Sơn và Triều Hậu Lê.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Kể lại được một số nét chính về khởi nghĩa Lam Sơn thông qua các câu chuyện về một số nhân vật lịch sử.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Kể lại được chiến thắng Chi Lăng có sử dụng tư liệu lịch sử (lược đồ, trạnh ảnh, câu chuyện về ai Chi Lăng, về Liễu Thăng…).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được những nét chính về lịch sử Việt nam Triều Hậu Lê thông qua các câu chuyện về một số nhân vật lịch sử.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 12: Triều Nguyễn",
+      "lessons": [
+        {
+          "name": "Bài 12: Triều Nguyễn",
+          "knowledge": [
+            {
+              "name": "Sưu tầm và giới thiệu được một số tư liệu lịch sử (câu chuyện, văn bản, tranh ảnh…) liên quan đến Triều Nguyễn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được những nét chính về lịch sử Việt nam thời nhà Nguyễn thông qua các câu chuyện về một số nhân vật lịch sử (ví dụ: vua Gia Long, vua Minh Mạng, Nguyễn Công Trứ, Nguyễn Trường Tộ…..).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 13: Cách mạng tháng Tám năm 1945",
+      "lessons": [
+        {
+          "name": "Bài 13: Cách mạng tháng Tám năm 1945",
+          "knowledge": [
+            {
+              "name": "Sưu tầm và giới thiệu được một số tư liệu lịch sử (câu chuyện, văn bản, tranh ảnh…), kể lại được thắng lợi ở một số địa phương lớn:: Hà Nội, Huế, Sài Gòn,...trong Cách mạng tháng Tám năm 1945.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được thắng lợi Cách mạng tháng Tám năm 1945 thông qua các câu chuyện về một số nhân vật lịch sử (ví dụ: Hồ Chí Minh, Kim Đồng, Võ Nguyên Giáp…..).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

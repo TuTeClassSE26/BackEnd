@@ -1,0 +1,238 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "vat-ly",
+  "grade": 7,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 3: Tốc độ",
+      "lessons": [
+        {
+          "name": "Bài 8: Tốc độ chuyển động",
+          "knowledge": [
+            {
+              "name": "Nêu được ý nghĩa vật lý của tốc độ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được cách xác định được tốc độ qua quãng đường vật đi được trong khoảng thời gian tương ứng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Liệt kê được một số đơn vị đo tốc độ thường dùng.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Đồ thị quãng đường - thời gian",
+          "knowledge": [
+            {
+              "name": "Vẽ được đồ thị quãng đường - thời gian cho chuyển động thẳng. – Từ đồ thị quãng đường - thời gian cho trước, tìm được quãng đường vật đi",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Đo tốc độ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Đo tốc độ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Tốc độ và an toàn giao thông",
+          "knowledge": [
+            {
+              "name": "Mô tả được sơ lược cách đo tốc độ bằng thiết bị \"bắn tốc độ\" trong kiểm tra tốc độ các phương tiện giao thông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Dựa vào tranh ảnh (hoặc học liệu điện tử) thảo luận để nêu được ảnh hưởng của tốc độ trong an toàn giao thông.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Âm thanh",
+      "lessons": [
+        {
+          "name": "Bài 12: Mô tả sóng âm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Mô tả sóng âm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Độ to và độ cao của âm",
+          "knowledge": [
+            {
+              "name": "Từ hình ảnh hoặc đồ thị xác định được biên độ và tần số sóng âm.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được đơn vị của tần số là héc, kí hiệu là Hz.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được sự liên quan của độ to của âm với biên độ âm.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sử dụng nhạc cụ (hoặc học liệu điện tử, dao động kí) chứng tỏ được độ cao của âm có liên hệ với tần số âm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Phản xạ âm",
+          "knowledge": [
+            {
+              "name": "Lấy được ví dụ về vật phản xạ âm tốt, vật phản xạ âm kém.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được một số hiện tượng đơn giản thường gặp trong thực tế về sóng âm, đề xuất được phương án đơn giản để hạn chế tiếng ồn ảnh hưởng đến sức khỏe.",
+              "cognitiveLevel": "ApplyHigh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Ánh sáng",
+      "lessons": [
+        {
+          "name": "Bài 15: Ánh sáng, tia sáng",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm thu được năng lượng ánh sáng; Từ đó, nêu được ánh sáng là một dạng của năng lượng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hiện thí nghiệm tạo ra được mô hình tia sáng bằng một chùm sáng hẹp song song.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vẽ được hình biểu diễn vùng tối do nguồn sáng rộng và vùng tối do nguồn sáng hẹp.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Sự phản xạ ánh sáng",
+          "knowledge": [
+            {
+              "name": "Thực hiện được thí nghiệm rút ra định luật và phát biểu được định luật phản xạ ánh sáng",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vẽ được hình biểu diễn và nêu được các khái niệm: tia sáng tới, tia sáng phản xạ, pháp tuyến, góc tới, góc phản xạ, mặt phẳng tới.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân biệt được phản xạ và phản xạ khuyếch tán.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Ảnh của vật tạo bởi gương phẳng",
+          "knowledge": [
+            {
+              "name": "Nêu được tính chất ảnh của vật qua gương phẳng và dựng được ảnh của một vật qua gương phẳng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vẽ được hình biểu diễn và nêu được khái niệm ảnh của vật tạo bởi gương phẳng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được định luật phản xạ ánh sáng trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Từ",
+      "lessons": [
+        {
+          "name": "Bài 18: Nam châm",
+          "knowledge": [
+            {
+              "name": "Tiến hành thí nghiệm để nêu được.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Tác dụng của nam châm đến các vật liệu khác nhau.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "+ Sự định hướng của thanh nam châm (kim nam châm).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định được các cực Bắc và cực Nam của một thanh nam châm.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Từ trường",
+          "knowledge": [
+            {
+              "name": "Biết được xung quanh dây dẫn mang dòng điện cũng tồn tại từ trường.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tạo ra được từ phổ bằng mạ sắt xung quanh các nam châm.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vẽ được đường sức từ của một dạng nam châm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Từ trường Trái Đất – Sử dụng la bàn",
+          "knowledge": [
+            {
+              "name": "Dựa vào ảnh (hoặc hình vẽ, đoạn phim khoa học) khẳng định được Trái Đất có từ trường.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được cực Bắc địa từ và cực Bắc địa lí không trùng nhau.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sử dụng la bàn để tìm được hướng địa lí.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Nam châm điện",
+          "knowledge": [
+            {
+              "name": "Biết được cấu tạo của nam châm điện.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được mối quan hệ giữa dòng điện và từ trường.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

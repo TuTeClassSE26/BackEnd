@@ -1,0 +1,106 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tieng-anh",
+  "grade": 11,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: Food for Life",
+      "lessons": [
+        {
+          "name": "Unit 1: Food for Life",
+          "knowledge": [
+            {
+              "name": "Food for Life",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: Express yourself",
+      "lessons": [
+        {
+          "name": "Unit 2: Express yourself",
+          "knowledge": [
+            {
+              "name": "Express yourself",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Cities",
+      "lessons": [
+        {
+          "name": "Unit 3: Cities",
+          "knowledge": [
+            {
+              "name": "Cities",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: The body",
+      "lessons": [
+        {
+          "name": "Unit 4: The body",
+          "knowledge": [
+            {
+              "name": "The body",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Challenges",
+      "lessons": [
+        {
+          "name": "Unit 5: Challenges",
+          "knowledge": [
+            {
+              "name": "Challenges",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Transitions",
+      "lessons": [
+        {
+          "name": "Unit 6: Transitions",
+          "knowledge": [
+            {
+              "name": "Transitions",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Things that matter",
+      "lessons": [
+        {
+          "name": "Unit 7: Things that matter",
+          "knowledge": [
+            {
+              "name": "Things that matter",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

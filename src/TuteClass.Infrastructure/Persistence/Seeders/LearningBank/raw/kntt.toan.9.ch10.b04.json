@@ -1,0 +1,305 @@
+{
+ "code": "kntt.toan.9.ch10.b04",
+ "number": 29,
+ "name": "Bài 29: Tứ giác nội tiếp",
+ "chapter": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch10.b04.k01",
+   "name": "Nhận biết được tứ giác nội tiếp đường tròn và giải thích được định lí về tổng hai góc đối của tứ giác nội tiếp bằng .",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b04.k02",
+   "name": "Xác định được tâm và bán kính đường tròn ngoại tiếp hình chữ nhật, hình vuông.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b04.k03",
+   "name": "Giải quyết được một số vấn đề thực tiễn gắn với đường tròn.",
+   "level": "Apply"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-29-tu-giac-noi-tiep.jsp",
+ "questions": [
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho nửa đường tròn $\\left(O;R\\right)$ đường kính $BC$. Lấy điểm $A$ trên tia đối của tia $CB$. Kẻ tiếp tuyến $AF,Bx$ của nửa kia đường tròn $\\left(O\\right)$ (với $F$ là tiếp điểm). Tia $AF$ cắt tia $Bx$ của nửa đường tròn tại $D$. Khi đó tứ giác $OBDF$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "Hình thang.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Tứ giác nội tiếp.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "Hình thang cân.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Hình bình hành.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-29-tu-giac-noi-tiep.jsp",
+   "explanation": "Đáp án: B\n\nTa có $\\widehat{DBO}=90^{\\circ}$ và $\\widehat{DFO}=90^{\\circ}$ (tính chất tiếp tuyến)\nTứ giác $OBDF$ có $\\widehat{DBO}+\\widehat{DFO}=90^{\\circ}+90^{\\circ}=180^{\\circ}$.\nVậy tứ giác $OBDF$ là tứ giác nội tiếp.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Tứ giác $ABCD$ nội tiếp đường tròn có hai cạnh đối $AB$ và $CD$ cắt nhau tại $M$ và $\\widehat{BAD}=70^{\\circ}$ thì số đo góc $BCM$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$110^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$30^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$70^{\\circ}$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$55^{\\circ}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-29-tu-giac-noi-tiep.jsp",
+   "explanation": "Đáp án: C\n\nTứ giác $ABCD$ nội tiếp nên có :\n$\\widehat{DAB}+\\widehat{BCD}=180^{\\circ}$\nSuy ra $\\widehat{BCD}=180^{\\circ}-70^{\\circ}=110^{\\circ}$.\nMà $\\widehat{BCD}+\\widehat{BCM}=180^{\\circ}$ (hai góc kề bù).\nVậy $\\widehat{BCM}=180^{\\circ}-110^{\\circ}=70^{\\circ}$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cho tam giác $ABC$ có hai đường cao $BD$ và $CE$ cắt nhau tại $H$. Trong các tứ giác sau, tứ giác nội tiếp là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$AHBC$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$BCDE$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$BCDA$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Không có tứ giác nào là tứ giác nội tiếp.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-29-tu-giac-noi-tiep.jsp",
+   "explanation": "Đáp án: B\n\nTa có $BD$ và $CE$ là đường cao của tam giác $ABC$ nên $\\widehat{BDC}=\\widehat{BEC}=90^{\\circ}$.\nSuy ra tam giác $BDC$ vuông tại $D$ và tam giác $BEC$ vuông tại $E$.\nSuy ra 4 điểm $B,D,C,E$ cùng nằm trên đường tròn đường kính BC.\nSuy ra $BEDC$ là tứ giác nội tiếp.\nĐiểm $D$ nằm trên $AC$ nên $ADCB$ không phải là hình tứ giác.\nXét tứ giác $AHBC$ có:\n$\\widehat{HAC}=\\widehat{HAD}<90^{\\circ}$ (do tam giác $HAD$ vuông tại D)\n$\\widehat{HBC}=\\widehat{DBC}<90^{\\circ}$ (do tam giác $BDC$ vuông tại D)\nSuy ra $\\widehat{HAC}+\\widehat{HBC}<180^{\\circ}$.\nVậy tứ giác $AHBC$ không là tứ giác nội tiếp.",
+   "explanationHasImage": true,
+   "flag": "key B but explanation ends on A"
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho đường tròn $\\left(O\\right)$ có $AB$ là đường kính. Trên tia đối của tia $AB$ lấy điểm $C$ nằm ngoài đường tròn. Lấy điểm $M$ bất kì nằm trên đường tròn $\\left(O\\right)$. Gọi $P$ là giao điểm của $MB$ và đường vuông góc với $AB$ tại $C$. Chọn khẳng định đúng.",
+   "options": [
+    {
+     "label": "A",
+     "content": "Tứ giác $PMAC$ là tứ giác nội tiếp.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "Tam giác $BCM$ vuông.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Tam giác $BCP$ có $CM$ là đường trung tuyến.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Không có khẳng định nào đúng.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-29-tu-giac-noi-tiep.jsp",
+   "explanation": "Đáp án: A\n\nTa có $\\widehat{AMB}=90^{\\circ}$ (góc nội tiếp chắn nửa đường tròn)\nLại có: $BC\\perp CP$ hay $\\widehat{BCP}=90^{\\circ}$.\nSuy ra $\\widehat{AMB}+\\widehat{BCP}=180^{\\circ}$.\nNên $\\widehat{PMA}+\\widehat{PCA}=180^{\\circ}$.\nDo đó tứ giác $PMAC$ là tứ giác nội tiếp.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho nửa đường tròn tâm $O$, đường kính $AB=2R$. Trên tia đối của tia $AB$ lấy điểm $E$ (khác với điểm $A$). Tiếp tuyến kẻ từ điểm $E$ cắt các tiếp tuyến kẻ từ điểm $A$ và $B$ của nửa đường tròn $\\left(O\\right)$ lần lượt tại $C$ và $D$. Gọi $M$ là tiếp điểm của tiếp tuyến kẻ từ điểm $E$. Trong các khẳng định sau, khẳng định nào là sai?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Tứ giác $OACM$ là tứ giác nội tiếp.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Tứ giác $OBDM$ là tứ giác nội tiếp.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Tứ giác $ACDB$ là hình thang vuông.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Tứ giác $ACDB$ là tứ giác nội tiếp.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-29-tu-giac-noi-tiep.jsp",
+   "explanation": "Đáp án: D\n\nVì $AC$ là tiếp tuyến của $\\left(O\\right)$ nên $OA\\perp AC$ hay $\\widehat{OAC}=90^{\\circ}$.\nVì $MC$ là tiếp tuyến của $\\left(O\\right)$ nên $OM\\perp MC$ hay $\\widehat{OMC}=90^{\\circ}$.\nSuy ra $\\widehat{OAC}+\\widehat{OMC}=180^{\\circ}$. Do đó $OACM$ là tứ giác nội tiếp.\nVì $BD$ là tiếp tuyến của $\\left(O\\right)$ nên $OB\\perp BD$ hay $\\widehat{OBD}=90^{\\circ}$\nVì $MD$ là tiếp tuyến của $\\left(O\\right)$ nên $OM\\perp MD$ hay $\\widehat{OMD}=90^{\\circ}$\nSuy ra $\\widehat{OBD}+\\widehat{OMD}=180^{\\circ}$. Do đó $OMDB$ là tứ giác nội tiếp.\nVậy đáp án D sai.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho tứ giác $ABCD$ có số đo các góc $A,B,C,D$ tương ứng. Trường hợp nào sau đây thì tứ giác $ABCD$ có thể là tứ giác nội tiếp?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$50^{\\circ} ; 60^{\\circ} ; 130^{\\circ} ; 140^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$65^{\\circ} ; 85^{\\circ} ; 115^{\\circ} ; 95^{\\circ}.$",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$82^{\\circ} ; 90^{\\circ} ; 98^{\\circ} ; 100^{\\circ}.$",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Không có trường hợp nào .",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-29-tu-giac-noi-tiep.jsp",
+   "explanation": "Đáp án: B\nXét đáp án A, ta thấy:\n$\\widehat{A}+\\widehat{C}=50^{\\circ}+130^{\\circ}=180^{\\circ}$\n$\\widehat{B}+\\widehat{D}=60^{\\circ}+140^{\\circ}=200^{\\circ}$\nVậy tứ giác $ABCD$ trong đáp án A không là tứ giác nội tiếp\nXét đáp án B, ta thấy:\n$\\widehat{A}+\\widehat{C}=65^{\\circ}+115^{\\circ}=180^{\\circ}$\n$\\widehat{B}+\\widehat{D}=85^{\\circ}+95^{\\circ}=180^{\\circ}$\nVậy tứ giác $ABCD$ trong đáp án B là tứ giác nội tiếp.\nXét đáp án C, ta thấy:\n$\\widehat{A}+\\widehat{C}=82^{\\circ}+98^{\\circ}=180^{\\circ}$\n$\\widehat{B}+\\widehat{D}=90^{\\circ}+100^{\\circ}=200^{\\circ}$\nVậy tứ giác $ABCD$ trong đáp án C không là tứ giác nội tiếp."
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho tam giác $ABC$ vuông tại $A$ đường cao $AH$. Kẻ $HE$ vuông góc với $AB$ tại $E$, kẻ $HF$ vuông góc với $AC$ tại $F$. Chọn câu đúng:",
+   "options": [
+    {
+     "label": "A",
+     "content": "Tứ giác $BEFC$ là tứ giác nội tiếp.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "Tứ giác $BEFC$ không nội tiếp.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Tứ giác $AFHE$ là hình vuông.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Tứ giác $AFHE$ không nội tiếp.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-29-tu-giac-noi-tiep.jsp",
+   "explanation": "Đáp án: A\n\nXét tứ giác $AEHF$ có: $\\widehat{A}=\\widehat{E}=\\widehat{F}=90^{\\circ}$\nSuy ra tứ giác $AEHF$ là hình chứ nhật.\nSuy ra tứ giác $AEHF$ là tứ giác nội tiếp (có tổng hai góc đối diện bằng $180^{\\circ}$).\nDo đó $\\widehat{AFE}=\\widehat{AHE}$ (hai góc nội tiếp cùng chắn cung $AE$)\nMà $\\widehat{AHE}=\\widehat{ABH}$ (cùng phụ góc $BHE$)\nSuy ra $\\widehat{AFE}=\\widehat{ABC}$.\nXét tứ giác $BEFC$ có: $\\widehat{AFE}=\\widehat{ABC}$\nGóc $AFE$ là góc ngoài tại đỉnh $F$.\nSuy ra $BEFC$ là tứ giác nội tiếp.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Cho đường tròn $\\left(O\\right)$ đường kính $AB$. Gọi $H$ là điểm nằm giữa $O$ và $B$. Kẻ dây $CD$ vuông góc với $AB$ tại $H$. Trên cung nhỏ $AC$ lấy điểm $E$, kẻ $CK\\perp AE$ tại $K$. Đường thẳng $DE$ cắt $CK$ tại $F$. Tam giác $ACF$ là tam giác",
+   "options": [
+    {
+     "label": "A",
+     "content": "cân tại $F$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "cân tại $C$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "cân tại $A$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "đều.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-29-tu-giac-noi-tiep.jsp",
+   "explanation": "Đáp án: C\n\nXét $\\left(O\\right)$ có $\\widehat{EAC}=\\widehat{EDC}$ (hai góc nội tiếp cùng chắn một cung).\nXét tứ giác nội tiếp $AHCK$ có $\\widehat{KAC}=\\widehat{KHC}$ nên $\\widehat{EDC}=\\widehat{KHC}=\\widehat{KAC}$.\nMà hai góc ở vị trí đồng vị nên $KH\\text{ // }ED$.\nXét tam giác CFD có $KH\\text{ // }ED$ mà $H$ là trung điểm của $DC$ (do $AB\\perp DC$) nên $L$ là trung điểm của $CF$.\nXét tam giác $ACF$ có $AK$ vừa là đường trung tuyến vừa là đường cao nên $\\Delta ACF$ cân tại $A$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Cho nửa đường tròn tâm O, đường kính AB = 2R. Trên tia đối của tia AB lấy điểm E (khác với điểm A). Tiếp tuyến kẻ từ điểm E cắt các tiếp tuyến kẻ từ điểm A và B của nửa đường tròn (O) lần lượt tại C và D. Gọi M là tiếp điểm của tiếp tuyến kẻ từ điểm E. Khi đó:",
+   "options": [
+    {
+     "label": "a",
+     "content": "Tứ giác OACM là tứ giác nội tiếp.",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "Tứ giác OBDM là tứ giác nội tiếp.",
+     "correct": true
+    },
+    {
+     "label": "c",
+     "content": "Tứ giác ACDB là hình thang vuông.",
+     "correct": true
+    },
+    {
+     "label": "d",
+     "content": "Tứ giác ACDB là tứ giác nội tiếp.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-29-tu-giac-noi-tiep.jsp",
+   "explanation": "Đáp án đúng là: a) Đúng. b) Đúng. c) Đúng. d) Sai.\n\na) Đúng.\nVì AC là tiếp tuyến của (O) nên $OA\\perp AC$ hay $\\widehat{OAC}=90^{\\circ}$.\nVì MC là tiếp tuyến của (O) nên $OM\\perp MC$ hay $\\widehat{OMC}=90^{\\circ}$.\nSuy ra $\\widehat{OAC}+\\widehat{OMC}=180^{\\circ}$. Do đó OACM là tứ giác nội tiếp.\nb) Đúng.\nVì BD là tiếp tuyến của (O) nên $OB\\perp BD$ hay $\\widehat{OBD}=90^{\\circ}$\nVì MD là tiếp tuyến của (O) nên $OM\\perp MD$ hay $\\widehat{OMD}=90^{\\circ}$\nSuy ra $\\widehat{OBD}+\\widehat{OMD}=180^{\\circ}$. Do đó ODMB là tứ giác nội tiếp.\nc) Đúng.\nNhận thấy $AB\\perp AC$ và $AB\\perp BD$, do đó AC // BD.\nDo đó, ACDB là hình thang vuông.\nd) Sai.\nHình thang vuông ACDB không là tứ giác nội tiếp đường tròn.",
+   "explanationHasImage": true
+  }
+ ]
+}

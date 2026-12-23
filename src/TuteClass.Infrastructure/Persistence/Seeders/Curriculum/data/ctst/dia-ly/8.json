@@ -1,0 +1,303 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "dia-ly",
+  "grade": 8,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chương 1: Đặc điểm vị trí địa lí, phạm vi lãnh thổ, địa hình và khoáng sản Việt Nam",
+      "lessons": [
+        {
+          "name": "Bài 1: Đặc điểm vị trí địa lí và phạm vi lãnh thổ",
+          "knowledge": [
+            {
+              "name": "Vị trí địa lí và phạm vi lãnh thổ Việt Nam.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ảnh hưởng của vị trí địa lí và phạm vi lãnh thổ đối với sự hình thành đặc điểm địa lí tự nhiên Việt Nam.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Đặc điểm địa hình",
+          "knowledge": [
+            {
+              "name": "Đặc điểm chủ yếu của địa hình Việt Nam.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đặc điểm của các khu vực địa hình: địa hình đồi núi, địa hình đồng bằng, địa hình bờ biển và thềm lục địa.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Ảnh hưởng của địa hình đối với sự phân hoá tự nhiên và khai thác kinh tế",
+          "knowledge": [
+            {
+              "name": "Ảnh hưởng của địa hình đối với sự phân hoá lãnh thổ tự nhiên.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Ảnh hưởng của địa hình đối với khai thác kinh tế",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Đặc điểm chung của tài nguyên khoáng sản, sử dụng hợp lí tài nguyên khoáng sản",
+          "knowledge": [
+            {
+              "name": "Đặc điểm chung của tài nguyên khoáng sản Việt Nam.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vấn đề sử dụng hợp lí tài nguyên khoáng sản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành: Phân tích đặc điểm phân bố các loại khoáng sản chủ yếu",
+          "knowledge": [
+            {
+              "name": "Đặc điểm phân bố các loại khoáng sản chủ yếu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Đặc điểm khí hậu và thủy văn Việt Nam",
+      "lessons": [
+        {
+          "name": "Bài 6: Đặc điểm khí hậu",
+          "knowledge": [
+            {
+              "name": "Đặc điểm khí hậu nhiệt đới ẩm gió mùa của Việt Nam.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sự phân hoá đa dạng của khí hậu Việt Nam.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành: Vẽ và phân tích biểu đồ khí hậu",
+          "knowledge": [
+            {
+              "name": "Kĩ năng về và phân tích biểu đồ khí hậu của một số trạm thuộc các vùng khí hậu khác nhau.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Đặc điểm thủy văn",
+          "knowledge": [
+            {
+              "name": "Đặc điểm sông ngòi Việt Nam.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Một số hệ thống sông lớn của nước ta.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Vai trò của hồ, đầm và nước ngầm đối với sản xuất và sinh hoạt.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Tác động của biến đổi khí hậu đối với khí hậu và thủy văn Việt Nam",
+          "knowledge": [
+            {
+              "name": "Tác động của biến đổi khí hậu đối với khí hậu và thủy văn Việt Nam.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Giải pháp ứng phó với biến đổi khí hậu.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Vai trò của tài nguyên khí hậu và tài nguyên nước",
+          "knowledge": [
+            {
+              "name": "Ảnh hưởng của khí hậu đối với sản xuất nông nghiệp.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Vai trò của khí hậu đối với sự phát triển du lịch ở một số điểm du lịch nổi tiếng ở nước ta.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Tầm quan trọng của việc sử dụng tổng hợp tài nguyên nước ở một số lưu vực sông.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Đặc điểm thổ nhưỡng và sinh vật Việt Nam",
+      "lessons": [
+        {
+          "name": "Bài 11: Đặc điểm chung và sự phân bố của lớp phủ thổ nhưỡng",
+          "knowledge": [
+            {
+              "name": "Tính chất nhiệt đới gió mùa của lớp phủ thổ nhưỡng.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Phân bố các nhóm đất chính của nước ta.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Sử dụng hợp lí tài nguyên đất",
+          "knowledge": [
+            {
+              "name": "Phân tích được đặc điểm của đất feralit và giá trị sử dụng đất feralit trong sản xuất nông, lâm nghiệp.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân tích được đặc điểm của đất phù sa và giá trị sử dụng đất phù sa trong sản xuất nông nghiệp, thủy sản..",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Chứng minh tính cấp thiết của vấn đề chống thoái hóa đất.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Đặc điểm của sinh vật và vấn đề bảo tồn đa dạng sinh học",
+          "knowledge": [
+            {
+              "name": "Chứng minh được sự đa dạng của sinh vật VN.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Chứng minh được tính cấp thiết của vấn đề bảo tồn đa dạng sinh học ở VN.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Biển đảo Việt Nam",
+      "lessons": [
+        {
+          "name": "Bài 14: Vị trí địa lí Biển Đông, các vùng biển của Việt Nam",
+          "knowledge": [
+            {
+              "name": "Xác định được trên bản đồ phạm vi Biển Đông, các nước và vùng lãnh thổ có chung Biển Đông với Việt Nam.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được trên bản đồ các mốc xác định đường cơ sở, đường phân chia vịnh Bắc Bộ giữa Việt Nam và Trung Quốc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được khái niệm vùng nội thủy, lãnh hải, tiếp giáp lãnh hải, vùng đặc quyền kinh tế, thềm lục địa của Việt Nam (theo Luật Biển Việt Nam).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Đặc điểm tự nhiên, môi trường và tài nguyên vùng biển đảo Việt Nam",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm tự nhiên vùng biển - đảo Việt Nam.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được đặc điểm môi trường biển đảo và vấn đề bảo vệ môi trường biển đảo Việt Nam.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được các tài nguyên biển và thềm lục địa Việt Nam.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề chung Lịch Sử & Địa Lí 8 Chân trời sáng tạo",
+      "lessons": [
+        {
+          "name": "Chủ đề chung Lịch Sử & Địa Lí 8 Chân trời sáng tạo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề chung Lịch Sử & Địa Lí 8 Chân trời sáng tạo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề chung 1: Văn minh châu thổ sông Hồng và sông Cửu Long",
+      "lessons": [
+        {
+          "name": "Chủ đề chung 1: Văn minh châu thổ sông Hồng và sông Cửu Long",
+          "knowledge": [
+            {
+              "name": "Trình bày được quá trình hình thành và phát triển châu thổ sông Hồng và châu thổ sông Cửu Long.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được chế độ nước của các dòng sông chính.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được quá trình con người khai khẩn và cải tạo châu thổ, chế ngự và thích ứng với chế độ nước sông Hồng và sông Cửu Long.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề chung 2: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+      "lessons": [
+        {
+          "name": "Chủ đề chung 2: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí, phạm vi của vùng biển và hải đảo VN (theo luật Biển VN).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được những nét chính về môi trường, tài nguyên thiên nhiên; phân tích được những thuận lợi và khó khăn đối với phát triển kinh tế và bảo vệ chủ quyền,các quyền và lợi ích hợp pháp của việt nam ở Biển Đông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được quá trình xác lập chủ quyền biển đảo của VN trong lịch sử.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

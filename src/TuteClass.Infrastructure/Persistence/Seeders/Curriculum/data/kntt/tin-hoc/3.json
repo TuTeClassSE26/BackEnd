@@ -1,0 +1,182 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "tin-hoc",
+  "grade": 3,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Máy tính và em",
+      "lessons": [
+        {
+          "name": "Bài 1: Thông tin và quyết định",
+          "knowledge": [
+            {
+              "name": "Thông tin và quyết định",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Xử lí thông tin",
+          "knowledge": [
+            {
+              "name": "Xử lí thông tin",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Máy tính và em",
+          "knowledge": [
+            {
+              "name": "Máy tính và em",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Làm việc với máy tính",
+          "knowledge": [
+            {
+              "name": "Làm việc với máy tính",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Sử dụng bàn phím",
+          "knowledge": [
+            {
+              "name": "Sử dụng bàn phím",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Mạng máy tính và internet",
+      "lessons": [
+        {
+          "name": "Bài 6: Khám phá thông tin trên internet",
+          "knowledge": [
+            {
+              "name": "Khám phá thông tin trên internet",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 7: Sắp xếp để dễ tìm",
+          "knowledge": [
+            {
+              "name": "Sắp xếp để dễ tìm",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Sơ đồ hình cây. Tổ chức thông tin trong máy tính",
+          "knowledge": [
+            {
+              "name": "Sơ đồ hình cây. Tổ chức thông tin trong máy tính",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Thực hành với tệp và thư mục trong máy tính",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Thực hành với tệp và thư mục trong máy tính.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 10: Bảo vệ thông tin khi dùng máy tính",
+          "knowledge": [
+            {
+              "name": "Bảo vệ thông tin khi dùng máy tính",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Tin học ứng dụng",
+      "lessons": [
+        {
+          "name": "Bài 11: Bài trình chiếu của em",
+          "knowledge": [
+            {
+              "name": "Bài trình chiếu của em",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Tìm hiểu về thế giới tự nhiên",
+          "knowledge": [
+            {
+              "name": "Tìm hiểu về thế giới tự nhiên",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Luyện tập sử dụng chuột",
+          "knowledge": [
+            {
+              "name": "+ Trong bài học này học sinh được học về cầm chuột đúng cách, thực hiện được các thao tác với chuột máy tính.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 14: Em thực hiện công việc như thế nào",
+          "knowledge": [
+            {
+              "name": "Em thực hiện công việc như thế nào",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Công việc được thực hiện theo điều kiện",
+          "knowledge": [
+            {
+              "name": "Công việc được thực hiện theo điều kiện",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Công việc của em và sự trợ giúp của máy tính",
+          "knowledge": [
+            {
+              "name": "Công việc của em và sự trợ giúp của máy tính",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

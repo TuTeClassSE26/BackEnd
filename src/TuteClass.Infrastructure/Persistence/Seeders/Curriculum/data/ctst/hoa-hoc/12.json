@@ -1,0 +1,245 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "hoa-hoc",
+  "grade": 12,
+  "programLabel": "Hóa học",
+  "chapters": [
+    {
+      "name": "Chương 1: Ester - lipid. Xà phòng và chất giặt rửa",
+      "lessons": [
+        {
+          "name": "Bài 1: Ester – Lipid",
+          "knowledge": [
+            {
+              "name": "Ester – Lipid",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Xà phòng và chất giặt rửa",
+          "knowledge": [
+            {
+              "name": "Xà phòng và chất giặt rửa",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Carbohydrate",
+      "lessons": [
+        {
+          "name": "Bài 3: Glucose và fructose",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết những vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Saccharose và maltose",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Tinh bột và cellulose",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Hợp chất chứa nitrogen",
+      "lessons": [
+        {
+          "name": "Bài 6: Amine",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ với tình huống thực tế nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Amino acid và peptide",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ với tình huống thực tế nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Protein và enzyme",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ với tình huống thực tế nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Polymer",
+      "lessons": [
+        {
+          "name": "Bài 9: Đại cương về polymer",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Chất dẻo và vật liệu composite",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Tơ – Cao su – Keo dán tổng hợp",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Pin điện và điện phân",
+      "lessons": [
+        {
+          "name": "Bài 12: Thế điện cực và nguồn điện hoá học",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến tính khử, tính oxi hoá giữa các cặp oxi hoá – khử cũng như chiều hướng xảy ra phản ứng giữa hai cặp oxi hoá – khử để hoàn thàn…",
+              "requirement": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến tính khử, tính oxi hoá giữa các cặp oxi hoá – khử cũng như chiều hướng xảy ra phản ứng giữa hai cặp oxi hoá – khử để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Điện phân",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến sự điện phân để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Đại cương về kim loại",
+      "lessons": [
+        {
+          "name": "Bài 14: Đặc điểm cấu tạo và liên kết kin loại. Tính chất kim loại",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến tính chất kim loại để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Các phương pháp tách kim loại",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến quặng, mỏ kim loại trong tự nhiên để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Hợp kim – Sự ăn mòn kim loại",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học liên quan đến hợp kim và sự ăn mòn kim loại để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Nguyên tố nhóm IA và nhóm IIA",
+      "lessons": [
+        {
+          "name": "Bài 17: Nguyên tố nhóm IA",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Liên hệ thực tiễn nhằm giải quyết các vấn đề trong thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Nguyên tố nhóm IIA",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Liên hệ thực tiễn nhằm giải quyết các vấn đề trong thực tiễn: vai trò một số hợp chất của calcium trong cơ thể con người, tác hại của nước cứng, ...",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 8: Sơ lược về dãy kim loại chuyển tiếp thứ nhất và phức chất",
+      "lessons": [
+        {
+          "name": "Bài 19: Đại cương về kim loại chuyển tiếp dãy thứ nhất.",
+          "knowledge": [
+            {
+              "name": "Đại cương về kim loại chuyển tiếp dãy thứ nhất",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Sơ lược về phức chất và sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch",
+          "knowledge": [
+            {
+              "name": "Sơ lược về phức chất và sự hình thành phức chất của ion kim loại chuyển tiếp trong dung dịch",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "vat-ly",
+  "grade": 6,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 2: Các phép đo",
+      "lessons": [
+        {
+          "name": "Bài 3: Đo chiều dài, khối lượng và thời gian",
+          "knowledge": [
+            {
+              "name": "Lấy được ví dụ chứng tỏ giác quan chúng ta có thể cảm nhận sai một số hiện tượng",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được cách đo, đơn vị đo và dụng cụ thường dùng để đo khối lượng, chiều dài, thời gian",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Dùng thước, cân, đồng hồ chỉ ra được một số thao tác sai khi đo và nêu được cách khắc phục một số thao tác sai đó.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được tầm quan trọng của việc ước lượng trước khi đo, ước lượng được khối lượng, chiều dài, thời gian trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đo được chiều dài, khối lượng, thời gian bằng thước, cân, đồng hồ (thực hiện đúng các thao tác, không yêu cầu tìm sai số).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Đo nhiệt độ",
+          "knowledge": [
+            {
+              "name": "Phát biểu được nhiệt độ là số đo “nóng”, “lạnh” của vật",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được cách xác định nhiệt độ trong thang nhiệt độ Xen-xi-ớt",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được sự nở vì nhiệt của chất lỏng được dùng làm cơ sở để đo nhiệt độ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ước lượng được nhiệt độ trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đo được nhiệt độ bằng nhiệt kế (thực hiện đúng thao tác, không yêu cầu tìm sai số).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phần 4: Năng lượng và sự biến đổi",
+      "lessons": [
+        {
+          "name": "Phần 4: Năng lượng và sự biến đổi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Phần 4: Năng lượng và sự biến đổi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 9: Lực",
+      "lessons": [
+        {
+          "name": "Bài 26: Lực và tác dụng của lực",
+          "knowledge": [
+            {
+              "name": "Lấy được ví dụ chứng tỏ lực là sự đẩy hoặc kéo",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Lấy được ví dụ về tác dụng của lực làm: thay đổi tốc độ, thay đổi hướng chuyển động, biến dạng vật.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đo được lực bằng lực kế lò xo, đơn vị là niutơn (kí hiệu N) (không yêu cầu giải thích nguyên lí đo).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biểu diễn được một lực bằng một mũi tên có điểm đặt tại vật chịu tác dụng lực, có độ lớn và theo hướng của sự kéo hoặc đẩy.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Lực tiếp xúc và lực không tiếp xúc",
+          "knowledge": [
+            {
+              "name": "Nêu được lực tiếp xúc xuất hiện khi vật (hoặc đối tượng) gây ra lực có sự tiếp xúc với vật (hoặc đối tượng) chịu tác động của lực; lấy được ví dụ về lực tiếp xúc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được lực không tiếp xúc xuất hiện khi vật (hoặc đối tượng) gây ra lực không có sự tiếp xúc với vật (hoặc đối tượng) chịu tác động của lực, lấy được ví dụ về lực không tiếp xúc.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Lực ma sát",
+          "knowledge": [
+            {
+              "name": "Nêu được lực ma sát là lực tiếp xúc xuất hiện ở bề mặt tiếp xúc giữa hai vật; khái niệm về lực ma sát trượt; khái niệm về lực ma sát nghỉ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sử dụng tranh, ảnh (hình vẽ, học liệu điện tử) để nêu được: Sự tương tác giữa bề mặt của hai vật tạo ra lực ma sát giữa chúng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được tác dụng cản trở và tác dụng thúc đẩy chuyển động của lực ma sát.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Lấy được ví dụ về một số ảnh hưởng của lực ma sát trong an toàn giao thông đường bộ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện được thí nghiệm chứng tỏ vật chịu tác dụng của lực cản khi chuyển động trong nước (hoặc không khí).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Lực hấp dẫn",
+          "knowledge": [
+            {
+              "name": "Nêu được các khái niệm: khối lượng (số đo lượng chất của một vật), lực hấp dẫn (lực hút giữa các vật có khối lượng), trọng lượng của vật (độ lớn lực hút của Trái Đất tác dụng lên vật).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hiện thí nghiệm chứng minh được độ giãn của lò xo treo thẳng đứng tỉ lệ với khối lượng của vật treo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 10: Năng lượng",
+      "lessons": [
+        {
+          "name": "Bài 30: Các dạng năng lượng",
+          "knowledge": [
+            {
+              "name": "Phân loại được năng lượng theo tiêu chí",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Từ tranh ảnh (hình vẽ hoặc học liệu điện tử) hiện tượng trong khoa học hoặc thực tế, lấy được ví dụ để chứng tỏ năng lượng đặc trưng cho khả năng tác dụng lực.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Sự chuyển hóa năng lượng",
+          "knowledge": [
+            {
+              "name": "Lấy được ví dụ chứng tỏ: Năng lượng có thể chuyển từ dạng này sang dạng từ vật này sang vật khác.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được: Năng lượng hao phí luôn xuất hiện khi năng lượng được chuyển từ khác, dạng này sang dạng khác, từ vật này sang vật khác.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được định luật bảo toàn năng lượng và lấy được ví dụ minh hoạ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được sự truyền năng lượng trong một số trường hợp đơn giản trong thực tiễn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đề xuất được biện pháp để tiết kiệm năng lượng trong các hoạt động hằng ngày.",
+              "cognitiveLevel": "ApplyHigh"
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Nhiên liệu và năng lượng tái tạo",
+          "knowledge": [
+            {
+              "name": "Nêu được: Vật liệu giải phóng năng lượng, tạo ra nhiệt và ánh sáng khi bị đốt cháy gọi là nhiên liệu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Lấy được ví dụ về một số loại năng lượng tái tạo thông dụng.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 11: Chuyển động nhìn thấy của Mặt Trời, Mặt Trăng, hệ Mặt Trời và Ngân Hà",
+      "lessons": [
+        {
+          "name": "Bài 33: Hiện tượng mọc và lặn của Mặt Trời",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 33: Hiện tượng mọc và lặn của Mặt Trời.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Các hình dạng nhìn thấy của Mặt Trăng",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số hình dạng nhìn thấy cơ bản của Mặt trăng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thiết kế mô hình thực tế (hoặc hình vẽ) để giải thích được một số hình dạng nhìn thấy của Mặt trăng trong Tuần trăng.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 35: Hệ mặt trời và ngân hà",
+          "knowledge": [
+            {
+              "name": "Nêu được Mặt Trời và sao là các thiên thể phát sáng; các hành tinh và sao chổi phản xạ ánh sáng Mặt Trời.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Mô tả được sơ lược cấu trúc của hệ Mặt Trời, nêu được các hành tinh cách Mặt Trời các khoảng cách khác nhau và có chu kì khác nhau.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sử dụng tranh ảnh chỉ ra được hệ Mặt Trời là một phần nhỏ của Ngân Hà.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

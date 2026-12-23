@@ -1,0 +1,525 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tin-hoc",
+  "grade": 6,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề A: Máy tính và cộng đồng",
+      "lessons": [
+        {
+          "name": "Bài 1: Thông tin - thu nhận và xử lí thông tin",
+          "knowledge": [
+            {
+              "name": "Biết thông tin là gì.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết thế nào là thu nhận và xử lý.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân biệt được thông tin với vật mang tin.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được tầm quan trọng của thông tin qua việc nêu được các ví dụ minh hoạ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được các bước thu nhận và xử lý thông tin qua các ví dụ minh họa.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Lưu trữ và trao đổi thông tin",
+          "knowledge": [
+            {
+              "name": "Nhận biết được thế nào là lưu trữ và trao đổi thông tin",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được khái niệm dữ liệu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được ví dụ minh họa mối quan hệ giữa dữ liệu và thông tin.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được tầm quan trọng của thông tin và trao đổi thông tin trong cuộc sống hằng ngày.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Máy tính trong hoạt động thông tin",
+          "knowledge": [
+            {
+              "name": "Biết được một vài thiết bị thông dụng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được máy tính và các thiết bị số là công cụ hiệu quả để thu nhận, lưu trữ, xử lí và truyền thông tin.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết được máy tính quan trọng như thế nào trong cuộc sống của chúng ta.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Biểu diễn văn bản trong máy tính",
+          "knowledge": [
+            {
+              "name": "Biết được bit là gì.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được mỗi kí tự, mỗi văn bản được biểu diễn như thế nào trong máy tính.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được thế nào là số hóa dữ liệu.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Dữ liệu trong máy tính",
+          "knowledge": [
+            {
+              "name": "Biết máy tính dùng dãy bit biểu diễn các số trong tính toán.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được trong máy tính có những loại dữ liệu gì.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được các bước cơ bản trong xử lí thông tin của máy tính.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết quy đổi được gần đúng các đơn vị đo lượng dữ liệu.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề B: Mạng máy tính và Internet",
+      "lessons": [
+        {
+          "name": "Bài 1: Khái niệm và lợi ích của mạng máy tính",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niêm và lợi ích của mạng máy tính.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được các đặc điểm và lợi ích của chính Internet.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Các thành phần của mạng máy tính",
+          "knowledge": [
+            {
+              "name": "Trình bày được các thành phần chủ yếu của mạng máy tính.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được tên, chức năng, đặc điểm của 1 số thiết bị kết nối mạng cơ bản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được một số phần mềm giúp giao tiếp và truyền thông tin qua mạng.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Mạng có dây và mạng không dây",
+          "knowledge": [
+            {
+              "name": "Biết được Access Point là thiết bị cơ bản của mạng không dây.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được cáp mạng và Switch là thiết bị cơ bản của mạng có dây.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được ví dụ cụ thể về trượng hợp mạng không dây tiện dụng hơn mạng có dây.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thực hành về mạng máy tính",
+          "knowledge": [
+            {
+              "name": "Nhận biết được môi trường truyền (có dây, không dây) của một vài thiết bị mạng sử dụng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hiện được một số thao tác với cáp xoắn",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hiểu rõ hơn về lợi ích của mạng máy tính.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân biệt rõ hơn về mạng không dây thông qua việc sử dụng một số thiết bị mạng không dây theo hướng dẫn của GV",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề C: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 1: Thông tin trên web",
+          "knowledge": [
+            {
+              "name": "Trình bày sơ lược các khái niệm cơ bản về website, địa chỉ website;",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày sơ lược các khái niệm siêu liên kết, siêu văn bản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xem và nêu được những thông tin chính trên trang web cho trước.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Truy cập thông tin trên Internet",
+          "knowledge": [
+            {
+              "name": "Trình bày được sơ lược về khái niệm www, trình duyệt.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Khai thác được thông tin trên một số trang web thông dụng như tra từ điển, xem thời tiết, thời sự,...",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Giới thiệu máy tìm kiếm",
+          "knowledge": [
+            {
+              "name": "Nêu được công dụng của máy tìm kiếm.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được từ khóa tìm kiếm ứng với một mục đích tìm kiếm cho trước.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thực hành tìm kiếm thông tin trên Internet",
+          "knowledge": [
+            {
+              "name": "Học sinh thực hiện được việc tìm kiếm thông tin trên internet bằng máy tìm kiếm, biết lựa chọn từ khóa, chọn lọc thông tin phù hợp với yêu cầu tìm kiếm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Giới thiệu thư điện tử",
+          "knowledge": [
+            {
+              "name": "Nêu được những ưu, nhược điểm cơ bản của dịch vụ thư điện tử so với các phương thức liên lạc khác.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết các chức năng chính của dịch vụ thư điện tử cung cấp.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết cách đặt tên đăng nhập trong địa chỉ email khi đăng kí tài khoản thư điện tử.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Thực hành sử dụng điện tử",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Thực hành sử dụng điện tử.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 1: Mặt trái của Internet",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được sơ lược về một số tác hại và nguy cơ bị hai khi tham gia Internet.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được một số biện pháp phòng ngừa cơ bản.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Sự an toàn và hợp pháp khi sử dụng thông tin",
+          "knowledge": [
+            {
+              "name": "Trình bày được tầm quan trọng của sự an toàn hợp pháp thông tin và tập thể, nêu được ví dụ minh họa.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được một vài cách thông dụng để bảo vệ thông tin và tài khoản cá nhân.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được một vài cách thông dụng để chia sẻ thông tin của bản thân và tập thể sao cho an toàn và hợp pháp.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành phòng vệ trước ảnh hưởng xấu của Internet",
+          "knowledge": [
+            {
+              "name": "Nhận diện được một số thông điệp lừa đảo hoặc mang nội dung xấu",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phòng ngừa được một số tác hại khi tham gia internet",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Bảo vệ được thông tin và tài khoản cá nhân",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 1: Tìm kiếm và thay thế trong soạn thảo văn bản",
+          "knowledge": [
+            {
+              "name": "Trình bày được tác dụng của công cụ Tìm kiếm và Thay thế",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết được cách sử dụng công cụ Tìm kiếm và Thay thế",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Trình bày trang, định dạng và in văn bản",
+          "knowledge": [
+            {
+              "name": "Trình bày được tác dụng của công cụ định dạng, căn lề và in ấn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết được cách thực hiện định dạng văn bản, định dạng trang và in văn bản.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành tìm kiếm, thay thế và định dạng văn bản",
+          "knowledge": [
+            {
+              "name": "Thực hiện được việc định dạng phông, định dạng đoạn, căn lề trang và in văn bản.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng được công cụ Tìm kiếm và Thay thế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Trình bày thông tin ở dạng bảng",
+          "knowledge": [
+            {
+              "name": "Hiểu được ý nghĩa, tác dụng của việc trình bày thông tin dưới dạng bảng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết cách chèn được bảng, nhập được nội dung cho bảng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết cách thay đổi được kích thước hàng và cột của bảng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hiện được thao tác chèn, xóa hàng và cột của bảng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành tổng hợp về soạn thảo văn bản",
+          "knowledge": [
+            {
+              "name": "Soạn thảo được văn bản phục vụ học tập và sinh hoạt hằng ngày.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được các chức năng đặc trưng của những phần mềm soạn thảo văn bản.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Sơ đồ tư duy",
+          "knowledge": [
+            {
+              "name": "Biết sơ đồ tư duy là gì",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tạo lập được sơ đồ tư duy đơn giản.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận thấy lợi ích của việc sử dụng sơ đồ tư duy trong học tập và ưa thích sử dụng sơ đồ tư duy.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành kháp phá phần mềm sơ đồ tư duy",
+          "knowledge": [
+            {
+              "name": "Tạo được sơ đồ tư duy đơn giản bằng phần mềm, ưa thích sử dụng phần mềm sơ đồ tư duy trong học tập và trao đổi thông tin.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bàyđược các chức năng cơ bản chung của các phần mềm sơ đồ tư duy.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận thấy có thể tự tìm hiểu để sử dụng được phần mềm sơ đồ tư duy.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Dự án nhỏ: Lợi ích của sơ đồ tư duy",
+          "knowledge": [
+            {
+              "name": "Sử dụng được sơ đồ tư duy trong học tập và trao đổi ý tưởng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng được các chức năng cơ bản của một phần mềm sơ đồ tư duy.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 1: Khái niệm thuật toán",
+          "knowledge": [
+            {
+              "name": "Biết được thuật toán rất thông dụng; nêu được ví dụ minh họa về thuật toán trong cuộc sống hàng ngày; diễn tả được sơ lược khái niệm thuật toán.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được khái niệm bài toán và thuật toán..",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Mô tả thuật toán. Cấu trúc tuần tự trong thuật toán",
+          "knowledge": [
+            {
+              "name": "HS biết được chương trình máy tính là gì và quan hệ của máy tính với thuật toán.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được tại sao cần phải mô tả thuật toán cho tốt.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết và mô tả được cấu trúc tuần tự trong thuật toán.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Cấu trúc rẽ nhánh trong thuật toán",
+          "knowledge": [
+            {
+              "name": "Biết được cấu trúc rẽ nhánh trong thuật toán là gì và khi nào trong thuật toán có cấu trúc rẽ nhánh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thể hiện được cấu trúc rẽ nhánh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Cấu trúc lặp trong thuật toán",
+          "knowledge": [
+            {
+              "name": "Biết được cấu trúc lặp trong thuật toán là gì và khi nào trong thuật toán có cấu trúc lặp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thể hiện được cấu trúc lặp khi biết và khi không biết số lần lặp cần tìm",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành về mô tả thuật toán",
+          "knowledge": [
+            {
+              "name": "Biết được các hình vẽ trong sơ đồ khối và quy ước sử dụng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thể hiện được cấu trúc tuần tự, rẽ nhánh và lặp dưới dạng liệt kê hoặc sơ đồ khối.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Mô tả được thuật toán đơn giản bằng cách liệt kê các bước hoặc bằng sơ đồ khối",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

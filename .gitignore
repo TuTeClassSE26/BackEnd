@@ -41,10 +41,27 @@ project.fragment.lock.json
 artifacts/
 
 # ASP.NET
+**/appsettings.json
 **/appsettings.Development.json
 appsettings.*.local.json
 secrets.json
+**/appsettings.PayOS.json
+.env
+.env.*
+!.env.example
 
-# OS
-.DS_Store
-Thumbs.db
+
+**/wwwroot/uploads/**
+!**/wwwroot/uploads/.gitkeep
+!**/wwwroot/uploads/**/.gitkeep
+
+# Frontend workspace (separate repo — keep out of BackEnd commits)
+FE/
+
+# Python-generated caches
+__pycache__/
+*.pyc
+
+# Test results
+[Tt]est[Rr]esults/
+*.trx

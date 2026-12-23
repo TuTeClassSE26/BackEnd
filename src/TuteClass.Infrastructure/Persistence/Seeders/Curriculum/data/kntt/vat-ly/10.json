@@ -1,0 +1,789 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "vat-ly",
+  "grade": 10,
+  "programLabel": "Vật lí",
+  "chapters": [
+    {
+      "name": "Chương 1: Mở đầu",
+      "lessons": [
+        {
+          "name": "Bài 1: Làm quen với Vật Lí",
+          "knowledge": [
+            {
+              "name": "Nêu được đối tượng nghiên cứu của Vật lí học và mục tiêu của môn Vật lí.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nắm được các giai đoạn phát triển của Vật lí",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được một số ảnh hưởng của vật lí đối với cuộc sống, đối với sự phát triển của khoa học, công nghệ và kĩ thuật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được ví dụ chứng tỏ kiến thức, kĩ năng vật lí được sử dụng trong một số lĩnh vực khác nhau.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được một số ví dụ về phương pháp nghiên cứu vật lí (phương pháp thực nghiệm và phương pháp mô hình).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được các bước trong tiến trình tìm hiểu thế giới tự nhiên dưới góc độ vật lí.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Các quy tắc an toàn trong phòng thực hành Vật Lí",
+          "knowledge": [
+            {
+              "name": "Nắm được những quy tắc an toàn khi sử dụng thiết bị thí nghiệm: thiết bị điện, thiết bị nhiệt và thủy tinh, thiết bị quang học.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được những nguy cơ mất an toàn khi sử dụng các thiết bị thí nghiệm, nguy cơ gây nguy hiểm cho người sử dụng, nguy cơ hỏng các thiết bị đo.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nắm được những quy tắc an toàn trong phòng thực hành.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Thực hành tính sai số trong phép đo. Ghi kết quả đo",
+          "knowledge": [
+            {
+              "name": "Phát biểu được định nghĩa về phép đo các đại lượng vật lí, phép đo trực tiếp và phép đo gián tiếp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nắm được các khái niệm về sai số hệ thống và sai số ngẫu nhiên, khái niệm tuyệt đối và sai số tỉ đối.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu và nhận dạng được các chữ số có nghĩa trong cách ghi kết quả phép đo có sai số.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Động học",
+      "lessons": [
+        {
+          "name": "Bài 4: Độ dịch chuyển và quãng đường đi được",
+          "knowledge": [
+            {
+              "name": "Định nghĩa được độ dịch chuyển.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết và phân biệt được độ dịch chuyển và quãng đường đi được.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được độ dịch chuyển tổng hợp của một vật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết cách xác định quãng đường đi được và độ dịch chuyển của một vật khi nó di chuyển từ vị trí này đến vị trí khác",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Tốc độ và vận tốc",
+          "knowledge": [
+            {
+              "name": "Tính được tốc độ trung bình và hiểu được ý nghĩa của tốc độ này.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết tốc độ tức thời là tốc độ tại một thời điểm xác định. Tốc độ do tốc kế đo được chỉ là tốc độ tức thời.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết cách đo tốc độ trong đời sống và trong phòng thí nghiệm.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phát biểu được định nghĩa vận tốc và viết được công thức tính vận tốc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân biệt được tốc độ và vận tốc.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tổng hợp được hai vận tốc cùng phương và hai vận tốc vuông góc với nhau.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Thực hành: Đo tốc độ của vật chuyển động",
+          "knowledge": [
+            {
+              "name": "Thiết kế hoặc lựa chọn phương án để thực hiện đo được tốc độ trung bình và tốc độ tức thời chuyển động của viên bi thép bằng đồng hồ đo thời gian hiện số và cổng quang điện.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Lắp ráp được thí nghiệm để đo thời gian chuyển động của viên bi thép.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tiến hành thí nghiệm nhanh, chính xác.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Xác định được sai số của phép đo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Đồ thị độ dịch chuyển – thời gian",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm (hoặc dựa trên số liệu cho trước), vẽ được đồ thị độ dịch chuyển thời gian trong chuyển động thẳng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hiện thí nghiệm (hoặc dựa trên số liệu cho trước), vẽ được đồ thị vận tốc – thời gian trong chuyển động thẳng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính được tốc độ từ độ dốc của đồ thị độ dịch chuyển – thời gian.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Chuyển động biến đổi. Gia tốc",
+          "knowledge": [
+            {
+              "name": "Nhận biết và lấy được ví dụ trong thực tế về chuyển động biến đổi (nhanh dần và chậm dần).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phát biểu được định nghĩa gia tốc, viết được công thức tính gia tốc, biết được đơn vị của gia tốc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân biệt được chuyển động nhanh dần và chuyển động chậm dần dựa vào vận tốc và gia tốc.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Làm được các bài tập về gia tốc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Chuyển động thẳng biến đổi đều",
+          "knowledge": [
+            {
+              "name": "Biết được độ lớn của gia tốc trong chuyển động thẳng biến đổi đều là hằng số.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được công thức tính vận tốc của chuyển động thẳng biến đổi đều và vẽ được đồ thị vận tốc - thời gian của chuyển động này.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Xác định được gia tốc, độ dịch chuyển, quãng đường đi được, từ đồ thị vận tốc - thời gian mô tả được chuyển động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng được các công thức của chuyển động thẳng biến đổi đều.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Sự rơi tự do",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Sự rơi tự do.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thực hành: Đo gia tốc rơi tự do",
+          "knowledge": [
+            {
+              "name": "Thiết kế, lựa chọn và thực hiện phương án đo gia tốc rơi tự do của thanh trụ thép bằng đồng hồ đo thời gian hiện số và cổng quang điện.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Lắp ráp được dụng cụ thí nghiệm để đo gia tốc rơi tự do của thanh trụ thép.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Tiến hành thí nghiệm nhanh, chính xác.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Xác định được sai số của phép đo.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Nâng cao kĩ năng làm thí nghiệm, thu thập số liệu, xử lý và phân tích số liệu, vẽ đồ thị, viết kết quả hợp lý và lập báo cáo thí nghiệm đúng thời gian.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Rèn luyện năng lực tư duy thực nghiệm; biết phân tích ưu nhược điểm của các phương án TN và chọn ra phương án tối ưu để tiến hành thí nghiệm; khả năng làm việc theo nhóm.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Tính được g và sai số của phép đo g dựa vào số liệu đo đạc.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            },
+            {
+              "name": "Biết cách thực hành xác định sai số dụng cụ, sai số ngẫu nhiên.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Biết tính sai số của phép đo trực tiếp, sai số phép đo gián tiếp.",
+              "cognitiveLevel": "Recognize",
+              "index": 11
+            },
+            {
+              "name": "Biết cách viết đúng kết quả phép đo, với số các chữ số có nghĩa cần thiết.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Chuyển động ném",
+          "knowledge": [
+            {
+              "name": "Nhận biết và nêu được ví dụ về một chuyển động ném (ném ngang và ném xiên);",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Phân tích được chuyển động ném (ném ngang và ném xiên) thành hai chuyển động thành phần vuông góc với nhau.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Viết được các phương trình của các chuyển động thành phần.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Nhận ra điểm sai và chỉnh sửa được nhận thức về chuyển động ném (nếu có).",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Vận dụng được kiến thức về sự rơi tự do và chuyển động thẳng đều vào việc tìm hiểu các chuyển động thành phần của chuyển động ném.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            },
+            {
+              "name": "Vẽ được sơ đồ biểu diễn các chuyển động thành phần của chuyển động ném ngang.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Đưa ra được cách đẩy tạ để tạ bay xa nhất.",
+              "cognitiveLevel": "Recognize",
+              "index": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Động lực học",
+      "lessons": [
+        {
+          "name": "Bài 13: Tổng hợp và phân tích lực. Cân bằng lực",
+          "knowledge": [
+            {
+              "name": "Nêu được quy tắc tổng hợp phân tích lực",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phát biểu được quy tắc hình bình hành. Vẽ được hình vẽ thể hiện quy tắc này",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khái niệm về các lực cân bằng, không cân bằng.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Định luật 1 Newton",
+          "knowledge": [
+            {
+              "name": "Nhận biết lực không phải là yếu tố cần thiết để duy trì chuyển động của vật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phát biểu được định luật 1 Newton.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được quán tính là một tính chất của các vật, thể hiện xu hướng bảo toàn vận tốc (cả về hướng và độ lớn) ngay cả khi không có lực tác dụng vào vật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được ví dụ về quán tính trong một số hiện tượng thực tế, trong đó một số trường hợp quán tính có lợi, một só trường hợp quán tính có hại.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết và trình được đề tài quán tính trong các vụ tai nạn giao thông và cách phòng tránh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Định luật 2 Newton",
+          "knowledge": [
+            {
+              "name": "Phát biểu và viết được công thức của định luật 2 Newton. Vận dụng được vào những bài toán đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Định luật 3 Newton",
+          "knowledge": [
+            {
+              "name": "Phát biểu được định luật 3 Newton. Nêu được rằng tác dụng trong tự nhiên luôn là tác dụng tương hỗ (xảy ra theo hai chiều ngược nhau).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm được các ví dụ thực tế minh hoạ cho sự tác dụng tương hỗ giữa các vật.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được định luật 3 Newton để giải thích một số hiện tượng thực tế.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được các lực xuất hiện trong một hiện tượng thực tế. Chỉ ra được những cặp lực trực đối cân bằng và không cân bằng.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Trọng lực và lực căng",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm, công thức tính, đặc điểm của trọng lực, lực căng dây.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biểu diễn được trọng lực, lực căng dây trên hình vẽ",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân biệt được trọng lực và trọng lượng",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Lực ma sát",
+          "knowledge": [
+            {
+              "name": "Nêu được ví dụ về lực ma sát nghỉ, ma sát trượt trong thực tế",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nêu được ví dụ về lợi ích và tác hại của lực ma sát trong đời sống.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Viết và vận dụng được công thức về độ lớn của lực ma sát.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Thực nghiệm, quan sát thí nghiệm, rút ra kết luận những đặc điểm của lực ma sát trượt.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: thu thập, phân tích thông tin và thực hiện được nhiệm vụ học tập, phát hiện vấn đề cần trao đổi.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Lực cản và lực nâng",
+          "knowledge": [
+            {
+              "name": "Áp dụng kiến thức vào làm bài tập cũng như vận dụng sáng tạo trong các tình huống thực tế",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Phát hiện được khi một vật chuyển động trong chất lưu thì chịu tác dụng của lực cản và lực nâng.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Biểu diễn được bằng hình vẽ lực cản, lực nâng khi một vật chuyển động trong chất lưu.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Kết luận được độ lớn lực cản lực nâng phụ thuộc vào hình dạng và tốc độ.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Phân biệt được lực đẩy Archimede với lực nâng mà chất lưu tác dụng lên vật chuyển động.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Một số ví dụ về cách giải các bài toán thuộc phần động lực học",
+          "knowledge": [
+            {
+              "name": "Nắm được các bước giải bài toán thuộc phần động lực học.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thành thạo phép phân tích lực, phép chiếu một véc-tơ lên một trục tọa độ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Làm được các bài tập thuộc phần động lực học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Moment lực. Cân bằng của vật rắn",
+          "knowledge": [
+            {
+              "name": "Lấy được các ví dụ thực tế để nêu lên ý nghĩa của đại lượng moment lực.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phát biểu được định nghĩa và viết được công thức tính moment lực. Vận dụng được công thức đó trong trường hợp đơn giản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Qua thí nghiệm, rút ra được quy tắc moment lực. Vận dụng được quy tắc moment cho một số trường hợp đơn giản trong thực tế.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được định nghĩa ngẫu lực, viết được công thức tính moment của ngẫu lực; Nêu được tác dụng của ngẫu lực lên một vật chỉ làm quay vật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thảo luận để rút ra được điều kiện để vật cân bằng: lực tổng hợp tác dụng lên vật bằng không và tổng moment lực tác dụng lên vật (đối với một điểm bất kì) bằng không.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Thực hành: Tổng hợp lực",
+          "knowledge": [
+            {
+              "name": "Hiểu được chức năng, cách sử dụng lực kế, thước đo góc, nắm được các dụng cụ thí nghiệm sẽ sử dụng trong bài thực hành.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Thiết kế được phương án hoặc lựa chọn phương án và thực hiện phương án, tổng hợp được hai lực đồng quy và hai lực song song bằng dụng cụ thực hành.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Lắp ráp được dụng cụ thí nghiệm để tổng hợp được hai lực đồng quy và hai lực song song.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Tiến hành thí nghiệm nhanh, chính xác.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Giải quyết được những nhiệm vụ học tập một cách độc lập, theo nhóm và thể hiện sự sáng tạo.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Năng lượng, công, công suất",
+      "lessons": [
+        {
+          "name": "Bài 23: Năng lượng. Công cơ học",
+          "knowledge": [
+            {
+              "name": "Xác định được các dạng khác nhau của năng lượng và sự chuyển hóa giữa các dạng năng lượng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được định luật bảo toàn năng lượng và ví dụ về sự bảo toàn năng lượng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phát biểu được định nghĩa, viết được biểu thức tính công bằng tích của lực tác dụng và độ dịch chuyển theo phương của lực.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được đơn vị đo công là đơn vị đo năng lượng (với 1J = 1N.1m).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được vai trò của lực sinh công đối với chuyển động của vật bị lực này tác dụng: công kéo; công cản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được rằng sinh công là một trong số các cách chuyển hóa năng lượng.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Công suất",
+          "knowledge": [
+            {
+              "name": "Phát biểu được định nghĩa về công suất, viết được công thức tính và biết được đơn vị đo của công suất.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được ý nghĩa vật lý của công suất chính là tốc độ sinh công.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng được biểu thức liên hệ giữa công suất với lực và vận tốc vào một số tình huống cụ thể trong đời sống.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Động năng, thế năng",
+          "knowledge": [
+            {
+              "name": "Phát biểu được định nghĩa, viết được công thức tính và biết được đơn vị đo của động năng, thế năng.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Hiểu được đơn vị đo của động năng và thế năng.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Vận dụng được biểu thức liên hệ giữa công thực hiện lên vật để vật có động năng, thế năng.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Nêu được nhiều ý tưởng mới, phát hiện và nêu được tình huống có vấn đề trong học tập, trong cuộc sống.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Cơ năng và định luật bảo toàn cơ năng",
+          "knowledge": [
+            {
+              "name": "Phân tích được sự chuyển hóa qua lại giữa động năng và thế năng.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Phát biểu được định nghĩa cơ năng và đơn vị đo cơ năng.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Viết được công thức tính cơ năng của vật trong trường trọng lực.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Vận dụng được sự chuyển hóa qua lại giữa động năng, thế năng và định luật bảo toàn cơ năng vào một số tình huống thực tế.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Hiệu suất",
+          "knowledge": [
+            {
+              "name": "Năng lượng có ích, năng lượng hao phí",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Khái niệm hiệu suất.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Động lượng",
+      "lessons": [
+        {
+          "name": "Bài 28: Động lượng",
+          "knowledge": [
+            {
+              "name": "Từ tình huống thực tế, thảo luận để nêu được ý nghĩa vật lí và định nghĩa động lượng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phát biểu và viết được công thức liên hệ giữa lực tác dụng lên vật và tốc độ biến thiên của động lượng của một vật (cách diễn đạt khác của định luật II Niu-tơn).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Định luật bảo toàn động lượng",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm và thảo luận, phát biểu được định luật bảo toàn động lượng trong hệ kín.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Vận dụng được định luật bảo toàn trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Thực hiện thí nghiệm và thảo luận được sự thay đổi năng lượng trong trường hợp đơn giản.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án, thực hiện phương án, xác định được tốc độ và đánh giá được động lượng trước và sau va chạm bằng dụng cụ thực hành.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Thực hành: Xác định động lượng của vật trước và sau va chạm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 30: Thực hành: Xác định động lượng của vật trước và sau va chạm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Chuyển động tròn đều",
+      "lessons": [
+        {
+          "name": "Bài 31: Động học của chuyển động tròn đều",
+          "knowledge": [
+            {
+              "name": "Từ tình huống thực tế, thảo luận để nêu được định nghĩa radian và biểu diễn được độ dịch chuyển góc theo radian",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Vận dụng được khái niệm tốc độ góc.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Phân tích, xử lí số liệu và khái quát rút ra kết luận khoa học",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Lực hướng tâm và gia tốc hướng tâm",
+          "knowledge": [
+            {
+              "name": "Nêu được hướng của vectơ gia tốc, và viết được công thức của gia tốc hướng tâm trong chuyển động tròn đều.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được công thức tính lực hướng tâm.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Biến dạng của vật rắn. Áp suất chất lỏng",
+      "lessons": [
+        {
+          "name": "Bài 33: Biến dạng của vật rắn",
+          "knowledge": [
+            {
+              "name": "Thực hiện thí nghiệm đơn giản (hoặc sử dụng tài liệu đa phương tiện), nêu được sự biến dạng kéo, biến dạng nén; mô tả được các đặc tính của lò xo: giới hạn đàn hồi, độ biến dạng, độ cứng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thảo luận để thiết kế phương án hoặc lựa chọn phương án và thực hiện phương án, tìm mối liên hệ giữa lực đàn hồi và độ biến dạng của lò xo. Từ đó phát biểu được định luật Hooke.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng được định luật Hooke trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Khối lượng riêng. Áp suất chất lỏng",
+          "knowledge": [
+            {
+              "name": "Nêu được khối lượng riêng của một chất là khối lượng của một đơn vị thể tích của chất đó.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được khái niệm áp lực và áp suất và công thức của áp suất.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thành lập và vận dụng được phương trình Δp = ρgΔh trong một số trường hợp đơn giản; đề xuất thiết kế được mô hình minh hoạ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

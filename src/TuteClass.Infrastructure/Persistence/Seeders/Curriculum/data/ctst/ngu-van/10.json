@@ -1,0 +1,823 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "ngu-van",
+  "grade": 10,
+  "programLabel": "Ngữ văn",
+  "chapters": [
+    {
+      "name": "Tập 1 – Bài 1: Tạo lập thế giới",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thần Trụ trời",
+          "knowledge": [
+            {
+              "name": "Thần Trụ trời",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Prô-mê-tê và loài người",
+          "knowledge": [
+            {
+              "name": "Prô-mê-tê và loài người",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Đi san mặt đất",
+          "knowledge": [
+            {
+              "name": "Đi san mặt đất",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Cuộc tu bổ lại các giống vật",
+          "knowledge": [
+            {
+              "name": "Cuộc tu bổ lại các giống vật",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận phân tích, đánh giá một truyện kể",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận phân tích, đánh giá một truyện kể",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Giới thiệu, đánh giá về nội dung và nghệ thuật của một truyện kể",
+          "knowledge": [
+            {
+              "name": "Giới thiệu, đánh giá về nội dung và nghệ thuật của một truyện kể",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nghe và nhận xét bài nói giới thiệu một truyện kể",
+          "knowledge": [
+            {
+              "name": "Nghe và nhận xét bài nói giới thiệu một truyện kể",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 2: Sống cùng kí ức của cộng đồng",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Đăm Săn chiến thắng Mtao Mxây",
+          "knowledge": [
+            {
+              "name": "Đăm Săn chiến thắng Mtao Mxây",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Gặp Ka-Ríp và Xi-La",
+          "knowledge": [
+            {
+              "name": "Gặp Ka-Ríp và Xi-La",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ngôi nhà truyền thống của người Ê-đê",
+          "knowledge": [
+            {
+              "name": "Ngôi nhà truyền thống của người Ê-đê",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đăm Săn đi chinh phục nữ thần Mặt Trời",
+          "knowledge": [
+            {
+              "name": "Đăm Săn đi chinh phục nữ thần Mặt Trời",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận về một vấn đề xã hội",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thuyết trình về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Thuyết trình về một vấn đề xã hội",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 3: Giao cảm với thiên nhiên",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Hương Sơn phong cảnh",
+          "knowledge": [
+            {
+              "name": "Hương Sơn phong cảnh",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thơ Duyên",
+          "knowledge": [
+            {
+              "name": "Thơ Duyên",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Lời má năm xưa",
+          "knowledge": [
+            {
+              "name": "Lời má năm xưa",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Nắng đã hanh rồi",
+          "knowledge": [
+            {
+              "name": "Nắng đã hanh rồi",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận phân tích, đánh giá một bài thơ",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận phân tích, đánh giá một bài thơ",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Giới thiệu, đánh giá về nội dung và nghệ thuật của một bài thơ",
+          "knowledge": [
+            {
+              "name": "Giới thiệu, đánh giá về nội dung và nghệ thuật của một bài thơ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 4: Những di sản văn hóa",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tranh Đông Hồ – nét tinh hoa của văn hóa dân gian Việt Nam",
+          "knowledge": [
+            {
+              "name": "Tranh Đông Hồ – nét tinh hoa của văn hóa dân gian Việt Nam",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nhà hát cải lương Trần Hữu Trang khánh thành phòng truyền thống",
+          "knowledge": [
+            {
+              "name": "Nhà hát cải lương Trần Hữu Trang khánh thành phòng truyền thống",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Lí ngựa ô ở hai vùng đất",
+          "knowledge": [
+            {
+              "name": "Lí ngựa ô ở hai vùng đất",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Chợ nổi – nét văn hóa sông nước miền Tây",
+          "knowledge": [
+            {
+              "name": "Chợ nổi – nét văn hóa sông nước miền Tây",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết báo cáo kết quả nghiên cứu",
+          "knowledge": [
+            {
+              "name": "Viết báo cáo kết quả nghiên cứu",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Trình bày báo cáo kết quả nghiên cứu",
+          "knowledge": [
+            {
+              "name": "Trình bày báo cáo kết quả nghiên cứu",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nghe và nắm bắt nội dung báo cáo kết quả nghiên cứu",
+          "knowledge": [
+            {
+              "name": "Nghe và nắm bắt nội dung báo cáo kết quả nghiên cứu",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 5: Nghệ thuật truyền thống",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thị Mầu lên chùa",
+          "knowledge": [
+            {
+              "name": "Thị Mầu lên chùa",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Huyện Trìa xử án",
+          "knowledge": [
+            {
+              "name": "Huyện Trìa xử án",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Đàn ghi-ta phím lõm trong dàn nhạc cải lương",
+          "knowledge": [
+            {
+              "name": "Đàn ghi-ta phím lõm trong dàn nhạc cải lương",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Xã trưởng – Mẹ Đốp",
+          "knowledge": [
+            {
+              "name": "Xã trưởng – Mẹ Đốp",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết một bản nội quy hoặc hướng dẫn ở nơi công cộng",
+          "knowledge": [
+            {
+              "name": "Viết một bản nội quy hoặc hướng dẫn ở nơi công cộng",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thảo luận nhóm về một vấn đề có ý kiến khác nhau",
+          "knowledge": [
+            {
+              "name": "Thảo luận nhóm về một vấn đề có ý kiến khác nhau",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 6: Nâng niu kỉ niệm",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Chiếc lá đầu tiên",
+          "knowledge": [
+            {
+              "name": "Chiếc lá đầu tiên",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tây Tiến",
+          "knowledge": [
+            {
+              "name": "Tây Tiến",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Dưới bóng hoàng lan",
+          "knowledge": [
+            {
+              "name": "Dưới bóng hoàng lan",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Nắng mới",
+          "knowledge": [
+            {
+              "name": "Nắng mới",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm trữ tình",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm trữ tình",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Giới thiệu, đánh giá về nội dung và nghệ thuật của một tác phẩm văn học",
+          "knowledge": [
+            {
+              "name": "Giới thiệu, đánh giá về nội dung và nghệ thuật của một tác phẩm văn học",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 7: Anh hùng và nghệ sĩ",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bình Ngô đại cáo",
+          "knowledge": [
+            {
+              "name": "Bình Ngô đại cáo",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thư lại dụ Vương Thông",
+          "knowledge": [
+            {
+              "name": "Thư lại dụ Vương Thông",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bảo kính cảnh giới – bài 43",
+          "knowledge": [
+            {
+              "name": "Bảo kính cảnh giới – bài 43",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Dục Thúy sơn",
+          "knowledge": [
+            {
+              "name": "Dục Thúy sơn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nguyễn Trãi – nhà ngoại giao, nhà hiền triết, nhà thơ",
+          "knowledge": [
+            {
+              "name": "Nguyễn Trãi – nhà ngoại giao, nhà hiền triết, nhà thơ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm",
+          "knowledge": [
+            {
+              "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Trình bày ý kiến về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Trình bày ý kiến về một vấn đề xã hội",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 8: Đất nước và con người",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Đất rừng phương Nam",
+          "knowledge": [
+            {
+              "name": "Đất rừng phương Nam",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Giang",
+          "knowledge": [
+            {
+              "name": "Giang",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Xuân về",
+          "knowledge": [
+            {
+              "name": "Xuân về",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Buổi học cuối cùng",
+          "knowledge": [
+            {
+              "name": "Buổi học cuối cùng",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm tự sự hoặc kịch",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm tự sự hoặc kịch",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Giới thiệu, đánh giá một tác phẩm tự sự hoặc kịch",
+          "knowledge": [
+            {
+              "name": "Giới thiệu, đánh giá một tác phẩm tự sự hoặc kịch",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 9: Khát vọng độc lập và tự do",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn",
+          "knowledge": [
+            {
+              "name": "Tri thức ngữ văn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Hịch tướng sĩ",
+          "knowledge": [
+            {
+              "name": "Hịch tướng sĩ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nam quốc sơn hà",
+          "knowledge": [
+            {
+              "name": "Nam quốc sơn hà",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Đất nước",
+          "knowledge": [
+            {
+              "name": "Đất nước",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tôi có một giấc mơ",
+          "knowledge": [
+            {
+              "name": "Tôi có một giấc mơ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài luận về bản thân",
+          "knowledge": [
+            {
+              "name": "Viết bài luận về bản thân",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thuyết trình về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Thuyết trình về một vấn đề xã hội",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập",
+          "knowledge": [
+            {
+              "name": "Ôn tập",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Ôn tập cuối học kì II",
+      "lessons": [
+        {
+          "name": "Ôn tập cuối học kì II",
+          "knowledge": [
+            {
+              "name": "Ôn tập cuối học kì II",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

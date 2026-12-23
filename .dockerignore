@@ -5,7 +5,10 @@
 **/.vscode/
 **/.idea/
 **/.git/
-**/tests/
+**/.env
+**/.env.*
+!**/.env.example
+
 **/*.user
 **/*.suo
 **/appsettings.*.local.json

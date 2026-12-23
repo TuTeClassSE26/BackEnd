@@ -1,0 +1,296 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "sinh-hoc",
+  "grade": 6,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 7: Tế bào",
+      "lessons": [
+        {
+          "name": "Bài 12: Tế bào – đơn vị cơ sở của sự sống",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm tế bào, chức năng của tế bào.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được hình dạng và kích thước của một số loại tế bào.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được cấu tạo tế bào và chức năng mỗi thành phần (ba thành phần chính: màng tế bào, chất tế bào, nhân tế bào); nhận biết được lục lạp là bào quan thực hiện chức năng quang hợp ở cây xanh.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được tế bào là đơn vị cấu trúc của sự sống.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân biệt được tế bào động vật, tế bào thực vật; tế bào nhân thực, tế bào nhân, thông qua quan sát hình ảnh.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Dựa vào sơ đồ, nhận biết được sự lớn lên và sinh sản của tế bào.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được ý nghĩa của sự lớn lên và sinh sản của tế bào.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hành quan sát tế bào lớn bằng mắt thường và tế bào nhỏ dưới kính lúp và kính hiển vi quang học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Từ tế bào đến cơ thể",
+          "knowledge": [
+            {
+              "name": "Nhận biết được cơ thể đơn bào và cơ thể đa bào và lấy được các ví dụ minh hoạ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nếu được quan hệ giữa tế bào, mô, cơ quan, hệ cơ quan và cơ thể.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được các khái niệm mô, cơ quan, hệ cơ quan, cơ thể và lấy được các ví dụ minh hoạ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết và vẽ được hình sinh vật đơn bào, mô tả được các cơ quan cấu tạo cây xanh và cơ thể người.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 8: Đa dạng thế giới sống",
+      "lessons": [
+        {
+          "name": "Bài 14: Phân loại thế giới sống",
+          "knowledge": [
+            {
+              "name": "Nêu được sự cần thiết của việc phân loại thế giới sống",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Dựa vào sơ đồ, nhận biết được 5 giới của thế giới sống. Lấy được ví dụ minh họa cho mỗi giới.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Dựa vào sơ đồ, phân biệt được các nhóm theo trật tự: loài, chi, họ, bộ, lớp, ngành, giới.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Lấy được ví dụ chứng minh sự đa dạng về số lượng loài và môi trường sống của sinh vật.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được tên địa phương và tên khoa học của sinh vật.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Khóa lưỡng phân",
+          "knowledge": [
+            {
+              "name": "Nhận biết được cách xây dựng khóa lưỡng phân trong phân loại một số nhóm sinh vật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hành xây dựng được khóa lưỡng phân với đối tượng sinh vật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Virus và vi khuẩn",
+          "knowledge": [
+            {
+              "name": "Quan sát hình ảnh mô tả được hình dạng, cấu tạo đơn giản của virus, vi khuẩn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân biệt được virus và vi khuẩn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được sự đa dạng về hình thái của vi khuẩn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được một số bệnh do virus, bệnh do vi khuẩn gây nên và cách phòng, chống bệnh do virus và vi khuẩn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng được hiểu biết về virus và vi khuẩn để giải thích một số hiện tượng trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Đa dạng nguyên sinh vật",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số nguyên sinh vật như tảo lục đơn bào, tảo silic, trùng roi trùng giày, trùng biến hình thông qua quan sát hình ảnh, mẫu vật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được sự đa dạng và vai trò của nguyên sinh vật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được một số bệnh, cách phòng và chống bệnh do nguyên sinh vật gây nên.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Quan sát và vẽ được hình nguyên sinh vật dưới kính lúp hoặc kính hiển vi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Đa dạng nấm",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số đại diện nấm thông qua quan sát hình ảnh, mẫu vật (nấm đơn bào, đa bào. Một số đại diện phổ biến: nấm đảm, nấm túi,...). ;",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Dựa vào hình thái, trình bày được sự đa dạng của nấm.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được vai trò của nấm trong tự nhiên và trong cuộc sống (nấm được trồng làm thức ăn, dùng làm thuốc,...).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được một số bệnh do nấm gây ra. Trình bày được cách phòng và chống bệnh do nấm gây ra.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng được hiểu biết về nấm để giải thích một số hiện tượng trong đời sống như kỹ thuật trồng nấm, nấm ăn được, nấm độc,...",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thông qua thực hành, quan sát và vẽ được hình nấm (quan sát bằng mắt thường hoặc kính lúp).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Đa dạng thực vật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Đa dạng thực vật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Vai trò của thực vật trong đời sống và trong tự nhiên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Vai trò của thực vật trong đời sống và trong tự nhiên.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Thực hành phân chia các nhóm thực vật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: Thực hành phân chia các nhóm thực vật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Đa dạng động vật không xương sống",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các nhóm động vật không xương sống. Gọi tên được một số động vật không xương sống điển hình.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được một số lợi ích và tác hại của động vật không xương sống trong đời sống.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Quan sát hoặc chụp ảnh được một số động vật không xương sống ngoài thiên nhiên và gọi tên được một số con vật điển hình.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Đa dạng động vật có xương sống",
+          "knowledge": [
+            {
+              "name": "Phân biệt được hai nhóm động vật không xương sống và động vật có xương sống",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được các nhóm động vật có xương sống, gọi tên được một số động vật có xương sống điển hình.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được một số lợi ích và tác hại của động vật có xương sống trong đời sống.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Quan sát (hoặc chụp ảnh) được một số động vật có xương sống ngoài thiên nhiên và gọi tên được một số con vật điển hình.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Đa dạng sinh học",
+          "knowledge": [
+            {
+              "name": "Nêu được vai trò của đa dạng sinh học trong tự nhiên và trong thực tiễn",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được vì sao cần bảo vệ đa dạng sinh học",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Tìm hiểu sinh vật ngoài thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Thực hiện được một số phương pháp tìm hiểu sinh vật ngoài thiên nhiên: quan sát bằng mắt thường, kính lúp, ống nhòm; ghi chép, đo đếm, nhận xét và rút ra kết luận.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được vai trò của sinh vật trong tự nhiên (Ví dụ: cây bóng mát, điều hoà khí hậu, làm sạch môi trường, làm thức ăn cho động vật,...",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sử dụng được khoá lưỡng phân để phân loại một số nhóm sinh vật.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Quan sát và phân biệt được một số nhóm thực vật ngoài thiên nhiên.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Chụp ảnh và làm được bộ sưu tập ảnh về các nhóm sinh vật (thực vật, động vật có xương sống, động vật không xương sống).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Làm và trình bày được báo cáo đơn giản về kết quả tìm hiểu sinh vật ngoài thiên nhiên.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

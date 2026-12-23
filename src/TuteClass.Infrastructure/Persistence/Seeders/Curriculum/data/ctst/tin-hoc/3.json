@@ -1,0 +1,182 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tin-hoc",
+  "grade": 3,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề A: Máy tính và em",
+      "lessons": [
+        {
+          "name": "Bài 1: Thông tin và quyết định",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Thông tin và quyết định.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Xử lí thông tin",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Xử lí thông tin.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Máy tính - những người bạn mới",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Máy tính - những người bạn mới.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Làm việc với máy tính",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Làm việc với máy tính.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Tập gõ bàn phím",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Tập gõ bàn phím.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề B: Mạng máy tính và internet",
+      "lessons": [
+        {
+          "name": "Bài 6: Xem tin và giải trí trên internet",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Xem tin và giải trí trên internet.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề C: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 7: Sắp xếp để dễ tìm",
+          "knowledge": [
+            {
+              "name": "Sắp xếp để dễ tìm",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Làm quen với thư mục",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Làm quen với thư mục.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 9: Lưu trữ, trao đổi, bảo vệ thông tin của em và gia đình",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Lưu trữ, trao đổi, bảo vệ thông tin của em và gia đình.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 10: Trang trình chiếu của em",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Trang trình chiếu của em.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11A: Hệ mặt trời",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11A: Hệ mặt trời.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11B: Luyện tập sử dụng chuột máy tính",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11B: Luyện tập sử dụng chuột máy tính.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 12: Thực hiện công việc theo các bước",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Thực hiện công việc theo các bước.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Chia việc lớn thành việc nhỏ để giải quết",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Chia việc lớn thành việc nhỏ để giải quết.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Thực hiện công việc theo điều kiện",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Thực hiện công việc theo điều kiện.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Nhiệm vụ của em và sự trợ giúp của máy tính",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Nhiệm vụ của em và sự trợ giúp của máy tính.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

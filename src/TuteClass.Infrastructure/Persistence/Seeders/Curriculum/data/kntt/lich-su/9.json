@@ -1,0 +1,388 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "lich-su",
+  "grade": 9,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chương 1: Thế giới từ năm 1918 đến năm 1945",
+      "lessons": [
+        {
+          "name": "Bài 1: Nước Nga và Liên Xô từ năm 1918 đến năm 1945",
+          "knowledge": [
+            {
+              "name": "Nêu được những nét chính về nước Nga trước khi Liên Xô được thành lập.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được những thành tựu và chỉ ra được hạn chế của công cuộc xây dựng chủ nghĩa xã hội ở Liên Xô.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Châu Âu và nước Mỹ từ năm 1918 đến năm 1945",
+          "knowledge": [
+            {
+              "name": "Trình bày được những nét chính về: phong trào cách mạng và sự thành lập Quốc tế Cộng sản; đại suy thoái kinh tế 1929 - 1933; sự hình thành chủ nghĩa phát xít ở châu Âu.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được tình hình chính trị và sự phát triển kinh tế của nước Mỹ giữa hai cuộc chiến tranh thế giới.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Châu Á từ năm 1918 đến năm 1945",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Châu Á từ năm 1918 đến năm 1945.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Chiến tranh thế giới thứ hai (1939 - 1945)",
+          "knowledge": [
+            {
+              "name": "Trình bày được nguyên nhân và diễn biến chủ yếu của Chiến tranh thế giới thứ hai.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được hậu quả của Chiến tranh thế giới thứ hai đối với lịch sử nhân loại.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được nguyên nhân thắng lợi, ý nghĩa lịch sử, vai trò của Liên Xô và các nước Đồng minh trong chiến thắng chủ nghĩa phát xít.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Việt Nam từ năm 1918 đến năm 1945",
+      "lessons": [
+        {
+          "name": "Bài 5: Phong trào dân tộc dân chủ trong những năm 1918 - 1930",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Phong trào dân tộc dân chủ trong những năm 1918 - 1930.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam",
+          "knowledge": [
+            {
+              "name": "Nêu được những nét chính về hoạt động của Nguyễn Ái Quốc trong những năm 1918 – 1930.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được quá trình và ý nghĩa của việc thành lập Đảng Cộng sản Việt Nam; đánh giá được vai trò của Nguyễn Ái Quốc trong quá trình thành lập Đảng Cộng sản Việt Nam.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Phong trào cách mạng Việt Nam thời kì 1930 - 1939",
+          "knowledge": [
+            {
+              "name": "Mô tả được những nét chủ yếu của phong trào cách mạng giai đoạn 1930 - 1931 và 1936 - 1939.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Cách mạng tháng Tám năm 1945",
+          "knowledge": [
+            {
+              "name": "Nêu được tình hình Việt Nam dưới ách thống trị của Pháp - Nhật Bản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được sự chuẩn bị của nhân dân Việt Nam tiến tới khởi nghĩa giành chính quyền: chuyển hướng chiến lược của Đảng Cộng sản Đông Dương; sự ra đời của Mặt trận Việt Minh; cao trào kháng Nhật cứu nước.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được diễn biến chính của Cách mạng tháng Tám năm 1945 và sự ra đời của nước Việt Nam Dân chủ Cộng hoà.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được nguyên nhân thắng lợi, ý nghĩa lịch sử của Cách mạng tháng Tám năm 1945 và đánh giá được vai trò của Đảng Cộng sản Đông Dương trong Cách mạng tháng Tám năm 1945.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Thế giới từ năm 1945 đến năm 1991",
+      "lessons": [
+        {
+          "name": "Bài 9: Chiến tranh lạnh (1947 – 1989)",
+          "knowledge": [
+            {
+              "name": "Nhận biết được nguyên nhân, những biểu hiện và hậu quả của Chiến tranh lạnh.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Liên Xô và Đông Âu từ năm 1945 đến năm 1991",
+          "knowledge": [
+            {
+              "name": "Trình bày được tình hình chính trị, kinh tế, xã hội, văn hoá của Liên Xô và Đông Âu từ năm 1945 đến năm 1991.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được sự sụp đổ của chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Nước Mỹ và Tây Âu từ năm 1945 đến năm 1991",
+          "knowledge": [
+            {
+              "name": "Nêu được những nét chính về chính trị, kinh tế của nước Mỹ và các nước Tây Âu từ năm 1945 đến năm 1991.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Khu vực Mỹ La-tinh và châu Á từ năm 1945 đến năm 1991",
+          "knowledge": [
+            {
+              "name": "Mô tả được đôi nét về các nước Mỹ La-tinh từ năm 1945 đến năm 1991.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được một cách khái quát về cách mạng Cu-ba và đánh giá được kết quả công cuộc xây dựng chủ nghĩa xã hội ở Cu-ba.",
+              "cognitiveLevel": "ApplyHigh"
+            },
+            {
+              "name": "Giới thiệu được những nét chính về Nhật Bản, Trung Quốc, Ấn Độ từ năm 1945 đến năm 1991.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được cuộc đấu tranh giành độc lập dân tộc và quá trình phát triển của các nước Đông Nam Á, sự hình thành và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Việt Nam từ năm 1945 đến năm 1975",
+      "lessons": [
+        {
+          "name": "Bài 13: Việt Nam trong năm đầu sau Cách mạng tháng Tám năm 1945",
+          "knowledge": [
+            {
+              "name": "Nhận biết được những biện pháp chủ yếu để xây dựng và củng cố chính quyền cách mạng, giải quyết những khó khăn về kinh tế, văn hoá, giáo dục, quân sự,... trong năm đầu sau Cách mạng tháng Tám năm 1945.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được những nét chính về cuộc kháng chiến chống thực dân Pháp xâm lược của nhân dân Nam Bộ.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1946 - 1950",
+          "knowledge": [
+            {
+              "name": "Giải thích được nguyên nhân bùng nổ cuộc kháng chiến toàn quốc chống thực dân Pháp xâm lược (1946).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết và giải thích được đường lối cuộc kháng chiến chống thực dân Pháp xâm lược của Đảng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Mô tả được những thắng lợi tiêu biểu trên mặt trận chính trị, ngoại giao, kinh tế, văn hoá, quân sự,... trong cuộc kháng chiến chống thực dân Pháp giai đoạn 1946 - 1950.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1951 – 1954",
+          "knowledge": [
+            {
+              "name": "Mô tả được những thắng lợi tiêu biểu trên mặt trận chính trị, kinh tế, văn hoá, quân sự, ngoại giao,... trong cuộc kháng chiến chống thực dân Pháp giai đoạn 1951 - 1954.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được ý nghĩa lịch sử và nguyên nhân thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945 - 1954).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1954 – 1965",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được những thành tựu tiêu biểu trong công cuộc xây dựng miền Bắc xã hội chủ nghĩa (hoàn thành cải cách ruộng đất, khôi phục và phát triển kinh tế, chi viện cho cách mạng miền Nam,...).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được những thắng lợi tiêu biểu về quân sự của nhân dân miền Nam trong kháng chiến chống Mỹ, cứu nước giai đoạn 1954 - 1965 (phong trào Đồng khởi, đánh bại chiến lược “Chiến tranh đặc biệt”).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được những thành tựu tiêu biểu trong công cuộc xây dựng xã hội chủ nghĩa ở miền Bắc giai đoạn 1965 - 1975 (chi viện cho miền Nam, chống chiến tranh phá hoại của đế quốc Mỹ,.).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được những thắng lợi tiêu biểu về quân sự của nhân dân miền Nam trong kháng chiến chống Mỹ, cứu nước giai đoạn 1965 - 1975 (đánh bại các chiến lược “Chiến tranh cục bộ” và “Việt Nam hoá chiến tranh của Mỹ”, Tổng tiến công nổi dậy năm 1968, 1972;…",
+              "requirement": "Mô tả được những thắng lợi tiêu biểu về quân sự của nhân dân miền Nam trong kháng chiến chống Mỹ, cứu nước giai đoạn 1965 - 1975 (đánh bại các chiến lược “Chiến tranh cục bộ” và “Việt Nam hoá chiến tranh của Mỹ”, Tổng tiến công nổi dậy năm 1968, 1972; Chiến dịch Hồ Chí Minh năm 1975,.).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được nguyên nhân thắng lợi và ý nghĩa lịch sử của cuộc kháng chiến chống Mỹ, cứu nước.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Thế giới từ năm 1991 đến nay",
+      "lessons": [
+        {
+          "name": "Bài 18: Trật tự thế giới mới từ năm 1991 đến nay. Liên bang Nga và nước Mỹ từ năm 1991 đến nay",
+          "knowledge": [
+            {
+              "name": "Nhận biết được xu hướng và sự hình thành trật tự thế giới mới sau Chiến tranh lạnh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được tình hình chính trị, kinh tế của Liên bang Nga từ năm 1991 đến nay.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tình hình chính trị, kinh tế của nước Mỹ từ năm 1991 đến nay.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Châu Á từ năm 1991 đến nay",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được sự phát triển kinh tế - xã hội của các nước Đông Bắc Á (Trung Quốc, Nhật Bản, Hàn Quốc) từ năm 1991 đến nay.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được quá trình phát triển của ASEAN từ năm 1991 đến nay và những nét chính của Cộng đồng ASEAN.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Việt Nam từ năm 1976 đến nay",
+      "lessons": [
+        {
+          "name": "Bài 20: Việt Nam từ năm 1976 đến nay",
+          "knowledge": [
+            {
+              "name": "Trình bày được sự thống nhất đất nước về mặt nhà nước, cuộc đấu tranh bảo vệ Tổ quốc ở vùng biên giới Tây Nam và vùng biên giới phía Bắc trong những năm 1975 - 1989, đấu tranh bảo vệ chủ quyền biển đảo sau năm 1975.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được tình hình chính trị, kinh tế, xã hội Việt Nam trong những năm 1976 - 1985.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được nguyên nhân, nội dung đường lối của Đảng và những thành tựu tiêu biểu của công cuộc Đổi mới đất nước từ 1986 đến 1991 (trên các lĩnh vực kinh tế, chính trị, xã hội, văn hóa, quốc phòng, an ninh,…).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đánh giá được thành tựu và hạn chế trong việc thực hiện đường lối Đổi mới.",
+              "cognitiveLevel": "ApplyHigh"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Cách mạng khoa học – kĩ thuật và xu thế toàn cầu hoá",
+          "knowledge": [
+            {
+              "name": "Mô tả được những thành tựu chủ yếu của cách mạng khoa học - kĩ thuật trên thế giới và ảnh hưởng của cuộc cách mạng đó đến Việt Nam.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được những nét cơ bản về xu hướng toàn cầu hoá và đánh giá được tác động của toàn cầu hoá đối với thế giới và Việt Nam.",
+              "cognitiveLevel": "ApplyHigh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề chung Lịch Sử & Địa Lí 9 Kết nối tri thức",
+      "lessons": [
+        {
+          "name": "Chủ đề chung Lịch Sử & Địa Lí 9 Kết nối tri thức",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề chung Lịch Sử & Địa Lí 9 Kết nối tri thức.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 1: Đô thị: Lịch sử và hiện tại",
+      "lessons": [
+        {
+          "name": "Chủ đề 1: Đô thị: Lịch sử và hiện tại",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 1: Đô thị: Lịch sử và hiện tại.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Văn minh châu thổ sông Hồng và sông Cửu Long",
+      "lessons": [
+        {
+          "name": "Chủ đề 2: Văn minh châu thổ sông Hồng và sông Cửu Long",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 2: Văn minh châu thổ sông Hồng và sông Cửu Long.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+      "lessons": [
+        {
+          "name": "Chủ đề 3: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 3: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

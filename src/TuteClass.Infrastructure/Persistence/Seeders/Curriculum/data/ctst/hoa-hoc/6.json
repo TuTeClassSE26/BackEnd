@@ -1,0 +1,177 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "hoa-hoc",
+  "grade": 6,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Mở đầu",
+      "lessons": [
+        {
+          "name": "Bài 1: Giới thiệu về khoa học tự nhiên",
+          "knowledge": [
+            {
+              "name": "Bài 1: Giới thiệu về khoa học tự nhiên",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên",
+          "knowledge": [
+            {
+              "name": "Bài 2: Các lĩnh vực chủ yếu của khoa học tự nhiên",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Quy định an toàn trong phòng thực hành. Giới thiệu một số dụng cụ đo – Sử dụng kính lúp và kính hiển vi quang học",
+          "knowledge": [
+            {
+              "name": "Bài 3: Quy định an toàn trong phòng thực hành. Giới thiệu một số dụng cụ đo – Sử dụng kính lúp và kính hiển vi quang học",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Các thể của chất",
+      "lessons": [
+        {
+          "name": "Bài 8: Sự đa dạng và các thể cơ bản của chất. Tính chất của chất",
+          "knowledge": [
+            {
+              "name": "Bài 8: Sự đa dạng và các thể cơ bản của chất. Tính chất của chất",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập chủ đề 2",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Oxygen và không khí",
+      "lessons": [
+        {
+          "name": "Bài 9: Oxygen",
+          "knowledge": [
+            {
+              "name": "Bài 9: Oxygen",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Không khí và bảo vệ môi trường không khí",
+          "knowledge": [
+            {
+              "name": "Bài 10: Không khí và bảo vệ môi trường không khí",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập chủ đề 3",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Một số vật liệu, nhiên liệu, nguyên liệu, lương thực – thực phẩm thông dụng",
+      "lessons": [
+        {
+          "name": "Bài 11: Một số vật liệu thông dụng",
+          "knowledge": [
+            {
+              "name": "Bài 11: Một số vật liệu thông dụng",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Nhiên liệu và an ninh năng lượng",
+          "knowledge": [
+            {
+              "name": "Bài 12: Nhiên liệu và an ninh năng lượng",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Một số nguyên liệu",
+          "knowledge": [
+            {
+              "name": "Bài 13: Một số nguyên liệu",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Một số lương thực – thực phẩm",
+          "knowledge": [
+            {
+              "name": "Bài 14: Một số lương thực – thực phẩm",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập chủ đề 4",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Chất tinh khiết – Hỗn hợp. Phương pháp tách các chất",
+      "lessons": [
+        {
+          "name": "Bài 15: Chất tinh khiết – Hỗn hợp",
+          "knowledge": [
+            {
+              "name": "Bài 15: Chất tinh khiết – Hỗn hợp",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Một số phương pháp tách chất ra khỏi hỗn hợp",
+          "knowledge": [
+            {
+              "name": "Bài 16: Một số phương pháp tách chất ra khỏi hỗn hợp",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập chủ đề 5",
+          "knowledge": [
+            {
+              "name": "Ôn tập chủ đề 5",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

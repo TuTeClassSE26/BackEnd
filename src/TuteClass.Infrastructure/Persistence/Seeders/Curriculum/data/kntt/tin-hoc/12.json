@@ -1,0 +1,621 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "tin-hoc",
+  "grade": 12,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Máy tính và xã hội tri thức",
+      "lessons": [
+        {
+          "name": "Bài 1: Làm quen với Trí tuệ nhân tạo",
+          "knowledge": [
+            {
+              "name": "Khái niệm Trí tuệ nhân tạo (AI).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Một số ứng dụng điển hình của AI.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Trí tuệ nhân tạo trong khoa học và đời sống",
+          "knowledge": [
+            {
+              "name": "AI và sự phát triển của một số lĩnh vực khoa học và đời sống.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Hệ thống AI có tri thức, có khả năng suy luận và khả năng học,...",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Mặt trái của sự phát triển AI.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Mạng máy tính và internet",
+      "lessons": [
+        {
+          "name": "Bài 3: Một số thiết bị mạng thông dụng",
+          "knowledge": [
+            {
+              "name": "Biết được một số các thiết bị mạng thông dụng và chức năng của chúng.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Giao thức mạng",
+          "knowledge": [
+            {
+              "name": "Hiểu và mô tả sơ lược được được vai trò và chức năng của giao thức mạng nói chung và giao thức TCP/IP nói riêng",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thực hành chia sẻ tài nguyên trên mạng",
+          "knowledge": [
+            {
+              "name": "Biết các nguyên tắc và kĩ năng chia sẻ tài nguyên trong mạng cục bộ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 6: Giao tiếp và ứng xử trong không gian mạng",
+          "knowledge": [
+            {
+              "name": "Khái niệm không gian mạng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ưu điểm và nhược điểm của giao tiếp trong không gian mạng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính nhân văn trong ứng xử.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 7: HTML và cấu trúc trang web",
+          "knowledge": [
+            {
+              "name": "Khái niệm và chức năng của ngôn ngữ HTML.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Khái niệm thẻ HTML, phần tử HTML.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Cấu trúc trang web.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Phần mềm soạn thảo HTML.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Định dạng văn bản",
+          "knowledge": [
+            {
+              "name": "Cấu trúc khai báo thuộc tính của thẻ.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Các thẻ định dạng văn bản: thẻ định dạng tiêu đề, thẻ định dạng đoạn, thẻ định dạng kiểu chữ, phông chữ.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Tạo danh sách, bảng",
+          "knowledge": [
+            {
+              "name": "Ý nghĩa của danh sách và bảng trong trình bày văn bản.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Cách tạo danh sách và bảng trong trang web",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Tạo liên kết",
+          "knowledge": [
+            {
+              "name": "Khái niệm siêu văn bản, đường dẫn, đường dẫn tương đối và đường dẫn tuyệt đối.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến vào trang web",
+          "knowledge": [
+            {
+              "name": "Các loại tệp tin đa phương tiện có thể chèn vào trang web.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Cách chèn các tệp tin đa phương tiện vào trang web.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Khái niệm khung nội tuyến và ý nghĩa của việc chèn khung nội tuyến trong trang web.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Tạo biểu mẫu",
+          "knowledge": [
+            {
+              "name": "Ý nghĩa của biểu mẫu trong trang web.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Cách thức hoạt động của biểu mẫu.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Các phần tử thường dùng trong biểu mẫu: tên, ý nghĩa, cách sử dụng.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Khái niệm, vai trò của CSS",
+          "knowledge": [
+            {
+              "name": "Khái niệm CSS.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Cấu trúc của các định dạng CSS",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Vai trò của CSS",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Cách thiết lập CSS, ưu và nhược điểm của từng cách.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Định dạng văn bản bằng CSS",
+          "knowledge": [
+            {
+              "name": "Cách khai báo các thuộc tính định dạng phông chữ, màu sắc chữ, dòng văn bản.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Tính kế thừa của các mẫu định dạng CSS.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Cách chọn theo thứ tự của các mẫu định dạng CSS.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Tạo màu cho chữ và nền",
+          "knowledge": [
+            {
+              "name": "Cách thiết lập hệ thống màu sắc của CSS.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Các thuộc tính màu sắc của định dạng CSS.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Bộ chọn CSS dạng tổ hợp các phần tử có quan hệ và ý nghĩa của các bộ chọn này.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Định dạng khung",
+          "knowledge": [
+            {
+              "name": "Phần tử khối và phần tử nội tuyến.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Khung của phần tử và các định nghĩa có liên quan.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Các thuộc tính định dạng khung.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Bộ chọn lớp (class selector) và bộ chọn với mã định danh (id selector)",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Các mức ưu tiên của bộ chọn",
+          "knowledge": [
+            {
+              "name": "Bộ chọn lớp giả.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Bộ chọn phần tử giả.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Thực hành tổng hợp thiết kế trang web",
+          "knowledge": [
+            {
+              "name": "Ôn tập các kiến thức đã học về các thẻ HTML và định dạng văn bản với CSS",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Hướng nghiệp với tin học",
+      "lessons": [
+        {
+          "name": "Bài 19: Dịch vụ sửa chữa và bảo trì máy tính",
+          "knowledge": [
+            {
+              "name": "Công việc chính của người làm nghề sửa chữa và bảo trì máy tính.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Kiến thức, kĩ năng mà người làm nghề sửa chữa và bảo trì máy tính cần có.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Ngành học có liên quan tới sửa chữa và bảo trì máy tính ở các bậc học tiếp theo.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhu cầu về nhân lực của xã hội trong hiện tại và tương lai gần về nghề sửa chữa và bảo trì máy tính.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thông tin hướng nghiệp về một vài ngành nghề khác trong nhóm nghề dịch vụ thuộc ngành CNTT.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Nhóm nghề quản trị thuộc ngành Công nghệ thông tin",
+          "knowledge": [
+            {
+              "name": "Thông tin hướng nghiệp của nhóm nghề quản trị thuộc ngành CNTT: Quản trị mạng, Bảo mật hệ thống thông tin, Quản trị và bảo trì hệ thống.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Hội thảo hướng nghiệp",
+          "knowledge": [
+            {
+              "name": "Tên một số ngành nghề và lĩnh vực có sử dụng nhân lực CNTT.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vai trò và công việc của chuyên viên CNTT trong một số ngành nghề.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thông tin ngành đào tạo của một số cơ sở đào tạo CNTT.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Mạng máy tính và internet",
+      "lessons": [
+        {
+          "name": "Bài 22: Tìm hiểu thiết bị mạng",
+          "knowledge": [
+            {
+              "name": "− Biết được một số các thiết bị mạng thông dụng và tính năng của chúng",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Biết được chức năng, vai trò của server trong mạng.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Đường truyền mạng và ứng dụng",
+          "knowledge": [
+            {
+              "name": "− Biết được một số đường truyền mạng thông dụng và ứng dụng",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Sơ bộ về thiết kế mạng",
+          "knowledge": [
+            {
+              "name": "Biết sơ bộ về các công việc cần thực hiện khi thiết kế mạng cục bộ quy mô nhỏ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 7: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 25: Làm quen với Học máy",
+          "knowledge": [
+            {
+              "name": "Khái niệm Học máy.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Lọc thư rác, phân tích thị trường, nhận dạng tiếng nói và chữ viết.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Làm quen với Khoa học dữ liệu",
+          "knowledge": [
+            {
+              "name": "Khái niệm, mục tiêu của Khoa học dữ liệu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thành tựu của Khoa học dữ liệu.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Máy tính và Khoa học dữ liệu",
+          "knowledge": [
+            {
+              "name": "Vai trò của máy tính.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thuật toán hiệu quả để xử lí dữ liệu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Thực hành trải nghiệm trích rút thông tin và tri thức",
+          "knowledge": [
+            {
+              "name": "Xử lí và phân tích dữ liệu.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trích rút thông tin và tri thức từ dữ liệu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Mô phỏng trong giải quyết vấn đề",
+          "knowledge": [
+            {
+              "name": "Khái niệm và những lợi ích của mô phỏng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Một số lĩnh vực trong đời sống có sử dụng kĩ thuật mô phỏng cũng như một số vấn đề thực tế có thể cần dùng kĩ thuật mô phỏng để giải quyết.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Ứng dụng mô phỏng trong giáo dục",
+          "knowledge": [
+            {
+              "name": "Phần mềm mô phỏng trong giáo dục",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Lợi ích của phần mềm mô phỏng trong giáo dục.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Cách thức hoạt động của một vài phần mềm mô phỏng trong giáo dục và cách thức tương tác với chúng.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Máy tính và xã hội tri thức",
+      "lessons": [
+        {
+          "name": "Bài 22: Thực hành kết nối các thiết bị số",
+          "knowledge": [
+            {
+              "name": "Biết một số phương thức kết nối máy tính với thiết bị số.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 7: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 23: Chuẩn bị xây dựng trang web",
+          "knowledge": [
+            {
+              "name": "Cấu trúc của trang web: gồm những thành phần nào, nội dung của từng phần.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Các bước xây dựng trang web",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Xây dựng phần đầu trang web",
+          "knowledge": [
+            {
+              "name": "Giao diện làm việc của Google Sites.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Cách sử dụng Google Sites để thiết kế phần đầu trang web.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Cách tuỳ chỉnh, xem trước và xuất bản trang web.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Xây dựng phần thân và chân trang web",
+          "knowledge": [
+            {
+              "name": "Giao diện tạo phần thân trang web trong Google Sites.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Cách sử dụng Google Sites để thiết kế phần thân trang web: thêm các khối nội dung, thêm các đối tượng đồ hoạ.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Cách sử dụng Google Sites để thiết kế phần chân trang web.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Cách tuỳ chỉnh các đối tượng được chèn vào thân trang web.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Liên kết và thanh điều hướng",
+          "knowledge": [
+            {
+              "name": "Mô hình tổ chức các trang web.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Cách tạo liên kết tới các trang.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Cách thiết lập và tuỳ chỉnh bảng chọn Trang chủ trên thanh điều hướng.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Biểu mẫu trên trang web",
+          "knowledge": [
+            {
+              "name": "Ý nghĩa của biểu mẫu trên trang web.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Cách tạo và sử dụng biểu mẫu.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Thực hành tổng hợp",
+          "knowledge": [
+            {
+              "name": "Ôn tập lại các kiến thức về tạo trang web đã học từ Bài 23 đến Bài 27.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

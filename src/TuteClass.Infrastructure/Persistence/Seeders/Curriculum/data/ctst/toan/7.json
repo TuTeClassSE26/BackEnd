@@ -1,0 +1,935 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "toan",
+  "grade": 7,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Chương 1: Số hữu tỉ",
+      "lessons": [
+        {
+          "name": "Bài 1: Tập hợp các số hữu tỉ",
+          "knowledge": [
+            {
+              "name": "Nhận biết được số hữu tỉ và lấy được ví dụ về số hữu tỉ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được tập hợp các số hữu tỉ ℚ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được số đối của một số hữu tỉ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được thứ tự trong tập hợp các số hữu tỉ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Các phép tính với số hữu tỉ",
+          "knowledge": [
+            {
+              "name": "Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số hữu tỉ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng của các số hữu tỉ trong tính toán (tính viết và tính nhẩm, tính nhanh một cách hợp lí).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Lũy thừa của một số hữu tỉ",
+          "knowledge": [
+            {
+              "name": "Mô tả được phép tính lũy thừa với số mũ tự nhiên của một số hữu tỉ và một số tính chất của phép tính đó.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng được các phép tính lũy thừa với số mũ tự nhiên của số hữu tỉ trong tính toán và giải quyết một số vấn đề thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Quy tắc dấu ngoặc và quy tắc chuyển vế",
+          "knowledge": [
+            {
+              "name": "Mô tả được thứ tự thực hiện các pheps tính, quy tắc dấu ngoặc, quy tắc chuyển vế trong tập hợp số hữu tỉ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng được thứ tự thực hiện phép tính, quy tắc dấu ngoặc, quy tắc chuyển vế trong tập hợp số hữu tỉ để tính toán hợp lí.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Hoạt động thực hành và trải nghiệm: Thực hành tính tiền điện",
+          "knowledge": [
+            {
+              "name": "Vận dụng kiến thức về số hữu tỉ vào việc tính tiền điện và thuế giá trị gia tăng (GTGT) với các trường hợp đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 1",
+          "knowledge": [
+            {
+              "name": "+ Biểu diễn tập hợp các số hữu tỉ, tìm số đối của số hữu tỉ, so sánh hai số hữu tỉ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Thực hiện được các phép tính: cộng, trừ, nhân, chia trong tập hợp số hữu tỉ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Vận dụng các tính chất giao hoán, kết hợp, phân phối của phép nhân đối với phép cộng của các số hữu tỉ trong tính toán",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Vận dụng các phép tính lũy thừa với số mũ tự nhiên của số hữu tỉ trong tính toán và giải quyết một số vấn đề thực tiễn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Số thực",
+      "lessons": [
+        {
+          "name": "Bài 1: Số vô tỉ. Căn bậc hai số học",
+          "knowledge": [
+            {
+              "name": "Nhận biết được số thập phân hữu hạn và số thập phân vô hạn tuần hoàn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được số vô tỉ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được khái niệm căn bậc hai số học của một số không âm.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được giá trị (đúng hoặc gần đúng) căn bậc hai số học của một số nguyên dương bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Số thực. Giá trị tuyệt đối của một số thực",
+          "knowledge": [
+            {
+              "name": "Nhận biết được số thực và tập hợp các số thực.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được thứ tự trong tập hợp các số thực.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được trục số thực và biểu diễn được số thực trên trục trong trường hợp thuận lợi.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được số đối của một số thực.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được giá trị tuyệt đối của một số thực.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Làm tròn số và ước lượng kết quả",
+          "knowledge": [
+            {
+              "name": "Nhận biết được ý nghĩa của việc ước lượng và làm tròn số.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hiện được làm tròn số thập phân.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hiện được ước lượng và làm tròn số căn cứ vào độ chính xác cho trước.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết sử dụng máy tính cầm tay để ước lượng và làm tròn số.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Hoạt động thực hành và trải nghiệm: Tính chỉ số đánh giá thể trạng BMI (Body mass index)",
+          "knowledge": [
+            {
+              "name": "Vận dụng kiến thức về số thập phân và làm tròn số để tính chỉ số BMI.",
+              "cognitiveLevel": "Apply",
+              "index": 1
+            },
+            {
+              "name": "HS trải nghiệm tìm chỉ số cho biết thể trạng",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đo lường và làm tròn số vào thực tiễn tính chỉ số BMI.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 2",
+          "knowledge": [
+            {
+              "name": "+ Ôn tập khái niệm căn bậc hai số học của một số không âm, số thập phân hữu hạn và số thập phân vô hạn tuần hoàn và thực hiện tính giá trị căn bậc hai số học của một số nguyên dương bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Ôn lại tập hợp số vô tỉ, số thực, tập hợp các số thực, trục số thực và biểu diễn số thực trên trục số trong trường hợp thuận lợi.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Nhận biết thứ tự trong tập hợp các số thực, số đối của một số thực, giá trị tuyệt đối của một số thực.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Thực hiện các ước lượng và tròn số căn cứ vào độ chính xác cho trước.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Các hình khối trong thực tiễn",
+      "lessons": [
+        {
+          "name": "Bài 1: Hình hộp chữ nhật - Hình lập phương",
+          "knowledge": [
+            {
+              "name": "Mô tả được các yếu tố cơ bản: đỉnh, cạnh, góc, đường chéo của hình hộp chữ nhật và hình lập phương.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Diện tích xung quanh và thể tích của hình hộp chữ nhật, hình lập phương",
+          "knowledge": [
+            {
+              "name": "Nhắc lại công thức tính diện tích xung quanh và thể tích của hình hộp chữ nhật, hình lập phương.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Hình lăng trụ đứng tam giác - Hình lăng trụ đứng tứ giác",
+          "knowledge": [
+            {
+              "name": "Mô tả được hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác (ví dụ: hai mặt đáy là song song; các mặt bên đều là hình chữ nhật).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tạo lập được hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Diện tích xung quanh và thể tích của hình lăng trụ đứng tam giác, lăng trụ đứng tứ giác",
+          "knowledge": [
+            {
+              "name": "Ghi nhớ công thức tính diện tích xung quanh, thể tích của hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Hoạt động thực hành và trải nghiệm: Các bài toán về đo đạc và gấp hình",
+          "knowledge": [
+            {
+              "name": "Thực hành tính diện tích bề mặt và thể tích một số hình trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết cách thực hiện một dự án gồm các bước: chuẩn bị, thực hiện, báo cáo tổng kết.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết cách ước lượng rồi so sánh với số đo thực tế.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết cách ghi chép một bài thực hành cho hợp lí và khoa học.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết cách cắt, dán, rồi sắp xếp các chiếc hộp không những đúng mà còn tiện dụng và đẹp.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 3",
+          "knowledge": [
+            {
+              "name": "Mô tả các đặc điểm về yếu tố: đỉnh, cạnh, góc, đường chéo của hình hộp chữ nhật và hình lập phương.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả và tạo lập được hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải quyết được các vấn đề thực tiễn gắn với việc tính thể tích, tính diện tích xung quanh của hình hộp chữ nhật, hình lập phương.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được các vấn đề thực tiễn gắn với việc tính thể tích, diện tích xung quanh của hình lăng trụ đứng tam giác, hình lăng trụ đứng tứ giác.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Góc và đường thẳng song song",
+      "lessons": [
+        {
+          "name": "Bài 1: Các góc ở vị trí đặc biệt",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các góc ở vị trí đặc biệt: hai góc kề bù, hai góc đối đỉnh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được hai góc đối đỉnh thì bằng nhau.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết hai đường thẳng vuông góc.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tia phân giác",
+          "knowledge": [
+            {
+              "name": "Nhận biết được tia phân giác của một góc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vẽ được tia phân giác của một góc bằng dụng cụ học tập.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính được số đo góc nhờ định nghĩa tia phân giác của một góc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Hai đường thẳng song song",
+          "knowledge": [
+            {
+              "name": "Mô tả được dấu hiệu song song của hai đường thẳng thông qua cặp góc đồng vị, cặp góc so le trong.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được tiên đề Euclid về đường thẳng song song.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Mô tả được một số tính chất của hai đường thẳng song song.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Định lí và chứng minh một định lí",
+          "knowledge": [
+            {
+              "name": "Nhận biết thế nào là một định lí",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân biệt được phần giả thiết và phần kết luận trong một định lí",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết thế nào là chứng minh một định lí.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Hoạt động thực hành và trải nghiệm: Vẽ hai đường thẳng song song và đo góc bằng phần mềm GeoGebra",
+          "knowledge": [
+            {
+              "name": "Luyện tập kĩ năng vẽ góc, đo góc, vẽ hai đường thẳng song song bằng phần mềm Geogebra.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Ôn tập tính chất về góc tạo bởi đường thẳng cắt hai đường thẳng song song thông qua đo đạc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 4",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các góc ở vị trí đặc biệt: hai góc kề bù, hai góc đối đỉnh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được tia phân giác của một góc. Vẽ được tia phân giác của một góc bằng dụng cụ học tập. Tính được số đo góc nhờ định nghĩa tia phân giác của một góc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Mô tả được một số tính chất của hai đường thẳng song song. Mô tả được dấu hiệu song song của hai đường thẳng thông qua cặp góc đồng vị, cặp góc so le trong.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được tiên đề Euclid về đường thẳng song song và cách vẽ hai đường thẳng song song bằng dụng cụ học tập.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Một số yếu tố thống kê",
+      "lessons": [
+        {
+          "name": "Bài 1: Thu thập và phân loại dữ liệu",
+          "knowledge": [
+            {
+              "name": "Đọc và mô tả thành thạo các dữ liệu ở dạng bảng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Lựa chọn và biểu diễn được dữ liệu vào bảng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận ra được vấn đề hoặc quy luật đơn giản dựa trên phân tích các số liệu thu được.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Biểu đồ hình quạt tròn",
+          "knowledge": [
+            {
+              "name": "Nhận biết được ý nghĩa và công dụng của biểu đồ hình quạt tròn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ hình quạt tròn",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận ra được vấn đề hoặc quy luật đơn giản dựa trên phân tích các số liệu thu được ở dạng biểu đồ hình quạt tròn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Biểu đồ đoạn thẳng",
+          "knowledge": [
+            {
+              "name": "Đọc và mô tả thành thạo các dữ liệu ở dạng biểu đồ đoạn thẳng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận ra được vấn đề hoặc quy luật đơn giản dựa trên phân tích các số liệu thu được ở dạng biểu đồ đoạn thẳng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Hoạt động thực hành và trải nghiệm: Dùng biểu đồ để phân tích kết quả học tập môn Toán của lớp",
+          "knowledge": [
+            {
+              "name": "Vận dụng thức thống kê vào việc thu thập, phân loại và biểu diễn dữ liệu trong các tình huống thực tiễn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận ra được vấn đề hoặc quy luật đơn giản dựa trên phân tích các số liệu thu được ở dạng: biểu đồ hình quạt tròn, biểu đồ đoạn thẳng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 5",
+          "knowledge": [
+            {
+              "name": "Thực hiện và lí giải được việc thu thập, phân loại dữ liệu theo các tiêu chí cho trước từ những nguồn: văn bản, bảng biểu, kiến thức trong các môn học khác và trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải thích được tính hợp lí của dữ liệu theo các tiêu chí toán học đơn giản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đọc và mô tả thành thao các dữ liệu ở dạng biểu đồ thống kê. Lựa chọn và biểu diễn được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: biểu đồ hình quạt tròn, biểu đồ đoạn thẳng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận ra được vấn đề hoặc quy luật đơn giản dựa trên phân tích các số liệu thu được. Giải quyết được những vấn đề đơn giản liên quan đến các số liệu thu được ở dạng biểu đồ hình quạt tròn; biểu đồ đoạn thẳng .",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được mối liên hệ giữa thống kê với những kiến thức trong các môn học khác trong chương trình lớp 7 (ví dụ. Lịch sử và Địa lí lớp 7, Khoa học tự nhiên lớp 7,...) và trong thực tiễn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tổng hợp, kết nối các kiến thức của nhiều bài học nhằm giúp HS ôn tập toàn bộ kiến thức của chương.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Các đại lượng tỉ lệ",
+      "lessons": [
+        {
+          "name": "Bài 1: Tỉ lệ thức - Dãy tỉ số bằng nhau",
+          "knowledge": [
+            {
+              "name": "− Nhận biết được tỉ lệ thức và các tính chất của tỉ lệ thức.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Nhận biết được dãy tỉ số bằng nhau.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Vận dụng được tính chất của tỉ lệ thức và dãy tỉ số bằng nhau trong giải toán.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Đại lượng tỉ lệ thuận",
+          "knowledge": [
+            {
+              "name": "− Nhận biết được các đại lượng tỉ lệ thuận.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Nhận biết được các tính chất cơ bản của các đại lượng tỉ lệ thuận.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Giải một số bài toán đơn giản về đại lượng tỉ lệ thuận.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Đại lượng tỉ lệ nghịch",
+          "knowledge": [
+            {
+              "name": "− Nhận biết được các đại lượng tỉ lệ nghịch.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Nhận biết được các tính chất cơ bản của đại lượng tỉ lệ nghịch.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Giải được một số bài toán đơn giản về đại lượng tỉ lệ nghịch (ví dụ bài toán về thời gian hoàn thành kế hoạch và năng suất lao động,…).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Hoạt động thực hành và trải nghiệm: Các đại lượng tỉ lệ trong thực tế",
+          "knowledge": [
+            {
+              "name": "− Nhận biết các đại lượng tỉ lệ và ôn tập các tính chất của hai đại lượng tỉ lệ thuận và tỉ lệ nghịch.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 6",
+          "knowledge": [
+            {
+              "name": "Ôn tập hệ thống các kiến thức đã học: tỉ lệ thức, dãy tỉ số bằng nhau, đại lượng tỉ lệ thuận, đại lượng tỉ lệ nghịch.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Biểu thức đại số",
+      "lessons": [
+        {
+          "name": "Bài 1: Biểu thức số, biểu thức đại số",
+          "knowledge": [
+            {
+              "name": "− Học sinh nhận biết được biểu thức số, biểu thức đại sồ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Học sinh biết cách viết gọn một biểu thức đại số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "− Học sinh biết cách dùng tính chất, quy tắc phép toán trên chữ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "− Học sinh tính được giá trị của biểu thức đại số.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Đa thức một biến",
+          "knowledge": [
+            {
+              "name": "− Nhận biết được định nghĩa đa thức một biến và cách biểu diễn đa thức một biến.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Xác định được bậc và các hệ số của đa thức một biến.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "− Tính được giá trị của đa thức khi biết giá trị của biến.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "− Nhận biết được khái niệm nghiệm của đa thức một biến.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Vận dụng vào một số bài toán thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Phép cộng và phép trừ đa thức một biến",
+          "knowledge": [
+            {
+              "name": "Thực hiện được các phép tính: phép cộng, phép trừ trong tập hợp các đa thức một biến;",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được những tính chất của các phép tính đó trong tính toán.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Phép nhân và phép chia đa thức một biến",
+          "knowledge": [
+            {
+              "name": "− Phép nhân các đa thức một biến.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "− Phép chia các đa thức một biến (chia hết và chia có dư).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Hoạt động thực hành và trải nghiệm: Cách tính điểm trung bình môn học kì",
+          "knowledge": [
+            {
+              "name": "− Vận dụng kiến thức đã học về biểu thức đại số để tự tính điểm trung bình môn học kì của mình theo quy định của Bộ Giáo dục và Đào tạo.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "− HS trải nghiệm tính điểm trung bình môn học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 7",
+          "knowledge": [
+            {
+              "name": "− Hệ thống lại cho học sinh các dạng bài tập của chương 7.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "− Củng cố và vận dụng các dạng bài tập về cộng, trừ, nhân chia đa thức một biến.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 8: Tam giác",
+      "lessons": [
+        {
+          "name": "Bài 1: Góc và cạnh của một tam giác",
+          "knowledge": [
+            {
+              "name": "− HS giải thích được định lí về tổng số đo ba góc cuả một tam giác bằng 180 o .",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "− HS nhận biết được liên hệ về độ dài của ba cạnh trong một tam giác.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tam giác bằng nhau",
+          "knowledge": [
+            {
+              "name": "− Nhận biết được khái niệm hai tam giác bằng nhau.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Giải thích được các trường hợp bằng nhau của hai tam giác.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "− Giải thích được các trường hợp bằng nhau của hai tam giác vuông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "− Vận dụng kiến thức chứng minh được hai tam giác bằng nhau theo các trường hợp bằng nhau của tam giác.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Tam giác cân",
+          "knowledge": [
+            {
+              "name": "− Mô tả được tam giác cân.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "− Giải thích được tính chất của tam giác cân.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "− Nhận ra các tam giác cân trong bài toán và trong thực tế.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Đường vuông góc và đường xiên",
+          "knowledge": [
+            {
+              "name": "− Nhận biết được khái niệm đường vuông góc và đường xiên.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Nhận biết được khoảng cách từ một điểm đến một đoạn thẳng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Giải thích được quan hệ giữa đường vuông góc và đường xiên dựa trên mối quan hệ giữa cạnh và góc đối trong tam giác (góc đối diện với góc lớn hơn là cạnh lớn hơn và ngược lại).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Đường trung trực của một đoạn thẳng",
+          "knowledge": [
+            {
+              "name": "− Nhận biết được đường trung trực của một đoạn thẳng và tính chất cơ bản của đường trung trực.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Tính chất ba đường trung trực của tam giác",
+          "knowledge": [
+            {
+              "name": "− Nhận biết được các đường trung trực của một tam giác.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Nhận biết được sự đồng quy của ba đường trung trực của một tam giác.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Biết cách dùng thước kẻ và compa vẽ ba đường trung trực của tam giác.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "− Biết vận dụng kiến thức vừa học vào bài toán thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Tính chất ba đường trung tuyến của tam giác",
+          "knowledge": [
+            {
+              "name": "− HS biết được các đường trung tuyến của tam giác",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Hs biết được sự đồng quy của ba đường trung tuyến tại trọng tâm của tam giác",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Nhận biết tính chất chia tỉ lệ ba trung tuyến của trong tâm thông qua đo lường trực quan",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Tính chất ba đường cao của tam giác",
+          "knowledge": [
+            {
+              "name": "− Nhận biết được các đường cao của tam giác.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Nhận biết được sự đồng quy của ba đường cao tại trực tâm của tam giác.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Vẽ được đường cao của các tam giác khác nhau bằng dụng cụ học tập.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "− Áp dụng được tính đồng quy của ba đường cao của tam giác trong các bài toán thực tế chứng minh hình học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Tính chất ba đường phân giác của tam giác",
+          "knowledge": [
+            {
+              "name": "− HS nhận biết được các đường phân giác của tam giác.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Nhận biết được sự đồng quy của ba đường phân giác của tam giác.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Hoạt động thực hành và trải nghiệm: Làm giàn hoa tam giác để trang trí lớp học",
+          "knowledge": [
+            {
+              "name": "− Vận dụng các kiến thức đã học về tam giác để làm ra các sản phẩm đẹp mắt vừa giúp trang trí lớp vừa hỗ trợ ôn tập Toán.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 8",
+          "knowledge": [
+            {
+              "name": "− Hệ thống lại cho học sinh các tính chất về cạnh và góc của tam giác, các trường hợp bằng nhau của hai tam giác, tìm hiểu về các đường vuông góc và đường xiên.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "− Củng cố cho hs các tính chất đồng quy của các đường đặc biệt trong tam giác như: trung tuyến, trung trực, phân giác, đường cao.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Vận dụng các kiến thức trong chương để giải quyết được một số vấn đề liên quan đến tam giác trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 9: Một số yếu tố xác suất",
+      "lessons": [
+        {
+          "name": "Bài 1: Làm quen với biến cố ngẫu nhiên",
+          "knowledge": [
+            {
+              "name": "− Xác định được một biến cố xảy ra hay không xảy ra sau khi biết kết quả của phép thử.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Xác định được biến cố chắc chắn, biến cố không thể và biến cố ngẫu nhiên.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Làm quen với xác suất của biến cố ngẫu nhiên",
+          "knowledge": [
+            {
+              "name": "− So sánh được xác suất của biến cố ngẫu nhiên trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "− Tính được xác suất của biến cố ngẫu nhiên trong một số ví dụ đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Hoạt động thực hành và trải nghiệm: Nhảy theo xúc xắc",
+          "knowledge": [
+            {
+              "name": "− Làm quen với các khái niệm mở đầu về biến cố ngẫu nhiên trong một trò chơi đơn giản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "− Nhận biết được xác suất của một biến cố ngẫu nhiên trong một trò chơi đơn giản.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 9",
+          "knowledge": [
+            {
+              "name": "− Hệ thống lại cho học sinh các khái niệm về biến cố ngẫu nhiên và xác suất của biến cố ngẫu nhiên",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "− Ôn tập lại cách tính, so sánh được xác suất của các biến cố trong một số trường hợp đơn giản",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

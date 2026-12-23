@@ -1,0 +1,556 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "hoa-hoc",
+  "grade": 9,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chủ đề 6: Kim loại",
+      "lessons": [
+        {
+          "name": "Bài 15: Tính chất chung của kim loại",
+          "knowledge": [
+            {
+              "name": "Nhận thức khoa học tự nhiên: Nêu được tính chất vật lí của kim loại; trình bày được tính chất hoá học cơ bản của kim loại: Tác dụng với phi kim (oxygen, lưu huỳnh, chlorine), nước hoặc hơi nước, dung dịch hydrochloric acid, dung dịch muối.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Mô tả được một số khác biệt về tính chất giữa các kim loại thông dụng (nhôm, sắt, vàng,…)",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Dãy hoạt động hoá học",
+          "knowledge": [
+            {
+              "name": "+ Nêu được dãy hoạt động hoá học: K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "+ Trình bày được ý nghĩa của dãy hoạt động hoá học.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Tiến hành được một số thí nghiệm hoặc mô tả được thí nghiệm (qua hình vẽ hoặc học liệu điện tử thí nghiệm) khi cho kim loại tiếp xúc với nước, hydrochloric acid,…",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "+ Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Tách kim loại. Sử dụng hợp kim",
+          "knowledge": [
+            {
+              "name": "Nêu được phương pháp tách kim loại theo mức độ hoạt động hoá học của chúng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được quá trình tách một số kim loại có nhiều ứng dụng, như:",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "+ Tách sắt ra khỏi iron (III) oxide bởi carbon oxide.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Tách nhôm ra khỏi aluminium oxide bởi phản ứng điện phân.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Tách kẽm khỏi zinc sulfide bởi oxygen và carbon (than).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khái niệm hợp kim.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được vì sao trong một số trường hợp thực tiễn, kim loại được sử dụng dưới dạng hợp kim.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được thành phần, tính chất đặc trưng của một số hợp kim phổ biến, quan trọng, hiện đại.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được các giai đoạn cơ bản của quá trình sản xuất gang; quá trình sản xuất thép.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Sự khác nhau cơ bản giữa phi kim và kim loại",
+          "knowledge": [
+            {
+              "name": "Nêu được ứng dụng của một số đơn chất phi kim thiết thực trong cuộc sống (carbon, lưu huỳnh, khí chlorine,...).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Chỉ ra được sự khác nhau cơ bản về một số tính chất giữa phi kim và kim loại: Khả năng dẫn điện, nhiệt độ nóng chảy, nhiệt độ sôi, khối lượng riêng; khả năng tạo ion dương, ion âm; phản ứng với oxygen tạo oxide acid, oxide base.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập Chủ đề 6",
+          "knowledge": [
+            {
+              "name": "Hệ thống hóa được kiến thức về chủ đề",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Luyện tập các bài tập trắc nghiệm và tự luận theo yêu cầu cần đạt của chủ đè",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 7: Giới thiệu về chất hữu cơ, hydrocarbon và nguồn nhiên liệu",
+      "lessons": [
+        {
+          "name": "Bài 19: Giới thiệu về chất hữu cơ",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm hợp chất hữu cơ, hoá học hữu cơ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khái niệm công thức phân tử, công thức cấu tạo và ý nghĩa của nó; đặc điểm cấu tạo hợp chất hữu cơ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân biệt được chất vô cơ hay hữu cơ theo công thức phân tử.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được sự phân loại sơ bộ hợp chất hữu cơ gồm hydrocarbon và dẫn xuất của hydrocarbon.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Hydrocarbon, alkane",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm hydrocarbon, alkane.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được công thức cấu tạo và gọi tên được một số alkane (ankan) đơn giản và thông dụng (C1 – C4).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Viết được phương trình hoá học phản ứng đốt cháy của butane.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tiến hành được (hoặc quan sát qua học liệu điện tử) thí nghiệm đốt cháy butane từ đó rút ra được tính chất hoá học cơ bản của alkane.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được ứng dụng làm nhiên liệu của alkane trong thực tiễn.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Alkene",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về alkene.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được công thức cấu tạo và nêu được tính chất vật lí của ethylene.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học của ethylene (phản ứng cháy, phản ứng làm mất màu nước bromine, phản ứng trùng hợp). Viết được các phương trình hoá học xảy ra.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tiến hành được thí nghiệm (hoặc quan sát thí nghiệm) của ethylene: phản ứng đốt cháy, phản ứng làm mất màu nước bromine, quan sát và giải thích được tính chất hoá học cơ bản của alkene.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được một số ứng dụng của ethylene: tổng hợp ethylic alcohol, tổng hợp nhựa polyethylene (PE).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Nguồn nhiên liệu",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm, thành phần, trạng thái tự nhiên của dầu mỏ, khí thiên nhiên và khí mỏ dầu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được phương pháp khai thác dầu mỏ, khí thiên nhiên và khí mỏ dầu; một số sản phẩm chế biến từ dầu mỏ; ứng dụng của dầu mỏ và khí thiên nhiên (là nguổn nhiên liệu và nguyên liệu quý trong công nghiệp).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khái niệm về nhiên liệu, các dạng nhiên liệu phổ biến (rắn, lỏng, khí).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được cách sử dụng nhiên liệu (gas, dấu hoả, than,...), từ đó có cách ứng xử thích hợp đối với việc sử dụng nhiên liệu (gas, xăng, dâu hoả, than,...) trong cuộc sống.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập Chủ đề 7",
+          "knowledge": [
+            {
+              "name": "‒ Hệ thống hóa được kiến thức về chủ đề",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "‒ Luyện tập các bài tập trắc nghiệm và tự luận theo yêu cầu cần đạt của chủ đè",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 8: Ethylic alcohol và acetic acid",
+      "lessons": [
+        {
+          "name": "Bài 23: Ethylic alcohol",
+          "knowledge": [
+            {
+              "name": "Viết được công thức phân tử, công thức cấu tạo và nêu được đặc điểm cấu tạo của ethylic alcohol",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Quan sát mẩu vật hoặc hình ảnh, trình bày được một số tính chất vật lí của ethylic alcohol: trạng thái, màu sắc, mùi vị, tính tan, khôi lượng liêng, nhiệt độ sôi.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khái niệm và ý nghĩa của độ cồn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học của ethylic alcohol: phản ứng cháy, phản ứng với sodium. Viết được các phương trình hoá học xảy ra.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tiến hành được (hoặc quan sát qua video) thí nghiệm phản ứng cháy, phản ứng với sodium của ethylic alcohol, nêu và giải thích hiện tượng thí nghiệm, nhận xét và rút ra kết luận vế tính chất hoá học cơ bản của ethylic alcohol.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được phương pháp điểu chế ethylic alcohol từ tinh bột và từ ethylene.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được ứng dụng của ethylic alcohol (dung môi, nhiên liệu,...).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tác hại của việc lạm dụng rượu bia.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Acetic acid",
+          "knowledge": [
+            {
+              "name": "Quan sát mô hình hoặc hình vẽ, viết được công thức phân tử, công thức cấu tạo; nêu được đặc điểm cấu tạo của acid acetic.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Quan sát mẫu vật hoặc hình ảnh, trình bày được một số tính chất vật lí của acetic acid: trạng thái, màu sắc, mùi vị, tính tan, khối lượng riêng, nhiệt độ sôi.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được phương pháp điều chế acetic acid bằng cách lên men ethylic alcohol.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học của acetic acid: phản ứng với quỳ tím, đá vôi, kim loại, oxide kim loại, base, phản ứng cháy, phản ứng ester hoá. Viết được các phương trình hoá học xảy ra.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tiến hành được (hoặc quan sát qua video) thí nghiệm của acid acetic (phản ứng với quỳ tím, đá vôi, kim loại, oxide kim loại, base, phản ứng cháy, phản ứng ester hoá), nhận xét, rút ra được tính chất hoá học cơ bản của acetic acid.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khái niệm ester và phản ứng ester hoá.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được ứng dụng của acetic acid (làm nguyên liệu, làm giấm).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập Chủ đề 8",
+          "knowledge": [
+            {
+              "name": "Hệ thống hóa được kiến thức về chủ đề 9",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Luyện tập các bài tập trắc nghiệm và tự luận theo yêu cầu cần đạt của chủ đè",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 9: Lipid - Carbohydrate - Protein - Polymer",
+      "lessons": [
+        {
+          "name": "Bài 25: Lipid và chất béo",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm lipid, khái niệm chất béo, trạng thái thiên nhiên, công thức tổng quát của chất béo đơn giản là (R-COO)3C3H5, đặc điểm cấu tạo.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tính chất vật lí của chất béo (trạng thái, tính tan) và tính chất hoá học (phản ứng xà phòng hoá). Viết được phương trình hoá học xảy ra.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được vai trò của lipid tham gia vào cấu tạo tế bào và tích lũy năng lượng trong cơ thể.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được ứng dụng của chất béo và đề xuất biện pháp sử dụng chất béo cho phù hợp trong việc ăn uống hằng ngày để có cơ thể khoẻ mạnh, tránh được bệnh béo phì.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Glucose và saccharose",
+          "knowledge": [
+            {
+              "name": "Nêu được thành phần nguyên tố, công thức chung của carbohydrate.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được công thức phân tử, trạng thái tự nhiên, tính chất vật lí (trạng thái, màu sắc, mùi, vị, tính tan, khối lượng riêng) của glucose và saccharose.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học của glucose (phản ứng tráng bạc, phản ứng lên men rượu), của saccharose (phản ứng thuỷ phân có xúc tác acid hoặc enzyme). Viết đuợc các phuơng trình hoá học xảy ra dưới dạng công thức phân tử.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tiến hành được thí nghiệm (hoặc quan sát thí nghiệm) phản ứng tráng bạc của glucose.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được vai trò và ứng dụng của glucose (chất dinh dưỡng quan trọng của người và động vật) và của saccharose (nguyên liệu quan trọng trong công nghiệp thực phẩm). Ý thức được tầm quan trọng của việc sử dụng hợp lí saccharose. Nhận biết được các…",
+              "requirement": "Trình bày được vai trò và ứng dụng của glucose (chất dinh dưỡng quan trọng của người và động vật) và của saccharose (nguyên liệu quan trọng trong công nghiệp thực phẩm). Ý thức được tầm quan trọng của việc sử dụng hợp lí saccharose. Nhận biết được các loại thực phẩm giàu saccharose và hoa quả giàu glucose.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Tinh bột và cellulose",
+          "knowledge": [
+            {
+              "name": "Nêu được trạng thái tự nhiên, tính chất vật lí của tinh bột và cellulose.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học của tinh bột và cellulose: phản ứng thuỷ phân; hổ tinh bột có phản ứng màu với iodine. Viết được các phương trình hoá học của phản ứng thuỷ phân dưới dạng công thức phân tử.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tiến hành được (hoặc quan sát qua video) thí nghiệm phản ứng thuỷ phân; phản ứng màu với iodine; nêu được hiện tượng thí nghiệm, nhận xét và rút ra kết luận vé tính chất hoá học của tinh bột và cellulose.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được ứng dụng của tinh bột và cellulose trong đời sống và sản xuất, sự tạo thành tinh bột, cellulose và vai trò của chủng trong cây xanh.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được tầm quan trọng của sự tạo thành tinh bột, cellulose trong cây xanh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được các loại lương thực, thực phẩm giàu tinh bột và biết cách sử dụng hợp lí tinh bột.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Protein",
+          "knowledge": [
+            {
+              "name": "Trình bày được vai trò của protein đối với cơ thể con người.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khái niệm, đặc điểm cấu tạo phân tử (do nhiểu amino acid tạo nên, liên kết peptide) và khối lượng phán tử của protein.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học của protein: phản ứng thuỷ phân có xúc tác acid, base hoặc enzyme, bị đông tụ khi có tác dụng của acid, base hoặc nhiệt độ; dễ bị phân huỷ khi đun nóng mạnh.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tiến hành được (hoặc quan sát qua video) thí nghiệm của protein: bị đông tụ khi có tác dụng của HCI, nhiệt độ, dễ bị phân huỷ khi đun nóng mạnh.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân biệt được protein (len lông cừu, tơ tằm) với chất khác (tơ nylon).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Polymer",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm polymer, monomer, mắt xích, ..cấu tạo hoá học, phân loại polymer (polymer thiên nhiên và polymer tổng hợp).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tính chất vật lí chung của polymer (trạng thái, khả năng tan).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Viết được các phương trình hoá học của phản ứng điểu chế PE, PP từ các monomer.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được khái niệm chất dẻo, tơ, cao su, vật liệu composite và cách sử dụng, bảo quản một số vật dụng làm bằng chất dẻo, tơ, cao su trong gia đình an toàn, hiệu quả.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được ứng dụng của polyethylene; vấn để ô nhiêm môi trường khi sử dụng polymer không phân huỷ sinh học (polyethylene) và các cách hạn chế gây ô nhiễm mói trường khi sửdung vật liệu polymertrong đời sống.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập Chủ đề 9",
+          "knowledge": [
+            {
+              "name": "Hệ thống hóa được kiến thức về chủ đề 9",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Luyện tập các bài tập trắc nghiệm và tự luận theo yêu cầu cần đạt của chủ đè",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 10: Khai thác tài nguyên từ vỏ Trái đất",
+      "lessons": [
+        {
+          "name": "Bài 30: Sơ lược về hoá học vỏ Trái Đất và khai thác tài nguyên từ vỏ Trái Đất",
+          "knowledge": [
+            {
+              "name": "Nêu được hàm lượng các nguyên tố chủ yếu trong vỏ trái đất",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân loại được các dạng chất chủ yếu trong vỏ trái đất (oxide, muối...)",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được những lợi ích cơ bản về kinh tế, xã hội từ việc khai thác vỏ trái đất (nhiên liệu, vật liệu, nguyên liệu) lợi ích của sự tiết kiệm và bảo vệ nguồn tài nguyên, sử dụng vật liệu tái chế,...phục vụ cho sự phát triển bền vững.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Ứng dụng một số tài nguyên trong vỏ Trái Đất",
+          "knowledge": [
+            {
+              "name": "Trình bày được nguồn đá vôi, thành phần chính của đá vôi trong tự nhiên; các ứng dụng từ đá vôi: sản phẩm đá vôi nghiền, calcium oxide, calcium hydroxide, nguyên liệu sản xuất xi măng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được một số ứng dụng quan trọng của silicon và hợp chất silicon.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được sơ lược ngành công nghiệp silicste",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được các công đoạn chính sản xuất đồ gốm, thủy tinh, xi măng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khái niệm nhiên liệu hóa thạch.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được lợi ích của việc sử dụng nhiên liệu hóa thạch và thực trạng của việc khai thác nhiên liệu hóa thạch hiện nay.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được một số giải pháp hạn chế việc sử dụng nhiên liệu hóa thạch.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Nguồn carbon. Chu trình carbon. Sự ấm lên toàn cầu",
+          "knowledge": [
+            {
+              "name": "Nêu được một số dạng tồn tại phổ biến của nguyên tố carbon trong tự nhiên (than, kim cương, carbon dioxide, các muối carbonate, các hợp chất hữu cơ).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được sản phẩm và sự phát năng lượng từ quá trình đốt cháy than, các hợp chất hữu cơ, chu trình carbon trong tự nhiên và vai trò của carbon dioxide trong chu trình đó.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khí carbon dioxide và methane là nguyên nhân chính gây hiệu ứng nhà kính, sự ấm lên toang cầu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được những bằng chứng của biến đổi khí hậu, thời tiết do tác động của sự ấm lên toàn cầu trong thời gian gần đây; những dự đoán về các tác động tiêu cực trước mắt và lâu dài",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập Chủ đề 10",
+          "knowledge": [
+            {
+              "name": "Hệ thống hóa được kiến thức về chủ đề 10",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Luyện tập các bài tập trắc nghiệm và tự luận theo yêu cầu cần đạt của chủ đè",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "lich-su",
+  "grade": 5,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chủ đề 3: Xây dựng và bảo vệ đất nước Việt Nam",
+      "lessons": [
+        {
+          "name": "Bài 8: Đấu tranh giành độc lập thời kì Bắc thuộc",
+          "knowledge": [
+            {
+              "name": "Nêu được tên và vẽ được đường thời gian thể hiện một số cuộc khởi nghĩa tiêu biểu trong thời kì Bắc thuộc (ví dụ: 179 TCN, 40, 248, 542, 938,…).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sưu tầm và kể lại được một số câu chuyện về Hai Bà Trưng, Bà Triệu, Lý Bí, Phùng Hưng, Ngô Quyền,…",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Triều Lý và việc định đô ở Thăng Long",
+          "knowledge": [
+            {
+              "name": "Sưu tầm và giới thiệu được một số tư liệu lịch sử (câu chuyện, văn bản, tranh ảnh,...) liên quan đến Triều Lý.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được một số nét chính về lịch sử Việt Nam thời nhà Lý thông qua các câu chuyện về một số nhân vật lịch sử như: Lý Công Uẩn, Lý Thường Kiệt, Nguyên phi Ỷ Lan, Từ Đạo Hạnh,...",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đọc và nêu nhận xét về nội dung, ý nghĩa của Chiếu dời đô .",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Triều Trần xây dựng đất nước và kháng chiến chống quân Mông - Nguyên xâm lược",
+          "knowledge": [
+            {
+              "name": "Sưu tầm và giới thiệu được một số tư liệu lịch sử (câu chuyện, văn bản, tranh ảnh,...) liên quan đến Triều Trần và cuộc kháng chiến chống Mông - Nguyên.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được một số nét chính về lịch sử Việt Nam thời nhà Trần thông qua các câu chuyện về một số nhân vật lịch sử như: Trần Nhân Tông, Trần Quốc Tuấn, Phạm Ngũ Lão, Trần Quốc Toản, Yết Kiêu, Dã Tượng, Nguyễn Hiền, Mạc Đĩnh Chi, Chu Văn An,...",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Kể lại được chiến thắng Bạch Đằng có sử dụng tư liệu lịch sử (lược đồ, tranh ảnh, câu chuyện về Trần Quốc Tuấn đánh giặc trên sông Bạch Đằng...).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Ôn tập",
+          "knowledge": [
+            {
+              "name": "Củng cố được kiến thức về đất nước và con người Việt Nam, những quốc gia đầu tiên trên lãnh thổ Việt Nam (Văn Lang, Âu Lạc, Phù Nam, Chăm-pa), thời kì Bắc thuộc, Triều Lý, Triều Trần.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Khởi nghĩa Lam Sơn và Triều Hậu Lê",
+          "knowledge": [
+            {
+              "name": "Sưu tầm và giới thiệu được một số tư liệu lịch sử (câu chuyện, văn bản, tranh ảnh,...) liên quan đến khởi nghĩa Lam Sơn và Triều Hậu Lê.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Kể lại được một số nét chính về khởi nghĩa Lam Sơn thông qua các câu chuyện về một số nhân vật lịch sử (Lê Lợi, Nguyễn Trãi, Lê Lai, Nguyễn Chích,...).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Kể lại được chiến thắng Chi Lăng có sử dụng tư liệu lịch sử (lược đồ, tranh ảnh, câu chuyện về ải Chi Lăng, về Liễu Thăng....).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được những nét chính về lịch sử Việt Nam thời Hậu Lê thông qua các câu chuyện về một số nhân vật lịch sử (vua Lê Thánh Tông, Lương Thế Vinh, Ngô Sĩ Liên,...).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Triều Nguyễn",
+          "knowledge": [
+            {
+              "name": "Sưu tầm và giới thiệu được một số tư liệu lịch sử (câu chuyện, văn bản, tranh ảnh,...) liên quan đến Triều Nguyễn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được những nét chính về lịch sử Việt Nam thời nhà Nguyễn thông qua các câu chuyện về một số nhân vật lịch sử (ví dụ: vua Gia Long, vua Minh Mạng, Nguyễn Công Trứ, Nguyễn Trường Tộ, Hàm Nghi, Phan Đình Phùng,...).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Cách mạng tháng Tám năm 1945",
+          "knowledge": [
+            {
+              "name": "Trên cơ sở nội dung bài học và tư liệu sưu tầm (câu chuyện, văn bản, tranh ảnh,...), kể lại được thắng lợi ở một số địa phương lớn: Hà Nội, Huế, Sài Gòn,... trong Cách mạng tháng Tám năm 1945.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Kể lại được một số câu chuyện về Hồ Chí Minh khi hoạt động ở Pác Bó, Tân Trào, khi viết và đọc Tuyên ngôn Độc lập, chuyện về Kim Đồng, Võ Nguyên Giáp.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Chiến dịch Điện Biên Phủ năm 1954",
+          "knowledge": [
+            {
+              "name": "Kể lại được diễn biến chính của chiến dịch Điện Biên Phủ năm 1954 có sử dụng tư liệu lịch sử (lược đồ, tranh ảnh và các câu chuyện về kéo pháo ở Điện Biên Phủ, chuyện bắt sống tướng Đờ Ca-xtơ-ri,...).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sưu tầm và kể lại được chuyện về một số anh hùng trong chiến dịch Điện Biên Phủ năm 1954 như: Phan Đình Giót, Tô Vĩnh Diện, Bế Văn Đàn, Trần Can,...",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Chiến dịch Hồ Chí Minh năm 1975",
+          "knowledge": [
+            {
+              "name": "Kể lại được diễn biến chính của Chiến dịch Hồ Chí Minh năm 1975, có sử dụng lược đồ, tư liệu lịch sử (tranh ảnh, câu chuyện,...).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Kể lại được một số câu chuyện về Chiến dịch Hồ Chí Minh năm 1975.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Đất nước Đổi mới",
+          "knowledge": [
+            {
+              "name": "Mô tả được một số hiện vật của thời bao cấp và thời kì Đổi mới ở Việt Nam trên cơ sở tư liệu (tranh ảnh, hiện vật,...) sưu tầm được.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sưu tầm và kể lại được một số câu chuyện về thời bao cấp trên đất nước ta.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được một số thành tựu về kinh tế - xã hội của đất nước trong thời kì Đổi mới qua các tư liệu lịch sử (tranh ảnh, câu chuyện,...).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

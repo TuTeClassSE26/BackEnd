@@ -1,6 +1,149 @@
-@src/TuteClass.API/TuteClass.API.http
 @TuteClass.API_HostAddress = http://localhost:5261
+@accessToken = {{login.response.body.$.accessToken}}
+@refreshToken = {{login.response.body.$.refreshToken}}
 
-### Ping (MediatR sample)
+### Ping
 GET {{TuteClass.API_HostAddress}}/api/health/ping
 Accept: application/json
+
+### Login (replace credentials)
+# @name login
+POST {{TuteClass.API_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@test.com",
+  "password": "Password123!"
+}
+
+### Google login/register (role is used only for new Google accounts)
+POST {{TuteClass.API_HostAddress}}/api/auth/google
+Content-Type: application/json
+
+{
+  "idToken": "google-id-token",
+  "role": "Teacher"
+}
+
+### Forgot password (returns otpExpiresInMinutes, otpExpiresAt, and resendAvailableAt)
+POST {{TuteClass.API_HostAddress}}/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "user@test.com"
+}
+
+### Reset password with OTP from email
+POST {{TuteClass.API_HostAddress}}/api/auth/reset-password
+Content-Type: application/json
+
+{
+  "otp": "123456",
+  "newPassword": "NewPassword123!"
+}
+
+### Request email verification (returns tokenExpiresInMinutes, tokenExpiresAt, and resendAvailableAt)
+POST {{TuteClass.API_HostAddress}}/api/auth/email-verification
+Content-Type: application/json
+
+{
+  "email": "user@test.com"
+}
+
+### Get my profile
+GET {{TuteClass.API_HostAddress}}/api/users/me
+Authorization: Bearer {{accessToken}}
+
+### Update profile (name/phone + student fields)
+PUT {{TuteClass.API_HostAddress}}/api/users/me
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "fullName": "Nguyen Van A",
+  "phone": "0901234567",
+  "dateOfBirth": null,
+  "schoolName": null,
+  "parentName": null,
+  "parentPhone": null
+}
+
+### Update teacher bank
+PUT {{TuteClass.API_HostAddress}}/api/users/me/bank
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "bankAccountNumber": "0123456789",
+  "bankName": "Vietcombank",
+  "bankAccountHolderName": "NGUYEN VAN A"
+}
+
+### Change avatar (multipart — field name must be "file")
+POST {{TuteClass.API_HostAddress}}/api/users/me/avatar
+Authorization: Bearer {{accessToken}}
+Content-Type: multipart/form-data; boundary=----avatar
+
+------avatar
+Content-Disposition: form-data; name="file"; filename="avatar.png"
+Content-Type: image/png
+
+< ./avatar.png
+------avatar--
+
+### List sessions
+GET {{TuteClass.API_HostAddress}}/api/users/me/sessions
+Authorization: Bearer {{accessToken}}
+X-Refresh-Token: {{refreshToken}}
+
+### Revoke other sessions
+POST {{TuteClass.API_HostAddress}}/api/users/me/sessions/revoke-others
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "currentRefreshToken": "{{refreshToken}}"
+}
+
+### Revoke one session (replace sessionId)
+DELETE {{TuteClass.API_HostAddress}}/api/users/me/sessions/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{accessToken}}
+
+### Preview class invitation before joining
+POST {{TuteClass.API_HostAddress}}/api/classes/join/preview
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "invitation": "92898074"
+}
+
+### Join class with invitation code or link
+POST {{TuteClass.API_HostAddress}}/api/classes/join
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "invitation": "http://localhost:8081/join-class?token=replace-with-token"
+}
+
+### Get student class overview (all classes)
+GET {{TuteClass.API_HostAddress}}/api/classes/student-overview
+Authorization: Bearer {{accessToken}}
+
+### Get student class overview (filter by status)
+GET {{TuteClass.API_HostAddress}}/api/classes/student-overview?status=Active
+Authorization: Bearer {{accessToken}}
+
+### Get class members (Teacher or Enrolled Student)
+GET {{TuteClass.API_HostAddress}}/api/classes/{{classId}}/members
+Authorization: Bearer {{accessToken}}
+
+### Get class grades (Teacher or Enrolled Student)
+GET {{TuteClass.API_HostAddress}}/api/classes/{{classId}}/grades
+Authorization: Bearer {{accessToken}}
+
+### Remove student from class (Teacher only)
+POST {{TuteClass.API_HostAddress}}/api/classes/{{classId}}/students/{{studentId}}/remove
+Authorization: Bearer {{accessToken}}
+

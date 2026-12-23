@@ -1,16 +1,25 @@
 # Quy chuẩn code — TuteClass Backend
 
-Tài liệu hướng dẫn cách viết code đúng tầng, CQRS, validation, logging và đồng bộ tài liệu.
+Tài liệu hướng dẫn cách viết code đúng tầng, Application Services, validation, logging và đồng bộ tài liệu.
 
 ## Đồng bộ tài liệu (bắt buộc khi PR)
 
 | Thay đổi | Phải cập nhật |
 |---|---|
-| Schema DB (entity, bảng, quan hệ, migration) | [TuteClass_Database_Design.md](TuteClass_Database_Design.md) |
+| Schema DB (entity, bảng, quan hệ, migration) | [TuteClass_Database_Design.md](TuteClass_Database_Design.md) **và** seeder liên quan (+ bump `SeedConstants.CurrentVersion` nếu đổi data seed) |
+| Thêm / sửa / xóa **data seed** hoặc seeder | **[DATABASE_SEEDING.md](DATABASE_SEEDING.md)** (bắt buộc) + code `Persistence/Seeders/` + bump version nếu data đổi |
+| Thêm/đổi giá trị status-type đóng / `GradeLevel` / danh sách môn chuẩn | `Domain/Enums/*` + Database Design + seeder + [DATABASE_SEEDING.md](DATABASE_SEEDING.md) nếu ảnh hưởng inventory |
+| Thêm seeder module mới | [STRUCTURE.md](STRUCTURE.md) + [DATABASE_SEEDING.md](DATABASE_SEEDING.md) + `SeedConstants` Order |
 | Thêm/thay công nghệ, package, service mới | [TECH_STACK.md](TECH_STACK.md) |
 | Thay đổi cấu trúc folder / dependency rule | [STRUCTURE.md](STRUCTURE.md) |
 
-**PR có thay đổi DB hoặc tech mà không cập nhật doc tương ứng → chưa đạt review.**
+**PR có thay đổi DB, seed hoặc tech mà không cập nhật doc tương ứng → chưa đạt review.**
+
+## Database seeding
+
+Chi tiết luồng, config, inventory data demo và checklist: **[DATABASE_SEEDING.md](DATABASE_SEEDING.md)**.
+
+Tóm tắt: `DbSeeder` điều phối theo version `__SeedHistory`; data nằm ở `RoleSeeder` / `SubjectSeeder` / `UserSeeder` / `ClassSeeder`. Đổi seed → cập nhật `DATABASE_SEEDING.md` + bump `CurrentVersion`.
 
 ## Quy tắc phân tầng (Clean Architecture)
 
@@ -22,9 +31,9 @@ API --> Application <-- Infrastructure
 
 | Tầng | Được làm | Không được làm |
 |---|---|---|
-| **Domain** | Entity, enum, domain rule | EF, HTTP, MediatR, ILogger |
-| **Application** | CQRS, Validator, Interface (port), DTO | DbContext trực tiếp, HttpClient |
-| **Infrastructure** | DbContext, repo impl, HttpClient, Identity | Business rule, Controller |
+| **Domain** | Entity, enum, domain rule | EF, HTTP, ILogger |
+| **Application** | Service, Validator, Interface (port), DTO, `ILogger<T>` | EF Core (`DbSet`, `Include`, `DbContext`), HttpClient |
+| **Infrastructure** | DbContext, **repository impl**, HttpClient, Identity | Business rule, Controller |
 | **API** | Controller, middleware, map request/response | Logic nghiệp vụ, query EF |
 
 Chi tiết folder: [STRUCTURE.md](STRUCTURE.md).
@@ -39,13 +48,17 @@ Lõi nghiệp vụ thuần — entity, rule, enum, domain event. **Không refere
 Domain/
   Common/              # SoftDeletableEntity, AuditableEntity, IDomainEvent
   Entities/{Module}/   # Users, Classes, Assignments…
-  Enums/               # Status, RoleType… (khi cần)
+  Enums/               # UserStatus, ClassStatus, SessionStatus, AttendanceStatus, RepeatEndType, ClassGradeLevel, RoleNames, TeachingScheduleDefaults…
   ValueObjects/        # (khi cần)
   Events/              # Domain event class
   Exceptions/          # Domain exception
   GlobalUsings.cs
 ```
 
+### Catalog & GradeLevel (Domain)
+
+- Môn chuẩn hệ thống (seed): **Toán, Lý, Hóa, Anh, Văn**.
+- Cấp lớp (`ClassGradeLevel` / `ClassGradeLevels`): contract và storage dùng `"Grade6"`…`"Grade12"`, `"University"`, `"College"`, `"Other"`.
 ### Quy ước entity
 
 | Quy tắc | Ví dụ |
@@ -59,12 +72,14 @@ Domain/
 
 Base class: `SoftDeletableEntity` (soft delete, audit timestamp, domain events) → `AuditableEntity` (thêm `CreatedByUserId`, `UpdatedByUserId`).
 
+**Exception — hard delete:** `ClassNote` và `ClassTodo` **không** kế thừa soft-delete. Xóa bằng `DbSet.Remove` (xoá cứng) theo nghiệp vụ Overview. Không thêm `IsDeleted` cho hai bảng này.
+
 ### Được làm / không được làm
 
 | Được | Không được |
 |---|---|
 | Property, navigation, method domain rule | `DbContext`, `IQueryable`, LINQ EF |
-| `AddDomainEvent()` khi có sự kiện nghiệp vụ | `ILogger`, `HttpClient`, MediatR |
+| `AddDomainEvent()` khi có sự kiện nghiệp vụ | `ILogger`, `HttpClient` |
 | Enum / Value Object | FluentValidation (thuộc Application) |
 
 ### Khi thêm entity mới
@@ -72,50 +87,45 @@ Base class: `SoftDeletableEntity` (soft delete, audit timestamp, domain events) 
 1. Tạo class trong `Entities/{Module}/`
 2. Cập nhật [TuteClass_Database_Design.md](TuteClass_Database_Design.md)
 3. Tạo EF Configuration + migration ở **Infrastructure**
-4. Thêm `DbSet<>` vào `IApplicationDbContext` (Application)
+4. Thêm method vào **repository interface** tương ứng (`IUserRepository`…) — **không** expose `DbSet` lên Application
 
 ### Domain rule đặt ở đâu?
 
 | Mức độ | Nơi đặt |
 |---|---|
 | Rule gắn entity | Method trên entity (vd. `EnrollStudent()`) |
-| Rule phức tạp nhiều entity | `Domain/Services/` hoặc Handler (Application) |
+| Rule phức tạp nhiều entity | `Domain/Services/` hoặc Service (Application) |
 | Validate input API | Application Validator (FluentValidation) |
 
 ---
 
 ## TuteClass.Application
 
-Cấu trúc **vertical slice** theo module. Ví dụ feature **Classes**:
+Use case gom theo **Application Service** từng module. Ví dụ module **Users**:
 
 ```text
-Application/Features/Classes/
-  Commands/
-    CreateClass/
-      CreateClassCommand.cs
-      CreateClassHandler.cs
-      CreateClassValidator.cs
-    UpdateClass/
-    DeleteClass/
-  Queries/
-    GetClassById/
-      GetClassByIdQuery.cs
-      GetClassByIdHandler.cs
-    GetAllClasses/
-  DTOs/
-    ClassDto.cs
-    ClassDetailDto.cs
+Application/Services/Users/
+  IUserProfileService.cs
+  UserProfileService.cs
+  Models/
+    UserProfileDto.cs
+    UpdateMyProfileInput.cs
+    ChangeAvatarInput.cs
+    ChangePasswordInput.cs
+  Validators/
+    UpdateMyProfileValidator.cs
+    ChangeAvatarValidator.cs
+    ChangePasswordValidator.cs
 ```
 
 **Quy ước:**
 
-- Mỗi use case = 1 folder con (`CreateClass/`, `GetClassById/`).
-- Command/Query implement `IRequest<TResponse>`.
-- Handler implement `IRequestHandler<TRequest, TResponse>`.
-- Validator kế thừa `AbstractValidator<TCommand>` — đặt **cùng folder** Command/Query (không gom vào `Common/Validators`).
-- Rule dùng chung nhiều use case → tách helper/extension trong `Common/Validation/`.
-- DTO đặt trong `Features/{Module}/DTOs/` — không trả entity ra API.
-- Ví dụ có sẵn: `Features/Health/Queries/Ping/` + `HealthController`.
+- Một module = một (hoặc vài) service interface + implementation.
+- Input/DTO nằm `Services/{Module}/Models/`.
+- Validator kế thừa `AbstractValidator<TInput>` — đặt trong `Services/{Module}/Validators/`.
+- Service gọi `ValidateAndThrowAppAsync` (xem `Common/Validation/`) ở đầu method có input.
+- Không trả entity Domain ra API — chỉ DTO.
+- Ví dụ: `Services/Health/`, `Services/Auth/`, `Services/Users/`.
 
 ---
 
@@ -132,7 +142,7 @@ Infrastructure/
     Configurations/{Module}/   # mirror Domain/Entities
     Interceptors/
     Migrations/
-    Repositories/              # chỉ khi query phức tạp
+  Repositories/                # implement I*Repository (EF query)
   ExternalServices/Ai/
   Services/                    # ICurrentUser, IDateTime, IFileStorage impl
   Identity/, Caching/, Messaging/…  # sau
@@ -147,7 +157,7 @@ Mỗi entity = 1 file `{Entity}Configuration.cs` trong `Configurations/{Module}/
 |---|---|
 | Fluent API only | Không Data Annotation trên Domain entity |
 | Index + soft-delete filter | `HasFilter("\"IsDeleted\" = false")` |
-| FK | `DeleteBehavior.Restrict` — tránh cascade xóa nhầm |
+| FK | Mặc định `DeleteBehavior.Restrict`. Cascade chỉ dành cho các quan hệ phụ thuộc được liệt kê trong Database Design §19.1 |
 | Tên bảng/index | Khớp [TuteClass_Database_Design.md](TuteClass_Database_Design.md) |
 | Migration | Commit cùng PR; không sửa migration đã merge |
 
@@ -155,24 +165,30 @@ Ví dụ: `Persistence/Configurations/Classes/ClassEntityConfiguration.cs`.
 
 ### DbContext & Interceptor
 
-- `ApplicationDbContext` implement `IApplicationDbContext`
+- `ApplicationDbContext` implement `IUnitOfWork` (`SaveChangesAsync` và transaction callback không lộ kiểu EF). Dùng transaction callback khi một use case phải kiểm tra rồi ghi atomically.
 - Soft-delete global query filter đặt ở DbContext
-- `AuditableEntityInterceptor` tự set `CreatedAt`, `UpdatedByUserId` — Handler **không** set tay audit field
+- `AuditableEntityInterceptor` tự set `CreatedAt`, `UpdatedAt`, `CreatedByUserId`, `UpdatedByUserId` theo base entity — Service **không** set tay audit field trên entity kế thừa `SoftDeletableEntity`.
+- Ngoại lệ: entity hard-delete (`ClassNote`, `ClassTodo`), outbox/log không kế thừa base và timestamp nghiệp vụ (`JoinedAt`, `SubmittedAt`, `GradesPublishedAt`, `UpdatedAt` trong rubric JSON) được quản lý riêng. `ClassInvitation.CreatedByUserId` là FK nghiệp vụ bắt buộc chỉ người tạo lời mời, không thuộc `AuditableEntity`. Worker import có thể truyền `CreatedByUserId` của người khởi tạo vì worker không có JWT.
+- **EF chỉ nằm ở Infrastructure** — Application không reference package EF
 
 Đăng ký DI trong `Infrastructure/DependencyInjection.cs`:
 
 ```csharp
 services.AddDbContext<ApplicationDbContext>(...);
-services.AddScoped<IApplicationDbContext>(sp => sp.GetRequiredService<ApplicationDbContext>());
+services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<ApplicationDbContext>());
+services.AddScoped<IUserRepository, UserRepository>();
 ```
 
-### Repository
+### Repository (bắt buộc để truy cập DB từ Application)
 
-| Trường hợp | Cách làm |
+| Thành phần | Vị trí |
 |---|---|
-| CRUD đơn | Handler dùng `IApplicationDbContext` |
-| Query phức tạp | `IClassRepository` (Application) → `ClassRepository` (Infrastructure) |
+| `IUserRepository`, `IClassRepository`… | `Application/IRepository/` |
+| `UserRepository`, `ClassRepository`… | `Infrastructure/Repositories/` |
+| `IUnitOfWork` | `Application/Common/Interfaces/` — commit thay đổi |
 | Generic `IRepository<T>` | **Không dùng** |
+
+Service **không** `using Microsoft.EntityFrameworkCore`. Mọi `Include` / query EF nằm trong repository impl.
 
 ### External Services
 
@@ -187,19 +203,20 @@ services.AddScoped<IApplicationDbContext>(sp => sp.GetRequiredService<Applicatio
 |---|---|
 | `IDateTime` | `SystemDateTime` |
 | `ICurrentUser` | `CurrentUserStub` → sau: đọc JWT |
-| `IFileStorage` | `FileStorageStub` → sau: Cloudinary |
+| `IFileStorage` | `LocalFileStorage` (wwwroot/uploads) → sau: Cloudinary |
 
 ---
 
 ## TuteClass.API
 
-Cổng HTTP: nhận request → gọi MediatR → trả response. **Mỏng** — không business logic.
+Cổng HTTP: nhận request → gọi Application Service → trả response. **Mỏng** — không business logic.
 
 ### Cấu trúc folder
 
 ```text
 API/
   Controllers/       # REST endpoint theo module
+  Contracts/{Module}/  # Request body HTTP (bind JSON) — không đặt chung file Controller
   Middlewares/       # ExceptionHandlingMiddleware…
   Hubs/              # SignalR (sau)
   Program.cs
@@ -207,31 +224,37 @@ API/
   appsettings.json
 ```
 
+### Contracts (request HTTP)
+
+| Quy tắc | Chi tiết |
+|---|---|
+| Vị trí | `API/Contracts/{Module}/` — mirror module (`Users`, `Auth`, `Classes`…) |
+| Mục đích | Shape JSON từ FE (`[FromBody]`, form…) — **presentation layer** |
+| Không nhầm với Application DTO | Response/input: `Application/Services/{Module}/Models/` |
+| Controller map sang Service | Request → Service input; không validate business rule ở đây |
+
+Ví dụ: `Contracts/Users/UpdateMyProfileRequest.cs` + `Controllers/UsersController.cs`.
+
 ### Controller — pattern chuẩn
 
 | Quy tắc | Chi tiết |
 |---|---|
 | `sealed class` | Không cần kế thừa controller |
-| Inject `ISender` (MediatR) | Không inject `DbContext`, Handler trực tiếp |
+| Inject service interface | `IUserProfileService`, `IAuthService`… — không inject `DbContext` |
 | Route | `api/[controller]` hoặc `api/classes` |
 | Trả DTO/Response từ Application | Không trả entity Domain |
 | `[ProducesResponseType]` | Khai báo status code cho Swagger |
-| `CancellationToken` | Luôn truyền vào `sender.Send(..., ct)` |
-
-Ví dụ: `Controllers/HealthController.cs`.
+| `CancellationToken` | Luôn truyền vào service method |
 
 ```csharp
 [ApiController]
-[Route("api/[controller]")]
-public sealed class ClassesController(ISender sender) : ControllerBase
+[Route("api/users")]
+public sealed class UsersController(IUserProfileService userProfileService) : ControllerBase
 {
-    [HttpPost]
-    [Authorize(Roles = "Teacher")]
-    [ProducesResponseType(typeof(Guid), StatusCodes.Status201Created)]
-    public async Task<ActionResult<Guid>> Create(CreateClassCommand command, CancellationToken ct)
+    [HttpGet("me")]
+    public async Task<ActionResult<UserProfileDto>> GetMyProfile(CancellationToken ct)
     {
-        var id = await sender.Send(command, ct);
-        return CreatedAtAction(nameof(GetById), new { id }, id);
+        return Ok(await userProfileService.GetMyProfileAsync(ct));
     }
 }
 ```
@@ -239,7 +262,7 @@ public sealed class ClassesController(ISender sender) : ControllerBase
 **Không làm trong Controller:**
 
 - Query EF / `_context.Classes.Where(...)`
-- Validate business rule — để Validator + Handler
+- Validate business rule — để Validator + Service
 - Try/catch từng action — dùng `ExceptionHandlingMiddleware`
 
 ### Pipeline (`Program.cs`)
@@ -260,7 +283,7 @@ API chỉ đăng ký presentation (Swagger, Controllers, auth policy). Không đ
 ### Logging ở API
 
 - Middleware: log exception (`LogError`)
-- Controller: hạn chế log — logic quan trọng log ở Handler/Infrastructure
+- Controller: hạn chế log — logic quan trọng log ở Service/Infrastructure
 - Không log body chứa password/token
 
 ---
@@ -269,31 +292,34 @@ API chỉ đăng ký presentation (Swagger, Controllers, auth policy). Không đ
 
 | Thành phần | Vị trí |
 |---|---|
-| `IApplicationDbContext`, `IAiService`, `ICurrentUser`… | `Application/Common/Interfaces/` |
-| `IClassRepository`… (chỉ khi query phức tạp) | `Application/Common/IRepository/` |
-| `ClassRepository` impl | `Infrastructure/Persistence/Repositories/` |
-| CRUD đơn giản | Dùng `IApplicationDbContext` trong Handler |
+| `IUnitOfWork`, `IAiService`, `ICurrentUser`, `IPasswordHasher`, `IFileStorage`… | `Application/Common/Interfaces/` |
+| `IUserRepository`, `IClassRepository`… | `Application/IRepository/` |
+| Repo impl | `Infrastructure/Repositories/` |
 
-Interface đăng ký ở Application; implementation đăng ký ở `Infrastructure/DependencyInjection.cs`.
-Không dùng generic `IRepository<T>`.
+- Interface ở Application; implementation + EF ở Infrastructure.
+- Không dùng generic `IRepository<T>`.
+- Feature mới cần đọc/ghi DB → thêm method vào repo cụ thể (hoặc tạo repo mới), **không** inject DbContext vào Service.
 
 ## Validation
 
-- Validator nằm cùng folder Command/Query (vd. `CreateClassValidator.cs`).
-- Pipeline `ValidationBehavior` chạy trước Handler (FluentValidation scan theo assembly).
+- Validator nằm `Services/{Module}/Validators/` (vd. `UpdateMyProfileValidator.cs`).
+- Service gọi `ValidateAndThrowAppAsync` ở đầu method (FluentValidation scan theo assembly khi DI). Ngoại lệ publication replay: kiểm tra quyền và trả kết quả đã phát hành trước khi validate settings mới, để giữ tính idempotent.
 - API **không** validate business rule — chỉ model binding cơ bản nếu cần.
 
 ## Logging (ILogger)
 
-- Dùng **`ILogger<T>`** mặc định ASP.NET Core (inject qua constructor).
+- Dùng **`ILogger<T>`** (Abstractions) — **được phép trong Application và Infrastructure** (không phải EF).
+- Inject qua constructor (primary constructor OK).
 - **Nên log:** exception, thao tác quan trọng, gọi external service, cảnh báo config thiếu.
 - **Không log:** password, token, secret.
-- Ví dụ: `ExceptionHandlingMiddleware`, `AiServiceClient`.
+- Domain **không** dùng `ILogger`.
+- Ví dụ: Service `ChangePassword`, `ExceptionHandlingMiddleware`, `AiServiceClient`.
 - Config log level: `src/TuteClass.API/appsettings.json`.
 
 ## Migration
 
 - Đổi entity/config → `dotnet ef migrations add ...` → commit migration cùng PR.
+- Bắt buộc tạo migration bằng lệnh EF CLI; không tạo thủ công file migration/designer, không viết lại hoặc gộp nội dung migration đã sinh. Nếu kết quả sai, sửa model/snapshot nền, dùng `dotnet ef migrations remove` cho migration chưa áp dụng rồi chạy `dotnet ef migrations add` lại.
 - Cập nhật [TuteClass_Database_Design.md](TuteClass_Database_Design.md) khi schema thay đổi.
 - Không sửa migration đã merge trên máy người khác — tạo migration mới.
 - Sau khi pull code: chạy `database update` trước khi chạy API.
@@ -309,7 +335,7 @@ Không dùng generic `IRepository<T>`.
 
 | Project | Vị trí | Test gì |
 |---|---|---|
-| `TuteClass.Application.UnitTests` | `tests/TuteClass.Application.UnitTests/` | Handler, Validator, Behavior |
+| `TuteClass.Application.UnitTests` | `tests/TuteClass.Application.UnitTests/` | Service, Validator |
 
 Chạy toàn bộ test:
 
@@ -317,65 +343,62 @@ Chạy toàn bộ test:
 dotnet test tests/TuteClass.Application.UnitTests
 ```
 
-Packages: **xUnit**, **Moq**, **MockQueryable.Moq** (mock `DbSet`), **FluentAssertions**.
+Packages: **xUnit**, **Moq**, **FluentAssertions**.
 
 ### Tổ chức folder (mirror Application)
 
 ```text
 tests/TuteClass.Application.UnitTests/
-  Features/
-    Classes/
-      Commands/
-        CreateClass/
-          CreateClassHandlerTests.cs
-          CreateClassValidatorTests.cs
-      Queries/
-        GetClassById/
-          GetClassByIdHandlerTests.cs
-  Common/
-    Behaviors/
-      ValidationBehaviorTests.cs
+  Services/
+    Users/
+      UserProfileServiceTests.cs
+      UserProfileValidatorTests.cs
+    Auth/
+      AuthServiceTests.cs
+    Health/
+      HealthServiceTests.cs
   TestHelpers/
-    MockDbContextFactory.cs
+    MockCurrentUser.cs
 ```
 
 **Quy ước:**
 
-- File test: `{ClassName}Tests.cs` (vd. `CreateClassHandlerTests.cs`).
-- Folder mirror `Application/Features/{Module}/Commands|Queries/{UseCase}/`.
-- Feature PR nên có test Handler (+ Validator nếu có).
-- Branch: `test/studentid-test-case-name` — commit: `[DE180995] test: add CreateClass handler tests`.
+- File test: `{ClassName}Tests.cs` (vd. `UserProfileServiceTests.cs`).
+- Folder mirror `Application/Services/{Module}/`.
+- Feature PR nên có test Service (+ Validator nếu có).
+- Branch: `test/studentid-test-case-name` — commit: `[DE180995] test: add UserProfileService tests`.
 
 ### Mock dependencies
 
-Handler thường inject `IApplicationDbContext`, `ICurrentUser`, repo… — mock bằng **Moq**:
+Service inject `IUserRepository`, `IUnitOfWork`, `ICurrentUser`… — mock bằng **Moq** (không mock `DbSet`/EF):
 
 ```csharp
-var context = MockDbContextFactory.Create();
-context.Setup(x => x.Classes).Returns(MockDbContextFactory.CreateDbSet(classes).Object);
+var users = new Mock<IUserRepository>();
+users.Setup(x => x.GetByIdAsync(userId, It.IsAny<CancellationToken>())).ReturnsAsync(user);
 
-var handler = new CreateClassHandler(context.Object, currentUserMock.Object);
+var uow = new Mock<IUnitOfWork>();
+var sut = new UserProfileService(users.Object, uow.Object, currentUser, ...);
 ```
 
-Helper có sẵn: `TestHelpers/MockDbContextFactory.cs`.
+Helper: `TestHelpers/MockCurrentUser.cs`.
 
 ### Test mẫu trong repo
 
 | File | Mục đích |
 |---|---|
-| `Features/Health/Queries/Ping/PingQueryHandlerTests.cs` | Handler đơn giản (template) |
-| `Common/Behaviors/ValidationBehaviorTests.cs` | Pipeline validation |
-| `TestHelpers/MockDbContextFactory.cs` | Mock DbContext / DbSet |
+| `Services/Health/HealthServiceTests.cs` | Service đơn giản (template) |
+| `Services/Users/UserProfileServiceTests.cs` | Profile / password / avatar / sessions |
+| `Services/Auth/AuthServiceTests.cs` | Register / login / email flows |
 
 ### Nên test / không test
 
 | Nên test | Không cần unit test |
 |---|---|
-| Handler (happy path, not found, unauthorized…) | Controller mỏng (chỉ gọi MediatR) |
+| Service (happy path, not found, unauthorized…) | Controller mỏng (chỉ gọi Service) |
 | Validator rules | Auto-generated migration |
-| `ValidationBehavior` | EF mapping chi tiết (dùng integration test sau) |
+| | EF mapping / repository impl cần kiểm tra bằng persistence/integration tests |
 
-Integration test (Infrastructure/API + DB thật) sẽ bổ sung sau — không nằm trong project này.
+Hiện tại project này cũng chứa `Infrastructure/` và `API/` tests, gồm EF InMemory và PostgreSQL integration tests cho Assignments/Subscriptions. PostgreSQL tests dùng database test riêng qua `ANTICHEAT_TEST_CONNECTION` và `SUBSCRIPTION_TEST_CONNECTION`; chỉ đặt `SKIP_POSTGRES_TESTS=1` khi chủ động bỏ qua và phải báo rõ số test bị skip. Không dùng database ứng dụng để kiểm thử migration.
 
 ---
 
@@ -384,15 +407,15 @@ Integration test (Infrastructure/API + DB thật) sẽ bổ sung sau — không 
 ```text
 1. Domain         → Entity (+ rule nếu có)
 2. Infrastructure → Configuration + Migration
-3. Application    → Command/Query/Handler/Validator/DTO
-4. API            → Controller gọi ISender.Send()
+3. Application    → Service + Models + Validators
+4. API            → Contracts (request HTTP) + Controller gọi Service
 ```
 
-Ví dụ **CreateClass**:
+Ví dụ **UpdateMyProfile**:
 
 | Tầng | File |
 |---|---|
-| Domain | `Entities/Classes/ClassEntity.cs` |
-| Infrastructure | `Configurations/Classes/ClassEntityConfiguration.cs` + migration |
-| Application | `Features/Classes/Commands/CreateClass/*` |
-| API | `Controllers/ClassesController.cs` |
+| Application | `Services/Users/UserProfileService.cs`, `Models/`, `Validators/` |
+| API | `Contracts/Users/UpdateMyProfileRequest.cs`, `Controllers/UsersController.cs` |
+
+Input shape errors use Application `ValidationException`: HTTP 400, `code=ValidationFailed`, field messages in `errors`. Business-state errors retain their existing codes. Publication replay keeps ignoring new settings after ownership checks.

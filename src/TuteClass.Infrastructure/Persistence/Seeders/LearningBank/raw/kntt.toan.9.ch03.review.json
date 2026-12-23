@@ -1,0 +1,375 @@
+{
+ "code": "kntt.toan.9.ch03.review",
+ "name": "Trắc nghiệm tổng hợp Chương 3: Căn bậc hai và căn bậc ba",
+ "chapter": "Chương 3: Căn bậc hai và căn bậc ba",
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-3.jsp",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch03.b03.k01",
+   "name": "Luyện tập chung: Luyện tập về căn bậc hai và căn thức bậc hai.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch03.b03.k02",
+   "name": "Luyện tập chung: Luyện tập về phép nhân, phép chia căn bậc hai.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch03.b03.k03",
+   "name": "Luyện tập chung: Bổ sung kĩ năng tính giá trị của căn thức (rút gọn rồi mới tính giá trị).",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch03.b06.k01",
+   "name": "Luyện tập chung: Luyện tập kĩ năng biến đổi và rút gọn các biểu thức chứa căn bậc hai và bậc ba.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch03.b06.k02",
+   "name": "Luyện tập chung: Luyện tập giải quyết một số tình huống thực tiễn cần sử dụng căn bậc hai và căn bậc ba.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch03.b07.k01",
+   "name": "Bài tập cuối chương 3: Ôn tập về căn bậc hai, căn thức bậc hai, căn bậc ba, căn thức bậc ba và các tính chất.",
+   "level": "Apply"
+  },
+  {
+   "code": "kntt.toan.9.ch03.b07.k02",
+   "name": "Bài tập cuối chương 3: Ôn tập biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai.",
+   "level": "Apply"
+  }
+ ],
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Căn bậc hai của một số a không âm là một số x sao cho",
+   "options": [
+    {
+     "label": "A",
+     "content": "$a=x$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$a={x}^{2}$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$x=-{a}^{2}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$x=2a$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-3.jsp",
+   "explanation": "Đáp án: B\nCăn bậc hai của một số a không âm là một số x sao cho $a={x}^{2}$."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Số nào sau đây là căn bậc hai của 9?",
+   "options": [
+    {
+     "label": "A",
+     "content": "3.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "5.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "9.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "81.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-3.jsp",
+   "explanation": "Đáp án: A\nDo ${3}^{2}=9$ nên 3 là căn bậc hai của 9."
+  },
+  {
+   "number": 3,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Điều kiện xác định của biểu thức $\\frac{x+3}{\\sqrt{2-x}}$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$x\\ge 0$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$x<0$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$x\\ge 2$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$x<2$.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-3.jsp",
+   "explanation": "Đáp án: D\nĐể biểu thức $\\frac{x+3}{\\sqrt{2-x}}$ xác định thì $2-x>0$ hay $x<2$."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Giá trị của biểu thức $\\sqrt[3]{27\\cdot 28}$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$9\\sqrt[3]{28}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$27\\sqrt[3]{28}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$3\\sqrt[3]{28}$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$-3\\sqrt[3]{28}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-3.jsp",
+   "explanation": "Đáp án: C\n$\\sqrt[3]{27\\cdot 28}=\\sqrt[3]{{3}^{3}\\cdot 28}=\\sqrt[3]{{3}^{3}}\\cdot \\sqrt[3]{28}=3\\sqrt[3]{28}$."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Trục căn thức ở mẫu của biểu thức $\\frac{\\sqrt{16}}{\\sqrt{5}}$ ta được",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{\\sqrt{16}}{5}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{4\\sqrt{5}}{5}$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{16\\sqrt{5}}{5}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$-\\frac{4\\sqrt{5}}{5}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-3.jsp",
+   "explanation": "Đáp án: B\nTa có $\\frac{\\sqrt{16}}{\\sqrt{5}}=\\frac{4}{\\sqrt{5}}=\\frac{4.\\sqrt{5}}{\\sqrt{5}.\\sqrt{5}}=\\frac{4\\sqrt{5}}{5}$."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Giá trị của x để căn thức $\\frac{3}{\\sqrt{-{x}^{2}-2021}}$ có nghĩa là",
+   "options": [
+    {
+     "label": "A",
+     "content": "x < 0.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "x > 0.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "x > 3.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Không có giá trị của x",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-3.jsp",
+   "explanation": "Đáp án: D\nBiểu thức $\\frac{3}{\\sqrt{-{x}^{2}-2021}}$ có nghĩa khi $-{x}^{2}-2021>0$.\nDo ${x}^{2}\\ge 0$ với mọi x nên $-{x}^{2}\\le 0$ với mọi x, do đó $-{x}^{2}-2021<0$ với mọi $x\\in \\mathbb{R}.$\nVậy không có giá trị của x để biểu thức có nghĩa."
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Với $m=2$, giá trị của biểu thức $\\sqrt{\\frac{m}{75}}\\cdot \\sqrt{\\frac{121}{16m}}\\cdot \\sqrt{\\frac{3}{64}}$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\frac{11}{40}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$\\frac{33}{20}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$\\frac{11}{160}$.",
+     "correct": true
+    },
+    {
+     "label": "D",
+     "content": "$\\frac{8}{10}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-3.jsp",
+   "explanation": "Đáp án: C\nTa có $\\sqrt{\\frac{m}{75}}\\cdot \\sqrt{\\frac{121}{16m}}\\cdot \\sqrt{\\frac{3}{64}}$\n$=\\sqrt{\\frac{m}{75}.\\frac{121}{16m}.\\frac{3}{64}}$\n$=\\sqrt{\\frac{121}{25.16.64}}$\n$=\\frac{\\sqrt{121}}{\\sqrt{25}.\\sqrt{16.}\\sqrt{64}}$\n$=\\frac{11}{5.4.8}=\\frac{11}{160}.$"
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Một hình lập phương có thể tích bằng $729{\\text{ cm}}^{\\text{3}}$. Độ dài cạnh của hình lập phương đó là",
+   "options": [
+    {
+     "label": "A",
+     "content": "9.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "10.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "11.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "12.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-3.jsp",
+   "explanation": "Đáp án: A\nGọi độ dài cạnh hình lập phương là a cm.\nThể tích hình lập phương là ${a}^{3}=729$\nDo đó $a=\\sqrt[3]{729}=\\sqrt[3]{{9}^{3}}=9 \\left(\\text{cm}\\right)\\text{.}$\nVậy độ dài cạnh hình lập phương đó là $9 \\left(\\text{cm}\\right)\\text{.}$"
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Rút gọn biểu thức $\\left(\\frac{3}{\\sqrt{1+a}}+\\sqrt{1-a}\\right):\\left(\\frac{3}{\\sqrt{1-{a}^{2}}}+1\\right)$ với $-1<a<1$ ta được",
+   "options": [
+    {
+     "label": "A",
+     "content": "$\\sqrt{1-a}$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$\\sqrt{1+a}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$1-3\\sqrt{a}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$1+3\\sqrt{a}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-3.jsp",
+   "explanation": "Đáp án: A\nVới $-1<a<1$, ta có\n$\\left(\\frac{3}{\\sqrt{1+a}}+\\sqrt{1-a}\\right):\\left(\\frac{3}{\\sqrt{1-{a}^{2}}}+1\\right)$\n\n$=\\frac{3+\\left(\\sqrt{1+a}\\right)\\left(\\sqrt{1-a}\\right)}{\\sqrt{1+a}}:\\frac{3+\\sqrt{1-{a}^{2}}}{\\sqrt{1-{a}^{2}}}$\n$=\\frac{3+\\sqrt{1-{a}^{2}}}{\\sqrt{1+a}}\\cdot \\frac{\\sqrt{1-{a}^{2}}}{3+\\sqrt{1-{a}^{2}}}$\n$=\\frac{\\sqrt{1-{a}^{2}}}{\\sqrt{1+a}}=\\frac{\\left(\\sqrt{1+a}\\right)\\left(\\sqrt{1-a}\\right)}{\\sqrt{1+a}}=\\sqrt{1-a}$."
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Hệ quả của hiện tượng nóng lên toàn cầu là băng của một số sông băng đang tan chảy. Mười hai năm sau khi băng biến mất, những loài thực vật nhỏ bé, được gọi là địa y, bắt đầu mọc trên đá. Mỗi nhóm địa y phát triển ở dạng (gần như) một hình tròn. Đường kính $d \\left(\\text{mm}\\right)$ của hình tròn này có thể được tính gần đúng bằng công thức: $d=7\\sqrt{t-12}$ với t là số năm tính từ khi băng biến mất $\\left(t\\ge 12\\right).$ Đường kính của hình tròn do địa y tạo nên sau khi băng biến mất 13 năm và 16 năm lần lượt là",
+   "options": [
+    {
+     "label": "A",
+     "content": "7 mm và 12 mm",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "7 mm và 14 mm",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "8 mm và 12 mm",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "8 mm và 14 mm",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-3.jsp",
+   "explanation": "Đáp án: B\nVới $t=13$ năm, đường kính của hình tròn do địa y tạo nên là:\n$d=7\\sqrt{13-12}=7\\sqrt{1}=7 \\left(\\text{mm}\\right)\\text{.}$\nVới $t=16$ năm, đường kính của hình tròn do địa y tạo nên là:\n$d=7\\sqrt{16-12}=7\\sqrt{4}=7\\sqrt{{2}^{2}}=7\\cdot 2=14 \\left(\\text{mm}\\right)\\text{.}$\nVậy đường kính của hình tròn do địa y tạo nên sau khi băng biến mất 13 năm và 16 năm lần lượt là 7 mm và 14 mm."
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Cho $A=\\sqrt[3]{{x}^{2}+9}$. Khi đó:",
+   "options": [
+    {
+     "label": "a",
+     "content": "Điều kiện xác định của A là $x\\in \\mathbb{R}$.",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "Giá trị của A tại $x=-\\sqrt{18}$ bằng 3.",
+     "correct": true
+    },
+    {
+     "label": "c",
+     "content": "Giá trị của A tại $x=\\sqrt{7}$ lớn hơn 3.",
+     "correct": false
+    },
+    {
+     "label": "d",
+     "content": "Tại $x=\\sqrt{55}$ thì giá trị của A là một số nguyên.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-tap-cuoi-chuong-3.jsp",
+   "explanation": "a) Đúng.\nVì biểu thức dưới căn bậc ba là ${x}^{2}+9$ nên điều kiện xác định của A là $x\\in \\mathbb{R}$.\nb) Đúng.\nThay $x=-\\sqrt{18}$ vào A, ta có: $A=\\sqrt[3]{{\\left(-\\sqrt{18}\\right)}^{2}+9}=\\sqrt[3]{18+9}=\\sqrt[3]{27}=3$.\nc) Sai.\nThay $x=\\sqrt{7}$ vào A, ta có: $A=\\sqrt[3]{{\\left(\\sqrt{7}\\right)}^{2}+9}=\\sqrt[3]{7+9}=\\sqrt[3]{16}<\\sqrt[3]{27}$.\nDo đó, giá trị của A tại $x=\\sqrt{7}$ nhỏ hơn 3.\nd) Đúng.\nThay $x=\\sqrt{55}$ vào A, ta được: $A=\\sqrt[3]{{\\left(\\sqrt{55}\\right)}^{2}+9}=\\sqrt[3]{55+9}=\\sqrt[3]{64}=4$.\nVậy tại $x=\\sqrt{55}$ thì giá trị của A là một số nguyên."
+  }
+ ]
+}

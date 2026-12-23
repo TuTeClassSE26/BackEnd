@@ -1,0 +1,173 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tin-hoc",
+  "grade": 4,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề A: Máy tính và em",
+      "lessons": [
+        {
+          "name": "Bài 1: Phần cứng và phần mềm máy tính",
+          "knowledge": [
+            {
+              "name": "Phần cứng và phần mềm máy tính",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Gõ bàn phím đúng cách",
+          "knowledge": [
+            {
+              "name": "Gõ bàn phím đúng cách",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề B: Mạng máy tính và Internet",
+      "lessons": [
+        {
+          "name": "Bài 3: Thông tin trên Internet",
+          "knowledge": [
+            {
+              "name": "Thông tin trên Internet",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề C: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 4: Tìm kiếm thông tin trên internet",
+          "knowledge": [
+            {
+              "name": "Tìm kiếm thông tin trên internet",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Thao tác với thư mục, tệp",
+          "knowledge": [
+            {
+              "name": "Thao tác với thư mục, tệp",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hóa trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 6: Sử dụng phần mềm khi được phép",
+          "knowledge": [
+            {
+              "name": "Sử dụng phần mềm khi được phép",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E: Ứng dụng Tin học",
+      "lessons": [
+        {
+          "name": "Bài 7: Soạn thảo văn bản tiếng việt",
+          "knowledge": [
+            {
+              "name": "Soạn thảo văn bản tiếng việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Chèn hình ảnh, sao chép, di chuyển, xóa văn bản",
+          "knowledge": [
+            {
+              "name": "Chèn hình ảnh, sao chép, di chuyển, xóa văn bản",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Bài trình chiếu của em",
+          "knowledge": [
+            {
+              "name": "Bài trình chiếu của em",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Định dạng, tạo hiệu ứng cho trang chiếu",
+          "knowledge": [
+            {
+              "name": "Định dạng, tạo hiệu ứng cho trang chiếu",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11A: Xem video về lịch sử, văn hóa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11A: Xem video về lịch sử, văn hóa.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11B: Thực hành luyện tập gõ bàn phím",
+          "knowledge": [
+            {
+              "name": "Thực hành luyện tập gõ bàn phím",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 12: Làm quen với scratch",
+          "knowledge": [
+            {
+              "name": "Làm quen với scratch",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Tạo chương trình máy tính để kể chuyện",
+          "knowledge": [
+            {
+              "name": "Tạo chương trình máy tính để kể chuyện",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Điều khiển nhân vật chuyển động trên sân khấu",
+          "knowledge": [
+            {
+              "name": "Điều khiển nhân vật chuyển động trên sân khấu",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

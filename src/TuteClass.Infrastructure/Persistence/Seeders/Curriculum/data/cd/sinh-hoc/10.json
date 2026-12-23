@@ -1,0 +1,815 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "sinh-hoc",
+  "grade": 10,
+  "programLabel": "Sinh học",
+  "chapters": [
+    {
+      "name": "Phần 1: Giới thiệu chương trình môn sinh học và các cấp độ tổ chức của thế giới sống",
+      "lessons": [
+        {
+          "name": "Phần 1: Giới thiệu chương trình môn sinh học và các cấp độ tổ chức của thế giới sống",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Phần 1: Giới thiệu chương trình môn sinh học và các cấp độ tổ chức của thế giới sống.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 1: Giới thiệu khái quát chương trình môn Sinh học",
+      "lessons": [
+        {
+          "name": "Bài 1: Giới thiệu chương trình môn sinh học. Sinh học và sự phát triển bền vững",
+          "knowledge": [
+            {
+              "name": "Nêu được đối tượng, các lĩnh vực nghiên cứu, triển vọng phát triển của sinh học.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Trình bày được mục tiêu môn Sinh học, phân tích được vai trò của sinh học.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Nêu được các ngành nghề liên quan đến sinh học và ứng dụng, các thành tựu và triển vọng của các ngành nghề đó trong tương lai.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Trình bày được định nghĩa về phát triển bền vững, vai trò của sinh học trong phát triển bền vững môi trường sống và những vấn đề toàn cầu.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Phân tích được mối quan hệ giữa sinh học với những vấn đề xã hội như: đạo đức sinh học, kinh tế, công nghệ.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Xác định được ý tưởng ứng dụng sinh học mới từ các nội dung đã học.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Các phương pháp nghiên cứu và học tập môn Sinh học",
+          "knowledge": [
+            {
+              "name": "Trình bày và vận dụng được một số phương pháp nghiên cứu sinh học: phương pháp quan sát, phương pháp làm việc trong phòng thí nghiệm, phương pháp thực nghiệm khoa học.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Trình bày và vận dụng được các kỹ năng trong tiến trình nghiên cứu khoa học: quan sát, đặt câu hỏi, xây dựng giả thuyết, thiết kế và tiến hành thí nghiệm, điều tra và khảo sát thực địa, làm báo cáo kết quả nghiên cứu.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Giới thiệu được phương pháp tin sinh học (Bioinformatics).",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Nêu được một số vật liệu, thiết bị nghiên cứu và học tập môn Sinh học.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đánh giá được hiệu quả của việc áp dụng nhiều phương pháp khác nhau để nghiên cứu một vấn đề.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Các cấp độ tổ chức của thế giới sống",
+      "lessons": [
+        {
+          "name": "Bài 3: Giới thiệu chung về các cấp độ tổ chức của thế giới sống",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm cấp độ tổ chức sống. Dựa vào sơ đồ, phân biệt được cấp độ tổ chức sống.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Trình bày được các đặc điểm chung của các cấp độ tổ chức sống.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Giải thích được mối quan hệ giữa các cấp độ tổ chức sống.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập phần 1 (trang 22)",
+          "knowledge": [
+            {
+              "name": "Tìm được từ khóa và sử dụng được thuật ngữ khoa học để kết nối thông tin theo logic có ý nghĩa trong việc xây dựng sơ đồ hệ thống hóa kiến thức về giới thiệu chương trình môn sinh học và các cấp độ tổ chức của thế giới sống.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Sử dụng được các hình thức ngôn ngữ biểu đạt khác nhau để hoàn thành các bài tập ôn tập phần 1.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Vận dụng những hiểu biết của phần 1 để giải thích được những hiện tượng thường gặp trong đời sống.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Phần 2: Sinh học tế bào",
+      "lessons": [
+        {
+          "name": "Phần 2: Sinh học tế bào",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Phần 2: Sinh học tế bào.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Giới thiệu chung về tế bào",
+      "lessons": [
+        {
+          "name": "Bài 4: Khái quát về tế bào",
+          "knowledge": [
+            {
+              "name": "Nêu được khái quát học thuyết tế bào.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Giải thích được tế bào là đơn vị cấu trúc và chức năng của cơ thể sống.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Thành phần hóa học của tế bào",
+      "lessons": [
+        {
+          "name": "Bài 5: Các nguyên tố hóa học và nước",
+          "knowledge": [
+            {
+              "name": "Nêu được một số nguyên tố hóa học chính: nguyên tố đại lượng (C, H, O, N, S, P,...), nguyên tố vi lượng (Fe, Zn, Cu,...) và vai trò của chúng trong tế bào.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nêu được vai trò quan trọng của nguyên tố carbon trong tế bào.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Trình bày được đặc điểm cấu tạo phân tử nước quy định tính chất vật lí, hóa học và sinh học của nước, từ đó, quy định vai trò sinh học của nước trong tế bào.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Vận dụng tính chất của nước giải thích được cơ sở của việc kết hợp tưới nước khi bón phân.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Các phân tử sinh học",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm phân tử sinh học.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Trình bày được thành phần cấu tạo (các nguyên tố hoá học và đơn phân) và vai trò của các phân tử sinh học trong tế bào: carbohydrate, lipid, protein, nucleic acid trong tế bào và cơ thể.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Phân tích được mối quan hệ giữa cấu tạo và vai trò của các phân tử sinh học.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nêu được một số nguồn thực phẩm cung cấp các phân tử sinh học cho cơ thể.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Vận dụng được kiến thức về thành phần hóa học của tế bào vào giải thích các hiện tượng và ứng dụng trong thực tiễn (ví dụ: ăn uống hợp lí; giải thích vì sao thịt lợn, thịt bò cùng là protein nhưng có nhiều đặc điểm khác nhau; giải thích vai trò của DNA…",
+              "requirement": "Vận dụng được kiến thức về thành phần hóa học của tế bào vào giải thích các hiện tượng và ứng dụng trong thực tiễn (ví dụ: ăn uống hợp lí; giải thích vì sao thịt lợn, thịt bò cùng là protein nhưng có nhiều đặc điểm khác nhau; giải thích vai trò của DNA trong xác định huyết thống, truy tìm tội phạm....).",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Thực hành nhận biết được một số thành phần hóa học có trong tế bào.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "+ Ghi chép thông tin về phân tử protein và nucleic acid theo hình thức sơ đồ tư duy cho phù hợp, thuận lợi cho việc ghi nhớ, sử dụng, bổ sung khi cần thiết.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Cấu trúc của tế bào",
+      "lessons": [
+        {
+          "name": "Bài 7: Tế bào nhân sơ và tế bào nhân thực",
+          "knowledge": [
+            {
+              "name": "Mô tả được kích thước, cấu tạo và chức năng các thành phần của tế bào nhân sơ.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Lập được bảng so sánh tế bào nhân sơ và tế bào nhân thực.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Quan sát hình vẽ, lập được bảng so sánh cấu tạo tế bào thực vật và tế bào động vật.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Thực hành làm được tiêu bản và quan sát được tế bào sinh vật nhân sơ (vi khuẩn).",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Cấu trúc của tế bào nhân thực",
+          "knowledge": [
+            {
+              "name": "Phân tích được mối quan hệ giữa cấu tạo và chức năng của thành tế bào (ở tế bào thực vật) và màng sinh chất.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Trình bày được cấu trúc của nhân tế bào và chức năng quan trọng của nhân.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Nêu được cấu tạo và chức năng của tế bào chất.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Phân tích được mối quan hệ giữa cấu tạo và chức năng của các bào quan trong tế bào.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Làm được tiêu bản hiển vi tế bào nhân thực (tế bào thực vật và tế bào động vật) và quan sát nhân, một số bào quan trên tiêu bản đó.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Chủ đề 6: Trao đổi chất và chuyển hóa năng lượng ở tế bào",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 6: Trao đổi chất và chuyển hóa năng lượng ở tế bào.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Trao đổi chất qua màng sinh chất",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm trao đổi chất ở tế bào.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Phân biệt được các hình thức vận chuyển các chất qua màng sinh chất: vận chuyển thụ động, chủ động. Nêu được ý nghĩa của các hình thức đó. Lấy được ví dụ minh hoạ.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Trình bày được hiện tượng nhập bào và xuất bào thông qua biến dạng của màng sinh chất. Lấy được ví dụ minh hoạ.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Vận dụng những hiểu biết về sự vận chuyển các chất qua màng sinh chất để giải thích một số hiện tượng thực tiễn (muối dưa, muối cà).",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Làm được thí nghiệm và quan sát hiện tượng co và phản co nguyên sinh (tế bào hành, tế bào máu,...); thí nghiệm tính thấm có chọn lọc của màng sinh chất tế bào sống.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Sự chuyển hóa năng lượng và enzyme",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm chuyển hóa năng lượng trong tế bào.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Phân biệt được các dạng năng lượng trong chuyển hóa năng lượng ở tế bào.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Giải thích được năng lượng được tích lũy và sử dụng cho các hoạt động sống của tế bào là dạng năng lượng hóa học (năng lượng tiềm ẩn trong các liên kết hóa học).",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Phân tích được cấu tạo và chức năng của ATP về giá trị năng lượng sinh học.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Trình bày được quá trình tổng hợp và phân giải ATP gắn liền với quá trình trao đổi chất và chuyển hóa năng lượng.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Trình bày được vai trò của enzyme trong quá trình trao đổi chất và chuyển hóa năng lượng.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Nêu được khái niệm, cấu trúc và cơ chế tác động của enzyme.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Phân tích được các yếu tố ảnh hưởng đến hoạt động xúc tác của enzyme.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Làm được thí nghiệm phân tích ảnh hưởng của một số yếu tố đến hoạt tính của enzyme, kiểm tra hoạt tính thủy phân tinh bột của amylase.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Tổng hợp và phân giải các chất trong tế bào",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm tổng hợp các chất trong tế bào. Lấy được ví dụ minh họa (tổng hợp protein, lipid, carbohydrate,…).",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Trình bày được quá trình tổng hợp các chất song song với tích lũy năng lượng.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Nêu được vai trò quan trọng của quang hợp trong việc tổng hợp các chất và tích lũy năng lượng trong tế bào thực vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được vai trò của hóa tổng hợp và quang khử ở vi khuẩn.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Phát biểu được khái niệm phân giải các chất trong tế bào.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Trình bày được các giai đoạn phân giải hiếu khí (hô hấp tế bào) và các giai đoạn phân giải kị khí (lên men).",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Trình bày được quá trình phân giải các chất song song với giải phóng năng lượng.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            },
+            {
+              "name": "Phân tích được mối quan hệ giữa tổng hợp và phân giải các chất trong tế bào.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Vận dụng được kiến thức về tổng hợp và phân giải các chất để giải quyết một số vấn đề trong thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 7: Thông tin giữa các tế bào, chu kì tết bào và phân bào",
+      "lessons": [
+        {
+          "name": "Bài 12: Thông tin tế bào",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về thông tin giữa các tế bào.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Dựa vào sơ đồ thông tin giữa các tế bào, trình bày được các quá trình:",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Tiếp nhận: Một phân tử truyền tin liên kết vào một protein thụ thể làm thụ thể thay đổi hình dạng;",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "+ Truyền tin: các chuỗi tương tác phân tử chuyển tiếp tín hiệu từ các thụ thể tới các phân tử đích trong tế bào;",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "+ Đáp ứng: Tế bào phát tín hiệu điều khiển phiên mã, dịch mã hoặc điều hoà hoạt động của tế bào.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Chu kì tế bào và nguyên phân",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm chu kì tế bào. Dựa vào sơ đồ, trình bày được các giai đoạn và mối quan hệ giữa các giai đoạn trong chu kì tế bào.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Dựa vào cơ chế nhân đôi và phân li của nhiễm sắc thể để giải thích được quá trình nguyên phân là cơ chế sinh sản của tế bào.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Giải thích được sự phân chia tế bào một cách không bình thường có thể dẫn đến ung thư. Trình bày được một số thông tin về bệnh ung thư ở Việt Nam. Nêu được một số biện pháp phòng tránh ung thư.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Sáng tạo trong cách viết và cách trình bày bài tuyên truyền phòng tránh ung thư.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Giảm phân",
+          "knowledge": [
+            {
+              "name": "Dựa vào cơ chế nhân đôi và phân li của nhiễm sắc thể để giải thích được quá trình giảm phân, thụ tinh cùng với nguyên phân là cơ sở của sinh sản hữu tính ở sinh vật.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Lập được bảng so sánh quá trình nguyên phân và quá trình giảm phân.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Trình bày được một số nhân tố ảnh hưởng đến quá trình giảm phân.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Vận dụng kiến thức về nguyên phân và giảm phân vào giải thích một số vấn đề trong thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Làm mô hình giảm phân bằng các nguyên vật liệu dễ kiếm.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Thực hành làm tiêu bản nhiễm sắc thể để quan sát quá trình nguyên phân, giảm phân ở tế bào thực vật, dộng vật",
+          "knowledge": [
+            {
+              "name": "Thực hành làm được tiêu bản nhiễm sắc thể để quan sát quá trình nguyên phân.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Làm được tiêu bản quan sát quá trình giảm phân ở tế bào động vật, thực vật.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 8: Công nghệ tế bào",
+      "lessons": [
+        {
+          "name": "Bài 16: Công nghệ tế bào",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm, nguyên lí của công nghệ tế bào.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Kể được một số thành tựu của công nghệ tế bào thực vật và công nghệ tế bào động vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Vận dụng được kiến thức về công nghệ tế bào vào giải thích các hiện tượng và ứng dụng trong thực tiễn (ví dụ: cấy ghép mô, cơ quan trong y học; giải thích vì sao tạo được các giống quả không hạt; ....).",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Trình bày được quan điểm của bản thân về tầm quan trọng của việc sử dụng tế bào gốc trong thực tiễn.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Phần 2 (trang 101)",
+          "knowledge": [
+            {
+              "name": "Tìm được từ khóa và sử dụng được thuật ngữ khoa học để kết nối thông tin theo logic có ý nghĩa trong việc xây dựng sơ đồ hệ thống hóa kiến thức về sinh học tế bào.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Sử dụng được các hình thức ngôn ngữ biểu đạt khác nhau để hoàn thành các bài tập ôn tập phần 2.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Vận dụng các kiến thức đã học để giải các bài tập trong phần vận dụng và trong thực tế.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Phần 3: Sinh học vi sinh vật và virus",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Phần 3: Sinh học vi sinh vật và virus.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 9: Sinh học vi sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 17: Vi sinh vật và các phương pháp nghiên cứu vi sinh vật",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm vi sinh vật, kể được tên các nhóm vi sinh vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Phân biệt được các kiểu dinh dưỡng ở vi sinh vật.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Trình bày được một số phương pháp nghiên cứu vi sinh vật.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Thực hành được một số phương pháp nghiên cứu vi sinh vật thông dụng.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Vận dụng được kiến thức đã học để giải thích được một số vấn đề trong thực tế.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Sinh trưởng và sinh sản ở vi sinh vật",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm sinh trưởng ở vi sinh vật. Trình bày được đặc điểm các pha sinh trưởng của quần thể vi khuẩn.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Phân biệt được các hình thức sinh sản ở vi sinh vật nhân sơ và vi sinh vật nhân thực.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Trình bày được các yếu tố ảnh hưởng đến sinh trưởng của vi sinh vật.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Trình bày được ý nghĩa của việc sử dụng kháng sinh để ức chế hoặc tiêu diệt vi sinh vật gây bệnh và tác hại của việc lạm dụng thuốc kháng sinh trong chữa bệnh cho con người và động vật.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Quá trình tổng họp phân giải ở vi sinh vật và ứng dụng",
+          "knowledge": [
+            {
+              "name": "Nêu được một số ví dụ về quá trình tổng hợp và phân giải các chất ở vi sinh vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Phân tích được vai trò của vi sinh vật trong đời sống con người và trong tự nhiên.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Làm được một số sản phẩm lên men từ vi sinh vật (sữa chua, dưa chua, bánh mì,…).",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Vận dụng kiến thức đã học về quá trình tổng hợp và phân giải ở vi sinh vật để giải thích được cơ sở của việc ứng dụng vi sinh vật trong thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Thành tựu của công nghệ vi sinh vật và ứng dụng của vi sinh vật",
+          "knowledge": [
+            {
+              "name": "Kể tên được một số thành tựu hiện đại của công nghệ vi sinh vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Trình bày được cơ sở khoa học của việc ứng dụng vi sinh vật trong thực tiễn.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Trình bày được một số ứng dụng vi sinh vật trong thực tiễn (sản xuất và bảo quản thực phẩm, sản xuất thuốc, xử lí môi trường...).",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Thực hiện được dự án hoặc đề tài tìm hiểu về các sản phẩm công nghệ vi sinh vật. Làm được tập san, các bài viết, tranh ảnh về công nghệ vi sinh vật.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Phân tích được triển vọng công nghệ vi sinh vật trong tương lai.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Kể tên được một số ngành nghề liên quan đến công nghệ vi sinh vật và triển vọng phát triển của ngành nghề đó.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Làm được tập san về các sản phẩm thương mại của công nghệ vi sinh vật",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 10: Virus",
+      "lessons": [
+        {
+          "name": "Bài 21: Khái niệm, cấu tạo và chu trình nhân lên của virus",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm và các đặc điểm của virus.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Trình bày được cấu tạo của virus.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Trình bày được các giai đoạn nhân lên của virus trong tế bào chủ. Từ đó giải thích được cơ chế gây bệnh do virus.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thu thập và làm rõ các thông tin liên quan đến sự nhân lên của virus trong tế bào vật chủ.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Phương thức lây truyền, cách phòng chống và ứng dụng của virus",
+          "knowledge": [
+            {
+              "name": "Trình bày được phương thức lây truyền một số bệnh do virus ở người, thực vật, động vật và cách phòng chống.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Giải thích được bệnh do virus thường lây lan nhanh, rộng và có thể biến thể.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Thực hiện được dự án điều tra một số bệnh do virus gây ra.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Kể tên một số thành tựu ứng dụng virus trong sản xuất chế phẩm sinh học, trong y học và nông nghiệp, sản xuất thuốc trừ sâu từ virus.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đề xuất và phân tích được các giải pháp phòng tránh các bệnh do virus.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Phần 3 (trang 143, 144)",
+          "knowledge": [
+            {
+              "name": "Tìm được từ khóa và sử dụng thuật ngữ khoa học để kết nối thông tin theo logic có ý nghĩa trong việc xây dựng sơ đồ hóa kiến thức về sinh học vi sinh vật và virus.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Sử dụng các hình thức ngôn ngữ biểu đạt khác nhau để hoàn thành các bài tập ôn tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Vận dụng những hiểu biết về vi sinh vật và virus đề giải thích những hiện tượng thường gặp trong đời sống.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Nêu được ý tưởng mới trong việc hệ thống hóa kiến thức về vi sinh vật và virus.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

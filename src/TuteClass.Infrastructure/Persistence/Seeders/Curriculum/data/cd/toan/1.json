@@ -1,0 +1,1124 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "toan",
+  "grade": 1,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Các số đến 10",
+      "lessons": [
+        {
+          "name": "Trên - Dưới. Phải - Trái. Trước - Sau. Ở giữa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Trên - Dưới. Phải - Trái. Trước - Sau. Ở giữa.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hình vuông - Hình tròn - Hình tam giác - Hình chữ nhật",
+          "knowledge": [
+            {
+              "name": "Nhận biết được hình vuông, hình tròn, hình tam giác, hình chữ nhật. Gọi đúng tên các hình đó.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận ra hình vuông, hình tròn, hình tam giác, hình chữ nhật từ các vật thật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ghép được các hình đã biết thành hình mới.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các số 1, 2, 3",
+          "knowledge": [
+            {
+              "name": "Biết cách đếm các nhóm đồ vật có số lượng đến 3. Thông qua đó, HS nhận biết được số lượng, hình thành biểu tượng về các số 1, 2, 3.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc, viết được các số 1, 2, 3.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Lập được các nhóm đồ vật có số lượng 1, 2, 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các số 4, 5, 6",
+          "knowledge": [
+            {
+              "name": "Biết cách đếm các nhóm đồ vật có số lượng đến 6. Thông qua đó, HS nhận biết được số lượng, hình thành biểu tượng về các số 4, 5, 6.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc, viết được các số 4, 5, 6.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Lập được các nhóm đồ vật có số lượng 4, 5, 6.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các số 7, 8, 9",
+          "knowledge": [
+            {
+              "name": "Biết cách đếm các nhóm đồ vật có số lượng đến 9. Thông qua đó, HS nhận biết được số lượng, hình thành biểu tượng về các số 7, 8, 9.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc, viết được các số 7, 8, 9.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Lập được các nhóm đồ vật có số lượng 7, 8, 9.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Số 0",
+          "knowledge": [
+            {
+              "name": "Bước đầu hiểu ý nghĩa của số 0.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đọc, viết số 0.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết vị trí số 0 trong dãy các số từ 0 đến 9.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Số 10",
+          "knowledge": [
+            {
+              "name": "Biết cách đếm các nhóm đồ vật có số lượng đến 10. Thông qua đó, HS nhận biết được số lượng, hình thành biểu tượng về số 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc, viết được số 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Lập được các nhóm có đến 10 đồ vật.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết vị trí số 10 trong dãy các số từ 0 đến 10.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 20",
+          "knowledge": [
+            {
+              "name": "Nhận biết được số lượng trong phạm vi 10; biết đọc, viết, các số trong phạm vi10, thứ tự vị trí của mỗii số trong dãy số từ 0 đến 10.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Lập được các nhóm có đến 10 đồ vật.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận dạng và gọi đúng tên hình vuông, hình tròn, hình tam giác, hình chữ nhật.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nhiều hơn - Ít hơn – Bằng nhau",
+          "knowledge": [
+            {
+              "name": "Biết so sánh số lượng của hai nhóm đồ vật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết sử dụng các từ: nhiều hơn, ít hơn, bằng nhau khi so sánh về số lượng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Lớn hơn, dấu >; Bé hơn, dấu < Bằng nhau, dấu =",
+          "knowledge": [
+            {
+              "name": "Biết so sánh số lượng; biết sử dụng các từ (lớn hơn, bé hơn, bằng nhau) và các dấu (>, <, =) để so sánh các số.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hành sử dụng các dấu (>, <, =) để so sánh các số trong phạm vi 5.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 26",
+          "knowledge": [
+            {
+              "name": "Biết sử dụng các dấu (>, <, =) để so sánh các số trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Em ôn lại những gì đã học trang 27",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng đếm, nhận biết số lượng trong phạm vi 10; đọc, viết, so sánhcác số trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Bước đầu biết tách số (7 gồm 2 và 5, 8 gồm 5 và 3, ...).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Củng cố kĩ năng nhận dạng hình vuông, hình tròn, hình tam giác, hình chữ nhật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Em vui học toán trang 30",
+          "knowledge": [
+            {
+              "name": "Nghe hát, vận động theo nhịp và chơi trò chơi, thông qua đó củng cố kĩ năngđếm, nhận biết số lượng trong phạm vi 10.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Làm các số em thích bằng các vật liệu địa phương, biểu diễn các số bằngnhiều cách khác nhau.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Củng cố kĩ năng nhận dạng hình vuông, hình tròn, hình tam giác, hình chữnhật gắn với các biển báo giao thông.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Phép cộng, phép trừ trong phạm vi 10",
+      "lessons": [
+        {
+          "name": "Làm quen với phép cộng - Dấu cộng",
+          "knowledge": [
+            {
+              "name": "Làm quen với phép cộng qua các tình huống có thao tác gộp, nhận biết cách sử dụng các dấu (+, =).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết ý nghĩa của phép cộng (với nghĩa gộp) trong một số tình huống gắn với thực tiễn.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Làm quen với phép cộng - Dấu cộng (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Làm quen với phép cộng qua các tình huống có thao tác thêm, củng cố cách sử dụng các dấu (+, =).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết ý nghĩa của phép cộng (với nghĩa thêm) trong một số tình huống gắn với thực tiễn.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Phép cộng trong phạm vi 6",
+          "knowledge": [
+            {
+              "name": "Biết cách tìm kết quả một phép cộng trong phạm vi 6.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 6 đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép cộng trong phạm vi 6 (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Tìm được kết quả các phép cộng trong phạm vi 6 và thành lập Bảng cộng trong phạm vi 6.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 6 đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 42",
+          "knowledge": [
+            {
+              "name": "Cúng cố về bảng cộng và làm tính cộng trong phạm vi 6.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 6 đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép cộng trong phạm vi 10",
+          "knowledge": [
+            {
+              "name": "Biết cách tìm kết quả một phép cộng trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 10 đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 46",
+          "knowledge": [
+            {
+              "name": "Củng cố về bảng cộng và làm tính cộng trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 10 đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép cộng trong phạm vi 10 (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Tìm được kết quả các phép cộng có kết quả đến 10 (trong phạm vi 10) và thành lập Bảng cộng trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 10 đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 50",
+          "knowledge": [
+            {
+              "name": "Củng cố về bảng cộng và làm tính cộng trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép cộng trong phạm vi 10 đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phát triến các NL toán học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Khối hộp chữ nhật Khối lập phương",
+          "knowledge": [
+            {
+              "name": "Có biểu tượng về khối hộp chữ nhật, khối lập phương.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được các đồ vật trong thực tế có dạng khối hộp chữ nhật, khối lập phương.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Làm quen với Phép trừ - Dấu trừ",
+          "knowledge": [
+            {
+              "name": "Làm quen với phép trừ qua các tình huống có thao tác bớt, nhận biết cách sử dụng các dấu (-, =).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết ý nghĩa của phép trừ (với nghĩa bớt) trong một số tình huống gắn với thực tiễn.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Phép trừ trong phạm vi 6",
+          "knowledge": [
+            {
+              "name": "Biết cách tìm kết quả một phép trừ trong phạm vi 6.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép trừ trong phạm vi 6 đã học vào giải quyết một sổ tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phát triến các NL toán học.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 58",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng làm tính trừ trong phạm vi 6.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép trừ trong phạm vi 6 đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép trừ trong phạm vi 6 (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Tìm được kết quả các phép trừ trong phạm vi 6 và thành lập Bảng trừ trong phạm vi 6.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép trừ trong phạm vi 6 đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 62",
+          "knowledge": [
+            {
+              "name": "Củng cố về bảng trừ và làm tính trừ trong phạm vi 6.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng đuợc kiến thức, kĩ năng về phép trừ trong phạm vi 6 đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép trừ trong phạm vi 10",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Phép trừ trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 66",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng làm tính trừ trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép trừ trong phạm vi 10 đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép trừ trong phạm vi 10 (tiếp theo)",
+          "knowledge": [
+            {
+              "name": "Tìm được kết quả các phép trừ trong phạm vi 10 và thành lập bảng trừ trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép trừ trong phạm vi 10 đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 70",
+          "knowledge": [
+            {
+              "name": "Củng cố về bảng trừ và làm tính trừ trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Rèn kĩ năng làm tính cộng, trừ và vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 72",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng làm tính cộng, trừ trong phạm vi 10 và vận dụng vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 74",
+          "knowledge": [
+            {
+              "name": "Làm quen với việc thực hành tính trong trường hợp có liên tiếp 2 dấu phép tính cộng hoặc có liên tiếp 2 dấu phép tính trừ (theo thứ tự từ trái sang phải) và không xét trường hợp có cả dấu phép tính cộng và dấu phép tính trừ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Củng cố kĩ năng làm tính cộng, trừ trong phạm vi 10 và vận dụng vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung",
+          "knowledge": [
+            {
+              "name": "Ôn tập tổng hợp về tính cộng, trừ trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Em ôn lại những gì đã học trang 78",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng đếm, đọc, viết, so sánh các số trong phạm vi 10, nhận biết thứ tự của mỗi số trong dãy số từ 0 đến 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Củng cố kĩ năng về tính cộng, trừ trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Em vui học toán trang 80",
+          "knowledge": [
+            {
+              "name": "Hát và vận động theo nhịp, chơi trò chơi thông qua đó cúng cố kĩ năng cộng, trừ các số trong phạm vi 10.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vẽ tranh biếu diễn phép cộng, phép trừ qua đó hiểu ý nghĩa phép cộng, phép trừ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Củng cố kĩ năng nhận dạng hình vuông, hình tròn, hình tam giác, hình chữ nhật gắn với các hoạt động tạo hình.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 82",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng đếm, đọc, viết, so sánh các số trong phạm vi 10; kĩ năng làm tính cộng, trừ trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Củng cố kĩ năng nhận dạng hình vuông, hình tròn, hình tam giác, hình chữ nhật, khối hộp chữ nhật, khối lập phương.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một sổ tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phát triên các NL toán học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Các số trong phạm vi 100",
+      "lessons": [
+        {
+          "name": "Các số 11, 12, 13, 14, 15, 16",
+          "knowledge": [
+            {
+              "name": "Đếm, đọc, viết các số từ 11 đến 16.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết thứ tự các số từ 11 đến 16.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các số 17, 18, 19, 20",
+          "knowledge": [
+            {
+              "name": "Đếm, đọc, viết các số từ 17 đến 20.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết thứ tự các số từ 17 đến 20.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 92",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng đếm, đọc, viết các số từ 11 đến 20.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết thứ tự các số từ 11 đến 20.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các số 10, 20, 30, 40, 50, 60, 70, 80, 90",
+          "knowledge": [
+            {
+              "name": "Đếm số lượng bằng cách tạo mười.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc, viết các số 10, 20, 30, 40, 50, 60, 70, 80, 90.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các số có hai chữ số (từ 21 đến 40)",
+          "knowledge": [
+            {
+              "name": "Đếm, đọc, viết các số từ 21 đến 40.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các số có hai chữ số (từ 41 đến 70)",
+          "knowledge": [
+            {
+              "name": "Đếm, đọc, viết các số từ 41 đến 70.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các số có hai chữ số (từ 71 đến 99)",
+          "knowledge": [
+            {
+              "name": "Đếm, đọc, viết các số từ 71 đến 99.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các số đến 100",
+          "knowledge": [
+            {
+              "name": "Nhận biết số 100 dựa trên việc đếm tiếp hoặc đếm theo nhóm mười.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đếm, đọc, viết số đến 100; Nhận biết được bảng các số từ 1 đến 100.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Chục và đơn vị",
+          "knowledge": [
+            {
+              "name": "Biết 1 chục bằng 10 đơn vị.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết đọc, viết các số tròn chục.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Bước đầu nhận biết cấu tạo số có hai chữ số.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 107",
+          "knowledge": [
+            {
+              "name": "Thực hành nhận biết cấu tạo số có hai chữ số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "So sánh các số trong phạm vi 100",
+          "knowledge": [
+            {
+              "name": "So sánh được các số có hai chữ số.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành vận dụng so sánh số trong tình huống thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 111",
+          "knowledge": [
+            {
+              "name": "So sánh được các số có hai chữ số.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành vận dụng so sánh số trong tình huống thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Dài hơn - Ngắn hơn",
+          "knowledge": [
+            {
+              "name": "Có biếu tượng về “dài hơn”, “ngắn hơn”, “dài nhất” “ngắn nhất”.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hành vận dụng trong giải quyết các tinh huống thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đo độ dài",
+          "knowledge": [
+            {
+              "name": "Biết đo độ dài bằng nhiều đơn vị đo khác nhau như: gang tay, sải tay, bước chân, que tính, ...",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hành đo chiều dài bảng lớp học, bàn học, lóp học, ...",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Xăng - ti - mét",
+          "knowledge": [
+            {
+              "name": "Biết xăng-ti-mét là đơn vị đo độ dài, viết tắt là cm.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Cảm nhận được độ dài thực tế 1 cm.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết dùng thước có vạch chia xăng-ti-mét để đo độ dài đoạn thẳng, vận dụng trong giải quyết các tình huống thực tế.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Em ôn lại những gì đã học trang 119",
+          "knowledge": [
+            {
+              "name": "Thực hành vận dụng đọc, viết, so sánh các số đã học trong tình huống thực tế.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phát triền các NL toán học.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Em vui học toán trang 122",
+          "knowledge": [
+            {
+              "name": "Chơi trò chơi, thông qua đó củng cố kĩ năng đọc, viết số có hai chữ số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành lắp ghép, tạo hình bằng các vật liệu khác nhau phát huy trí tưởng tượng sáng tạo của HS.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành đo độ dài trong thực tế bằng đơn vị đo không tiêu chuẩn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Phép cộng phép trừ trong phạm vi 100",
+      "lessons": [
+        {
+          "name": "Phép cộng dạng 14 + 3",
+          "knowledge": [
+            {
+              "name": "Biết cách tìm kết quả các phép cộng dạng 14 + 3.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép cộng đà học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép trừ dạng 17 - 2",
+          "knowledge": [
+            {
+              "name": "Biết cách tìm kết quả các phép trừ dạng 17-2.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép trừ đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 130",
+          "knowledge": [
+            {
+              "name": "Thực hiện được cộng, hừ các phép tính dạng 14 + 3 và dạng 17-2.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết bài toán có lời văn gồm các số (điều đã biết) và câu hỏi (điều cần tìm). Nắm bắt được thông tin toán học hữu ích trong mỗi bài toán và lựa chọn đúng phép tính để giải quyết vấn đề.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Cộng, trừ các số tròn chục",
+          "knowledge": [
+            {
+              "name": "Biết cách tính nhẩm tìm kết quả phép cộng, phép trừ các số tròn chục.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép cộng, phép trừ đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép cộng dạng 25 + 14",
+          "knowledge": [
+            {
+              "name": "Biết cách đặt tính và thực hiện phép tính cộng trong phạm vi 100 (cộng không nhớ dạng 25 + 14).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép cộng đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép cộng dạng 25 + 4, 25 + 40",
+          "knowledge": [
+            {
+              "name": "Biết cách đặt tính và thực hiện phép cộng trong phạm vi 100 (cộng không nhớ dạng 25 + 4, 25 + 40).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép cộng đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 138",
+          "knowledge": [
+            {
+              "name": "Biết tính nhấm phép cộng (không nhớ) các số trong phạm vi 100 ở một số trường hợp đơn giản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hành viết phép tính cộng phù họp với câu trả lời của bài toán có lời văn và tính đúng kết quả.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành vận dụng tính nhẩm trong tình huống thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép trừ 39 - 15",
+          "knowledge": [
+            {
+              "name": "Biết cách đặt tính và thực hiện phép trừ trong phạm vi 100 (trừ không nhớ dạng 39 - 15).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng về phép trừ đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phát triến các NL toán học.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Phép trừ dạng 27 - 4, 63 - 40",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Phép trừ dạng 27 - 4, 63 - 40.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập trang 144",
+          "knowledge": [
+            {
+              "name": "Biết tính nhẩm phép trừ (không nhớ) các số trong phạm vi 100 trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hành viết phép tính trừ phù họp với câu trả lời của bài toán có lời văn và tính đúng kết quả.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành vận dụng tính nhẩm trong tình huống thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện tập chung trang 146",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng cộng, trừ các số có hai chữ số không nhớ; nhận biết bước đầu về quan hệ giữa phép cộng và phép trừ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các ngày trong tuần lễ",
+          "knowledge": [
+            {
+              "name": "Biết tuần lễ có 7 ngày, biết tên các ngày trong tuần.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết đọc thứ, ngày, tháng trên tờ lịch bóc hằng ngày.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Đồng hồ - Thời gian",
+          "knowledge": [
+            {
+              "name": "Làm quen với mặt đồng hồ, biết xem giờ đúng, có nhận biết ban đầu về thời gian.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết xác định và quay kim đồng hồ đúng vị trí tương ứng với giờ; bước đầu nhận biết các thời điểm trong sinh hoạt hằng ngày.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Em ôn lại những gì đã học trang 153",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng thực hành tính cộng, trừ các số trong phạm vi 100.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Củng cố kĩ năng nhận dạng hình vuông, hình tròn, hình tam giác, hình chừ nhật.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hiện được phép tính với số đo độ dài xăng-ti-mét.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Em vui học toán trang 156",
+          "knowledge": [
+            {
+              "name": "Đọc và vận động theo nhịp bài thơ, thông qua đó củng cố kĩ năng xem đồng hồ và hiểu được ý nghĩa của thời gian. Trải nghiệm các động tác tạo hình đồng hồ chỉ giờ đúng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành lắp ghép, tạo hình phát huy trí tưởng tượng sáng tạo của HS.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành thiết kế, trang trí đồng hồ; gấp máy bay và trang trí máy bay; phi máy bay và đo khoảng cách bằng bước chân.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập các số trong phạm vi 10",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng đếm, nhận biết số lượng trong phạm vi 10; đọc, viết, so sánh các số trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành vận dụng trong giải quyết các tình huống thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập phép cộng, phép trừ trong phạm vi 10",
+          "knowledge": [
+            {
+              "name": "Ôn tập tông hợp về tính cộng, trừ trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phát triẻn các NL toán học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập các số các số trong phạm vi 100",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập các số các số trong phạm vi 100.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập phép cộng, phép trừ trong phạm vi 100",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng cộng, trừ (không nhớ) các số trong phạm vi 100.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, kĩ năng đã học vào giải quyết một số tình huống gắn với thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập về thời gian",
+          "knowledge": [
+            {
+              "name": "Củng cố kĩ năng xem lịch, xem đồng hồ chỉ giờ đúng, nhận biết các thời điểm trong sinh hoạt hàng ngày.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phát triên các NL toán học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 168",
+          "knowledge": [
+            {
+              "name": "Củng có kĩ năng đọc, viết, so sánh các số trong phạm vi 100.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Củng cô kĩ năng cộng, trừ (không nhớ) các số trong phạm vi 100 và vận dụng để giải quyết vấn đề thực tế.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Củng cô kĩ năng nhận dạng hình vuông, hình tròn, hình tam giác, hình chữ nhật, khối lập phương, khối hộp chữ nhật.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết sử dụng đơn vị đo độ dài xăng-ti-mét đê đo độ dài.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

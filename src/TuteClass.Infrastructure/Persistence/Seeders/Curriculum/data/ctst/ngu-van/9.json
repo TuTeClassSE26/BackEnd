@@ -1,0 +1,1808 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "ngu-van",
+  "grade": 9,
+  "programLabel": "Ngữ văn",
+  "chapters": [
+    {
+      "name": "Bài 1: Thương nhớ quê hương (Thơ)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 11",
+          "knowledge": [
+            {
+              "name": "Nhận biết được thể loại thơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Xác định và phân tích được nét độc đáo về hình thức của bài thơ thể hiện qua bố cục, kết cấu, ngôn ngữ, biện pháp tu từ.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Xác định và phân tích được những thay đổi trong suy nghĩ, tình cảm, lối sống, cách thưởng thức, đánh giá của cá nhân do văn bản đã học mang lại.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Xác định và phân tích được đặc điểm và tác dụng của các biện pháp tu từ: Chơi chữ, điệp thanh và điệp vần.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Bước đầu biết làm một bài thơ tám chữ.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Viết được đoạn văn ghi lại cảm nghĩ về bài thơ tám chữ.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Thảo luận được về một vấn đề đáng quan tâm trong đời sống phù hợp với lứa tuổi.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Quê hương",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được nét độc đáo về hình thức của bài thơ thể hiện qua bố cục, kết cấu, ngôn ngữ, biện pháp tu từ.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua VB.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà VB muốn gửi đến người đọc thông qua hình thức nghệ thuật của VB; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm, lối sống, cách thưởng thức, đánh giá của cá nhân do VB đã học mang lại.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Bếp lửa",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được nét độc đáo về hình thức của bài thơ thể hiện qua bố cục, kết cấu, ngôn ngữ, biện pháp tu từ.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua VB.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà VB muốn gửi đến người đọc thông qua hình thức nghệ thuật của VB; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm, lối sống, cách thưởng thức, đánh giá của cá nhân do VB đã học mang lại.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Vẻ đẹp của sông Đà",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Vẻ đẹp của sông Đà.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 20",
+          "knowledge": [
+            {
+              "name": "Nhận biết được đặc điểm, tác dụng của biện pháp tu từ chơi chữ, điệp thanh, điệp vần.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Mùa xuân nho nhỏ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Mùa xuân nho nhỏ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Làm một bài thơ tám chữ",
+          "knowledge": [
+            {
+              "name": "Bước đầu biết làm một bài thơ tám chữ.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Viết đoạn văn ghi lại cảm nghĩ về một bài thơ tám chữ",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn ghi lại cảm nghĩ về một bài thơ tám chữ.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Thảo luận về một vấn đề đáng quan tâm trong đời sống",
+          "knowledge": [
+            {
+              "name": "Biết thảo luận về một vấn đề trong đời sống phù hợp với lứa tuổi.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 30",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 30.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 2: Giá trị của văn chương (Văn bản nghị luận)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 32",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 32.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Về hình tượng bà Tú trong bài thơ Thương vợ",
+          "knowledge": [
+            {
+              "name": "Phân biệt được cách trình bày vấn đề khách quan (chỉ đưa thông tin) và cách trình bày vấn đề chủ quan (thể hiện tình cảm, quan điểm của người viết).",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết và phân tích được luận đề, luận điểm, lí lẽ và bằng chứng tiêu biểu trong VB.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Phân tích được mối liên hệ giữa luận đề, luận điểm, lí lẽ và bằng chứng; vai trò của luận điểm, lí lẽ và bằng chứng trong việc thể hiện luận đề.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Hiểu được cùng một vấn đề đặt ra trong VB, người đọc có thể tiếp nhận khác nhau.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Ý nghĩa văn chương",
+          "knowledge": [
+            {
+              "name": "Phân biệt được cách trình bày vấn đề khách quan (chỉ đưa thông tin) và cách trình bày vấn đề chủ quan (thể hiện tình cảm, quan điểm của người viết).",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết và phân tích được luận đề, luận điểm, lí lẽ và bằng chứng tiêu biểu trong VB.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Phân tích được mối liên hệ giữa luận đề, luận điểm, lí lẽ và bằng chứng; vai trò của luận điểm, lí lẽ và bằng chứng trong việc thể hiện luận đề.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Hiểu được cùng một vấn đề đặt ra trong VB, người đọc có thể tiếp nhận khác nhau.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Thơ ca",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Thơ ca.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 42",
+          "knowledge": [
+            {
+              "name": "bày được một số lưu ý về cách tham khảo, trích dẫn tài liệu để tránh đạo văn.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Tính đa nghĩa trong bài thơ Bánh trôi nước",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tính đa nghĩa trong bài thơ Bánh trôi nước.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận phân tích một tác phẩm văn học",
+          "knowledge": [
+            {
+              "name": "Biết viết VB bảo đảm các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; xem lại và chỉnh sửa, rút kinh nghiệm.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Viết được một bài văn nghị luận phân tích một tác phẩm văn học: Phân tích nội dung chủ đề, những nét đặc sắc về hình thức nghệ thuật và hiệu quả thẩm mĩ của nó.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Hiểu và tôn trọng quyền sở hữu trí tuệ, biết cách trích dẫn VB của người khác.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Nghe và nhận biết tính thuyết phục của một ý kiến",
+          "knowledge": [
+            {
+              "name": "Nghe và nhận biết được tính thuyết phục của một ý kiến; chỉ ra được những hạn chế (nếu có) như lập luận thiếu logic, bằng chứng chưa đủ hay không liên quan.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 54",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 54.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 3: Những di tích lịch sử và danh thắng (Văn bản thông tin)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 56",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 56.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Vườn quốc gia Cúc Phương",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được đặc điểm của VB giới thiệu một danh lam thắng cảnh hoặc di tích lịch sử, bài phỏng vấn; chỉ ra được mối quan hệ giữa đặc điểm VB với mục đích của nó.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Nhận biết và phân tích được tác dụng của cách trình bày thông tin trong VB như: Trật tự thời gian, quan hệ nhân quả, các đối tượng phân loại, so sánh và đối chiếu,...",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Phân tích được thông tin cơ bản của VB; giải thích được ý nghĩa của nhan đề trong việc thể hiện thông tin cơ bản của VB.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Đánh giá được vai trò của các chi tiết quan trọng trong VB.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 9
+            },
+            {
+              "name": "Nhận biết và phân tích được quan hệ giữa phương tiện ngôn ngữ và phương tiện phi ngôn ngữ (như đồ thị, sơ đồ) dùng để biểu đạt thông tin trong VB.",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            },
+            {
+              "name": "Liên hệ, vận dụng được những điều đã đọc từ VB để giải quyết một vấn đề trong cuộc sống.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Ngọ Môn",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được đặc điểm của VB giới thiệu một danh lam thắng cảnh hoặc di tích lịch sử, bài phỏng vấn; chỉ ra được mối quan hệ giữa đặc điểm VB với mục đích của nó.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Nhận biết và phân tích được tác dụng của cách trình bày thông tin trong VB như: Trật tự thời gian, quan hệ nhân quả, các đối tượng phân loại, so sánh và đối chiếu,...",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Phân tích được thông tin cơ bản của VB; giải thích được ý nghĩa của nhan đề trong việc thể hiện thông tin cơ bản của VB.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Đánh giá được vai trò của các chi tiết quan trọng trong VB.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 9
+            },
+            {
+              "name": "Nhận biết và phân tích được quan hệ giữa phương tiện ngôn ngữ và phương tiện phi ngôn ngữ (như đồ thị, sơ đồ) dùng để biểu đạt thông tin trong VB.",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            },
+            {
+              "name": "Liên hệ, vận dụng được những điều đã đọc từ VB để giải quyết một vấn đề trong cuộc sống.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Nhiều giá trị khảo cổ từ Hoàng thành Thăng Long cần được Unesco công nhận",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Nhiều giá trị khảo cổ từ Hoàng thành Thăng Long cần được Unesco công nhận.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 71",
+          "knowledge": [
+            {
+              "name": "Nhận biết được nghĩa và cách dùng tên viết tắt các tổ chức quốc tế quan trọng.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết và phân tích được các loại phương tiện phi ngôn ngữ được sử dụng trong VB; biết cách lựa chọn, sử dụng các loại phương tiện phi ngôn ngữ.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Cột cờ Thủ Ngữ - di tích cổ bên sông Sài Gòn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Cột cờ Thủ Ngữ - di tích cổ bên sông Sài Gòn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn thuyết minh về một danh lam thắng cảnh hay di tích lịch sử",
+          "knowledge": [
+            {
+              "name": "Biết viết VB bảo đảm các bước: Chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; xem lại và chỉnh sửa, rút kinh nghiệm.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Viết được VB thuyết minh về một danh lam thắng cảnh hay di tích lịch sử, có sử dụng các sơ đồ, bảng biểu, hình ảnh minh hoạ.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Thuyết minh về một danh lam thắng cảnh hay di tích lịch sử",
+          "knowledge": [
+            {
+              "name": "Thuyết minh được về một danh lam thắng cảnh hay di tích lịch sử, có sử dụng các sơ đồ, bảng biểu, hình ảnh minh hoạ.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 86",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 86.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 4: Con người trong thế giới kì ảo (Truyện truyền kì)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 88",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 88.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Chuyện người con gái Nam Xương",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố trong truyện truyền kì như: Không gian, thời gian, chi tiết, cốt truyện, nhân vật chính, lời người kể chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Nhận biết và phân biệt được lời người kể chuyện và lời nhân vật; lời đối thoại và lời độc thoại trong VB truyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Nêu được nội dung bao quát của VB; bước đầu biết phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm, lối sống và cách thưởng thức, đánh giá của cá nhân do VB đã học mang lại.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Truyện lạ nhà thuyền chài",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố trong truyện truyền kì như: Không gian, thời gian, chi tiết, cốt truyện, nhân vật chính, lời người kể chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Nhận biết và phân biệt được lời người kể chuyện và lời nhân vật; lời đối thoại và lời độc thoại trong VB truyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Nêu được nội dung bao quát của VB; bước đầu biết phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm, lối sống và cách thưởng thức, đánh giá của cá nhân do VB đã học mang lại.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Sơn Tinh, Thủy Tinh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Sơn Tinh, Thủy Tinh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 109",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được sự khác nhau giữa cách dẫn trực tiếp và cách dẫn gián tiếp; cách dùng dấu câu khi dẫn trực tiếp và gián tiếp.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Dế chọi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Dế chọi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết một truyện kể sáng tạo dựa trên một truyện đã đọc",
+          "knowledge": [
+            {
+              "name": "Viết được một truyện kể sáng tạo, có thể mô phỏng một truyện đã đọc; sử dụng các yếu tố miêu tả và biểu cảm trong truyện.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Kể một câu chuyện tưởng tượng",
+          "knowledge": [
+            {
+              "name": "Biết kể một câu chuyện tưởng tượng (có bối cảnh, nhân vật, cốt truyện,...).",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 121",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 121.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 5: Khát vọng công lí (Truyện thơ Nôm)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 123",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tri thức ngữ văn trang 123.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Lục Vân Tiên cứu Kiều Nguyệt Nga",
+          "knowledge": [
+            {
+              "name": "NL giao tiếp và hợp tác: Phân tích được các công việc cần thực hiện để hoàn thành nhiệm vụ của nhóm; sẵn sàng nhận công việc khó khăn của nhóm.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố của truyện thơ Nôm như: Cốt truyện, nhân vật, lời thoại.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được nội dung bao quát của VB; bước đầu biết phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà VB muốn gửi đến người đọc thông qua hình thức nghệ thuật của VB; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Vận dụng được một số hiểu biết về lịch sử văn học Việt Nam để đọc hiểu VB văn học.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Thúy Kiều báo ân báo oán",
+          "knowledge": [
+            {
+              "name": "NL giao tiếp và hợp tác: Phân tích được các công việc cần thực hiện để hoàn thành nhiệm vụ của nhóm; sẵn sàng nhận công việc khó khăn của nhóm.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố của truyện thơ Nôm như: Cốt truyện, nhân vật, lời thoại.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được nội dung bao quát của VB; bước đầu biết phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà VB muốn gửi đến người đọc thông qua hình thức nghệ thuật của VB; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Vận dụng được một số hiểu biết về lịch sử văn học Việt Nam để đọc hiểu VB văn học.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Nhân vật lí tưởng trong kết thúc của truyện cổ tích thần kì",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Nhân vật lí tưởng trong kết thúc của truyện cổ tích thần kì.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 138",
+          "knowledge": [
+            {
+              "name": "Trình bày được một số hiểu biết sơ giản về chữ viết tiếng Việt: chữ Nôm và chữ Quốc ngữ.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Phân tích được đặc điểm, tác dụng của điển tích, điển cố.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Tiếng đàn giải oan",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tiếng đàn giải oan.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận phân tích một tác phẩm văn học",
+          "knowledge": [
+            {
+              "name": "Biết viết VB bảo đảm các bước: chuẩn bị trước khi viết (xác định đề tài, mục đích, thu thập tư liệu); tìm ý và lập dàn ý; viết bài; xem lại và chỉnh sửa, rút kinh nghiệm.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Viết được một VB nghị luận phân tích một tác phẩm văn học: Phân tích nội dung chủ đề, những nét đặc sắc về hình thức nghệ thuật của tác phẩm và hiệu quả thẩm mĩ của nó.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Thực hiện cuộc phỏng vấn",
+          "knowledge": [
+            {
+              "name": "Tiến hành được một cuộc phỏng vấn ngắn, xác định được mục đích, nội dung và cách thức phỏng vấn.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 148",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập trang 148.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 6: Những vấn đề toàn cầu (Văn bản nghị luận)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 5",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được luận đề, luận điểm, lí lẽ và băng chứng tiêu biểu trong văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Biết nhận xét, đánh giá tính chất đúng hoặc sai của vấn đề đặt ra trong văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Liên hệ được ý tưởng, thông điệp trong văn bản với bối cảnh lịch sử văn hóa, xã hội.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Lựa chọn được câu đơn – câu ghép, các kiểu câu ghép và các phương tiện nối các vế câu ghép.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Viết được một bài văn nghị luận về một vấn đề cần giải quyết, trình bày được giải pháp khả thi và có sức thuyết phục.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Trình bày được ý kiến về một sự việc có tính thời sự.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Đấu tranh cho một thế giới hòa bình",
+          "knowledge": [
+            {
+              "name": "Nhận biết được thể loại của văn bản “Đấu tranh cho một thế giới hòa bình”.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được tình hình thế giới những năm 1980 liên quan đến văn bản “Đấu tranh cho một thế giới hòa bình”.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Xác định và phân tích được hệ thống các luận điểm, luận cứ và cách lập luận trong văn bản.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài phát biểu của Tổng Thư kí Liên hợp quốc về biến đổi khí hậu",
+          "knowledge": [
+            {
+              "name": "Nhận biết được thể loại của văn bản “ Bài phát biểu của Tổng Thư kí Liên hợp quốc về biến đổi khí hậu”.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được luận đề, luận điểm, lí lẽ và bằng chứng tiêu biểu trong văn bản; mối liên hệ giữa luận đề, luận điểm, lí lẽ và bằng chứng; vai trò của luận điểm, lí lẽ và bằng chứng trong việc thể hiện luận đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân biệt được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận xét và đánh giá được tính chất đúng và sai của vấn đề đặt ra trong văn bản; liên hệ được ý tưởng, thông điệp trong văn bản với bối cảnh lịch sử, văn hóa, xã hội.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 5
+            },
+            {
+              "name": "Phân tích được thông tin cơ bản của văn bản.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Những điều cần biết để an toàn trong không gian mạng (dành cho trẻ em và người sắp thành niên)",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được luận đề, luận điểm, lí lẽ và bằng chứng tiêu biểu trong văn bản; mối liên hệ giữa luận đề, luận điểm, lí lẽ và bằng chứng; vai trò của luận điểm, lí lẽ và bằng chứng trong việc thể hiện luận đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân biệt được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận xét và đánh giá được tính chất đúng và sai của vấn đề đặt ra trong văn bản; liên hệ được ý tưởng, thông điệp trong văn bản với bối cảnh lịch sử, văn hóa, xã hội.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
+            },
+            {
+              "name": "Phân tích được những rủi ro tiềm ẩn trên không gian mạng được để cập trong văn bản.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 15",
+          "knowledge": [
+            {
+              "name": "Nhận biết được cách lựa chọn câu đơn – câu ghép, các kiểu câu ghép và các phương tiện nối các vế câu ghép.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Vận dụng được cách lựa chọn câu đơn – câu ghép, các kiểu câu ghép và các phương tiện nối các vế câu ghép.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bản sắc dân tộc: cái gốc của mọi công dân toàn cầu",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được luận đề, luận điểm, lí lẽ và bằng chứng tiêu biểu trong văn bản; mối liên hệ giữa luận đề, luận điểm, lí lẽ và bằng chứng; vai trò của luận điểm, lí lẽ và bằng chứng trong việc thể hiện luận đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân biệt được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận xét và đánh giá được tính chất đúng và sai của vấn đề đặt ra trong văn bản; liên hệ được ý tưởng, thông điệp trong văn bản với bối cảnh lịch sử, văn hóa, xã hội.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 4
+            },
+            {
+              "name": "Nhận diện và phân tích được những vấn đề mà bài viết đề cập đến xu thế toàn cầu hóa đồng thời kêu gọi người dân nâng cao trách nhiệm giữ gìn bản sắc văn hóa dân tộc.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận về một vấn đề cần giải quyết trang 18, 19, 20, 21, 22",
+          "knowledge": [
+            {
+              "name": "HS nhận diện và xác định được viết bài văn nghị luận về một vấn đề cần giải quyết; tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "HS viết bài văn nghị luận về một vấn đề cần giải quyết.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản quảng cáo hoặc tờ rơi về một sản phẩm hay một hoạt động",
+          "knowledge": [
+            {
+              "name": "Viết văn bản quảng cáo hoặc tờ rơi về một sản phẩm hay một hoạt động",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Trình bày ý kiến về một sự việc có tính thời sự trang 27, 28, 29",
+          "knowledge": [
+            {
+              "name": "HS Trình bày ý kiến về một sự việc có tính thời sự.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 29",
+          "knowledge": [
+            {
+              "name": "Ôn tập nội dung kiến thức Bài 6. Những vấn đề toàn cầu.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 7: Hành trình khám phá sự thật (Truyện trinh thám)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 31",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố trong truyện trinh thám như: Không gian, thời gian, chi tiết, cốt truyện, nhân vật chính, lời người kể chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân biệt được lời người kể chuyện và lời nhân vật, lời đối thoại và lời độc thoại trong văn bản truyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nêu được nội dung bao quát của văn bản; bước đầu phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết được vai trò của người đọc và bối cảnh tiếp nhận đối với việc đọc hiểu tác phẩm văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết được đặc điểm và chức năng của câu rút gọn và câu đặc biệt.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Viết được một truyện kể sáng tạo, có thể mô phỏng một truyện đã đọc; sử dụng các yếu tố miêu tả và biểu cảm trong truyện.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Biết kể một câu chuyện tưởng tượng (có bối cảnh, nhân vật, cốt truyện…)",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Chiếc mũ miện dát đá Be-rô",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố trong truyện trinh thám như: Không gian, thời gian, chi tiết, cốt truyện, nhân vật chính, lời người kể chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân biệt được lời người kể chuyện và lời nhân vật, lời đối thoại và lời độc thoại trong văn bản truyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nêu được nội dung bao quát của văn bản; bước đầu phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết được vai trò của người đọc và bối cảnh tiếp nhận đối với việc đọc hiểu tác phẩm văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết và phân tích được tài năng phá án của Sơ-lốc Hôm và tầm quan trọng của lòng tin, sự tha thứ giữa người với người.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Ngôi mộ cổ",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố trong truyện trinh thám như: Không gian, thời gian, chi tiết, cốt truyện, nhân vật chính, lời người kể chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân biệt được lời người kể chuyện và lời nhân vật, lời đối thoại và lời độc thoại trong văn bản truyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nêu được nội dung bao quát của văn bản; bước đầu phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết được vai trò của người đọc và bối cảnh tiếp nhận đối với việc đọc hiểu tác phẩm văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Cách suy luận",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố trong truyện trinh thám như: Không gian, thời gian, chi tiết, cốt truyện, nhân vật chính, lời người kể chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân biệt được lời người kể chuyện và lời nhân vật, lời đối thoại và lời độc thoại trong văn bản truyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nêu được nội dung bao quát của văn bản; bước đầu phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết được vai trò của người đọc và bối cảnh tiếp nhận đối với việc đọc hiểu tác phẩm văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Xác định và phân tích được bốnbước trong phương pháp trứ danh của thám tử Home.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 46",
+          "knowledge": [
+            {
+              "name": "Nhận biết được đặc điểm và chức năng của câu rút gọn.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Xác định và phân tích được tác dụng của đặc điểm và chức năng của câu rút gọn.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Kẻ sát nhân lộ diện",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố trong truyện trinh thám như: Không gian, thời gian, chi tiết, cốt truyện, nhân vật chính, lời người kể chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân biệt được lời người kể chuyện và lời nhân vật, lời đối thoại và lời độc thoại trong văn bản truyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nêu được nội dung bao quát của văn bản; bước đầu phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết được vai trò của người đọc và bối cảnh tiếp nhận đối với việc đọc hiểu tác phẩm văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Xác định và phân tích được sự việc kẻ sát nhân trong vụ án giết người đã bị “lật mặt nạ”.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Viết một truyện kể sáng tạo",
+          "knowledge": [
+            {
+              "name": "HS nhận diện và xác định được một truyện kể sáng tạo; tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "HS viết được một truyện kể sáng tạo.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Kể một câu chuyện tưởng tượng",
+          "knowledge": [
+            {
+              "name": "HS Kể được một câu chuyện tưởng tượng.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 62",
+          "knowledge": [
+            {
+              "name": "Ôn tập nội dung kiến thức Bài 7. Hành trình khám phá sự thật",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 8: Những cung bậc tình cảm (Thơ song thất lục bát)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 64",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố về thi luật của thơ song thất lục bát như: Vần, nhịp, số chữ, số dòng trong một khổ thơ; sự khác biệt so với thơ lục bát.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, bố cục, mạch cảm xúc.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm hoặc cách sống của bản thân sau khi đọc tác phẩm văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Nhận biết được sự khác biệt về nghĩa của một số yếu tố Hán Việt dễ gây nhầm lẫn.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Viết được một văn bản nghị luận phân tích một tác phẩm văn học: Phân tích nội dung chủ đề, những nét đặc sắc về hình thức nghệ thuật của tác phẩm và hiệu quả thẩm mĩ của nó.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Biết thảo luận về một vấn đề đáng quan tâm trong đời sống phù hợp với lứa tuổi.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Nỗi nhớ thương của người chinh phụ",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố về thi luật của thơ song thất lục bát như: Vần, nhịp, số chữ, số dòng trong một khổ thơ; sự khác biệt so với thơ lục bát.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, bố cục, mạch cảm xúc.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm hoặc cách sống của bản thân sau khi đọc tác phẩm văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Xác định và phân tích được tâm trạng của người phụ nữ có chồng ra chiến trận với nỗi nhớ, khát khao ngày sum họp.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Hai chữ nước nhà",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố về thi luật của thơ song thất lục bát như: Vần, nhịp, số chữ, số dòng trong một khổ thơ; sự khác biệt so với thơ lục bát.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, bố cục, mạch cảm xúc.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm hoặc cách sống của bản thân sau khi đọc tác phẩm văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Xác định và phân tích được tâm trạng của nhân vật lịch sử với giọng thơ thống thiết.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Bức thư tưởng tượng",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được thể loại của văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm hoặc cách sống của bản thân sau khi đọc tác phẩm văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Xác định và phân tích được câu chuyện kể về nhân vật tôi khi viết về bức thư giấu kín.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 74",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các yếu tố Hán Việt trong văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Xác định và phân tích được sự khác biệt về nghĩa của một số yếu tố Hán Việt dễ gây nhầm lẫn.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Tì bà hành",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được thể loại của văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm hoặc cách sống của bản thân sau khi đọc tác phẩm văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Xác định và phân tích được tiếng đàn và tâm sự của người ca nữ đồng thời tố cáo xã hội Trung Quốc với những bất công vùi dập con người tài hoa.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận phân tích một tác phẩm văn học trang 78, 79, 80, 81",
+          "knowledge": [
+            {
+              "name": "HS nhận diện và xác định được cách viết bài văn nghị luận phân tích một tác phẩm văn học; tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "HS viết bài văn nghị luận phân tích một tác phẩm văn học.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Thảo luận về một vấn đề trong đời sống",
+          "knowledge": [
+            {
+              "name": "HS Thảo luận về một vấn đề trong đời sống.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 83",
+          "knowledge": [
+            {
+              "name": "Ôn tập nội dung kiến thức Bài 8. Những cung bậc tình cảm.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 9: Những bài học từ trải nghiệm đau thương (Kịch - bi kịch)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 85",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố của bi kịch như: Xung đột, hành động, cốt truyện, nhân vật, lời thoại.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được mối quan hệ giữa nội dung và hình thức của văn bản văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nêu được nội dung bao quát của văn bản; bước đầu biết phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết được đặc điểm, tác dụng của việc biến đổi và mở rộng cấu trúc câu; biến đổi và mở rộng được cấu trúc câu trong giao tiếp.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Viết được một bài văn nghị luận về một vấn đề cần giải quyết; trình bày được giải pháp khả thi và có sức thuyết phục.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Trình bày được ý kiến về một sự việc có tính thời sự.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Pơ-liêm, quỷ Riếp và Ha-nu-man",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố của bi kịch như : Xung đột, hành động, cốt truyện, nhân vật, lời thoại.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được mối quan hệ giữa nội dung và hình thức của văn bản văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nêu được nội dung bao quát của văn bản; bước đầu biết phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận diện và phân tích được diễn biến tâm lý của nhân vật chính sau khi tấm màn bí mật đã được hé mở.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Tình yêu và thù hận",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố của bi kịch như: Xung đột, hành động, cốt truyện, nhân vật, lời thoại.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được mối quan hệ giữa nội dung và hình thức của văn bản văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nêu được nội dung bao quát của văn bản; bước đầu biết phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Xác định và phân tích được tình yêu chân chính mãnh liệt của tuổi trẻ vượt lên thù hận của dòng họ.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Xác định và phân tích được đặc sắc của thiên tài Sếch-xpia: Miêu tả tâm trạng qua ngôn ngữ độc thoại và đối thoại.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Cái roi tre",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố của bi kịch như: Xung đột, hành động, cốt truyện, nhân vật, lời thoại.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được mối quan hệ giữa nội dung và hình thức của văn bản văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nêu được nội dung bao quát của văn bản; bước đầu biết phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 104",
+          "knowledge": [
+            {
+              "name": "Nhận diện được câu có biến đổi và mở rộng cấu trúc.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Xác định và phân tích được đặc điểm và tác dụng của việc biến đổi và mở rộng cấu trúc câu.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Cái bóng trên tường",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được một số yếu tố của bi kịch như: Xung đột, hành động, cốt truyện, nhân vật, lời thoại.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được mối quan hệ giữa nội dung và hình thức của văn bản văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nêu được nội dung bao quát của văn bản; bước đầu biết phân tích các chi tiết tiêu biểu, đề tài, câu chuyện, nhân vật trong tính chỉnh thể của tác phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Xác định và phân tích được căn nguyên người chồng đã nghi ngờ và kết tội cho vợ ngoại tình.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận về một vấn đề cần giải quyết trang 111, 112, 113, 114, 115",
+          "knowledge": [
+            {
+              "name": "HS nhận diện và xác định được cách viết bài văn nghị luận về một vấn đề cần giải quyết; tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "HS viết bài văn nghị luận về một vấn đề cần giải quyết.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Trình bày ý kiến về một sự việc có tính thời sự trang 115, 116",
+          "knowledge": [
+            {
+              "name": "HS Trình bày ý kiến về một sự việc có tính thời sự.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 117",
+          "knowledge": [
+            {
+              "name": "Ôn tập nội dung kiến thức Bài 9. Những bài học từ trải nghiệm đau thương",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 10: Tiếng vọng những ngày qua (Thơ)",
+      "lessons": [
+        {
+          "name": "Tri thức ngữ văn trang 119",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được mối quan hệ giữa nội dung và hình thức của văn bản văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết và phân tích được nét độc đáo về hình thức của bài thơ thể hiện qua bố cục, kết cấu, ngôn ngữ, biện pháp tu từ.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm, lối sống và cách thưởng thức, đánh giá của cá nhân do văn bản đã học mang lại.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Nhận biết và phân tích được sự phát triển của ngôn ngữ: từ ngữ mới và nghĩa mới.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Viết được bài thuyếtminh về một danh lam thắng cảnh hay một di tích lịch sử; có sử dụng các sơ đồ, bảng biểu, hình ảnh minh họa.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Trình bày được ý kiến về một sự việc có tính thời sự; nghe và nhận biết được tính thuyết phục của một ý kiến; chỉ ra được những hạn chế (nếu có) như lập luận thiếu logic, bằng chứng chưa đủ hay không liên quan.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Nhớ rừng",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được mối quan hệ giữa nội dung và hình thức của văn bản văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết và phân tích được nét độc đáo về hình thức của bài thơ thể hiện qua bố cục, kết cấu, ngôn ngữ, biện pháp tu từ.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm, lối sống và cách thưởng thức, đánh giá của cá nhân do văn bản đã học mang lại.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Xác định và phân tích được chiều sâu tư tưởng yêu nước thầm kín của thế hệ trí thức Tây học chán ghét thực tại, vươn tới cuộc sống tự do.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Xác định và phân tích được niềm khao khát tự do mãnh liệt, nỗi chán ghét thực tại tù túng, tầm thường giả dối, được thể hiện qua bài thơ trong bài con hổ bị nhốt ở vườn bách thú.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Mùa xuân chín",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được mối quan hệ giữa nội dung và hình thức của văn bản văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết và phân tích được nét độc đáo về hình thức của bài thơ thể hiện qua bố cục, kết cấu, ngôn ngữ, biện pháp tu từ.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm, lối sống và cách thưởng thức, đánh giá của cá nhân do văn bản đã học mang lại.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Xác định và phân tích được vẻ đẹp của bức tranh thiên nhiên mùa xuân tươi đẹp, đầy sức sống.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Xác định và phân tích được tâm trạng của nhân vật trữ tình về một thế giới trong kí ức.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Kí ức tuổi thơ",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được mối quan hệ giữa nội dung và hình thức của văn bản văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết và phân tích được nét độc đáo về hình thức của bài thơ thể hiện qua bố cục, kết cấu, ngôn ngữ, biện pháp tu từ.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm, lối sống và cách thưởng thức, đánh giá của cá nhân do văn bản đã học mang lại.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Xác định và phân tích được những kí ức tuổi thơ trong cuộc sống của mỗi người.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 128",
+          "knowledge": [
+            {
+              "name": "Nhận diện được sự phát triển của ngôn ngữ: từ ngữ mới và nghĩa mới.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Xác định và phân tích được tác dụng của sự phát triển của ngôn ngữ.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Sông Đáy",
+          "knowledge": [
+            {
+              "name": "Nhận biết và phân tích được mối quan hệ giữa nội dung và hình thức của văn bản văn học.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết và phân tích được tình cảm, cảm xúc, cảm hứng chủ đạo của người viết thể hiện qua văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết và phân tích được chủ đề, tư tưởng, thông điệp mà văn bản muốn gửi đến người đọc thông qua hình thức nghệ thuật của văn bản; phân tích được một số căn cứ để xác định chủ đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết và phân tích được nét độc đáo về hình thức của bài thơ thể hiện qua bố cục, kết cấu, ngôn ngữ, biện pháp tu từ.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được những thay đổi trong suy nghĩ, tình cảm, lối sống và cách thưởng thức, đánh giá của cá nhân do văn bản đã học mang lại.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Xác định và phân tích được những kí ức gắn bó của tác giả với con sông Đáy.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn thuyết minh về một danh lam thắng cảnh hay di tích lịch sử",
+          "knowledge": [
+            {
+              "name": "HS nhận diện và xác định được cách viết bài văn thuyết minh về một danh lam thắng cảnh hay một di tích lịch sử; tìm ý và lập dàn ý; viết bài; chỉnh sửa bài viết, rút kinh nghiệm;",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "HS viết bài văn thuyết minh về một danh lam thắng cảnh hay một di tích lịch sử",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Trình bày ý kiến về một sự việc có tính thời sự; nghe và nhận biết tình thuyết phục của một ý kiến",
+          "knowledge": [
+            {
+              "name": "HS Trình bày ý kiến về một sự việc có tính thời sự; nghe và nhận biết tính thuyết phục của một ý kiến.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập trang 138",
+          "knowledge": [
+            {
+              "name": "Ôn tập nội dung kiến thức Bài 10. Tiếng vọng những ngày qua.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

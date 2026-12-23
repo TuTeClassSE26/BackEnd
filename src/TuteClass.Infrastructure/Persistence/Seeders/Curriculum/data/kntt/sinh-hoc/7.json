@@ -1,0 +1,489 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "sinh-hoc",
+  "grade": 7,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chương 7: Trao đổi chất và chuyển hóa năng lượng ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 21: Khái quát về trao đổi chất và chuyển hóa năng lượng",
+          "knowledge": [
+            {
+              "name": "Nhận thức khoa học tự nhiên: Phát biểu được khái niệm trao đổi chất và chuyển hóa năng lượng. Nêu được vai trò của trao đổi chất và chuyển hóa năng lượng trong cơ thể.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Xác định được cơ chế của các hiện tượng thực tế như toát mồ hôi, thở nhanh, nhịp tim tăng…khi vận động hay lao động nặng.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Quang hợp ở thực vật",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức về quang hợp ở cây vào giải thích một số hiện tượng trong thực tiễn. Vận dụng được những hiểu biết về vai trò của lá cây đối với quang hợp để có biện pháp chăm sóc và bảo vệ lá cây nói riê…",
+              "requirement": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức về quang hợp ở cây vào giải thích một số hiện tượng trong thực tiễn. Vận dụng được những hiểu biết về vai trò của lá cây đối với quang hợp để có biện pháp chăm sóc và bảo vệ lá cây nói riêng và cây trồng nói chung.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên: Mô tả được một cách tổng quát quá trình quang hợp ở tế bào lá cây: Nêu được vai trò lá cây với chức năng quang hợp; Nêu được khái niệm, nguyên liệu, sản phẩm của quang hợp; Viết được phương trình quang hợp (dạng chữ); nêu đ…",
+              "requirement": "Nhận thức khoa học tự nhiên: Mô tả được một cách tổng quát quá trình quang hợp ở tế bào lá cây: Nêu được vai trò lá cây với chức năng quang hợp; Nêu được khái niệm, nguyên liệu, sản phẩm của quang hợp; Viết được phương trình quang hợp (dạng chữ); nêu được quan hệ giữa trao đổi chất và chuyển hoá năng lượng.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Phân tích sơ đồ mô tả vai trò của lá với chức năng quang hợp, thảo luận để nêu được vai trò của lá cây với chức năng quang hợp.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Vận dụng hiểu biết về quang hợp để giải thích được ý nghĩa thực tiễn của việc trồng và bảo vệ cây xanh.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Một số yếu tố ảnh hưởng đến quang hợp",
+          "knowledge": [
+            {
+              "name": "Nhận biết khoa học tự nhiên: Nêu được một số yếu tố ảnh hưởng đến quang hợp.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Tìm hiểu hiểu tự nhiên: Kể tên được những loài cây ưa sáng và ưa bóng.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng được những hiểu biết về quang hợp để giải thích được ý nghĩa thực tiễn của việc trồng và bảo vệ cây xanh, giải thích các hiện tượng thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Thực hành: Chứng minh quang hợp ở cây xanh",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thông qua các thí nghiệm rút ra được kết luận về các sản phẩm tạo ra sau quá trình quang hợp.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết khoa học tự nhiên: Nhận biết, kể tên, phân loại các loại thiết bị, dụng cụ và hóa chất cần thiết. Mô tả được các bước thực hành. Chứng minh tinh bột được tạo thành trong quang hợp và quang hợp giải phóng khí oxygen.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Nêu được thực vật có khả năng quang hợp trong các điều kiện ánh sáng khác nhau (ngoài trời, trong nhà hoặc dưới ánh sáng đèn led,…) để tổng hợp chất hữu cơ cung cấp cho cơ thể và giải phóng oxygen ra ngoài môi trường.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Hô hấp tế bào",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết khoa học tự nhiên: Kể tên các chất tham gia và sản phẩm của quá trình hô hấp tế bào, mô tả và nêu được vai trò của quá trình hô hấp tế bào, giải thích được mối quan hệ giữa tổng hợp và phân giải các chất hữu cơ của tế bào.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Nhận biết sự khác nhau giữa hô hấp tế bào và các quá trình đốt cháy nhiên liệu trong thực tế đời sống.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học : Vận dụng hiểu biết về hô hấp tế bào để giải quyết các tình huống thực tế.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Một số yếu tố ảnh hưởng đến hô hấp tế bào",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: GQVĐ trong lựa chọn cách bảo quản phù hợp từng loại lương thực, thực phẩm trong gia đình.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết khoa học tự nhiên: Nhận biết, nêu tên các yếu tố ảnh hưởng đến hô hấp tế bào; kể tên các cách bảo quản lương thực, thực phẩm.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Nêu được mối liên hệ giữa hàm lượng nước, nồng độ khí oxygen, nồng độ khí carbon dioxide và nhiệt độ với cường độ hô hấp tế bào.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng hiểu biết về hô hấp tế bào để giải thích một số hiện tượng trong đời sống, sử dụng kiến thức đã học để biết cách bảo quản lương thực, thực phẩm đúng cách.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Thực hành: Hô hấp ở thực vật",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thông qua các thí nghiệm rút ra được kết luận về hiện tượng hô hấp ở thực vật.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "­- Tìm hiểu tự nhiên: Quan sát, phát hiện sản phẩm được tạo ra trong quá trình hô hấp.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Trình bày được cách tiến hành thí nghiệm về hô hấp tế bào ở thực vật thông qua sự nảy mầm của hạt.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Trao đổi khí ở sinh vật",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết các vấn đề kịp thời với các thành viên trong nhóm để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên: Nêu được khái niệm trao đổi khí ở sinh vật. Nêu được cấu tạo và chức năng của khí khổng, các cơ quan trao đổi khí ở động vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Mô tả được quá trình trao đổi khí ở khí khổng. Mô tả được đường đi của khí qua các cơ quan của hệ hô hấp ở người, động vật và quá trình trao đổi khí ở người.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Vận dụng được những kiến thức về trao đổi khí ở thực vật, động vật và người trong trồng trọt, bảo vệ cơ thể và môi trường sống để có hệ hô hấp khỏe mạnh.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Vai trò của nước và chất dinh dưỡng đối với sinh vật",
+          "knowledge": [
+            {
+              "name": "Nhận thức khoa học tự nhiên: Nêu được thành phần hóa học, cấu trúc và tính chất của nước. Nêu được vai trò của nước và các chất dinh dưỡng đối với cơ thể sinh vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Vận dụng kiến thức bài học để giải quyết một số tình huống thực tiễn liên quan đến bài như: tình trạng cây bị héo, người bị mất nước, thiếu dinh dưỡng,…",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Trao đổi nước và chất dinh dưỡng ở thực vật",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết vấn đề để tìm hiểu về các nhân tố ảnh hưởng đến quá trình trao đổi nước và chất dinh dưỡng ở thực vật.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết khoa học tự nhiên: Nhận biết, kể tên các loại mạch, các bộ phận của cây và vai trò của chúng.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Liên hệ và giải thích được các kiến thức vào thực tiễn trồng trọt: tưới nước và bón phân hợp lí, chăm sóc cây cối,.. .",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Trao đổi nước và chất dinh dưỡng ở động vật",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết vấn đề kịp thời với các thành viên trong nhóm để tìm hiểu về sự vận chuyển các chất ở động vật.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết khoa học tự nhiên: Dựa vào sơ đồ khái quát, mô tả được con đường thu nhận và tiêu hóa thức ăntrong ống tiêu hóa ở động vật (đại diện ở người).",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Trình bày được con đường trao đổi nước và nhu cầu sử dụng nước ở động vật.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Tìm hiểu tự nhiên : Quan sát và mô tả được quá trình trao đổi nước và các chất dinh dưỡng, vận chuyển các chất ở động vật, lấy ví dụ cụ thế hai vòng tuần hoàn ở người.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng những hiểu biết về trao đổi chất và chuyển hoá năng lượng ở động vật vào thực tiễn (ví dụ vể dinh dưỡng và vệ sinh ăn uống,...).",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Thực hành: Chứng minh thân vận chuyển nước và lá thoát hơi nước",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng để giải quyết vấn đề liên quan trong thực tiễn và trong giải quyết các nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết khoa học tự nhiên: Trình bày được các bước tiến hành thí nghiệm chứng minh thân vận chuyển nước và lá thoát hơi nước.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Quan sát, phát hiện đặc điểm để nhận biết thân vận chuyển nước và lá thoát hơi nước.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Giải thích được hiện tượng tại sao khi đánh cây đi trồng phải tỉa bớt cành lá.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 8: Cảm ứng ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 33: Cảm ứng ở sinh vật và tập tính ở động vật",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết khoa học tự nhiên: Phát biểu được khái niệm cảm ứng ở sinh vật, tập tính ở động vật. Lấy được ví dụ về hiện tượng cảm ứng ở thực vật, động vật và tập tính ở động vật; nêu được vai trò của cảm ứng ở sinh vật và vai trò của tập tính đối với độn…",
+              "requirement": "Nhận biết khoa học tự nhiên: Phát biểu được khái niệm cảm ứng ở sinh vật, tập tính ở động vật. Lấy được ví dụ về hiện tượng cảm ứng ở thực vật, động vật và tập tính ở động vật; nêu được vai trò của cảm ứng ở sinh vật và vai trò của tập tính đối với động vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Nhận ra và giải thích được một số hiện tượng cảm ứng ở thực vật trong tự nhiên và thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Vận dụng hiện tượng cảm ứng ở sinh vật vào thực tiễn",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sángtạo: Vận dụng linh hoạt các kiến thức, kĩ năng học được về hiện tượng cảm ứng ở sinh vật để giải thích và vận dụng vào thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên: Vận dụng được các kiến thức cảm ứng ở thực vật vào giải thích một số hiện tượng trong thực tiễn (trong học tập, chăn nuôi, trồng trọt).",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Bài 35: Thực hành: Cảm ứng ở sinh vật",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết vấn đề phát sinh trong quá trình thực hiện nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết khoa học tự nhiên: Trình bày được cách tiến hành thí nghiệm chứng minh tính hướng nước và hướng sáng của cây.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Quan sát, ghi chép và trình bày được kết quả quan sát tính hướng nước, hướng sáng, hướng tiếp của cây và tập tính của động vật.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học : Vận dụng các kiến thức về tập tính của động vật để chễ tạo chiếc bẫy côn trùng đơn giản.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 9: Sinh trưởng và phát triển ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 36: Khái quát về sinh trưởng và phát triển ở sinh vật",
+          "knowledge": [
+            {
+              "name": "Nhận biết khoa học tự nhiên: Phát biểu được khái niệm sinh trưởng và phát triển ở sinh vật.Nêu được mối quan hệ giữa sinh trưởng và phát triển.Chỉ ra được mô phân sinh trên sơ đồ cắt ngang thân cây hai lá mầm và trình bày được chức năng của mô phân sin…",
+              "requirement": "Nhận biết khoa học tự nhiên: Phát biểu được khái niệm sinh trưởng và phát triển ở sinh vật.Nêu được mối quan hệ giữa sinh trưởng và phát triển.Chỉ ra được mô phân sinh trên sơ đồ cắt ngang thân cây hai lá mầm và trình bày được chức năng của mô phân sinh. Trình bày được các giai đoạn sinh trưởng và phát triển của sinh vật dựa vào hình vẽ vòng đời của sinh vật đó.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Nhận ra và giải thích được sự sinh trưởng và phát triển của sinh vật trong tự nhiên.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 37: Ứng dụng sinh trưởng và phát triển ở sinh vật vào thực tiễn",
+          "knowledge": [
+            {
+              "name": "Nhận biết khoa học tự nhiên: Nêu được các nhân tố chủ yếu ảnh hưởng đến sinh trưởng và phát triển ở sinh vật (nhiệt độ, ánh sáng, nước, dinh dưỡng). Trình bày được một số ứng dụng sinh trưởng và phát triển của sinh vật trong thực tiễn.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Quan sát, phân tích, nhận ra sự sinh trưởng và phát triển của các sinh vật xung quanh chịu ảnh hưởng của các yếu tố môi trường.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng được những hiểu biết về sinh trưởng và phát triển của sinh vật để giải thích một số hiện tượng thực tiễn (ví dụ: tiêu diệt muỗi ở giai đoạn ấu trùng, phòng trừ sâu bệnh, chăn nuôi).",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 38: Thực hành: Quan sát, mô tả sự sinh trưởng và phát triển ở một số sinh vật",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thông qua thí nghiệm chứng minh cây có sự sinh trưởng, giải thích được một số hiện tượng trong tự nhiên và thực tiễn liên quan đến sự sinh trưởng, phát triển ở một số thực vật và động vật.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết khoa học tự nhiên: Trình bày được cách tiến hành thí nghiệm chứng minh cây có sự sinh trưởng. Củng cố kiến thức về sinh trưởng và phát triển ở sinh vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Tiến hành được thí nghiệm chứng minh cây có sự sinh trưởng. Thực hành quan sát và mô tả được sự sinh trưởng, phát triển ở một số thực vật, động vật.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 10: Sinh sản ở sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 39: Sinh sản vô tính ở sinh vật",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề: Nhận thức và giải quyết được các tình huống trong học tập, biết thu thập và làm rõ các thông tin có liên quan đến vấn đề cần giải quyết.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên: Phát biểu được khái niệm sinh sản, khái niệm sinh sản vô tính. Phân biệt được các hình thức sinh sản sinh dưỡng ở thực vật. Phân biệt được các hình thức sinh sản vô tính ở động vật. Trình bày được vai trò các ứng dụng của s…",
+              "requirement": "Nhận thức khoa học tự nhiên: Phát biểu được khái niệm sinh sản, khái niệm sinh sản vô tính. Phân biệt được các hình thức sinh sản sinh dưỡng ở thực vật. Phân biệt được các hình thức sinh sản vô tính ở động vật. Trình bày được vai trò các ứng dụng của sinh sản vô tính vào thực tiễn.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Vận dụng kiến thức , kĩ năng đã học: Giải thích những hiện tượng thường gặp trong tự nhiên và đời sống hàng ngày.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 40: Sinh sản hữu tính ở sinh vật",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng nhận biết những ứng dụng của sinh sản hữu tính vào thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận thức khoa học tự nhiên: Nêu được khái niệm sinh sản hữu tính ở sinh vật. Phân biệt được sinh sản vô tính và sinh sản hữu tính. Mô tả được các bộ phận của hoa lưỡng tính, phân biệt hoa đơn tính và hoa lưỡng tính. Mô tả được thụ phấn, thụ tinh và lớ…",
+              "requirement": "Nhận thức khoa học tự nhiên: Nêu được khái niệm sinh sản hữu tính ở sinh vật. Phân biệt được sinh sản vô tính và sinh sản hữu tính. Mô tả được các bộ phận của hoa lưỡng tính, phân biệt hoa đơn tính và hoa lưỡng tính. Mô tả được thụ phấn, thụ tinh và lớn lên của quả. Mô tả được khái quát quá trình sinh sản hữu tính ở động vật. Nêu được vai trò và ứng dụng của sinh sản hữu tính ở sinh vật.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Trình bày được một số ứng dụng của các hình thức sinh sản hữu tính trong thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 41: Một số yếu tố ảnh hưởng và điều hòa, điều khiển sinh sản ở sinh vật",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng được những hiểu biết về sinh sản hữu tính trong thực tiễn. Giải thích được vì sao phải bảo vệ một số loài côn trùng thụ phấn cho cây.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết khoa học tự nhiên: Nêu được một số yếu tố ảnh hưởng đến sinh sản ở sinh vật và điều hoà, điều khiển sinh sản ở sinh vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng được những hiểu biết về sinh sản hữu tính trong thực tiễn đời sống và chăn nuôi (thụ phấn nhân tạo, điều khiển số con, giới tính,...). Giải thích được vì sao phải bảo vệ một số loài côn trùng thụ phấn cho cây.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 42: Cơ thể sinh vật là một thể thống nhất",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng để chứng minh cơ thể là một thể thống nhất.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Vận dụng kiến thức bài học để giải thích mối quan hệ giữa các hoạt động sống ở cơ thể người.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,707 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tieng-anh",
+  "grade": 5,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 0: Getting Started",
+      "lessons": [
+        {
+          "name": "Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 3",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 4",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 5",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 6",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 7",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 1: Animal Habitats",
+      "lessons": [
+        {
+          "name": "Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 3",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 4",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 5",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 6",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 7",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 8",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 9",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 10",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 11",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 12",
+          "knowledge": []
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: Let's eat",
+      "lessons": [
+        {
+          "name": "Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 3",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 4",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 5",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 6",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 7",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 8",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 9",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 10",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 11",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 12",
+          "knowledge": []
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Project 1",
+      "lessons": [
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 1A",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 1B",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: On the move!",
+      "lessons": [
+        {
+          "name": "Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 3",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 4",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 5",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 6",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 7",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 8",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 9",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 10",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 11",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 12",
+          "knowledge": []
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: Our senses",
+      "lessons": [
+        {
+          "name": "Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 3",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 4",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 5",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 6",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 7",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 8",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 9",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 10",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 11",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 12",
+          "knowledge": []
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Project 2",
+      "lessons": [
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 2A",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 2B",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Units 1-4 review",
+      "lessons": [
+        {
+          "name": "Review",
+          "knowledge": [
+            {
+              "name": "Review",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Our health",
+      "lessons": [
+        {
+          "name": "Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 3",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 4",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 5",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 6",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 7",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 8",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 9",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 10",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 11",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 12",
+          "knowledge": []
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: The world of School",
+      "lessons": [
+        {
+          "name": "Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 3",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 4",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 5",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 6",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 7",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 8",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 9",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 10",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 11",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 12",
+          "knowledge": []
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Project 3",
+      "lessons": [
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 3A",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 3B",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: The world of work",
+      "lessons": [
+        {
+          "name": "Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 3",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 4",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 5",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 6",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 7",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 8",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 9",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 10",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 11",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 12",
+          "knowledge": []
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Fantastic Holidays and Festivals",
+      "lessons": [
+        {
+          "name": "Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 3",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 4",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 5",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 6",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 7",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 8",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 9",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 10",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 11",
+          "knowledge": []
+        },
+        {
+          "name": "Lesson 12",
+          "knowledge": []
+        },
+        {
+          "name": "Value",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Project 4",
+      "lessons": [
+        {
+          "name": "Project",
+          "knowledge": [
+            {
+              "name": "Project",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 4A",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stop and check 4B",
+      "lessons": [
+        {
+          "name": "Stop and check",
+          "knowledge": [
+            {
+              "name": "Stop and check",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Units 5-8 review",
+      "lessons": [
+        {
+          "name": "Review",
+          "knowledge": [
+            {
+              "name": "Review",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Word list",
+      "lessons": [
+        {
+          "name": "Wordlist",
+          "knowledge": [
+            {
+              "name": "Wordlist",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

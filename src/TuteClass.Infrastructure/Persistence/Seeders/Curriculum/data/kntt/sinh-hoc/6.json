@@ -1,0 +1,262 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "sinh-hoc",
+  "grade": 6,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chương I: Mở đầu về Khoa học tự nhiên",
+      "lessons": [
+        {
+          "name": "Bài 1: Giới thiệu về Khoa học tự nhiên",
+          "knowledge": [
+            {
+              "name": "Bài 1: Giới thiệu về Khoa học tự nhiên",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: An toàn trong phòng thực hành",
+          "knowledge": [
+            {
+              "name": "Bài 2: An toàn trong phòng thực hành",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Sử dụng kính lúp",
+          "knowledge": [
+            {
+              "name": "Bài 3: Sử dụng kính lúp",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Sử dụng kính hiển vi quang học",
+          "knowledge": [
+            {
+              "name": "Bài 4: Sử dụng kính hiển vi quang học",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương V: Tế bào",
+      "lessons": [
+        {
+          "name": "Bài 18: Tế bào – đơn vị cơ bản của sự sống",
+          "knowledge": [
+            {
+              "name": "Bài 18: Tế bào – đơn vị cơ bản của sự sống",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Cấu tạo và chức năng các thành phần của tế bào",
+          "knowledge": [
+            {
+              "name": "Bài 19: Cấu tạo và chức năng các thành phần của tế bào",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Sự lớn lên và sinh sản của tế bào",
+          "knowledge": [
+            {
+              "name": "Bài 20: Sự lớn lên và sinh sản của tế bào",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Thực hành quan sát và phân biệt một số loại tế bào",
+          "knowledge": [
+            {
+              "name": "Bài 21: Thực hành quan sát và phân biệt một số loại tế bào",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương VI: Từ tế bào đến cơ thể",
+      "lessons": [
+        {
+          "name": "Bài 22: Cơ thể sinh vật",
+          "knowledge": [
+            {
+              "name": "Bài 22: Cơ thể sinh vật",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Tổ chức cơ thể đa bào",
+          "knowledge": [
+            {
+              "name": "Bài 23: Tổ chức cơ thể đa bào",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Thực hành quan sát và mô tả cơ thể đơn bào, cơ thể đa bào",
+          "knowledge": [
+            {
+              "name": "Bài 24: Thực hành quan sát và mô tả cơ thể đơn bào, cơ thể đa bào",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương VII: Đa dạng thế giới sống",
+      "lessons": [
+        {
+          "name": "Bài 25: Hệ thống phân loại sinh vật",
+          "knowledge": [
+            {
+              "name": "Bài 25: Hệ thống phân loại sinh vật",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Khoá lưỡng phân",
+          "knowledge": [
+            {
+              "name": "Bài 26: Khoá lưỡng phân",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 27: Vi khuẩn",
+          "knowledge": [
+            {
+              "name": "Bài 27: Vi khuẩn",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Thực hành làm sữa chua và quan sát vi khuẩn",
+          "knowledge": [
+            {
+              "name": "Bài 28: Thực hành làm sữa chua và quan sát vi khuẩn",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Virus",
+          "knowledge": [
+            {
+              "name": "Bài 29: Virus",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Nguyên sinh vật",
+          "knowledge": [
+            {
+              "name": "Bài 30: Nguyên sinh vật",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Thực hành quan sát nguyên sinh vật",
+          "knowledge": [
+            {
+              "name": "Bài 31: Thực hành quan sát nguyên sinh vật",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Nấm",
+          "knowledge": [
+            {
+              "name": "Nấm",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 33: Thực hành quan sát các loại nấm",
+          "knowledge": [
+            {
+              "name": "Bài 33: Thực hành quan sát các loại nấm",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Thực vật",
+          "knowledge": [
+            {
+              "name": "Bài 34: Thực vật",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 35: Thực hành quan sát và phân biệt một số nhóm thực vật",
+          "knowledge": [
+            {
+              "name": "Bài 35: Thực hành quan sát và phân biệt một số nhóm thực vật",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 36: Động vật",
+          "knowledge": [
+            {
+              "name": "Bài 36: Động vật",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 37: Thực hành quan sát và nhận biết một số nhóm động vật ngoài thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Bài 37: Thực hành quan sát và nhận biết một số nhóm động vật ngoài thiên nhiên",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 38: Đa dạng sinh học",
+          "knowledge": [
+            {
+              "name": "Bài 38: Đa dạng sinh học",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 39: Tìm hiểu sinh vật ngoài thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Bài 39: Tìm hiểu sinh vật ngoài thiên nhiên",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tin-hoc",
+  "grade": 3,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề A: Máy tính và em",
+      "lessons": [
+        {
+          "name": "Bài 1: Các thành phần của máy tính",
+          "knowledge": [
+            {
+              "name": "Nhận ra và phân biệt được các thành phần cơ bản của máy tính: thân máy, bàn phím, chuột và màn hình.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được chức năng của bàn phím, chuột, màn hình và loa.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Những máy tính thông dụng",
+          "knowledge": [
+            {
+              "name": "Biết được những máy tính thông dụng và các thành phần cơ bản của chúng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được sự khác nhau giữa những máy tính thông dụng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được các loại máy tính thông dụng, thành phần, sự khác nhau của chúng.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Em tập sử dụng chuột",
+          "knowledge": [
+            {
+              "name": "Cầm được chuột đúng cách.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Thực hiện được các thao tác sử dụng chuột cơ bản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Em bắt đầu sử dụng máy tính",
+          "knowledge": [
+            {
+              "name": "Khởi động và tắt được máy tính. Kích hoạt và đóng được phẩn mềm.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được ví dụ khi thao tác không đúng cách sẽ gây tổn hại cho thiết bị.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Bảo vệ sức khoẻ khi dùng máy tính",
+          "knowledge": [
+            {
+              "name": "Nhận ra và nêu được tác hại của tư thế ngồi sai khi làm việc với máy tính hoặc sử dụng máy tính quá thời gian quy định cho lứa tuổi.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết vị trí phù hợp của màn hình với mắt và nguồn sáng trong phòng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết thực hiện quy tắc an toàn về điện, có ý thức đề phòng tai nạn vỀ điện khi sử dụng máy tính.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Thông tin và quyết định",
+          "knowledge": [
+            {
+              "name": "Nhận biết được đâu là thông tin và đâu là quyết định trong một vài tình huống quen thuộc.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Các dạng thông tin thường gặp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Các dạng thông tin thường gặp.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Xử lý thông tin",
+          "knowledge": [
+            {
+              "name": "Nhận thấy được có những máy móc tiếp nhận thông tin để quyết định hành động.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận ra được hoạt động xử lí thông tin trong một số tình huống thông thường.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Ôn tập về thông tin và xử lý thông tin",
+          "knowledge": [
+            {
+              "name": "Nhận biết vai trò quan trọng của thông tin thu nhận được đối với việc ra quyết định hành động của con người.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Em làm quen với bàn phím",
+          "knowledge": [
+            {
+              "name": "Gọi được tên các hàng phím trong khu vực chính của bàn phím.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Em tập gõ hàng phím cơ sở",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Em tập gõ hàng phím cơ sở.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Em tập hàng phím cơ sở trên và dưới",
+          "knowledge": [
+            {
+              "name": "Biết cách gõ hàng phím trên và hàng phím dưới đúng cách. - Thực hiện được thao tác gõ ở hàng phím trên và hàng phím dưới đúng cách.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Cùng thi đua gõ phím",
+          "knowledge": [
+            {
+              "name": "Thực hiện được thao tác gõ các phím ở hàng phím cơ sở, hàng phím trên và hàng phím dưới đúng quy định của cách gõ bàn phím.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phối hợp được thao tác gõ phím ở các hàng phím để gõ theo nhu cầu.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề B: Mạng máy tính và internet",
+      "lessons": [
+        {
+          "name": "Bài 1: Thông tin trên Internet",
+          "knowledge": [
+            {
+              "name": "Biết được trên Internet có nhiều thông tin bổ ích và lí thú.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được có thể tìm thấy trên Internet những thông tin không có sẵn trong máy tính.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Nhận biết những thông tin trên Internet không phù hợp với em",
+          "knowledge": [
+            {
+              "name": "Biết được không phải thông tin nào trên Internet cũng phù hợp với lứa tuổi.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vì sao em nên xin phép bố, mẹ mỗi khi muốn học hoặc giải trí trên Internet?",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề C: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 1: Sự cần thiết của sắp xếp",
+          "knowledge": [
+            {
+              "name": "Giải thích được vì sao chúng ta cần sắp xếp đồ vật hay dữ liệu hợp lí.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện được một số sắp xếp theo yêu cầu cụ thể.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Sơ đồ hình cây",
+          "knowledge": [
+            {
+              "name": "Nêu được cách tìm đúng và nhanh một vật, một đối tượng dựa trên sự sắp xếp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được có thể dùng sơ đổ hình cây để biểu diễn một sắp xếp phân loại.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Sắp xếp phân loại các tệp dữ liệu trong máy tính",
+          "knowledge": [
+            {
+              "name": "Nhận biết được tệp, thư mục và ổ đĩa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được thư mục con hoặc tệp được chứa trong thư mục nào.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Cây thư mục",
+          "knowledge": [
+            {
+              "name": "Mô tả sơ lược được vai trò của cấu trúc cây thư mục trong việc lưu trữ các tệp và các thư mục.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tìm hiểu được cấu trúc cây của một thư mục để biết nó chứa những thư mục con nào, những tệp nào.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Em tập thao tác với thư mục",
+          "knowledge": [
+            {
+              "name": "Thực hiện được việc tạo, xoá và đổi tên thư mục.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tìm được tệp ở thư mục cho trước.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề D: Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài học: Bảo vệ thông tin cá nhân",
+          "knowledge": [
+            {
+              "name": "Biết được thông tin cá nhân và gia đình có thể được lưu trữ và trao đổi nhờ máy tính.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được việc người xấu có thể lợi dụng thông tin cá nhân và gia đình để gây hại cho em và gia đình.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề E: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 1: Em làm quen với phần mềm trình chiếu",
+          "knowledge": [
+            {
+              "name": "Nhận biết được biểu tượng và kích hoạt được phần mềm trình chiếu PowerPoint.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tạo được tệp trình chiếu, gõ được một vài dòng văn bản đơn giản không dấu. Lưu và đặt được tên cho tệp trình chiếu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thêm ảnh vào trang trình chiếu",
+          "knowledge": [
+            {
+              "name": "Mở được tệp trình chiếu đã lưu. - Thêm được ảnh vào trang trình chiếu.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Bài trình chiếu của em",
+          "knowledge": [
+            {
+              "name": "Biết cách tạo bài trình chiếu đơn giản theo nhu cầu của bản thân.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tự thực hành tạo được một bài trình chiếu theo nhu cầu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Làm quen với phần mềm Mouse Skills",
+          "knowledge": [
+            {
+              "name": "Nhận thấy có thể sử dụng phần mềm để thực hiện luyện tập các thao tác với chuột.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hiện được các thao tác sử dụng nút cuộn chuột.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Em luyện tập sử dụng chuột",
+          "knowledge": [
+            {
+              "name": "Biết sử dụng phần mềm Mouse Skills để luyện tập các thao tác với chuột: di chuyển chuột, kéo thả chuột, nháy chuột, nháy đúp chuột, nháy chuột phải.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hiện luyện tập sử dụng chuột với phần mềm Mouse Skill. 2. Phầm chất, năng lực",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Máy tính giúp em quan sát hạt đậu nảy mầm",
+          "knowledge": [
+            {
+              "name": "Kể lại được sự phát triển từng ngày của cầy đậu từ hạt thành cây.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận thấy nhờ có phần mểm máy tính, em đã quan sát được sự phát triển đó. 2. Phầm chất, năng lực",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Máy tính giúp em quan sát nhiều điều kì thú",
+          "knowledge": [
+            {
+              "name": "Nhận thấy nhờ sử dụng máy tính mà con người quan sát và biết thêm được về thế giới tự nhiên.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Kể lại được những điều em đã quan sát. 2. Phầm chất, năng lực",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề F: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 1: Làm việc theo từng bước",
+          "knowledge": [
+            {
+              "name": "Nêu được một số công việc thường làm theo từng bước, mỗi bước là một việc nhỏ hơn, các bước phải được sắp xếp thứ tự.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận thấy được việc chia một nhiệm vụ lớn thành những nhiệm vụ nhỏ hơn là để dễ hiểu và dễ thực hiện hơn. 2. Phầm chất, năng lực",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hiện một việc tuỳ thuộc vào điều kiện",
+          "knowledge": [
+            {
+              "name": "Sử dụng được cách nói “Nếu... thì...” để thể hiện quyết định thực hiện một việc hay không thực hiện tuỳ thuộc vào một điều kiện.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hiện một việc tuỳ thuộc vào điều kiện. 2. Phầm chất, năng lực",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Em tập làm người chỉ huy giỏi",
+          "knowledge": [
+            {
+              "name": "Chia được một công việc cụ thể thành những việc nhỏ hơn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Chia được một công việc cụ thể thành những việc nhỏ hơn, trong đó có những việc máy tính trợ giúp được cho em. 2. Phầm chất, năng lực",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 1: Phát biểu nhiệm vụ và tìm sự trợ giúp của máy tính",
+          "knowledge": [
+            {
+              "name": "Phát biểu được nhiệm vụ đặt ra bằng cách nêu những gì đã cho trước, cẩn làm gì hay cần tạo ra sản phẩm số nào.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm được sự trợ giúp của máy tính để làm một số việc nhỏ trong một nhiệm vụ được giao 2. Phầm chất, năng lực",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hành: Nhiệm vụ và sản phẩm",
+          "knowledge": [
+            {
+              "name": "Tạo được một sản phẩm số có sự trợ giúp của máy tính.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận thấy cần phát biểu nhiệm vụ rõ ràng, chia nhiệm vụ thành các bước khi thực hiện chung theo nhóm. 2. Phầm chất, năng lực",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

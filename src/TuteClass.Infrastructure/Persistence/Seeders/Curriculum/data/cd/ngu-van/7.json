@@ -1,0 +1,1682 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "ngu-van",
+  "grade": 7,
+  "programLabel": "Ngữ văn",
+  "chapters": [
+    {
+      "name": "Bài 1: Truyện ngắn và tiểu thuyết",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn trang 13, 14",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3].",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nêu được ấn tượng chung về văn bản “Người đàn ông cô độc giữa rừng” [4].",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Nhận biết được một số yếu tố hình thức (bối cảnh, nhân vật, ngôi kể và sự thay đổi ngôi kể, ngôn ngữ vùng miền, …) và nội dung (đề tài, chủ đề, ý nghĩa,…) của văn bản “Người đàn ông cô độc giữa rừng” [5].",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Nhận biết được từ ngữ địa phương, đặc sắc ngôn ngữ vùng miền trong các văn bản đã học được thể hiện trong văn bản “Người đàn ông cô độc giữa rừng” [6].",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Người đàn ông cô độc giữa rừng” [7].",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Người đàn ông cô độc giữa rừng",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3].",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nêu được ấn tượng chung về văn bản “Người đàn ông cô độc giữa rừng” [4].",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Nhận biết được một số yếu tố hình thức (bối cảnh, nhân vật, ngôi kể và sự thay đổi ngôi kể, ngôn ngữ vùng miền, …) và nội dung (đề tài, chủ đề, ý nghĩa,…) của văn bản “Người đàn ông cô độc giữa rừng” [5].",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Nhận biết được từ ngữ địa phương, đặc sắc ngôn ngữ vùng miền trong các văn bản đã học được thể hiện trong văn bản “Người đàn ông cô độc giữa rừng”[6].",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Người đàn ông cô độc giữa rừng”[7].",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Buổi học cuối cùng",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nêu được ấn tượng chung về văn bản “ Buổi học cuối cùng”",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Nhận biết được một số yếu tố hình thức (bối cảnh, nhân vật, ngôi kể và sự thay đổi ngôi kể, ngôn ngữ vùng miền, …) và nội dung (đề tài, chủ đề, ý nghĩa,…) của văn bản",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 26",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng Việt trang 26.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Dọc đường xứ Nghệ",
+          "knowledge": [
+            {
+              "name": "+ Tri thức về thể loại tiểu thuyết lịch sử ( bối cảnh, đề tài, nhân vật, các sự kiện…); nội dung, ý nghĩa và một số chi tiết nghệ thuật tiêu biểu trong văn bản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "+ Bối cảnh xã hội Việt Nam những năm đầu thế kỉ XX và gia cảnh thuở nhỏ của Bác Hồ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "+ Tấm lòng của nhà văn đối với lãnh tụ và đất nước.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn kể lại một sự việc có thật liên quan đến nhân vật hoặc sự kiện lịch sử",
+          "knowledge": [
+            {
+              "name": "Xác định đối tượng biểu cảm.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Các bước chuẩn bị trước khi viết bài văn biểu cảm về một con người hoặc sự việc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết bài văn biểu cảm về một con người hoặc sự việc.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày cảm xúc, tình cảm về một con người hoặc sự việc.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Trình bày ý kiến về một vấn đề trong đời sống",
+          "knowledge": [
+            {
+              "name": "Mẹ (Đỗ Trung Lai)",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Ông đồ (Vũ Đình Liên)",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Bố của Xi-mông",
+          "knowledge": [
+            {
+              "name": "Mẹ (Đỗ Trung Lai)",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Ông đồ (Vũ Đình Liên)",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng việt trang 48",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hướng dẫn tự học trang 42",
+          "knowledge": [
+            {
+              "name": "Mẹ (Đỗ Trung Lai)",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Ông đồ (Vũ Đình Liên)",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng việt trang 48",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành đọc hiểu: Tiếng gà trưa (Xuân Quỳnh)",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 2: Thơ bốn chữ, năm chữ",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn trang 43",
+          "knowledge": [
+            {
+              "name": "Nhận biết chủ đề của bài học",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giới thiệu thể thơ bốn chữ, năm chữ",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận diện được thể thơ, phân tích được cách ngắt nhịp, gieo vần, biết cách đọc thơ bốn chữ, năm chữ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Mẹ (Đỗ Trung Lai)",
+          "knowledge": [
+            {
+              "name": "Vài nét chung về nhà thơ Đỗ Trung Lai.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Một số yếu tố hình thức (về vần, nhịp, dòng và khổ thơ), nội dung (đề tài, chủ đề, cảm xúc, ý nghĩa,…) của bài thơ bốn chữ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nội dung bài thơ : thể hiện sự vất vả của người mẹ, tình yêu thương chân thành của người con dành cho mẹ và sự đau đớn, buồn tủi khi quỹ thời gian của mẹ không còn nhiều, dường như ngày con xa mẹ đang đến gần.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đặc điểm, tác dụng của biện pháp tu từ ẩn dụ.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ông đồ (Vũ Đình Liên)",
+          "knowledge": [
+            {
+              "name": "Nhận biết được tác phẩm thơ lãng mạn.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Đọc diễn cảm tác phẩm thơ hiện đại viết theo bút pháp lãng mạn .",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Phân tích được những chi tiết nghệ thuật tiêu biểu trong tác phẩm.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng việt trang 48",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng việt trang 48.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Tiếng gà trưa (Xuân Quỳnh)",
+          "knowledge": [
+            {
+              "name": "Biết về tác giả Xuân Quỳnh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Cơ sở của lòng yêu nước, sức mạnh của người cuộc sống trong cuộc kháng chiến chống Mĩ: những kỉ niệm tuổi thơ trong sáng, sâu nặng tình nghĩa.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nắm được nghệ thuật sử dụng điệp từ, điệp ngữ điệp câu trong bài thơ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết tập làm thơ bốn chữ, năm chữ",
+          "knowledge": [
+            {
+              "name": "Viết tập làm thơ bốn chữ, năm chữ",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết đoạn văn ghi lại cảm xúc sau khi đọc một bài thơ bốn chữ, năm chữ",
+          "knowledge": [
+            {
+              "name": "Bạch tuộc (Trích tiểu thuyết Hai vạn dặm dưới đáy biển)",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi về một vấn đề",
+          "knowledge": [
+            {
+              "name": "Trao đổi về một vấn đề trong tác phẩm văn học",
+              "cognitiveLevel": "Apply",
+              "index": 1
+            },
+            {
+              "name": "Xác định được thể thơ 4 chữ, 5 chữ.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Biết lập ý và trình bày một vấn đề bằng lời văn nói của bản thân",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Biết kết hợp ngôn ngữ nói với điệu bộ, cử chỉ, nét mặt (ngôn ngữ hình thể)",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Biết cách nói và nghe phù hợp với nội dung bài trình bày.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Một mình trong mưa",
+          "knowledge": [
+            {
+              "name": "Bạch tuộc (Trích tiểu thuyết Hai vạn dặm dưới đáy biển)",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Chất làm gỉ (Rây Brét-bơ-ry)",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng việt trang 69",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hướng dẫn tự học 57",
+          "knowledge": [
+            {
+              "name": "Bạch tuộc (Trích tiểu thuyết Hai vạn dặm dưới đáy biển)",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Chất làm gỉ (Rây Brét-bơ-ry)",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng việt trang 69",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành đọc hiểu: Nhật trình Sol 6 (Trích tiểu thuyết Người về từ Sao Hỏa)",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 3: Truyện khoa học viễn tưởng",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn trang 58, 59",
+          "knowledge": [
+            {
+              "name": "Nhận biết chủ đề của bài học",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giới thiệu thể loại truyện khoa học viễn tưởng",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận diện được ngôi kể, nhân vật, không gian, thời gian trong truyện",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nắm được khái niệm về số từ, phó từ, biết xác định số từ phó từ trong ngữ cảnh cụ thể.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bạch tuộc (Trích tiểu thuyết Hai vạn dặm dưới đáy biển)",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Biết cách đọc hiểu một văn bản khoa học viễn tưởng.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Xác định được ngôi kể trong văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Phân tích được đề tài, sự kiện,tình huống và nhân vật, bối cảnh truyện.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            },
+            {
+              "name": "Biết trình bày suy nghĩ, cảm nhận của bản thân về giá trị nội dung và nghệ thuật của văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Chất làm gỉ (Rây Brét-bơ-ry)",
+          "knowledge": [
+            {
+              "name": "Biết cách đọc hiểu một văn bản khoa học viễn tưởng.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Xác định được ngôi kể trong văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Phân tích được đề tài, sự kiện,tình huống và nhân vật, bối cảnh truyện.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Biết trình bày suy nghĩ, cảm nhận của bản thân về giá trị nội dung và nghệ thuật của văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng việt trang 69",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động vận dụng kiến thức đã học vào giao tiếp.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận diện được số từ, phó từ trong câu.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Biết vận dụng số từ và phó từ trong đọc, viết, nói và nghe.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Nhật trình Sol 6 (Trích tiểu thuyết Người về từ Sao Hỏa)",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Nhật trình Sol 6 (Trích tiểu thuyết Người về từ Sao Hỏa)",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn biểu cảm về một con người hoặc sự việc",
+          "knowledge": [
+            {
+              "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Thảo luận nhóm về một vấn đề",
+          "knowledge": [
+            {
+              "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vẻ đẹp của bài thơ Tiếng gà trưa",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Một trăm dặm dưới mặt đất",
+          "knowledge": [
+            {
+              "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vẻ đẹp của bài thơ Tiếng gà trưa",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng Việt trang 90",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hướng dẫn tự học trang 82",
+          "knowledge": [
+            {
+              "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vẻ đẹp của bài thơ Tiếng gà trưa",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng Việt trang 90",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành đọc hiểu: Sức hấp dẫn của tác phẩm \"Hai vạn dặm dưới đáy biển\"",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 4: Nghị luận văn học",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn trang 83",
+          "knowledge": [
+            {
+              "name": "Nhận biết chủ đề của bài học",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được đặc điểm hình thức của văn bản nghị luận văn học, mối quan hệ giữa đặc điểm với mục đích của bài nghị luận.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng mở rộng thành phần chính của câu bằng cụm chủ vị vào đọc hiểu, viết, nói và nghe có hiệu quả.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thiên nhiên và con người trong truyện “Đất rừng phương Nam”",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Thiên nhiên và con người trong truyện “Đất rừng phương Nam”.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Vẻ đẹp của bài thơ Tiếng gà trưa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Vẻ đẹp của bài thơ Tiếng gà trưa.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 90",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết được các cách thực hiện mở rộng thành phần chính của câu (chủ ngữ, vị ngữ)",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Dùng cụm chủ vị bổ sung cho từ làm chủ ngữ",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "+ Dùng cụm chủ vị trực tiếp cấu tạo chủ ngữ",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            },
+            {
+              "name": "Rèn luyện được kĩ năng nói, viết, đặt câu có mở rộng thành phần chính của câu bằng cụm chủ vị",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Sức hấp dẫn của tác phẩm \"Hai vạn dặm dưới đáy biển\"",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Sức hấp dẫn của tác phẩm \"Hai vạn dặm dưới đáy biển\"",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn phân tích đặc điểm nhân vật",
+          "knowledge": [
+            {
+              "name": "Viết bài văn phân tích đặc điểm nhân vật",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Thảo luận nhóm về một vấn đề",
+          "knowledge": [
+            {
+              "name": "Hội thi thổi cơm",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Về bài thơ Ông đồ của Vũ Đình Liên",
+          "knowledge": [
+            {
+              "name": "Hội thi thổi cơm",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng Việt trang 108, 109",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hướng dẫn tự học trang 101",
+          "knowledge": [
+            {
+              "name": "Hội thi thổi cơm",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng Việt trang 108, 109",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành đọc hiểu: Những nét đặc sắc trên “đất vật” Bắc Giang",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 5: Văn bản thông tin",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn trang 102",
+          "knowledge": [
+            {
+              "name": "Đặc điểm văn bản giới thiệu một quy tắc hay luật lệ trong trò chơi hay hoạt động;",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mối quan hệ giữa đặc điểm văn bản với mục đích của nó; vai trò các chi tiết trong việc thể hiện thông tin cơ bản của văn bản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được một số yếu tố hình thức (đặc điểm, cách triển khai,...), nội dung (đề tài, chủ đề, ý nghĩa....) của văn bản giới thiệu quy tắc luật lệ của một hoạt động hay trò chơi.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Ca Huế",
+          "knowledge": [
+            {
+              "name": "Đặc điểm văn bản giới thiệu một quy tắc hay luật lệ trong trò chơi hay hoạt động;",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mối quan hệ giữa đặc điểm văn bản với mục đích của nó; vai trò các chi tiết trong việc thể hiện thông tin cơ bản của văn bản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được một số yếu tố hình thức (đặc điểm, cách triển khai,...), nội dung (đề tài, chủ đề, ý nghĩa....) của văn bản giới thiệu quy tắc luật lệ của một hoạt động hay trò chơi.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Hội thi thổi cơm",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3].",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết được một số yếu tố hình thức (cách trình bày, cách triển khai thông tin,...), nội dung (đế tài, chủ đề, ý nghĩa,...) của văn bản giới thiệu quy tắc, luật lệ của một hoạt động hay trò chơi. [4].",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Biết được quy tắc, luật lệ của Hội thi thổi cơm ở một số địa phương, thấy được sự phong phú đa dạng trong cách tổ chức hội thi thổi cơm [5].",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Biết giới thiệu, thuyết minh, giải thích quy tắc, luật lệ của một hoạt động hay trò chơi cả trong viết, nói và nghe. [6].",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 108, 109",
+          "knowledge": [
+            {
+              "name": "+ Tri thức được kiến thức về mở rộng trạng ngữ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Các trường hợp mở rộng trạng ngữ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Những nét đặc sắc trên “đất vật” Bắc Giang",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số yếu tố hình thức (đặc điểm, cách triển khai…), nội dung (đề tài, chủ đề, ý nghĩa…) của văn bản giới thiệu quy tắc, luật lệ của một hoạt động hay trò chơi.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu ý nghĩa của hoạt động đó.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn thuyết minh về quy tắc luật lệ trong một hoạt động hay trò chơi",
+          "knowledge": [
+            {
+              "name": "Nắm được mục đích, yêu cầu và bước đầu biết viết bài văn thuyết minh về quy tắc, luật lệ trong một hoạt động hay trò chơi",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Giải thích quy tắc, luật lệ của một hoạt động hay trò chơi",
+          "knowledge": [
+            {
+              "name": "Thuyết minh về hoạt động hay trò chơi. Giải thích quy tắc, luật lệ của một hoạt động hay trò chơi mà các thành viên tham gia cần tuân thủ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "HS có kiến thức về hoạt động hay trò chơi gắn với cuộc sống thực tiễn.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Trò chơi dân gian của người Khmer Nam Bộ",
+          "knowledge": [
+            {
+              "name": "Ếch ngồi đáy giếng",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đẽo cày giữa đường",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Hướng dẫn tự học trang 118",
+          "knowledge": [
+            {
+              "name": "Ếch ngồi đáy giếng",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đẽo cày giữa đường",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tục ngữ về thiên nhiên, lao động và con người, xã hội",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập và tự đánh giá cuối học kì 1",
+          "knowledge": [
+            {
+              "name": "HS trình bày được các nội dung cơ bản đã học trong học kì I, gồm kĩ năng đọc hiểu, viết, nói và nghe; các đơn vị kiến thức tiếng Việt, văn học.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được yêu cầu về nội dung và hình thức của các câu hỏi, bài tập, giúp HS tự đánh giá kết quả học tập cuối kì I.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 6: Truyện ngụ ngôn và tục ngữ",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn trang 3, 4",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết được một số yếu tố hình thức (chi tiết, cốt truyện, nhân vật, vần, nhịp, hình ảnh, ...); nội dung (đề tài, chủ đề, ý nghĩa, bài học, ... của truyện ngụ ngôn.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Ếch ngồi đáy giếng",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết được một số yếu tố hình thức (chi tiết, cốt truyện, nhân vật, vần, nhịp, hình ảnh, ...); nội dung (đề tài, chủ đề, ý nghĩa, bài học, ... của truyện ngụ ngôn.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Đẽo cày giữa đường",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Đẽo cày giữa đường.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tục ngữ về thiên nhiên, lao động và con người, xã hội",
+          "knowledge": [
+            {
+              "name": "Khái niệm tục ngữ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nội dung tư tưởng, ý nghĩa triết lí và hình thức nghệ thuật của những câu tục ngữ trong bài học.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sưu tầm một số câu tục ngữ về con người, xã hội.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng việt trang 9, 10",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Thực hành tiếng việt trang 9, 10.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bụng và Răng Miệng, Tay, Chân",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số yếu tố hình thức và nội dung của truyện ngụ ngôn",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Có quan niệm sống đúng đắn và ứng xử nhân văn; khiêm tốn và ham học hỏi; tự tin, dám chịu trách nhiệm",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Tục ngữ về thiên nhiên, lao động và con người, xã hội",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số yếu tố hình thức và nội dung của tục ngữ",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Biết vận dụng tục ngữ trong đời sống",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Có quan niệm sống đúng đắn và ứng xử nhân văn; khiêm tốn và ham học hỏi; tự tin, dám chịu trách nhiệm",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn phân tích đặc điểm nhân vật",
+          "knowledge": [
+            {
+              "name": "Nhận diện được kiểu bài nghị luận phân tích đặc điểm nhân vật trong tác phẩm văn học.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nắm được các bước viết bài văn phân tích đặc điểm nhân vật trong tác phẩm văn học.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể lại một truyện ngụ ngôn",
+          "knowledge": [
+            {
+              "name": "HS nhận biết được yêu cầu, mục đích của bài nói và nghe: Kể lại một truyện ngụ ngôn",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Thầy bói xem voi",
+          "knowledge": [
+            {
+              "name": "Những cánh buồm",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Mây và sóng",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Tục ngữ",
+          "knowledge": [
+            {
+              "name": "Những cánh buồm",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Mây và sóng",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng việt trang 26",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hướng dẫn tự học trang 20",
+          "knowledge": [
+            {
+              "name": "Những cánh buồm",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mây và sóng",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng việt trang 26",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành đọc hiểu: Mẹ và quả",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 7: Thơ",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn trang 21, 22",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3].",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nêu được ấn tượng chung về văn bản “Những cánh buồm” [4].",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Nhận biết được nét độc đáo về hình thức (từ ngữ, hình ảnh, vần, nhịp, biện pháp tu từ,...) và nội dung (đề tài, chủ đề, tình cảm, cảm xúc,...) của bài thơ [5].",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Nhận biết và nêu được tác dụng của một số biện pháp tu từ có trong văn bản; công dụng của dấu chấm lửng; ngữ cảnh và nghĩa của từ trong ngữ cảnh. [6].",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Những cánh buồm” [7].",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Suy ngẫm về ước mơ của bản thân và những việc làm để thực hiện ước mơ [8].",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Những cánh buồm",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản [3].",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nêu được ấn tượng chung về văn bản “Những cánh buồm” [4].",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Nhận biết được nét độc đáo về hình thức (từ ngữ, hình ảnh, vần, nhịp, biện pháp tu từ,...) và nội dung (đề tài, chủ đề, tình cảm, cảm xúc,...) của bài thơ [5].",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Nhận biết và nêu được tác dụng của một số biện pháp tu từ có trong văn bản; công dụng của dấu chấm lửng; ngữ cảnh và nghĩa của từ trong ngữ cảnh. [6].",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Những cánh buồm” [7].",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Suy ngẫm về ước mơ của bản thân và những việc làm để thực hiện ước mơ [8].",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Mây và sóng",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và tư duy sáng tạo trong việc chủ động tạo lập văn bản.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Cảm nhận tình yêu thương của nhà thơ dành cho trẻ em, tình mẫu tử thiêng liêng",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Nhận biết được đặc điểm một bài thơ văn xuôi: không quy định số lượng tiếng trong một dòng thơ, số dòng trong bài, cũng như không yêu cầu có vần, nhịp.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "Nhận biết và bước đầu nhận xét được nét độc đáo của bài thơ thể hiện qua từ ngữ, hình ảnh, biện pháp tu từ.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Nhận biết và nêu được tác dụng của yếu tố tự sự và miêu tả trong thơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            },
+            {
+              "name": "Viết được đoạn văn cảm nhận về bài thơ hoặc một vấn đề trong bài thơ.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng việt trang 26",
+          "knowledge": [
+            {
+              "name": "Khái niệm và các yếu tố của ngữ cảnh trong hoạt động giao tiếp.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vai trò của ngữ cảnh đối với việc xác định nghĩa của từ ngữ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Công dụng của dấu chấm lửng",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Mẹ và quả",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Mẹ và quả",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết đoạn văn ghi lại cảm xúc",
+          "knowledge": [
+            {
+              "name": "Tinh thần yêu nước của nhân dân ta",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi về một vấn đề",
+          "knowledge": [
+            {
+              "name": "Tinh thần yêu nước của nhân dân ta",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đức tính giản dị của Bác Hồ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Rồi ngày mai con đi",
+          "knowledge": [
+            {
+              "name": "Tinh thần yêu nước của nhân dân ta",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đức tính giản dị của Bác Hồ",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng việt trang 42",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hướng dẫn tự học trang 35",
+          "knowledge": [
+            {
+              "name": "Tinh thần yêu nước của nhân dân ta",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đức tính giản dị của Bác Hồ",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng việt trang 42",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành đọc hiểu: Tượng đài vĩ đại nhất",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 8: Nghị luận xã hội",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn trang 36, 37",
+          "knowledge": [
+            {
+              "name": "Nhận biết được đặc điểm của văn bản nghị luận xã hội: mục đích và nội dung chính; ý kiến, lí lẽ, bằng chứng và mối quan hệ của chúng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng được kiến thức về liên kết, mạch lạc của văn bản vào đọc hiểu, viết, nói và nghe có hiệu quả.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tinh thần yêu nước của nhân dân ta",
+          "knowledge": [
+            {
+              "name": "Nhận biết được đặc điểm của văn nghị luận xã hội; Mục đích và nội dung chính; ý kiến, lí lẽ bằng chứng và mối quan hệ của chúng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Văn nghị luận xã hội được viết ra nhằm thuyết phục người đọc, người nghe về một tư tưởng, quan điểm nào đó, hướng tới giải quyết những vấn đề đặt ra trong đời sống.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Để khẳng định lòng yêu nước của nhân dân ta là một truyền thống lâu đời, quí báu của dân tộc, Chủ tịch Hồ Chí Minh đã triển khai nội dung bằng các lí lẽ và dẫn chứng cụ thể từ các cuộc đấu tranh chống ngoại xâm trước đây đến cuộc chiến chống thực dân…",
+              "requirement": "+ Để khẳng định lòng yêu nước của nhân dân ta là một truyền thống lâu đời, quí báu của dân tộc, Chủ tịch Hồ Chí Minh đã triển khai nội dung bằng các lí lẽ và dẫn chứng cụ thể từ các cuộc đấu tranh chống ngoại xâm trước đây đến cuộc chiến chống thực dân Pháp với những biểu hiện yêu nước ở mọi lứa tuổi, mọi tầng lớp nhân dân, mọi vùng miền … Những lí lẽ và dẫn chứng xác đáng ấy đã thuyết phục người đọc, người nghe một cách thấm thía và sâu sắc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đức tính giản dị của Bác Hồ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Đức tính giản dị của Bác Hồ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng việt trang 42",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các khái niệm liên kết và mạch lạc trong văn bản.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Vận dụng được kiến thức về liên kết, mạch lạc của văn bản trong đọc, viết, nói và nghe.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Tượng đài vĩ đại nhất",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Tượng đài vĩ đại nhất",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn nghị luận về một vấn đề trong đời sống",
+          "knowledge": [
+            {
+              "name": "Cây tre Việt Nam",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Thảo luận nhóm về một vấn đề trong đời sống",
+          "knowledge": [
+            {
+              "name": "HS nắm vững những yêu cầu khi trình bày ý kiến về một vấn đề bằng ngôn ngữ nói (nêu lên những suy nghĩ, nhận xét, đưa ra lí lẽ và những bằng chứng cụ thể để làm sáng tỏ cho ý kiến của mình.)",
+              "cognitiveLevel": "Understand",
+              "index": 1
+            },
+            {
+              "name": "Củng cố kiến thức về các vấn đề có liên quan đến nội dung nói.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Biếttìm ý, lập dàn ý, cách trình bày ý kiến về một vấn đề xã hội (hoặc văn học), để thông qua đó tập nói năng một cách mạnh dạn, tự nhiên, trôi chảy.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nắm bắt được những thông tin bài nói của các bạn, có thể đưa ra được những nhận xét, góp ý cho bạn.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Nhân ái: Qua tiết luyện nói và nghe, HS biết đoàn kết, nhận xét đánh giá theo hướng khích lệ, động viên.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            },
+            {
+              "name": "Chăm học, chăm làm: HS có ý thức vận dụng bài học vào các tình huống, hoàn cảnh thực tế đời sống của bản thân.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Sự giàu đẹp của Tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Cây tre Việt Nam",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Người ngồi đợi trước hiên nhà",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng Việt trang 62",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hướng dẫn tự học trang 52",
+          "knowledge": [
+            {
+              "name": "Cây tre Việt Nam",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Người ngồi đợi trước hiên nhà",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng Việt trang 62",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành đọc hiểu: Trưa tha hương",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 9: Tùy bút và tản văn",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn trang 53",
+          "knowledge": [
+            {
+              "name": "Nhận biết được một số yếu tố hình thức (chất trữ tình, cái “tôi”, ngôn ngữ…), nội dung (đề tài, chủ đề và ý nghĩa) của tùy bút và tản văn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sử dụng đúng một số yếu tố Hán Việt thông dụng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết viết bài văn biểu cảm về một con người hoặc sự việc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết trao đổi, thảo luận về một vấn đề.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Cây tre Việt Nam",
+          "knowledge": [
+            {
+              "name": "Nắm được một số yếu tố hình thức (chất trữ tình, cái “tôi”, ngôn ngữ,...) và nội dung (đề tài, chủ đề, ý nghĩa,...) của văn bản văn bản “Cây tre Việt Nam”,của tuỳ bút và tản văn; kết hợp ôn lại các đặc điểm của tác phẩm kí nói chung như: ngôi kể, tính…",
+              "requirement": "Nắm được một số yếu tố hình thức (chất trữ tình, cái “tôi”, ngôn ngữ,...) và nội dung (đề tài, chủ đề, ý nghĩa,...) của văn bản văn bản “Cây tre Việt Nam”,của tuỳ bút và tản văn; kết hợp ôn lại các đặc điểm của tác phẩm kí nói chung như: ngôi kể, tính xác thực của sự việc được kể, hình thức ghi chép,...",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết và phân tích được ý nghĩa của các sự việc, chi tiết được chọn lọc ghi chép trong đoạn trích; nêu được mối quan hệ giữa các sự việc, chi tiết với suy nghĩ, cảm xúc của tác giả trong văn bản “Cây tre Việt Nam”.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được đoạn văn khát quát giá trị nội dung và nghệ thuật của văn bản “Cây tre Việt Nam”.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Người ngồi đợi trước hiên nhà",
+          "knowledge": [
+            {
+              "name": "HS nhận biết được một số yếu tố hình thức (chất trữ tình, cái “tôi”, ngôn ngữ,…), nội dung (đề tài, chủ đề và ý nghĩa) của tản văn; kết hợp ôn lại các đặc điểm của các tác phẩm kí nói chung như: ngôi kể, tính xác thực của sự việc được kể, hình thức ghi…",
+              "requirement": "HS nhận biết được một số yếu tố hình thức (chất trữ tình, cái “tôi”, ngôn ngữ,…), nội dung (đề tài, chủ đề và ý nghĩa) của tản văn; kết hợp ôn lại các đặc điểm của các tác phẩm kí nói chung như: ngôi kể, tính xác thực của sự việc được kể, hình thức ghi chép.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "HS phân tích được ý nghĩa của các sự việc, chi tiết được chọn lọc ghi chép trong đoạn trích; nêu được mối quan hệ giữa các sự việc, chi tiết với suy nghĩ, cảm xúc của tác giả.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 62",
+          "knowledge": [
+            {
+              "name": "Vận dụng được những hiểu biết về từ Hán Việt thông dụng vào đọc, viết, nói và nghe.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Trưa tha hương",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Trưa tha hương",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn biểu cảm về con người hoặc sự việc",
+          "knowledge": [
+            {
+              "name": "Ghe xuồng Nam Bộ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi về một vấn đề",
+          "knowledge": [
+            {
+              "name": "HS phân biệt được văn viết với văn nói chú ý đến các yếu tố phi ngôn ngữ (phong cách, giọng điệu, cử chỉ, nét mặt, ánh mắt…).",
+              "cognitiveLevel": "Understand",
+              "index": 1
+            },
+            {
+              "name": "Biết lựa chọn vấn đề cần thảo luận.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Tìm hiểu thu thập thông tin về vấn đề cần thảo luận.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Biết cách nói và nghe phù hợp với đặc trưng của kiểu bài văn nghị luận.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "HS nhận biết được yêu cầu mục đích của bài nói; tiếp tục rèn luyện và phát triển kĩ năng nói và nghe trao đổi ý kiến về một vấn đề.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "HS có khả năng nắm bắt được thông tin bài nói của người khác.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "HS biết trao đổi một cách xây dựng, tôn trọng các ý kiến khác biệt.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "HS tự tin trình bày sản phẩm trước tập thể lớp, biết kết hợp ngôn ngữ nói với điệu bộ, cử chỉ, nét mặt (ngôn ngữ hình thể).",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            },
+            {
+              "name": "Chăm chỉ : HS có ý thức vận dụng bài học vào các tình huống, hoàn cảnh thực tế đời sống của bản thân.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            },
+            {
+              "name": "Trách nhiệm: Làm chủ được bản thân trong quá trình học tập, có ý thức vận dụng kiến thức vào giao tiếp và tạo lập văn bản.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Tiếng chim trong thành phố",
+          "knowledge": [
+            {
+              "name": "Ghe xuồng Nam Bộ",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tổng kiểm soát phương tiện giao thông",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng Việt trang 82",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hướng dẫn tự học trang 74",
+          "knowledge": [
+            {
+              "name": "Ghe xuồng Nam Bộ",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tổng kiểm soát phương tiện giao thông",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tiếng Việt trang 82",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành đọc hiểu: Phương tiện vận chuyển của các dân tộc thiểu số Việt Nam ngày xưa",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 10: Văn bản thông tin",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn trang 75",
+          "knowledge": [
+            {
+              "name": "Hệ thống kiến thức về văn bản thông tin, làm cơ sở để đọc hiểu các văn bản cùng thể loại.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nắm được các đặc điểm của phương tiện giao thông đặc trưng của vùng sông nước Nam Bộ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được ý nghĩa và giá trị của đối tượng được đề cập trong văn bản thông tin.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ghe xuồng Nam Bộ",
+          "knowledge": [
+            {
+              "name": "Hệ thống kiến thức về văn bản thông tin, làm cơ sở để đọc hiểu các văn bản cùng thể loại.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nắm được các đặc điểm của phương tiện giao thông đặc trưng của vùng sông nước Nam Bộ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được ý nghĩa và giá trị của đối tượng được đề cập trong văn bản thông tin.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tổng kiểm soát phương tiện giao thông",
+          "knowledge": [
+            {
+              "name": "Học sinh biết được tình hình giao thông và các vi phạm của người tham gia giao thông ở nước ta trong thời gian gần đây.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nguyên nhân của các vi phạm và bài học rút ra khi tham gia giao thông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết được cách thể hiện văn bản thông tin dưới dạng đồ họa thông tin: cách trình bày, lựa chọn hình ảnh, sa pô; cách đọc một đồ họa thông tin.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt trang 82",
+          "knowledge": [
+            {
+              "name": "Học sinh biết được:",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Khái niệm của thuật ngữ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Những đặc điểm của thuật ngữ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Ý nghĩa của thuật ngữ trong từ điển.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Phương tiện vận chuyển của các dân tộc thiểu số Việt Nam ngày xưa",
+          "knowledge": [
+            {
+              "name": "Học sinh biết được các phương tiện vận chuyển của các dân tộc thiểu số Việt Nam ngày xưa. Khám phá thêm các phương tiện vận chuyển được các dân tộc thiểu số Việt Nam sử dụng trong cuộc sống ngày nay.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết được các dân tộc thiểu số trên đất nước ta.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết cách thể hiện văn bản thông tin dưới dạng một sơ đồ tư duy.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tóm tắt văn bản theo yêu cầu khác nhau về độ dài",
+          "knowledge": [
+            {
+              "name": "Nắm được mục đích, yêu cầu và cách thức tóm tắt văn bản theo yêu cầu khác nhau về độ dài.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết bản tường trình",
+          "knowledge": [
+            {
+              "name": "Học sinh nhận biết về đặc điểm, cách làm văn bản tường trình.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hệ thống kiến thức về văn bản tường trình",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Mục đích và quy cách làm một văn bản tường trình",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Nghe và tóm tắt ý chính của bài nói",
+          "knowledge": [
+            {
+              "name": "Học sinh biết được tình hình giao thông và các vi phạm của người tham gia giao thông ở nước ta trong thời gian gần đây.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu nguyên nhân của các vi phạm và bài học rút ra khi tham gia giao thông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết được cách thể hiện văn bản thông tin dưới dạng đồ họa thông tin: cách trình bày, lựa chọn hình ảnh, sa pô; cách đọc một đồ họa thông tin.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Một số phương tiện giao thông của tương lai",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tự đánh giá: Một số phương tiện giao thông của tương lai.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hướng dẫn tự học trang 94",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Hướng dẫn tự học trang 94.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

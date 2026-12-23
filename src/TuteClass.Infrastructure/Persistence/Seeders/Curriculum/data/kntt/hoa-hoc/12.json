@@ -1,0 +1,724 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "hoa-hoc",
+  "grade": 12,
+  "programLabel": "Hóa học",
+  "chapters": [
+    {
+      "name": "Chương 1: Ester - lipid",
+      "lessons": [
+        {
+          "name": "Bài 1: Ester - Lipid",
+          "knowledge": [
+            {
+              "name": "Ester - Lipid",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Xà phòng và chất giặt rửa",
+          "knowledge": [
+            {
+              "name": "Xà phòng và chất giặt rửa",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Ôn tập chương 1",
+          "knowledge": [
+            {
+              "name": "Hệ thống hoá kiến thức về ester – lipid.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hiểu và VDKT về ester – lipid vào thực tiễn sản xuất và cuộc sống",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Carbohydrate",
+      "lessons": [
+        {
+          "name": "Bài 4: Giới thiệu về carbohydrate. Glucose và fructose",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm, cách phân loại carbohydrate, trạng thái tự nhiên của glucose, fructose.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được công thức cấu tạo dạng mạch hở, dạng mạch vòng và gọi được tên của glucose, fructose.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học cơ bản của glucose và fructose (phản ứng với copper(II) hydroxide, nước bromine, thuốc thử Tollens, phản ứng lên men của glucose, phản ứng riêng của nhóm –OH hemiacetal khi glucose ở dạng mạch vòng).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được ứng dụng của glucose, fructose.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Viết được công thức cấu tạo và gọi được tên của saccharose, maltose.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học cơ bản của saccharose (phản ứng với copper(II) hydroxide, phản ứng thuỷ phân).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được trạng thái tự nhiên và trình bày được ứng dụng của saccharose, maltose.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Saccharose và maltose",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm, cách phân loại carbohydrate, trạng thái tự nhiên của glucose, fructose.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được công thức cấu tạo dạng mạch hở, dạng mạch vòng và gọi được tên của glucose, fructose.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học cơ bản của glucose và fructose (phản ứng với copper(II) hydroxide, nước bromine, thuốc thử Tollens, phản ứng lên men của glucose, phản ứng riêng của nhóm –OH hemiacetal khi glucose ở dạng mạch vòng).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được ứng dụng của glucose, fructose.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Viết được công thức cấu tạo và gọi được tên của saccharose, maltose.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học cơ bản của saccharose (phản ứng với copper(II) hydroxide, phản ứng thuỷ phân).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được trạng thái tự nhiên và trình bày được ứng dụng của saccharose, maltose.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Tinh bột và cellulose",
+          "knowledge": [
+            {
+              "name": "Viết được công thức cấu tạo và gọi được tên của tinh bột, cellulose.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học cơ bản của tinh bột (phản ứng thuỷ phân, phản ứng với iodine); của cellulose (phản ứng thuỷ phân, phản ứng với nitric acid và với nước Schweizer (Svayde)).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được trạng thái tự nhiên và trình bày được ứng dụng của tinh bột, cellulose.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được sự chuyển hoá tinh bột trong cơ thể, sự tạo thành tinh bột trong cây xanh.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Ôn tập chương 2",
+          "knowledge": [
+            {
+              "name": "Hệ thống hoá kiến thức về carbohydrate.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hiểu và VDKT về carbohydrate vào thực tiễn sản xuất và cuộc sống.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Hợp chất chứa nitrogen",
+      "lessons": [
+        {
+          "name": "Bài 8: Amine",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm amine và phân loại amine (theo bậc của amine và bản chất gốc hydrocarbon).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được công thức cấu tạo và gọi được tên một số amine theo danh pháp thay thế, danh pháp gốc – chức (số nguyên tử C trong phân tử ≤ 5), tên thông thường của một số amine hay gặp.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được đặc điểm về tính chất vật lí của amine (trạng thái, nhiệt độ sôi, nhiệt độ nóng chảy, khả năng hoà tan).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được đặc điểm cấu tạo phân tử và hình dạng phân tử methylamine và aniline.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học đặc trưng của amine: Tính chất của nhóm –NH 2 (tính base (với quỳ tím, với HCl, với FeCl 3 ), phản ứng với nitrous acid (axit nitrơ), phản ứng thế ở nhân thơm (với nước bromine) của aniline (anilin), phản ứng tạo phức c…",
+              "requirement": "Trình bày được tính chất hoá học đặc trưng của amine: Tính chất của nhóm –NH 2 (tính base (với quỳ tím, với HCl, với FeCl 3 ), phản ứng với nitrous acid (axit nitrơ), phản ứng thế ở nhân thơm (với nước bromine) của aniline (anilin), phản ứng tạo phức của methylamine (hoặc ethylamine) với Cu(OH) 2 .",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được ứng dụng của amine (ứng dụng của diamine và aniline); các phương pháp điều chế amine (khử hợp chất nitro và thế nguyên tử H trong phân tử ammonia).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Amino acid và peptide",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về amino acid, amino acid thiên nhiên, amino acid trong cơ thể; gọi được tên một số amino acid thông dụng, đặc điểm cấu tạo phân tử của amino acid.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được đặc điểm về tính chất vật lí của amino acid (trạng thái, nhiệt độ nóng chảy, khả năng hoà tan).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học đặc trưng của amino acid (tính lưỡng tính, phản ứng ester hoá; phản ứng trùng ngưng của ε- và ω-amino acid).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khả năng di chuyển của amino acid trong điện trường ở các giá trị pH khác nhau (tính chất điện di).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khái niệm peptide và viết được cấu tạo của peptide.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học đặc trưng của peptide (phản ứng thuỷ phân, phản ứng màu biuret).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khái niệm, đặc điểm cấu tạo phân tử, tính chất vật lí của protein.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học đặc trưng của protein (phản ứng thuỷ phân, phản ứng màu của protein với nitric acid và copper(II) hydroxide; sự đông tụ bởi nhiệt, bởi acid, kiềm và muối kim loại nặng).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được vai trò của protein đối với sự sống; vai trò của enzyme trong phản ứng sinh hoá và ứng dụng của enzyme trong công nghệ sinh học.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Protein và enzyme",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về amino acid, amino acid thiên nhiên, amino acid trong cơ thể; gọi được tên một số amino acid thông dụng, đặc điểm cấu tạo phân tử của amino acid.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được đặc điểm về tính chất vật lí của amino acid (trạng thái, nhiệt độ nóng chảy, khả năng hoà tan).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học đặc trưng của amino acid (tính lưỡng tính, phản ứng ester hoá; phản ứng trùng ngưng của ε- và ω-amino acid).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khả năng di chuyển của amino acid trong điện trường ở các giá trị pH khác nhau (tính chất điện di).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khái niệm peptide và viết được cấu tạo của peptide.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học đặc trưng của peptide (phản ứng thuỷ phân, phản ứng màu biuret).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khái niệm, đặc điểm cấu tạo phân tử, tính chất vật lí của protein.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học đặc trưng của protein (phản ứng thuỷ phân, phản ứng màu của protein với nitric acid và copper(II) hydroxide; sự đông tụ bởi nhiệt, bởi acid, kiềm và muối kim loại nặng).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được vai trò của protein đối với sự sống; vai trò của enzyme trong phản ứng sinh hoá và ứng dụng của enzyme trong công nghệ sinh học.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Ôn tập chương 3",
+          "knowledge": [
+            {
+              "name": "Hệ thống hoá kiến thức về hợp chất chứa nitrogen.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hiểu và VDKT về hợp chất chứa nitrogen vào thực tiễn sản xuất và cuộc sống",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Polymer",
+      "lessons": [
+        {
+          "name": "Bài 12: Đại cương về polymer",
+          "knowledge": [
+            {
+              "name": "Viết được công thức cấu tạo và gọi được tên của một số polymer thường gặp (polyethylene (PE), polypropylene (PP), polystyrene (PS), poly(vinyl chloride) (PVC), polybuta-1,3-diene, polyisoprene, poly(methyl methacrylate), poly(phenol formaldehyde) (PPF)…",
+              "requirement": "Viết được công thức cấu tạo và gọi được tên của một số polymer thường gặp (polyethylene (PE), polypropylene (PP), polystyrene (PS), poly(vinyl chloride) (PVC), polybuta-1,3-diene, polyisoprene, poly(methyl methacrylate), poly(phenol formaldehyde) (PPF), capron, nylon-6,6).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được đặc điểm về tính chất vật lí (trạng thái, nhiệt độ nóng chảy, tính chất cơ học) và tính chất hoá học (phản ứng cắt mạch (tinh bột, cellulose, polyamide, polystyrene), tăng mạch (lưu hoá cao su), giữ nguyên mạch của một số polymer).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Vật liệu polymer",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về chất dẻo.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được thành phần phân tử và phản ứng điều chế polyethylene (PE), polypropylene (PP), polystyrene (PS), poly(vinyl chloride) (PVC), poly(methyl methacrylate), poly(phenol formaldehyde) (PPF).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khái niệm về composite.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khái niệm và phân loại về tơ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được cấu tạo, tính chất và ứng dụng một số tơ tự nhiên (bông, sợi, len lông cừu, tơ tằm,...), tơ nhân tạo (tơ tổng hợp như nylon-6,6; capron; nitron hay olon,... và tơ bán tổng hợp như visco, cellulose acetate,...).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khái niệm cao su, cao su tự nhiên, cao su tổng hợp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được đặc điểm cấu tạo, tính chất, ứng dụng của cao su tự nhiên và cao su tổng hợp (cao su buna, cao su buna-S, cao su buna-N, cao su chloroprene).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được phản ứng điều chế cao su tổng hợp (cao su buna, cao su buna-S, cao su buna-N, cao su chloroprene). Nêu được bản chất và ý nghĩa của quá trình lưu hoá cao su.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khái niệm về keo dán.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được thành phần, tính chất, ứng dụng một số keo dán (nhựa vá săm, keo dán epoxy, keo dán poly(urea-formaldehyde)).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Ôn tập chương 4",
+          "knowledge": [
+            {
+              "name": "Hệ thống hoá kiến thức về polymer.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hiểu và VDKT về polymer vào thực tiễn sản xuất và cuộc sống",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Pin điện và điện phân",
+      "lessons": [
+        {
+          "name": "Bài 15: Thế điện cực và nguồn điện hoá học",
+          "knowledge": [
+            {
+              "name": "Mô tả được cặp oxi hoá – khử kim loại.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được giá trị thế điện cực chuẩn là đại lượng đánh giá khả năng khử giữa các dạng khử, khả năng oxi hoá giữa các dạng oxi hoá trong điều kiện chuẩn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được cấu tạo, nguyên tắc hoạt động của pin Galvani, ưu nhược điểm chính một số loại pin khác như acquy (accu), pin nhiên liệu; pin Mặt Trời,…",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Điện phân",
+          "knowledge": [
+            {
+              "name": "Trình bày được nguyên tắc (thứ tự) điện phân dung dịch, điện phân nóng chảy.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện được (hoặc quan sát video) thí nghiệm điện phân dung dịch copper(II) sulfate, dung dịch sodium chloride (tự chế tạo nước Javel để tẩy rửa).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được ứng dụng của một số hiện tượng điện phân trong thực tiễn (mạ điện, tinh chế kim loại).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Ôn tập chương 5",
+          "knowledge": [
+            {
+              "name": "Hệ thống hoá kiến thức về pin điện và điện phân.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hiểu và VDKT về pin điện và điện phân vào thực tiễn sản xuất và cuộc sống",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Đại cương về kim loại",
+      "lessons": [
+        {
+          "name": "Bài 18: Cấu tạo và liên kết trong tinh thể kim loại",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm cấu tạo của nguyên tử kim loại và tinh thể kim loại.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được đặc điểm của liên kết kim loại.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được một số tính chất vật lí chung của kim loại (tính dẻo, tính dẫn điện, tính dẫn nhiệt, tính ánh kim).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được ứng dụng từ tính chất vật lí chung và riêng của kim loại.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được phản ứng của kim loại với phi kim (chlorine, oxygen, lưu huỳnh) và viết được các PTHH.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Tính chất vật lí và tính chất hoá học của kim loại",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm cấu tạo của nguyên tử kim loại và tinh thể kim loại.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được đặc điểm của liên kết kim loại.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được một số tính chất vật lí chung của kim loại (tính dẻo, tính dẫn điện, tính dẫn nhiệt, tính ánh kim).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được ứng dụng từ tính chất vật lí chung và riêng của kim loại.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được phản ứng của kim loại với phi kim (chlorine, oxygen, lưu huỳnh) và viết được các PTHH.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Kim loại trong tự nhiên và phương pháp tách kim loại",
+          "knowledge": [
+            {
+              "name": "Nêu được khái quát trạng thái tự nhiên của kim loại và một số quặng, mỏ kim loại phổ biến.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày và giải thích được phương pháp tách kim loại hoạt động mạnh như: sodium, magnesium, aluminium.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Hợp kim",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm hợp kim và việc sử dụng phổ biến hợp kim.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được một số tính chất của hợp kim so với kim loại thành phần.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được thành phần, tính chất và ứng dụng của một số hợp kim quan trọng của sắt và nhôm (gang, thép, duralumin,…).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khái niệm ăn mòn kim loại từ sự biến đổi của một số kim loại, hợp kim trong tự nhiên.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được các dạng ăn mòn kim loại và các phương pháp chống ăn mòn kim loại.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Sự ăn mòn kim loại",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm hợp kim và việc sử dụng phổ biến hợp kim.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được một số tính chất của hợp kim so với kim loại thành phần.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được thành phần, tính chất và ứng dụng của một số hợp kim quan trọng của sắt và nhôm (gang, thép, duralumin,…).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khái niệm ăn mòn kim loại từ sự biến đổi của một số kim loại, hợp kim trong tự nhiên.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được các dạng ăn mòn kim loại và các phương pháp chống ăn mòn kim loại.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Ôn tập chương 6",
+          "knowledge": [
+            {
+              "name": "Hệ thống hoá kiến thức về kim loại, hợp kim và sự ăn mòn kim loại.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hiểu và VDKT về kim loại, hợp kim và sự ăn mòn kim loại vào thực tiễn sản xuất và cuộc sống.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Nguyên tố nhóm IA và nhóm IIA",
+      "lessons": [
+        {
+          "name": "Bài 24: Nguyên tố nhóm IA",
+          "knowledge": [
+            {
+              "name": "Nêu được trạng thái tự nhiên của nguyên tố nhóm IA.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được xu hướng biến đổi nhiệt độ nóng chảy, nhiệt độ sôi của kim loại nhóm IA.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được nguyên nhân khối lượng riêng nhỏ và độ cứng thấp của kim loại nhóm IA.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được nguyên nhân kim loại nhóm IA có tính khử mạnh hơn so với các nhóm kim loại khác.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thông qua mô tả thí nghiệm (hoặc quan sát qua video), nêu được mức độ phản ứng tăng dần từ lithium, sodium, potassium khi chúng phản ứng với nước, chlorine và oxygen.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được trạng thái tồn tại của nguyên tố nhóm IA trong tự nhiên.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khả năng tan trong nước của các hợp chất nhóm IA.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm hiểu và trình bày được ứng dụng của sodium chloride.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được các ứng dụng phổ biến của sodium hydrogencarbonate, sodium carbonate và phương pháp Solvay sản xuất soda.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Nguyên tố nhóm IIA",
+          "knowledge": [
+            {
+              "name": "Nêu được trạng thái tự nhiên của nguyên tố nhóm IIA.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu các đại lượng vật lí cơ bản của kim loại nhóm IIA (bán kính nguyên tử, nhiệt độ nóng chảy, khối lượng riêng).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được nguyên nhân tính kim loại tăng dần từ trên xuống dưới trong cùng nhóm của kim loại nhóm IIA (dựa vào bán kính nguyên tử, điện tích hạt nhân).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được phản ứng của kim loại IIA với oxygen.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được mức độ tương tác của kim loại IIA với nước. Chứng minh được xu hướng tăng hoặc giảm dần mức độ các phản ứng dựa vào tính kiềm của dung dịch thu được cùng với độ tan của các hydroxide nhóm IIA.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khả năng tan trong nước của các muối carbonate, sulfate, nitrate nhóm IIA.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sử dụng được bảng tính tan, độ tan của muối và hydroxide.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được các đơn chất và hợp chất của Ca 2+ , Sr 2+ , Ba 2+ dựa vào màu ngọn lửa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được tương tác giữa muối carbonate với nước và với dung dịch acid loãng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được PTHH sự phân huỷ nhiệt của muối carbonate và muối nitrate.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải thích được quy luật biến đổi độ bền nhiệt của muối carbonate, muối nitrate theo biến thiên enthalpy phản ứng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khái niệm nước cứng, phân loại nước cứng.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Ôn tập chương 7",
+          "knowledge": [
+            {
+              "name": "Hệ thống hoá kiến thức về nguyên tố nhóm IA và nhóm IIA.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hiểu và VDKT về nguyên tố nhóm IA và nhóm IIA vào thực tiễn sản xuất và cuộc sống.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 8: Sơ lược về dãy kim loại chuyển tiếp thứ nhất và phức chất",
+      "lessons": [
+        {
+          "name": "Bài 27: Đại cương về kim loại chuyển tiếp dãy thứ nhất",
+          "knowledge": [
+            {
+              "name": "Nêu được đặc điểm cấu hình electron của nguyên tử kim loại chuyển tiếp dãy thứ nhất (từ Sc đến Cu).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được một số tính chất vật lí của kim loại chuyển tiếp (nhiệt độ nóng chảy, khối lượng riêng, độ dẫn điện và dẫn nhiệt, độ cứng) và ứng dụng của kim loại chuyển tiếp từ các tính chất đó.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được sự khác biệt các số liệu về nhiệt độ nóng chảy, khối lượng riêng, độ dẫn điện, độ cứng,... giữa một số kim loại chuyển tiếp so với kim loại họ s.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được xu hướng có nhiều số oxi hoá của nguyên tố chuyển tiếp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được các trạng thái oxi hoá phổ biến, cấu hình electron, đặc tính có màu của một số ion kim loại chuyển tiếp dãy thứ nhất.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Sơ lược về phức chất",
+          "knowledge": [
+            {
+              "name": "Nêu được nguyên tử trung tâm; phối tử; liên kết cho – nhận giữa nguyên tử trung tâm và phối tử trong phức chất.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được một số dạng hình học của phức chất (tứ diện, vuông phẳng, bát diện).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 29: Một số tính chất và ứng dụng của phức chất",
+          "knowledge": [
+            {
+              "name": "Trình bày được một số dấu hiệu của phản ứng tạo phức chất trong dung dịch (đổi màu, kết tủa, hoà tan,...).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được phản ứng thay thế phối tử của phức chất bởi một số phối tử đơn giản trong dung dịch nước.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được một số ứng dụng của phức chất.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 30: Ôn tập chương 8",
+          "knowledge": [
+            {
+              "name": "Hệ thống hoá kiến thức về dãy kim loại chuyển tiếp thứ nhất và phức chất.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hiểu và VDKT về dãy kim loại chuyển tiếp thứ nhất và phức chất vào thực tiễn sản xuất và cuộc sống.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

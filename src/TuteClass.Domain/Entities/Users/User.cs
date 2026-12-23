@@ -20,6 +20,9 @@ public class User : AuditableEntity
 
     public string? PasswordHash { get; set; }
 
+    /// <summary>True while the password was chosen by an admin; the user is gently reminded to change it.</summary>
+    public bool PasswordChangeSuggested { get; set; }
+
     public string? Phone { get; set; }
 
     public string? AvatarUrl { get; set; }
@@ -35,6 +38,8 @@ public class User : AuditableEntity
     public StudentProfile? StudentProfile { get; set; }
 
     public ICollection<RefreshToken> RefreshTokens { get; set; } = [];
+
+    public ICollection<UserToken> UserTokens { get; set; } = [];
 
     public ICollection<Notification> Notifications { get; set; } = [];
 

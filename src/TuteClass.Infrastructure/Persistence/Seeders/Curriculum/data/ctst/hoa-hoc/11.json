@@ -1,0 +1,575 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "hoa-hoc",
+  "grade": 11,
+  "programLabel": "Hóa học",
+  "chapters": [
+    {
+      "name": "Chương 1: Cân bằng hóa học",
+      "lessons": [
+        {
+          "name": "Bài 1: Khái niệm về cân bằng hóa học",
+          "knowledge": [
+            {
+              "name": "Khái niệm về cân bằng hóa học",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Cân bằng trong dung dịch nước",
+          "knowledge": [
+            {
+              "name": "Cân bằng trong dung dịch nước",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Nitrogen và sulfur",
+      "lessons": [
+        {
+          "name": "Bài 3: Đơn chất nitrogen",
+          "knowledge": [
+            {
+              "name": "Phát biểu được trạng thái tự nhiên của nguyên tố nitrogen.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được tính trơ của đơn chất nitrogen ở nhiệt độ thường thông qua liên kết và giá trị năng lượng liên kết.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được sự hoạt động của đơn chất nitrogen ở nhiệt độ cao đối với hydrogen, oxygen. Liên hệ được quá trình tạo và cung cấp nitrate cho đất từ nước mưa.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được các ứng dụng của đơn chất nitrogen khí và lỏng trong sản xuất và trong hoạt động nghiên cứu.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Ammonia và một số hợp chất ammonium",
+          "knowledge": [
+            {
+              "name": "Mô tả được công thức Lewis và hình học của phân tử ammonia.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Dựa vào đặc điểm cấu tạo của phân tử ammonia, giải thích được tính chất vật lí (tính tan), tính chất hóa học (tính base, tính khử). Viết được phương trình hóa học minh họa.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức về cân bằng hóa học, tốc độ phản ứng, enthalpy cho phản ứng tổng hợp ammonia từ nitrogen và hydrogen trong quá trình Haber.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được tính chất cơ bản của muối ammonium (dễ tan và phân li, chuyển hóa thành ammonia trong kiềm, dễ bị nhiệt phân) và nhận biết được ion ammonium trong dung dịch.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được ứng dụng của ammonia, ammonia nitrate và một số muối ammonium tan.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện được hoặc quan sát video thí nghiệm nhận biết được ion ammonium trong phân đạm chứa ammonium.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Một số hợp chất với oxygen của nitrogen",
+          "knowledge": [
+            {
+              "name": "Trình bày được nguồn gốc của các oxide nitrogen trong không khí.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được cấu tạo của HNO 3 .",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Hiểu được tính acid, tính oxi hóa, ứng dụng thực tiễn của acid HNO 3 .",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được hiện tượng mưa acid, hiện tượng phú dưỡng, các câu ca dao tục ngữ dưới góc độ hóa học.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Sulfur và sulfur dioxide",
+          "knowledge": [
+            {
+              "name": "Nêu được các trạng thái tự nhiên của nguyên tố sulfur.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được cấu tạo, tính chất vật lí, hoá học cơ bản và ứng dụng của lưu huỳnh đơn chất.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện được thí nghiệm chứng minh lưu huỳnh đơn chất vừa có tính oxi hoá (tác dụng với kim loại), vừa có tính khử (tác dụng với oxygen).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được tính oxi hoá (tác dụng với hydrogen sulfide) và tính khử (tác dụng với nitrogen dioxide, xúc tác nitrogen oxide trong không khí) và ứng dụng của sulfur dioxide (khả năng tẩy màu, diệt nấm mốc,...).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được sự hình thành sulfur dioxide do tác động của con người, tự nhiên, tác hại của sulfur dioxide và một số biện pháp làm giảm thiểu lượng sulfur dioxide thải vào không khí.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Sulfuric acid và muối sulfate",
+          "knowledge": [
+            {
+              "name": "Trình bày được tính chất vật lí, cách bảo quản, sử dụng và nguyên tắc xử lí sơ bộ khi bỏng acid.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được cấu tạo H 2 SO 4 ; tính chất vật lí, tính chất hoá học cơ bản, ứng dụng của sulfuric acid loãng, sulfuric acid đặc và những lưu ý khi sử dụng sulfuric acid.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện được một số thí nghiệm chứng minh tính oxi hoá mạnh và tính háo nước của sulfuric acid đặc (với đồng, da, than, giấy, đường, gạo, ...).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức về năng lượng phản ứng, chuyển dịch cân bằng, vấn đề bảo vệ môi trường để giải thích các giai đoạn trong quá trình sản xuất sulfuric acid theo phương pháp tiếp xúc.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được ứng dụng của một số muối sulfate quan trọng: barium sulfate, ammonium sulfate, calcium sulfate, magnesium sulfate và nhận biết được ion SO 4 2- trong dung dịch bằng ion Ba 2+ .",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Đại cương hóa học hữu cơ",
+      "lessons": [
+        {
+          "name": "Bài 8: Hợp chất hữu cơ và hóa học hữu cơ",
+          "knowledge": [
+            {
+              "name": "Hợp chất hữu cơ và hóa học hữu cơ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Phương pháp tách và tinh chế hợp chất hữu cơ",
+          "knowledge": [
+            {
+              "name": "Trình bày được nguyên tắc và cách thức tiến hành các phương pháp tách biệt và tinh chế hợp chất hữu cơ: chưng cất, chiết, kết tinh và sơ lược về sắc kí cột.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân biệt được cách sử dụng các phương pháp chưng cất, chiết, kết tinh.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng được các phương pháp: chưng cất thường, chiết, kết tinh để tách biệt và tinh chế một số hợp chất hữu cơ trong cuộc sống.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Công thức phân tử hợp chất hữu cơ",
+          "knowledge": [
+            {
+              "name": "Phát hiện và giải quyết vấn đề thông qua thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận thức hoá học: HS cần đạt được các yêu cầu sau:",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Sử dụng kết quả phổ khối lượng (MS) để xác định phân tử khối của hợp chất hữu cơ.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "+ Nêu được khái niệm về công thức phân tử hợp chất hữu cơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Lập được công thức phân tử hợp chất hữu cơ từ dữ liệu phân tích nguyên tố và phân tử khối.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Tìm hiểu thế giới tự nhiên dưới góc độ hoá học: Được thực hiện thông qua các hoạt động thảo luận, quan sát quan sát hình ảnh về phổ khối lượng để nêu thông tin về phân tử khối của hợp chất hữu cơ.",
+              "cognitiveLevel": "Understand",
+              "index": 11
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học để lập công thức phân tử hợp chất hữu cơ từ dữ liệu phân tích nguyên tố và phân tử khối.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Cấu tạo hóa học hợp chất hữu cơ",
+          "knowledge": [
+            {
+              "name": "Trình bày được:",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nội dung thuyết cấu tạo hóa học trong hóa học hữu cơ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Khái niệm chất đồng đẳng và dãy đồng đẳng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Chất đồng đẳng, chất đồng phân dựa vào công thức cấu tạo cụ thể của các hợp chất hữu cơ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải thích được: Hiện tượng đồng phân trong hóa hữu cơ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Viết được công thức cấu tạo của 1 số hợp chất hữu cơ đơn giản (công thức cấu tạo đầy đủ, công thức cấu tạo thu gọn).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Hydrocarbon",
+      "lessons": [
+        {
+          "name": "Bài 12: Alkane",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về alkane, nguồn alkane trong tự nhiên, công thức chung của alkane.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được quy tắc gọi tên theo danh pháp thay thế; áp dụng gọi được tên cho một số alkane (C1 – C10) mạch không phân nhánh và một số alkane mạch nhánh chứa không quá 5 nguyên tử C.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày và giải thích được đặc điểm về tính chất vật lí (nhiệt độ nóng chảy, nhiệt độ sôi, tỉ khối, tính tan) của một số alkane.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được đặc điểm về liên kết hoá học trong phân tử alkane, hình dạng phân tử của methane, ethane; phản ứng thế, cracking, reforming, phản ứng oxi hoá hoàn toàn, phản ứng oxi hoá không hoàn toàn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện được thí nghiệm: cho hexane vào dung dịch thuốc tím, cho hexane tương tác với nước bromine ở nhiệt độ thường và khi đun nóng (hoặc chiếu sáng), đốt cháy hexane; quan sát, mô tả các hiện tượng thí nghiệm và giải thích được tính chất hoá học c…",
+              "requirement": "Thực hiện được thí nghiệm: cho hexane vào dung dịch thuốc tím, cho hexane tương tác với nước bromine ở nhiệt độ thường và khi đun nóng (hoặc chiếu sáng), đốt cháy hexane; quan sát, mô tả các hiện tượng thí nghiệm và giải thích được tính chất hoá học của alkane.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được các ứng dụng của alkane trong thực tiễn và cách điều chế alkane trong công nghiệp.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được một trong các nguyên nhân gây ô nhiễm không khí là do các chất trong khí thải của các phương tiện giao thông; Hiểu và thực hiện được một số biện pháp hạn chế ô nhiễm môi trường do các phương tiện giao thông gây ra.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Hydrocarbon không no",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về alkene và alkyne, công thức chung của alkene và alkyne; đặc điểm liên kết, hình dạng phân tử của ethylene và acetylene.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Gọi được tên một số alkene, alkyne đơn giản (C2 – C5), tên thông thường một vài alkene, alkyne thường gặp.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khái niệm và xác định được đồng phân hình học ( cis, trans ) trong một số trường hợp đơn giản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được đặc điểm về tính chất vật lí (nhiệt độ nóng chảy, nhiệt độ sôi, tỉ khối, khả năng hoà tan trong nước) của một số alkene, alkyne.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được các tính chất hoá học của alkene, alkyne: Phản ứng cộng hydrogen, cộng halogen (bromine); cộng hydrogen halide (HBr) và cộng nước; quy tắc Markovnikov; Phản ứng trùng hợp của alkene; Phản ứng của alk-1-yne với dung dịch AgNO 3 trong NH 3…",
+              "requirement": "Trình bày được các tính chất hoá học của alkene, alkyne: Phản ứng cộng hydrogen, cộng halogen (bromine); cộng hydrogen halide (HBr) và cộng nước; quy tắc Markovnikov; Phản ứng trùng hợp của alkene; Phản ứng của alk-1-yne với dung dịch AgNO 3 trong NH 3 ; Phản ứng oxi hoá (phản ứng làm mất màu thuốc tím của alkene, phản ứng cháy của alkene, alkyne).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện được thí nghiệm điều chế và thử tính chất của ethylene và acetylene (phản ứng cháy, phản ứng với nước bromine, phản ứng làm mất màu thuốc tím); mô tả các hiện tượng thí nghiệm và giải thích được tính chất hoá học của alkene, alkyne.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được ứng dụng của các alkene và acetylene trong thực tiễn; phương pháp điều chế alkene, acetylene trong phòng thí nghiệm (phản ứng dehydrate hoá alcohol điều chế alkene, từ calcium carbide điều chế acetylene) và trong công nghiệp (phản ứng cr…",
+              "requirement": "Trình bày được ứng dụng của các alkene và acetylene trong thực tiễn; phương pháp điều chế alkene, acetylene trong phòng thí nghiệm (phản ứng dehydrate hoá alcohol điều chế alkene, từ calcium carbide điều chế acetylene) và trong công nghiệp (phản ứng cracking điều chế alkene, điều chế acetylene từ methane).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Arene (Hydrocarbon thơm)",
+          "knowledge": [
+            {
+              "name": "Trình bày được:",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được khái niệm về arene.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được công thức và gọi được tên của một số arene.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được đặc điểm về tính chất vật lí, trạng thái tự nhiên của một số arene, đặc điểm liên kết và hình dạng phân tử benzene.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được tính chất hóa học đặc trưng của arene (hoặc qua mô tả thí nghiệm): phản ứng thế của benzene và toluene, gồm phản ứng halogen hóa, nitro hóa (điều kiện phản ứng, quy tắc thế); phản ứng cộng chlorine, hydrogen vào vòng benzene; phản ứng ox…",
+              "requirement": "Trình bày được tính chất hóa học đặc trưng của arene (hoặc qua mô tả thí nghiệm): phản ứng thế của benzene và toluene, gồm phản ứng halogen hóa, nitro hóa (điều kiện phản ứng, quy tắc thế); phản ứng cộng chlorine, hydrogen vào vòng benzene; phản ứng oxi hóa hoàn toàn; oxi hóa nhóm alkyl.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện được (hoặc quan sát qua video hoặc mô tả) thí nghiệm nitro hóa benzene, cộng chlorine vào benzene, oxi hóa benzene và toluene bằng dung dịch KMnO 4 ; mô tả các hiện tượng thí nghiệm và giải thích được bằng tính chất hóa học của arene.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được ứng dụng của arene và đưa ra được cách ứng xử thích hợp với việc sử dụng arene trong việc bảo vệ sức khỏe con người và môi trường.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được phương pháp điều chế arene trong công nghiệp (từ nguồn hydrocarbon thiên nhiên, từ phản ứng reforming).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Dẫn xuất halogen - alcohol - phenol",
+      "lessons": [
+        {
+          "name": "Bài 15: Dẫn xuất halogen",
+          "knowledge": [
+            {
+              "name": "Trình bày được:",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Khái niệm dẫn xuất halogen.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Công thức cấu tạo, gọi tên các dẫn xuất halogen.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính chất vật lí và hóa học.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Ứng dụng của dẫn xuất halogen.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Alcohol",
+          "knowledge": [
+            {
+              "name": "Nêu được:",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Khái niệm alcohol, công thức tổng quát của alcohol no, đơn chức, mạch hở.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Khái niệm về bậc của alcohol.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Đặc điểm liên kết và hình dạng phân tử của mrthanol, ethanol.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Trình bày được:",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Đặc điểm về tính chất vật lí của alcohol.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Tính chất hóa học của alcohol : phản ứng thế nguyên tử H của nhóm –OH ; phản ứng tạo thành alkene hoặc ether; phản ứng oxi hóa alcohol bậc 1, bậc 2 thành aldehyde, ketone bằng CuO; phản ứng cháy.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Ứng dụng của alcohol, tác hại của việc lạm dụng rượu bia và đồ uống có cồn.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Giải thích được:",
+              "cognitiveLevel": "Understand",
+              "index": 10
+            },
+            {
+              "name": "Ảnh hưởng của liên kết hydrogen đến nhiệt độ sôi và khả năng hòa tan trong nước của các alcohol.",
+              "cognitiveLevel": "Understand",
+              "index": 11
+            },
+            {
+              "name": "Các tính chất hóa học của alcohol.",
+              "cognitiveLevel": "Recognize",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Phenol",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm về phenol, tên gọi, công thức cấu tạo một số phenol đơn giản, đặc điểm cấu tạo và hình dạng phân tử của phenol.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được tính chất vật lí (trạng thái, nhiệt độ nóng chảy, độ tan trong nước) của phenol.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được tính chất hoá học cơ bản của phenol: phản ứng thế H ở nhóm OH (tính acid: thông qua phản ứng với sodium hydroxide, sodium carbonate), phản ứng thế ở vòng thơm (tác dụng với nước bromine, với HNO 3 , đặc trong H 2 SO 4 đặc).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện được (hoặc quan sát video, qua mô tả) thí nghiệm của phenol với sodium hydroxide, sodium carbonate, với nước bromine, với HNO 3 đặc trong H 2 SO 4 đặc; mô tả hiện tượng thí nghiệm, giải thích được tính chất hoá học của phenol.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được ứng dụng của phenol và điều chế phenol (từ cumene và từ nhựa than đá.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Hợp chất carbonyl (aldehyde - ketone) - carboxylic acid",
+      "lessons": [
+        {
+          "name": "Bài 18: Hợp chất carbonyl",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm hợp chất carbonyl (aldehyde và ketone)",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Gọi được tên một số hợp chất carbonyl đơn giản theo danh pháp thay thế và tên thông thường.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được đặc điểm liên kết của nhóm chức carbonyl.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được tính chất vật lí, tính chất hóa học của aldehyde và ketone.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện (hoặc quan sát qua video) một số thí nghiệm minh họa tính chất hóa học của aldehyde, acetone: thí nghiệm oxi hóa aldehyde bằng thuốc thử Tollens, Cu(OH) 2 /OH - ; phản ứng tạo iodoform; mô tả hiện tượng thí nghiệm, giải thích được tính chất h…",
+              "requirement": "Thực hiện (hoặc quan sát qua video) một số thí nghiệm minh họa tính chất hóa học của aldehyde, acetone: thí nghiệm oxi hóa aldehyde bằng thuốc thử Tollens, Cu(OH) 2 /OH - ; phản ứng tạo iodoform; mô tả hiện tượng thí nghiệm, giải thích được tính chất hóa học của hợp chất carbonyl, và xác định được hợp chất có chứa nhóm CH 3 CO-.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được ứng dụng của hợp chất carbonyl và phương pháp điều chế acetaldehyde, điều chế acetone.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Carboxylic acid",
+          "knowledge": [
+            {
+              "name": "Nhận thức hóa học",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nêu được khái niệm về carboxylic acid.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Trình bày được đặc điểm cấu tạo và hình dạng phân tử acetic acid",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Nêu và giải thích được đặc điểm về tính chất vật lí (trạng thái, nhiệt độ sôi, tính tan) của carboxylic acid.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Trình bày được tính chất hoá học cơ bản của carboxylic acid: Thể hiện tính acid (Phản ứng với chất chỉ thị, phản ứng với kim loại, oxide kim loại, base, muối) và phản ứng ester hoá.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Tìm hiểu thế giới tự nhiên dưới góc độ hóa học",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Viết được công thức cấu tạo và gọi được tên một số acid theo danh pháp thay thế (C1 – C5) và một vài acid thường gặp theo tên thông thường.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            },
+            {
+              "name": "Xác định được mục đích thí nghiệm, dụng cụ, hoá chất, các bước tiến hành và thực hiện được các thí nghiệm nghiên cứu tính chất hoá học của carboxylic acid.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Thực hiện được thí nghiệm về phản ứng của acetic acid (hoặc citric acid) với quỳ tím, sodium carbonate (hoặc calcium carbonate), zinc; điều chế ethyl acetate (quan sát qua video thí nghiệm ); mô tả được các hiện tượng thí nghiệm và giải thích được tính…",
+              "requirement": "Thực hiện được thí nghiệm về phản ứng của acetic acid (hoặc citric acid) với quỳ tím, sodium carbonate (hoặc calcium carbonate), zinc; điều chế ethyl acetate (quan sát qua video thí nghiệm ); mô tả được các hiện tượng thí nghiệm và giải thích được tính chất hoá học của carboxylic acid.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            },
+            {
+              "name": "Trình bày được ứng dụng của một số carboxylic acid thông dụng và phương pháp điều chế carboxylic acid (điều chế acetic acid bằng phương pháp lên men giấm và phản ứng oxi hoá alkane).",
+              "cognitiveLevel": "Understand",
+              "index": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

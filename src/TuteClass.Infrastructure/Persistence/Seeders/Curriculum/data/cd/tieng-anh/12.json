@@ -1,0 +1,176 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tieng-anh",
+  "grade": 12,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: Where we live",
+      "lessons": [
+        {
+          "name": "Unit 1: Where we live",
+          "knowledge": [
+            {
+              "name": "Where we live",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: The mind's eye",
+      "lessons": [
+        {
+          "name": "Unit 2: The mind's eye",
+          "knowledge": [
+            {
+              "name": "The mind's eye",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Changing planet",
+      "lessons": [
+        {
+          "name": "Unit 3: Changing planet",
+          "knowledge": [
+            {
+              "name": "Changing planet",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: The good life",
+      "lessons": [
+        {
+          "name": "Unit 4: The good life",
+          "knowledge": [
+            {
+              "name": "The good life",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Survival",
+      "lessons": [
+        {
+          "name": "Unit 5: Survival",
+          "knowledge": [
+            {
+              "name": "Survival",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Art matters",
+      "lessons": [
+        {
+          "name": "Unit 6: Art matters",
+          "knowledge": [
+            {
+              "name": "Art matters",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Getting around",
+      "lessons": [
+        {
+          "name": "Unit 7: Getting around",
+          "knowledge": [
+            {
+              "name": "Getting around",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Competition",
+      "lessons": [
+        {
+          "name": "Unit 8: Competition",
+          "knowledge": [
+            {
+              "name": "Competition",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: Danger",
+      "lessons": [
+        {
+          "name": "Unit 9: Danger",
+          "knowledge": [
+            {
+              "name": "Danger",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: Mysteries",
+      "lessons": [
+        {
+          "name": "Unit 10: Mysteries",
+          "knowledge": [
+            {
+              "name": "Mysteries",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 11: Learning",
+      "lessons": [
+        {
+          "name": "Unit 11: Learning",
+          "knowledge": [
+            {
+              "name": "Learning",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 12: Innovation",
+      "lessons": [
+        {
+          "name": "Unit 12: Innovation",
+          "knowledge": [
+            {
+              "name": "Innovation",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

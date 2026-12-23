@@ -1,0 +1,332 @@
+{
+ "code": "kntt.toan.9.ch10.b01",
+ "number": 27,
+ "name": "Bài 27: Góc nội tiếp",
+ "chapter": "Chương 9: Đường tròn ngoại tiếp và đường tròn nội tiếp",
+ "knowledge": [
+  {
+   "code": "kntt.toan.9.ch10.b01.k01",
+   "name": "Nhận biết góc nội tiếp của một đường tròn.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b01.k02",
+   "name": "Nhận biết cung bị chắn bởi góc nội tiếp của một đường tròn.",
+   "level": "Recognize"
+  },
+  {
+   "code": "kntt.toan.9.ch10.b01.k03",
+   "name": "Giải thích mối liên hệ giữa số đo góc nội tiếp với số đo góc ở tâm chắn cùng một cung.",
+   "level": "Understand"
+  }
+ ],
+ "url": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-27-goc-noi-tiep.jsp",
+ "questions": [
+  {
+   "number": 1,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Góc nội tiếp nhỏ hơn hoặc bằng $90^{\\circ}$ có số đo",
+   "options": [
+    {
+     "label": "A",
+     "content": "bằng nửa số đo góc ở tâm cùng chắn một cung.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "bằng số đo của góc ở tâm cùng chắn một cung.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "bằng số đo cung bị chắn.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "bằng nửa số đo cung lớn.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-27-goc-noi-tiep.jsp",
+   "explanation": "Đáp án: A\nTrong một đường tròn, góc nội tiếp nhỏ hơn hoặc bằng $90^{\\circ}$ có số đo bằng nửa số đo góc ở tâm cùng chắn một cung."
+  },
+  {
+   "number": 2,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Góc nội tiếp chắn nửa đường tròn có số đo bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$45^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$90^{\\circ}$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$60^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$120^{\\circ}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-27-goc-noi-tiep.jsp",
+   "explanation": "Đáp án: B\nGóc nội tiếp chắn nửa đường tròn có số đo bằng $90^{\\circ}$."
+  },
+  {
+   "number": 4,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Khẳng định nào sau đây là sai?",
+   "options": [
+    {
+     "label": "A",
+     "content": "Trong một đường tròn, góc nội tiếp chắn nửa đường tròn là góc vuông.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "Trong một đường tròn, hai góc nội tiếp bằng nhau chắn hai cung bằng nhau.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "Trong một đường tròn, hai góc nội tiếp cùng chắn một cung thì bằng nhau.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "Trong một đường tròn, hai góc nội tiếp bằng nhau thì cùng chắn một cung.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-27-goc-noi-tiep.jsp",
+   "explanation": "Đáp án: D\nTrong một đường tròn, hai góc nội tiếp bằng nhau thì có thể cùng chắn một cung hoặc chắn hai cung bằng nhau."
+  },
+  {
+   "number": 5,
+   "type": "MCQ",
+   "level": "Recognize",
+   "content": "Cung nằm bên trong góc nội tiếp được gọi là",
+   "options": [
+    {
+     "label": "A",
+     "content": "cung ngoại tiếp.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "cung nội tiếp.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "cung chắn.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "cung bị chắn.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-27-goc-noi-tiep.jsp",
+   "explanation": "Đáp án: D\nCung nằm bên trong góc nội tiếp được gọi là cung bị chắn."
+  },
+  {
+   "number": 6,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho đường tròn $\\left(O\\right)$ và điểm $I$ nằm ngoài $\\left(O\\right)$. Từ điểm $I$ kẻ hai dây cung $AB$ và $CD$ ( $A$ nằm giữa $I$ và $B$, $C$ nằm giữa $I$ và $D$). Tích $IA\\cdot IB$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$ID\\cdot CD$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$IC\\cdot CB$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$IC\\cdot CD$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$IC\\cdot ID$.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-27-goc-noi-tiep.jsp",
+   "explanation": "Đáp án: D\n\nXét $\\left(O\\right)$ có $\\widehat{ACD}$ là góc nội tiếp chắn cung $AD$ (chứa điểm $B$).\nXét $\\left(O\\right)$ có $\\widehat{ABD}$ là góc nội tiếp chắn cung $AD$ (chứa điểm $C$).\nNên $\\widehat{ACD}+\\widehat{ADB}=\\frac{1}{2}\\cdot 360^{\\circ}=180^{\\circ}$.\nLại có $\\widehat{ACD}+\\widehat{ACI}=180^{\\circ}$ nên $\\widehat{ACI}=\\widehat{IBD}$.\nTương tự ta có $\\widehat{IAC}=\\widehat{IDB}$.\nXét $\\Delta IAC$ và $\\Delta IDB$ có $\\widehat{ACI}=\\widehat{IBD};\\widehat{IAC}=\\widehat{IDB}$\nDo đó $\\Delta IAC∽ \\Delta IDB \\left(\\text{g.g}\\right)\\text{.}$\nDo đó $\\frac{IA}{ID}=\\frac{IC}{IB}$ hay $IA\\cdot IB=IC\\cdot ID$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 7,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho tam giác $ABC$ có ba góc nhọn, đường cao $AH$ và nội tiếp đường tròn tâm $\\left(O\\right)$, đường kính $AM$. Số đo góc $\\widehat{ABM}$ là",
+   "options": [
+    {
+     "label": "A",
+     "content": "$90^{\\circ}$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$80^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$110^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$120^{\\circ}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-27-goc-noi-tiep.jsp",
+   "explanation": "Đáp án: A\n\nXét $\\left(O\\right)$ có $\\widehat{ABM}$ là góc nội tiếp chắn nửa đường tròn nên $\\widehat{ABM}=90^{\\circ}$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 8,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho $\\left(O\\right)$, đường kính $AB$, điểm $D$ thuộc đường tròn sao cho $\\widehat{DAB}=50^{\\circ}$. Gọi $E$ là điểm đối xứng với $A$ qua $D$. Số đo góc $AEB$ bằng",
+   "options": [
+    {
+     "label": "A",
+     "content": "$50^{\\circ}$.",
+     "correct": true
+    },
+    {
+     "label": "B",
+     "content": "$60^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "$45^{\\circ}$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$70^{\\circ}$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-27-goc-noi-tiep.jsp",
+   "explanation": "Đáp án: A\n\nXét $\\left(O\\right)$ có $\\widehat{BDA}=90^{\\circ}$ (góc nội tiếp chắn nửa đường tròn) nên $BD\\perp EA$ mà $D$ là trung điểm $EA$\nSuy ra $\\Delta BEA$ có $BD$ vừa là đường cao vừa là đường trung tuyến,do đó $\\Delta BEA$ cân tại $B$.\nVậy $\\widehat{BEA}=\\widehat{BAD}=50^{\\circ}$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 9,
+   "type": "MCQ",
+   "level": "Understand",
+   "content": "Cho tam giác $ABC$ nhọn có ba đỉnh nằm trên đường tròn $\\left(O\\right)$. Hai đường cao $BD$ và $CE$ cắt nhau tại $H$. Vẽ đường kính $AF$. Khẳng định nào sau đây là đúng?",
+   "options": [
+    {
+     "label": "A",
+     "content": "$BH=BE$.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "$BH=CF$.",
+     "correct": true
+    },
+    {
+     "label": "C",
+     "content": "$BH=CH$.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "$HF=BC$.",
+     "correct": false
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-27-goc-noi-tiep.jsp",
+   "explanation": "Đáp án: B\n\nXét $\\left(O\\right)$ có $\\widehat{ACF}=90^{\\circ} ; \\widehat{ABF}=90^{\\circ}$ (góc nội tiếp chắn nửa đường tròn).\nSuy ra $CF\\perp AC$; $BF\\perp AB$ mà $BD\\perp AC$; $CE\\perp AB$, do đó $BD\\text{ // }CF$; $CE\\text{ // }BF$.\nSuy ra $BHCF$ là hình bình hành hay $BH=CF$.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 10,
+   "type": "MCQ",
+   "level": "Apply",
+   "content": "Cho tam giác nhọn $ABC$ có ba đỉnh nằm trên đường tròn $\\left(O\\right)$. Hai đường cao $BD$ và $CE$ cắt nhau tại $H$. Vẽ đường kính $AF$ và gọi $M$ là trung điểm $BC$. Cho các khẳng định sau:\n(i) $OM\\perp BC$.\n(ii) $OM\\text{ // }AH$.\n(iii) $HM=\\frac{HF}{2}$.\nCó bao nhiêu khẳng định đúng trong các khẳng định trên?",
+   "options": [
+    {
+     "label": "A",
+     "content": "0.",
+     "correct": false
+    },
+    {
+     "label": "B",
+     "content": "1.",
+     "correct": false
+    },
+    {
+     "label": "C",
+     "content": "2.",
+     "correct": false
+    },
+    {
+     "label": "D",
+     "content": "3.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-27-goc-noi-tiep.jsp",
+   "explanation": "Đáp án: D\n\n⦁Xét đường tròn $\\left(O\\right)$ có $\\widehat{ABF}=90^{\\circ}$ và $\\widehat{ACF}=90^{\\circ}$ (các góc nội tiếp chắn nửa đường tròn).\nSuy ra $BF\\perp AB$ và $CF\\perp AC$.\nMà $CE\\perp AB$ và $BD\\perp AC$ nên $CE\\text{ // }BF,$ $BD\\text{ // }CF$.\nSuy ra $BHCF$ là hình bình hành, do đó hai đường chéo cắt nhau tại trung điểm của mỗi đường.\nLại có $M$ là trung điểm của BCnên $M$ cũng là trung điểm của $HF$ hay $HM=\\frac{HF}{2}$.\n⦁ Xét $\\Delta AHF$ có $O, M$ lần lượt là trung điểm của $AF, HF$ nên $OM$ là đường trung bình của tam giác $AHF$, do đó\n$AH\\text{ // }OM$.\n⦁ Xét tam giác $ABC$ có $BD$ và $CE$ là hai đường cao cắt nhau tại $H$ nên $H$ là trực tâm tam giác $ABC$. Suy ra $AH\\perp BC$ mà $AH\\text{ // }OM$, do đó $OM\\perp BC$.\nVậy cả ba khẳng định đã cho đều đúng, ta chọn phương án D.",
+   "explanationHasImage": true
+  },
+  {
+   "number": 101,
+   "type": "TRUE_FALSE",
+   "level": "Understand",
+   "content": "Cho đường tròn (O) và điểm I nằm ngoài (O). Từ điểm I kẻ hai dây cung AB và CD (A nằm giữa I và B, C nằm giữa I và D). Khi đó:",
+   "options": [
+    {
+     "label": "a",
+     "content": "$\\widehat{ACD}+\\widehat{ADB}=180^{\\circ}$.",
+     "correct": true
+    },
+    {
+     "label": "b",
+     "content": "$\\widehat{ACI}=\\widehat{IBD}$.",
+     "correct": true
+    },
+    {
+     "label": "c",
+     "content": "$\\Delta IAC~\\Delta DIB$",
+     "correct": false
+    },
+    {
+     "label": "d",
+     "content": "IA.IB = IC.ID.",
+     "correct": true
+    }
+   ],
+   "source": "https://vietjack.com/toan-9-kn/trac-nghiem-bai-27-goc-noi-tiep.jsp",
+   "explanation": "Đáp án đúng là: a) Đúng. b) Đúng. c) Sai. d) Đúng.\n\na) Đúng.\nXét (O) có $\\widehat{ACD}$ là góc nội tiếp chắn cung AD (chứa điểm B).\nXét (O) có $\\widehat{ABD}$ là góc nội tiếp chắn cung AD (chứa điểm C).\nNên $\\widehat{ACD}+\\widehat{ADB}=\\frac{1}{2}.360^{\\circ}=180^{\\circ}$.\nb) Đúng.\nLại có $\\widehat{ACD}+\\widehat{ACI}=180^{\\circ}$ nên $\\widehat{ACI}=\\widehat{IBD}$.\nTương tự, ta có: $\\widehat{BAC}+\\widehat{CDB}=180^{\\circ}$.\nMà $\\widehat{BAC}+\\widehat{CAI}=180^{\\circ}$ (hai góc bù nhau)\nDo đó, $\\widehat{IAC}=\\widehat{IDB}$.\nc) Sai.\nXét $\\Delta IAC$ và $\\Delta IDB$ có $\\widehat{ACI}=\\widehat{IBD}$; $\\widehat{IAC}=\\widehat{IDB}$.\nDo đó $\\Delta IAC~\\Delta IDB(g.g)$.\nd) Đúng.\nVì $\\Delta IAC~\\Delta IDB(g.g)$ nên $\\frac{IA}{ID}=\\frac{IC}{IB}$ suy ra IA.IB = IC.ID.",
+   "explanationHasImage": true
+  }
+ ]
+}

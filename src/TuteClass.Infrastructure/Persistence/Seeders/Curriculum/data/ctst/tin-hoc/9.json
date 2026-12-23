@@ -1,0 +1,299 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tin-hoc",
+  "grade": 9,
+  "programLabel": "Tin học",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Máy tính và cộng đồng",
+      "lessons": [
+        {
+          "name": "Bài 1: Vai trò của máy tính trong đời sống",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các thiết bị có gắn bộ xử lí thông tin có mặt ở khắp nơi, trong mọi lĩnh vực; nêu được ví dụ minh hoạ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khả năng của máy tính và chỉ ra được một số ứng dụng thực tế của máy tính trong khoa học kĩ thuật và đời sống.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được tác động của công nghệ thông tin lên giáo dục và xã hội thông qua các ví dụ cụ thể.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Tổ chức lưu trữ, tìm kiếm và trao đổi thông tin",
+      "lessons": [
+        {
+          "name": "Bài 2: Chất lượng thông tin trong giải quyết vấn đề",
+          "knowledge": [
+            {
+              "name": "Giải thích được sự cần thiết phải quan tâm đến chất lượng thông tin khi tìm kiếm, tiếp nhận và trao đổi thông tin. Nêu được ví dụ minh hoạ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được tính mới, tính chính xác, tính đầy đủ, tính sử dụng được của thông tin. Nêu được ví dụ minh hoạ.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Đạo đức, pháp luật và văn hoá trong môi trường số",
+      "lessons": [
+        {
+          "name": "Bài 3: Tác động của công nghệ số đối với con người, xã hội",
+          "knowledge": [
+            {
+              "name": "Trình bày được một số tác động tiêu cực của công nghệ kĩ thuật số đối với đời sống con người và xã hội, nêu được ví dụ minh hoạ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được một số nội dung liên quan đến luật Công nghệ thông tin, nghị định về sử dụng dịch vụ Internet, các khía cạnh pháp lí của việc sở hữu, sử dụng và trao đổi thông tin.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được một số hành vi vi phạm pháp luật, trái đạo đức, thiếu văn hoá khi hoạt động trong môi trường số thông qua một vài ví dụ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Ứng dụng tin học",
+      "lessons": [
+        {
+          "name": "Bài 4: Phần mềm mô phỏng",
+          "knowledge": [
+            {
+              "name": "Nêu được ví dụ phần mềm mô phỏng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được những kiến thức đã thu nhận từ việc khai thác một vài phần mềm mô phỏng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được sự mô phỏng thế giới thực nhờ máy tính có thể giúp con người khám phá tri thức và giải quyết vấn đề.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Trình bày, trao đổi thông tin",
+          "knowledge": [
+            {
+              "name": "Sử dụng được hình ảnh, biểu đồ, video một cách hợp lí.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết được khả năng đính kèm văn bản, ảnh, video, trang tính vào sơ đồ tư duy.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sử dụng được bài trình chiếu và sơ đồ tư duy trong trao đổi thông tin và hợp tác.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6A: Tổ chức dữ liệu cho dự án quản lí tài chính gia đình",
+          "knowledge": [
+            {
+              "name": "Biết được mục tiêu, kế hoạch thực hiện dự án quản lí tài chính gia đình.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Sử dụng được công cụ Data Validation để hỗ trợ nhập dữ liệu.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 7A: Hàm đếm theo điều kiện COUNTIF",
+          "knowledge": [
+            {
+              "name": "Sử dụng được hàm COUNTIF để tính số lần thu, chi của từng khoản trong Dự án theo các yêu cầu khác nhau.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8A: Hàm tính tổng theo điều kiện SUMIF",
+          "knowledge": [
+            {
+              "name": "Sử dụng được hàm SUMIF để tính tổng số tiền thu, chi của từng khoản trong Dự án theo yêu cầu khác nhau.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9A: Tổng hợp, đối chiếu thu, chi",
+          "knowledge": [
+            {
+              "name": "Tổng hợp thu, chi theo tháng.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Sử dụng hàm IF để đối chiếu, hỗ trợ cân đối thu, chi.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 10A: Thực hành trực quan hoá dữ liệu và đánh giá dự án",
+          "knowledge": [
+            {
+              "name": "Thực hiện được trực quan hóa dữ liệu để hỗ trợ phân tích, đánh giá tình hình thu, chi.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Nhận xét, đánh giá được sản phẩm bảng tính của dự án.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 6B: Phần mềm làm video",
+          "knowledge": [
+            {
+              "name": "Trình bày được một số chức năng cơ bản của phần mềm làm video.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sử dụng được một số chức năng cơ bản của phần mềm OpenShot.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7B: Hiệu ứng chuyển cảnh",
+          "knowledge": [
+            {
+              "name": "Thêm được hiệu ứng chuyển cảnh, hiệu ứng âm thanh vào video.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8B: Lồng ghép video, âm thanh",
+          "knowledge": [
+            {
+              "name": "Thực hiện được một số thao tác chỉnh sửa video như: lồng ghép video, chia, cắt, sắp xếp clip âm thanh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9B: Thay đổi tốc độ phát video",
+          "knowledge": [
+            {
+              "name": "Thực hiện được thay đổi tốc độ phát video.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10B: Thực hành làm video",
+          "knowledge": [
+            {
+              "name": "Làm được video theo kịch bản có sẵn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Làm được video theo các bước: đề xuất ý tưởng, xây dựng kịch bản, chuẩn bị tư liệu, sử dụng phần mềm dựng video theo kịch bản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Giải quyết vấn đề với sự trợ giúp của máy tính",
+      "lessons": [
+        {
+          "name": "Bài 11: Giải quyết vấn đề",
+          "knowledge": [
+            {
+              "name": "Trình bày được quá trình giải quyết vấn đề và mô tả được giải pháp dưới dạng thuật toán (bằng phương pháp liệt kê các bước hoặc sơ đồ khối).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được trong quy trình giải quyết vấn đề có những bước (những vấn đề nhỏ hơn) có thể chuyển giao cho máy tính thực hiện, nêu được ví dụ minh hoạ.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Bài toán trong tin học",
+          "knowledge": [
+            {
+              "name": "Giải thích được khái niệm bài toán trong tin học là một nhiệm vụ có thể giao cho máy tỉnh thực hiện, nêu được ví dụ minh hoạ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sử dụng được cấu trúc tuần tự, rẽ nhánh, lặp trong mô tả thuật toán.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Quy trình giao bài toán cho máy tính giải quyết",
+          "knowledge": [
+            {
+              "name": "Giải thích được chương trình là bản mô tả thuật toán bằng ngôn ngữ mà máy tính có thể \"hiểu\" và thực hiện.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được quy trình con người giao bài toán cho máy tính giải quyết.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Hướng nghiệp với tin học",
+      "lessons": [
+        {
+          "name": "Bài 14: Một số nhóm nghề trong lĩnh vực tin học",
+          "knowledge": [
+            {
+              "name": "Trình bày được công việc đặc thù và sản phẩm chính của ba nhóm nghề: phát triển phần mềm; quản trị và thiết kế cơ sở dữ liệu; quản trị hệ thống.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu và giải thích được ý kiến cá nhân (thích hay không thích) về một trong ba nhóm nghề nêu trên.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được đặc trưng cơ bản của nhóm nghề thuộc hưởng tin học ứng dụng và nhóm nghề thuộc hướng khoa học máy tính.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được cả nam và nữ đều có thể thích hợp với các nhóm nghề trong lĩnh vực tin học, nêu được ví dụ minh hoạ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tìm hiểu được (thông qua Internet và những kênh thông tin khác) công việc ở một số đơn vị có sử dụng nhân lực thuộc các nhóm nghề trong lĩnh vực tin học nêu trên.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,760 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "sinh-hoc",
+  "grade": 12,
+  "programLabel": "Sinh học",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Cơ sở phân tử của sự di truyền và biến dị",
+      "lessons": [
+        {
+          "name": "Bài 1: Gene và sự tái bản DNA",
+          "knowledge": [
+            {
+              "name": "Dựa vào cấu trúc hóa học của phân tử DNA, trình bày được chức năng của DNA. Nêu được ý nghĩa của các kết cặp đặc hiệu A – T và G – C.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Nêu được khái niệm và cấu trúc gene. Phân biệt được các loại gene dựa vào cấu trúc và chức năng.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Phân tích được cơ chế tái bản của DNA là một quá trình tự sao thông tin di truyền từ tế bào mẹ sang tế bào con hay từ thế hệ này sang thế hệ sau.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Thực hành tách chiết được DNA.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng những kiến thức về gene và sự tái bản DNA để giải thích một số hiện tượng trong thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Sự biểu hiện thông tin di truyền",
+          "knowledge": [
+            {
+              "name": "Phân biệt được các loại RNA.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Phân tích được bản chất phiên mã thông tin di truyền là cơ chế tổng hợp RNA dựa trên DNA.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Nêu được khái niệm và ý nghĩa của phiên mã ngược.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nêu được khái niệm và các đặc điểm của mã di truyền.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Trình bày được cơ chế dịch mã tổng hợp protein.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Vẽ và giải thích được sơ đồ cơ chế truyền thông tin di truyền ở cấp độ phân tử.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đặt được các câu hỏi khác nhau về các vấn đề tìm hiểu trong bài học; biết đánh giá các tình huống dưới những góc nhìn khác nhau.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Điều hòa biểu hiện gene",
+          "knowledge": [
+            {
+              "name": "Trình bày được thí nghiệm trên operon lactose (lac) của vi khuẩn E.coli .",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được ý nghĩa của điều hòa biểu hiện gene trong tế bào và trong quá trình phát triển cá thể.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được ứng dụng của điều hòa biểu hiện gene.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Đột biến gene",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm đột biến gene. Phân biệt được các dạng đột biến gene.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân tích được nguyên nhân, cơ chế phát sinh của đột biến gene.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được vai trò của đột biến gene trong tiến hóa, trong chọn giống và trong nghiên cứu di truyền.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Nhiễm sắc thể và các quy luật di truyền",
+      "lessons": [
+        {
+          "name": "Bài 5: Nhiễm sắc thể và cơ chế di truyền nhiễm sắc thể",
+          "knowledge": [
+            {
+              "name": "Dựa vào sơ đồ, trình bày được cấu trúc siêu hiển vi của nhiễm sắc thể. Trình bày được nhiễm sắc thể là vật chất di truyền. Mô tả được cách sắp xếp các gene trên nhiễm sắc thể, mỗi gene định vị tại một vị trí xác định gọi là locus.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được sự vận động của nhiễm sắc thể trong nguyên phân, giảm phân và thụ tinh là cơ sở của sự vận động của thể hiện trong các quy luật di truyền, biến dị tổ hợp và biến dị số lượng nhiễm sắc thể.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được ý nghĩa của nguyên phân, giảm phân và thụ tinh trong nghiên cứu di truyền. Từ đó, giải thích được nguyên phân, giảm phân và thụ tinh quyết định quy luật vận động và truyền thông tin di truyền của các gene qua các thế hệ tế bào và cá thể.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Đột biến nhiễm sắc thể",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm đột biến nhiễm sắc thể. Trình bày được nguyên nhân đột biến nhiễm sắc thể.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân biệt được các dạng đột biến số lượng nhiễm sắc thể. Lấy được ví dụ minh họa. Trình bày được cơ chế phát sinh đột biến số lượng nhiễm sắc thể.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân biệt được các dạng đột biến cấu trúc nhiễm sắc thể. Trình bày được cơ chế phát sinh đột biến cấu trúc nhiễm sắc thể.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được tác hại của một số dạng đột biến nhiễm sắc thể đối với sinh vật. Trình bày được vai trò của đột biến nhiễm sắc thể trong tiến hóa, trong chọn giống và trong nghiên cứu di truyền.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân tích được mối quan hệ giữa di truyền và biến dị.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành, quan sát được đột biến nhiễm sắc thể trên tiêu bản cố định; tìm hiểu được tác hại gây đột biến của một số chất độc (dioxin, thuốc diệt cỏ 2, 4-D,...).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Di truyền học Mendel và mở rộng học thuyết Mendel",
+          "knowledge": [
+            {
+              "name": "Nêu được bối cảnh ra đời thí nghiệm của Mendel. Trình bày được cách bố trí và tiến hành thí nghiệm của Mendel.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được tính quy luật của hiện tượng di truyền và giải thích thí nghiệm của Mendel.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được cơ sở tế bào học của các thí nghiệm của Mendel dựa trên mối quan hệ giữa nguyên phân, giảm phân và thụ tinh.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được quan điểm của Mendel về tính quy luật của hiện tượng di truyền.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được vì sao các quy luật di truyền của Mendel đặt nền móng cho di truyền học hiện đại.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được sản phẩm của các allele của cùng một gene và của các các gene khác nhau có thể tương tác với nhau quy định tính trạng.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Di truyền liên kết giới tính, liên kết gene và hoán vị gene",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm về nhiễm sắc thể giới tính, di truyền giới tính.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân tích được cơ chế di truyền xác định giới tính. Giải thích được tỉ lệ đực: cái trong tự nhiên thường xấp xỉ 1 : 1.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được cách bố trí thí nghiệm của Morgan, qua đó nêu được khái niệm di truyền liên kết giới tính.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng hiểu biết về di truyền giới tính và di truyền liên kết giới tính để giải thích các vấn đề trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được quan điểm của bản thân về việc điều khiển giới tính ở người theo ý muốn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được bối cảnh ra đời thí nghiệm của Morgan.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được được cách bố trí và tiến hành thí nghiệm của Morgan, từ đó phát biểu được khái niệm liên kết gene.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được thí nghiệm của Morgan, từ đó phát biểu được khái niệm hoán vị gene.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được cơ sở tế bào học, ý nghĩa của liên kết gene và hoán vị gene.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được quan điểm của Morgan về tính quy luật của hiện tượng di truyền.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được ý nghĩa của bản đồ di truyền.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Di truyền gene ngoài nhân",
+          "knowledge": [
+            {
+              "name": "Trình bày được bối cảnh ra đời thí nghiệm của Correns.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được thí nghiệm chứng minh di truyền gene ngoài nhân của Correns, từ đó giải thích được gene không những tồn tại trong nhân mà còn tồn tại ngoài nhân.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được đặc điểm di truyền của gene ngoài nhân và một số ứng dụng.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Mối quan hệ giữa kiểu gene, môi trường và kiểu hình",
+          "knowledge": [
+            {
+              "name": "Phân tích được sự tương tác giữa kiểu gene và môi trường.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được khái niệm mức phản ứng. Lấy được ví dụ minh hoạ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được bản chất di truyền là di truyền mức phản ứng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng được hiểu biết về thường biến và mức phản ứng của một kiểu gene, giải thích một số ứng dụng trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành trồng cây chứng minh được thường biến.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Ứng dụng di truyền học",
+      "lessons": [
+        {
+          "name": "Bài 11: Hệ gene, công nghệ gene và ứng dụng",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm hệ gene. Trình bày được một số thành tựu và ứng dụng của việc giải mã hệ gene người.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khái niệm, nguyên lí và một số thành tựu của công nghệ DNA tái tổ hợp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khái niệm, nguyên lí và một số thành tựu của tạo thực vật và động vật biến đổi gene.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tranh luận, phản biện được về việc sản xuất và sử dụng sản phẩm biến đổi gene và đạo đức sinh học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Thành tựu chọn, tạo giống bằng lai hữu tính",
+          "knowledge": [
+            {
+              "name": "Nêu được một số thành tựu chọn, tạo giống cây trồng và vật nuôi bằng các phương pháp lai hữu tính.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Di truyền học quần thể và di truyền học người",
+      "lessons": [
+        {
+          "name": "Bài 13: Di truyền học quần thể",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm quần thể (từ góc độ di truyền học) và nêu được ví dụ minh họa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được các đặc trưng di truyền của quần thể.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phát biểu được khái niệm di truyền quần thể.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được cấu trúc di truyền của quần thể ngẫu phối: Mô tả được trạng thái cân bằng di truyền của quần thể. Trình bày được định luật Hardy - Weinberg và điều kiện nghiệm đúng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được ảnh hưởng của tự thụ phấn, giao phối gần, ngẫu phối phi phối tần số của các allele và thành phần kiểu gene của một quần thể.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được cấu trúc di truyền của quần thể tự thụ phấn và quần thể giao phối gần.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải thích một số vấn đề thực tiễn: vấn đề hôn nhân gia đình; vấn đề cho cây tự thụ phấn, động vật giao phối gần giảm năng suất, chất lượng.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Di truyền học người",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm và vai trò của di truyền học người và một số phương pháp nghiên cứu di truyền người. Xây dựng được phả hệ để xác định được sự di truyền tính trạng trong gia đình.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khái niệm và vai trò di truyền y học, y học tư vấn. Trình bày được cơ sở của y học tư vấn. Giải thích được vì sao cần đến cơ sở tư vấn hôn nhân gia đình trước khi kết hôn và sàng lọc trước sinh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khái niệm liệu pháp gene. Vận dụng hiểu biết về liệu pháp gene để giải thích việc chữa trị các bệnh di truyền.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được một số thành tựu và ứng dụng của liệu pháp gene.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Phần 5",
+          "knowledge": [
+            {
+              "name": "Hệ thống hóa lại các nội dung cơ bản và trọng tâm trong phần 5. Di truyền học.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Củng cố lại kiến thức đã học trong phần Di truyền học về DNA và cơ chế tái bản; bối cảnh ra đời và các thí nghiệm của Mendel và Morgan; cấu trúc, số lượng của NST và các kì của phân bào; di truyền học quần thể và di truyền học người.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Bằng chứng tiến hoá và một số học thuyết tiến hoá",
+      "lessons": [
+        {
+          "name": "Bài 15: Bằng chứng tiến hoá",
+          "knowledge": [
+            {
+              "name": "Trình bày được các bằng chứng tiến hóa: bằng chứng hóa thạch, giải phẫu so sánh, tế bào học và sinh học phân tử.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài",
+          "knowledge": [
+            {
+              "name": "Nêu được phương pháp mà Darwin đã sử dụng để xây dựng học thuyết về chọn lọc tự nhiên và hình thành loài (quan sát, hình thành giả thuyết, kiểm chứng giả thuyết).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Thuyết tiến hóa tổng hợp hiện đại (Phần 1)",
+          "knowledge": [
+            {
+              "name": "Nêu được khái niệm tiến hoá nhỏ và quần thể là đơn vị tiến hoá nhỏ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được các nhân tố tiến hoá (đột biến, phiêu bạt di truyền, dòng gene, chọn lọc tự nhiên, giao phối không ngẫu nhiên).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phát biểu được khái niệm thích nghi và trình bày được cơ chế hình thành đặc điểm thích nghi.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được các đặc điểm thích nghi chỉ hợp lí tương đối. Lấy được ví dụ minh hoạ.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Thuyết tiến hóa tổng hợp hiện đại (Phần 2)",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm loài sinh học.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được các cơ chế hình thành loài.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phát biểu được khái niệm tiến hoá lớn. Phân biệt được tiến hoá lớn và tiến hoá nhỏ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Dựa vào sơ đồ cây sự sống, trình bày được sinh giới có nguồn gốc chung và phân tích được sự phát sinh chủng loại là kết quả của tiến hoá.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Sự phát sinh sự sống trên Trái Đất",
+      "lessons": [
+        {
+          "name": "Bài 19: Sự phát sinh, phát triển sự sống trên Trái Đất và hình thành loài người",
+          "knowledge": [
+            {
+              "name": "Vẽ được sơ đồ ba giai đoạn phát sinh sự sống trên Trái Đất (tiến hoá hoá học, tiến hoá tiền sinh học, tiến hoá sinh học).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Dựa vào sơ đồ, trình bày được các đại địa chất và biến cố lớn thể hiện sự phát triển của sinh vật trong các đại đó. Nêu được một số minh chứng về tiến hóa lớn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vẽ được sơ đồ các giai đoạn chính trong quá trình phát sinh loài người; nêu được loài người hiện nay ( H.sapiens ) đã tiến hoá từ loài vượn người ( Australopithecus ) qua các giai đoạn trung gian.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Làm được bài tập sưu tầm tài liệu về sự phát sinh và phát triển của sinh giới hoặc của loài người.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Phần 6",
+          "knowledge": [
+            {
+              "name": "Hệ thống hóa lại các nội dung cơ bản và trọng tâm trong phần 6. Tiến hóa.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Củng cố kiến thức đã học trong phần Tiến hóa về các bằng chứng tiến hóa; quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài và học thuyết tiến hóa tổng hợp; sự phát sinh, phát triển sự sống trên Trái Đất và hình thành loài người.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 7: Môi trường và quần thể sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 20: Môi trường sống và các nhân tố sinh thái",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm môi trường sống của sinh vật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được khái niệm nhân tố sinh thái. Phân biệt được các nhân tố sinh thái vô sinh và hữu sinh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được các quy luật về tác động của các nhân tố sinh thái lên đời sống sinh vật.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Lấy được ví dụ về tác động của các nhân tố sinh thái lên đời sống sinh vật và thích nghi của sinh vật với các nhân tố đó.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được những hoạt động của sinh vật có thể tác động làm thay đổi môi trường sống của chúng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phát biểu được khái niệm nhịp sinh học; giải thích được nhịp sinh học chính là sự thích nghi của sinh vật với những thay đổi có tính chu kì của môi trường.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm hiểu được nhịp sinh học của chính cơ thể mình.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Sinh thái học quần thể",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm quần thể sinh vật (dưới góc độ sinh thái học). Lấy được ví dụ minh hoạ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được quần thể là một cấp độ tổ chức sống.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được các mối quan hệ hỗ trợ và cạnh tranh trong quần thể. Lấy được ví dụ minh hoạ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được các đặc trưng cơ bản của quần thể sinh vật. Lấy được ví dụ chứng minh sự ổn định của quần thể phụ thuộc vào sự ổn định của các đặc trưng đó. Phân tích được các ứng dụng hiểu biết về quần thể trong thực tiễn (trồng trọt, chăn nuôi, bảo tồ…",
+              "requirement": "Trình bày được các đặc trưng cơ bản của quần thể sinh vật. Lấy được ví dụ chứng minh sự ổn định của quần thể phụ thuộc vào sự ổn định của các đặc trưng đó. Phân tích được các ứng dụng hiểu biết về quần thể trong thực tiễn (trồng trọt, chăn nuôi, bảo tồn....).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được các yếu tố ảnh hưởng tới tăng trưởng quần thể.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân biệt được các kiểu tăng trưởng của quần thể sinh vật (tăng trưởng theo tiềm năng sinh học và tăng trưởng trong môi trường có nguồn sống bị giới hạn).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được các đặc điểm tăng trưởng của quần thể người, phân tích được hậu quả của tăng trưởng dân số quá nhanh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được các kiểu biến động số lượng cá thể của quần thể.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được cơ chế điều hoà mật độ của quần thể.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành tính được kích thước của quần thể thực vật và các động vật ít di chuyển.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 8: Quần xã sinh vật và hệ sinh thái",
+      "lessons": [
+        {
+          "name": "Bài 22: Sinh thái học quần xã",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm quần xã sinh vật.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được quần xã là một cấp độ tổ chức sống và trình bày được một số biện pháp bảo vệ quần xã.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được các đặc trưng cơ bản của quần xã: thành phần loài; sự đa dạng và độ phong phú trong quần xã; cấu trúc không gian; cấu trúc chức năng dinh dưỡng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải thích được sự cân bằng của quần xã được bảo đảm bởi sự cân bằng chỉ số các đặc trưng đó.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được khái niệm và phân biệt được các mối quan hệ giữa các loài trong quần xã.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được khái niệm ổ sinh thái và vai trò của cạnh tranh trong việc hình thành ổ sinh thái.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được tác động của việc du nhập các loài ngoại lai hoặc giảm loài trong cấu trúc quần xã sinh vật đến trạng thái cân bằng của hệ sinh thái. Lấy được ví dụ minh hoạ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được một số biện pháp bảo vệ quần xã.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hành: Xác định được một số đặc trưng cơ bản của quần xã.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Hệ sinh thái",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm hệ sinh thái. Phân biệt được các thành phần cấu trúc của hệ sinh thái và các kiểu hệ sinh thái chủ yếu của Trái Đất, bao gồm các hệ sinh thái tự nhiên (hệ sinh thái trên cạn, dưới nước) và các hệ sinh thái nhân tạo.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân tích được quá trình trao đổi vật chất và chuyển hoá năng lượng trong hệ sinh thái, bao gồm:",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "⚬ Trình bày được khái niệm chuỗi thức ăn, các loại chuỗi thức ăn, lưới thức ăn, bậc dinh dưỡng. Vẽ được sơ đồ chuỗi và lưới thức ăn trong quần xã.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "⚬ Trình bày được dòng năng lượng trong một hệ sinh thái.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "⚬ Nêu được khái niệm hiệu suất sinh thái, tháp sinh thái.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "⚬ Phân biệt được các dạng tháp sinh thái. Tính được hiệu suất sinh thái của một hệ sinh thái.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "⚬ Giải thích được ý nghĩa của nghiên cứu hiệu suất sinh thái và tháp sinh thái trong thực tiễn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được sự biến động của hệ sinh thái, bao gồm:",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "⚬ Nêu được khái niệm diễn thế sinh thái. Phân biệt được các dạng diễn thế sinh thái.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "⚬ Phân tích được nguyên nhân và tầm quan trọng của diễn thế sinh thái trong tự nhiên và trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "⚬ Phân tích được diễn thế sinh thái ở một hệ sinh thái tại địa phương. Đề xuất được một số biện pháp bảo tồn hệ sinh thái đó.",
+              "cognitiveLevel": "ApplyHigh"
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Chu trình sinh - địa - hoá và sinh quyển",
+          "knowledge": [
+            {
+              "name": "Phát biểu được khái niệm chu trình sinh – địa – hoá các chất. Vẽ được sơ đồ khái quát chu trình trao đổi chất trong tự nhiên. Trình bày được chu trình sinh – địa – hoá của một số chất: nước, carbon, nitrogen và ý nghĩa sinh học của các chu trình đó, đồ…",
+              "requirement": "Phát biểu được khái niệm chu trình sinh – địa – hoá các chất. Vẽ được sơ đồ khái quát chu trình trao đổi chất trong tự nhiên. Trình bày được chu trình sinh – địa – hoá của một số chất: nước, carbon, nitrogen và ý nghĩa sinh học của các chu trình đó, đồng thời vận dụng kiến thức về các chu trình đó vào giải thích các vấn đề của thực tiễn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phát biểu được khái niệm Sinh quyển. Giải thích được Sinh quyển là một cấp độ tổ chức sống lớn nhất hành tinh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phát biểu được khái niệm khu sinh học. Trình bày được đặc điểm của các khu sinh học trên cạn chủ yếu và các khu sinh học nước ngọt, khu sinh học nước mặn trên Trái Đất.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được các biện pháp bảo vệ Sinh quyển và các biện pháp bảo vệ tài nguyên sinh học của các khu sinh học đó.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 9: Sinh thái học ứng dụng",
+      "lessons": [
+        {
+          "name": "Bài 25: Sinh thái học phục hồi, bảo tồn",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm sinh thái học phục hồi và bảo tồn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thực hiện được bài tập về thực trạng bảo tồn hệ sinh thái ở địa phương và đề xuất giải pháp bảo tồn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Phát triển bền vững",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm phát triển bền vững. Phân tích khái quát về tác động giữa kinh tế - xã hội – môi trường tự nhiên.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được vai trò và các biện pháp sử dụng hợp lí tài nguyên thiên nhiên (đất, nước, rừng, năng lượng).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân tích được những biện pháp chủ yếu hạn chế gây ô nhiễm môi trường.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được khái niệm và vai trò phát triển nông nghiệp bền vững.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được các vấn đề dân số hiện nay và vai trò của chính sách dân số, kế hoạch hóa gia đình trong phát triển bền vững.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được vai trò của giáo dục bảo vệ môi trường đối với phát triển bền vững đất nước.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đề xuất các hoạt động bản thân có thể làm được nhằm góp phần phát triển bền vững.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Phần 7",
+          "knowledge": [
+            {
+              "name": "Xác định và hệ thống lại được các kiến thức cơ bản và trọng tâm trong phần 7. Sinh thái học và môi trường.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

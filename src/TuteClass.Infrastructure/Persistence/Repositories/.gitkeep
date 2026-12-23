@@ -1,2 +1,0 @@
-# Placeholder for specific aggregate repositories (e.g. ClassRepository, AssignmentRepository).
-# Do not add a generic Repository<T> — use IApplicationDbContext for simple CRUD.

@@ -1,0 +1,427 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "ngu-van",
+  "grade": 10,
+  "programLabel": "Ngữ văn",
+  "chapters": [
+    {
+      "name": "Tập 1 – Bài 1: Sức hấp dẫn của truyện kể",
+      "lessons": [
+        {
+          "name": "Truyện về các vị thần sáng tạo thế giới",
+          "knowledge": [
+            {
+              "name": "Truyện về các vị thần sáng tạo thế giới",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tản Viên từ Phán sự lục",
+          "knowledge": [
+            {
+              "name": "Tản Viên từ Phán sự lục",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Chữ người tử tù",
+          "knowledge": [
+            {
+              "name": "Chữ người tử tù",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm truyện",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm truyện",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tê-dê",
+          "knowledge": [
+            {
+              "name": "Tê-dê",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 2: Vẻ đẹp của thơ ca",
+      "lessons": [
+        {
+          "name": "Chùm thơ hai-cư Nhật Bản",
+          "knowledge": [
+            {
+              "name": "Chùm thơ hai-cư Nhật Bản",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thu hứng",
+          "knowledge": [
+            {
+              "name": "Thu hứng",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Mùa xuân chín",
+          "knowledge": [
+            {
+              "name": "Mùa xuân chín",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bản hòa âm ngôn từ trong Tiếng thu của Lưu Trọng Lư",
+          "knowledge": [
+            {
+              "name": "Bản hòa âm ngôn từ trong Tiếng thu của Lưu Trọng Lư",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm thơ",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận phân tích, đánh giá một tác phẩm thơ",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Cánh đồng",
+          "knowledge": [
+            {
+              "name": "Cánh đồng",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 3: Nghệ thuật thuyết phục trong văn nghị luận",
+      "lessons": [
+        {
+          "name": "Hiền tài là nguyên khí của quốc gia",
+          "knowledge": [
+            {
+              "name": "Hiền tài là nguyên khí của quốc gia",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Yêu và đồng cảm",
+          "knowledge": []
+        },
+        {
+          "name": "Chữ bầu lên nhà thơ",
+          "knowledge": [
+            {
+              "name": "Chữ bầu lên nhà thơ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm",
+          "knowledge": [
+            {
+              "name": "Viết bài luận thuyết phục người khác từ bỏ một thói quen hay một quan niệm",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 4: Sức sống của sử thi",
+      "lessons": [
+        {
+          "name": "Héc-to từ biệt Ăng-đrô-mác",
+          "knowledge": [
+            {
+              "name": "Héc-to từ biệt Ăng-đrô-mác",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Đăm Săn đi bắt Nữ Thần Mặt Trời",
+          "knowledge": [
+            {
+              "name": "Đăm Săn đi bắt Nữ Thần Mặt Trời",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết báo cáo nghiên cứu về một vấn đề",
+          "knowledge": [
+            {
+              "name": "Viết báo cáo nghiên cứu về một vấn đề",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ra-ma buộc tội",
+          "knowledge": [
+            {
+              "name": "Ra-ma buộc tội",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 5: Tích trò sân khấu dân gian",
+      "lessons": [
+        {
+          "name": "Xúy Vân giả dại",
+          "knowledge": [
+            {
+              "name": "Xúy Vân giả dại",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Huyện đường",
+          "knowledge": [
+            {
+              "name": "Huyện đường",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Múa rối nước hiện đại soi bóng tiền nhân",
+          "knowledge": [
+            {
+              "name": "Múa rối nước hiện đại soi bóng tiền nhân",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Ôn tập học kì I",
+      "lessons": [
+        {
+          "name": "Ôn tập học kì I",
+          "knowledge": [
+            {
+              "name": "Ôn tập học kì I",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 6: Nguyễn Trãi – Dành còn để trợ dân này",
+      "lessons": [
+        {
+          "name": "Tác gia Nguyễn Trãi",
+          "knowledge": [
+            {
+              "name": "Tác gia Nguyễn Trãi",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bình Ngô đại cáo",
+          "knowledge": [
+            {
+              "name": "Bình Ngô đại cáo",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bảo kính cảnh giới",
+          "knowledge": [
+            {
+              "name": "Bảo kính cảnh giới",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Dục Thúy sơn",
+          "knowledge": [
+            {
+              "name": "Dục Thúy sơn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ngôn chí",
+          "knowledge": [
+            {
+              "name": "Ngôn chí",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bạch Đằng hải khẩu",
+          "knowledge": [
+            {
+              "name": "Bạch Đằng hải khẩu",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết văn bản nghị luận về một vấn đề xã hội",
+          "knowledge": [
+            {
+              "name": "Viết văn bản nghị luận về một vấn đề xã hội",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 7: Quyền năng của người kể chuyện",
+      "lessons": [
+        {
+          "name": "Người cầm quyền khôi phục uy quyền",
+          "knowledge": [
+            {
+              "name": "Người cầm quyền khôi phục uy quyền",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Dưới bóng hoàng lan",
+          "knowledge": [
+            {
+              "name": "Dưới bóng hoàng lan",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Một chuyện đùa nho nhỏ",
+          "knowledge": [
+            {
+              "name": "Một chuyện đùa nho nhỏ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Con khướu sổ lồng",
+          "knowledge": [
+            {
+              "name": "Con khướu sổ lồng",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 8: Thế giới đa dạng của thông tin",
+      "lessons": [
+        {
+          "name": "Sự sống và cái chết",
+          "knowledge": [
+            {
+              "name": "Sự sống và cái chết",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nghệ thuật truyền thống của người Việt",
+          "knowledge": [
+            {
+              "name": "Nghệ thuật truyền thống của người Việt",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Phục hồi tầng ozone: Thành công hiếm hoi của nỗ lực toàn cầu",
+          "knowledge": [
+            {
+              "name": "Phục hồi tầng ozone: Thành công hiếm hoi của nỗ lực toàn cầu",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết một văn bản nội quy hoặc văn bản hướng dẫn nơi công cộng",
+          "knowledge": [
+            {
+              "name": "Viết một văn bản nội quy hoặc văn bản hướng dẫn nơi công cộng",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 9: Hành trang cuộc sống",
+      "lessons": [
+        {
+          "name": "Con đường không chọn",
+          "knowledge": [
+            {
+              "name": "Con đường không chọn",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Một đời như kẻ tìm đường",
+          "knowledge": [
+            {
+              "name": "Một đời như kẻ tìm đường",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Ôn tập học kì II",
+      "lessons": [
+        {
+          "name": "Ôn tập học kì II",
+          "knowledge": [
+            {
+              "name": "Ôn tập học kì II",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "hoa-hoc",
+  "grade": 10,
+  "programLabel": "Hóa học",
+  "chapters": [
+    {
+      "name": "Chương 1: Cấu tạo nguyên tử",
+      "lessons": [
+        {
+          "name": "Bài 2: Thành phần của nguyên tử",
+          "knowledge": [
+            {
+              "name": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về thành phần của nguyên tử (các loại hạt cơ bản tạo nên hạt nhân và lớp vỏ nguyên tử, điện tích và khối lượng mỗi loại hạt); Hoạt động nhóm một cách hiệu quả theo đúng yêu cẩu của GV, đảm bảo c…",
+              "requirement": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về thành phần của nguyên tử (các loại hạt cơ bản tạo nên hạt nhân và lớp vỏ nguyên tử, điện tích và khối lượng mỗi loại hạt); Hoạt động nhóm một cách hiệu quả theo đúng yêu cẩu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Nguyên tố hóa học",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo : Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học, hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Cấu trúc lớp vỏ electron của nguyên tử",
+          "knowledge": [
+            {
+              "name": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để trình bày và so sánh được mô hình của Rutherford - Bohr với mô hình hiện đại mô tả sự chuyển động của electron trong nguyên tử; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thàn…",
+              "requirement": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để trình bày và so sánh được mô hình của Rutherford - Bohr với mô hình hiện đại mô tả sự chuyển động của electron trong nguyên tử; Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo;",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Bảng tuần hoàn các nguyên tố hóa học",
+      "lessons": [
+        {
+          "name": "Bài 5: Cấu tạo bảng tuần hoàn các nguyên tố hóa học",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố, thành phần và một số tính chất của hợp chất trong một chu kì và nhóm",
+          "knowledge": [
+            {
+              "name": "Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố, thành phần và một số tính chất của hợp chất trong một chu kì và nhóm",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Định luật tuần hoàn – Ý nghĩa của bảng tuần hoàn các nguyên tố hóa học",
+          "knowledge": [
+            {
+              "name": "Giao tiếp, hợp tác: Hoạt động nhóm một cách hiệu quả theo đúng yêu cầu của giáo viên; Đảm bảo các thành viên trong nhóm đều được tham gia trình bày và báo cáo.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề bài học để hoàn thiện nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Liên kết hóa học",
+      "lessons": [
+        {
+          "name": "Bài 8: Quy tắc octet",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Quy tắc octet.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Liên kết ion",
+          "knowledge": [
+            {
+              "name": "Liên kết ion",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Liên kết cộng hóa trị",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học đế hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Liên kết hydrogen và tương tác van der waals",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học và thực tiễn cuộc sống để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Phản ứng oxi hóa – khử",
+      "lessons": [
+        {
+          "name": "Bài 12: Phản ứng oxi hóa – khử và ứng dụng trong cuộc sống",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề: Thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Năng lượng hóa học",
+      "lessons": [
+        {
+          "name": "Bài 13: Enthalpy tạo thành và biến thiên enthalpy của phản ứng hóa học",
+          "knowledge": [
+            {
+              "name": "Giao tiếp, hợp tác: Hoạt động nhóm và cặp đôi một cách hiệu quả theo đúng yêu cầu của GV, đảm bảo các thành viên trong nhóm đều được tham gia và trình bày báo cáo.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Tính biến thiên enthalpy của phản ứng hóa học",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, vận dụng năng lực tính toán để tính các giá trị enthalpy của phản ứng.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Tốc độ phản ứng hóa học",
+      "lessons": [
+        {
+          "name": "Bài 15: Phương trình tốc độ phản ứng và hằng số tốc độ phản ứng",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Các yếu tố ảnh hưởng đến tốc độ phản ứng hóa học",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Nguyên tố nhóm VIIA – Halogen",
+      "lessons": [
+        {
+          "name": "Bài 17: Tính chất vật lí và hóa học các đơn chất nhóm VIIA",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Tính chất vật lí và hóa học các đơn chất nhóm VIIA.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Hydrogen halide và một số phản ứng của ion halide",
+          "knowledge": [
+            {
+              "name": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về tính chất của hydrogen halide, ion halide, các ứng dụng trong thực tiễn. Hoạt động nhóm và cặp đôi một cách hiệu quả theo yêu cầu của giáo viên, các thành viên trong nhóm đều tham gia và trìn…",
+              "requirement": "Giao tiếp, hợp tác: Sử dụng ngôn ngữ khoa học để diễn đạt về tính chất của hydrogen halide, ion halide, các ứng dụng trong thực tiễn. Hoạt động nhóm và cặp đôi một cách hiệu quả theo yêu cầu của giáo viên, các thành viên trong nhóm đều tham gia và trình bày báo cáo. Tham gia tích cực hoạt động nhóm phù hợp với khả năng của bản thân.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm, liên hệ thực tiễn nhằm giải quyết các vấn đề trong bài học và cuộc sống.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

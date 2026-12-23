@@ -1,0 +1,510 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "toan",
+  "grade": 10,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Tập 1 – Chương I: Mệnh đề và tập hợp",
+      "lessons": [
+        {
+          "name": "Bài 1: Mệnh đề",
+          "knowledge": [
+            {
+              "name": "Bài 1: Mệnh đề",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tập hợp",
+          "knowledge": [
+            {
+              "name": "Bài 2: Tập hợp",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Các phép toán trên tập hợp",
+          "knowledge": [
+            {
+              "name": "Bài 3: Các phép toán trên tập hợp",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương I",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương I",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Chương II: Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "lessons": [
+        {
+          "name": "Bài 1: Bất phương trình bậc nhất hai ẩn",
+          "knowledge": [
+            {
+              "name": "Bài 1: Bất phương trình bậc nhất hai ẩn",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Hệ bất phương trình bậc nhất hai ẩn",
+          "knowledge": [
+            {
+              "name": "Bài 2: Hệ bất phương trình bậc nhất hai ẩn",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương II",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương II",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Chương III: Hàm số bậc hai và đồ thị",
+      "lessons": [
+        {
+          "name": "Bài 1: Hàm số và đồ thị",
+          "knowledge": [
+            {
+              "name": "Bài 1: Hàm số và đồ thị",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Hàm số bậc hai",
+          "knowledge": [
+            {
+              "name": "Bài 2: Hàm số bậc hai",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương III",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương III",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Chương IV: Hệ thức lượng trong tam giác",
+      "lessons": [
+        {
+          "name": "Bài 1: Giá trị lượng giác của một góc từ 0° đến 180°",
+          "knowledge": [
+            {
+              "name": "Bài 1: Giá trị lượng giác của một góc từ 0° đến 180°",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Định lí côsin và định lí sin",
+          "knowledge": [
+            {
+              "name": "Bài 2: Định lí côsin và định lí sin",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Giải tam giác và ứng dụng thực tế",
+          "knowledge": [
+            {
+              "name": "Bài 3: Giải tam giác và ứng dụng thực tế",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương IV",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương IV",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Chương V: Vectơ",
+      "lessons": [
+        {
+          "name": "Bài 1: Khái niệm vectơ",
+          "knowledge": [
+            {
+              "name": "Bài 1: Khái niệm vectơ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tổng và hiệu của hai vectơ",
+          "knowledge": [
+            {
+              "name": "Bài 2: Tổng và hiệu của hai vectơ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Tích của một số với một vectơ",
+          "knowledge": [
+            {
+              "name": "Bài 3: Tích của một số với một vectơ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Tích vô hướng của hai vectơ",
+          "knowledge": [
+            {
+              "name": "Bài 4: Tích vô hướng của hai vectơ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương V",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương V",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Chương VI: Thống kê",
+      "lessons": [
+        {
+          "name": "Bài 1: Số gần đúng và sai số",
+          "knowledge": [
+            {
+              "name": "Bài 1: Số gần đúng và sai số",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Mô tả và biểu diễn dữ liệu trên các bảng và biểu đồ",
+          "knowledge": [
+            {
+              "name": "Bài 2: Mô tả và biểu diễn dữ liệu trên các bảng và biểu đồ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu",
+          "knowledge": [
+            {
+              "name": "Bài 3: Các số đặc trưng đo xu thế trung tâm của mẫu số liệu",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Các số đặc trưng đo mức độ phân tán của mẫu số liệu",
+          "knowledge": [
+            {
+              "name": "Bài 4: Các số đặc trưng đo mức độ phân tán của mẫu số liệu",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương VI",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương VI",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Hoạt động thực hành và trải nghiệm",
+      "lessons": [
+        {
+          "name": "Bài 1: Dùng máy tính cầm tay để tính toán với số gần đúng và tính các số đặc trưng của mẫu số liệu thống kê",
+          "knowledge": [
+            {
+              "name": "Bài 1: Dùng máy tính cầm tay để tính toán với số gần đúng và tính các số đặc trưng của mẫu số liệu thống kê",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Dùng bảng tính để tính các số đặc trưng của mẫu số liệu thống kê",
+          "knowledge": [
+            {
+              "name": "Bài 2: Dùng bảng tính để tính các số đặc trưng của mẫu số liệu thống kê",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bảng giải thích thuật ngữ",
+      "lessons": [
+        {
+          "name": "Bảng giải thích thuật ngữ",
+          "knowledge": [
+            {
+              "name": "Bảng giải thích thuật ngữ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bảng tra cứu thuật ngữ",
+      "lessons": [
+        {
+          "name": "Bảng tra cứu thuật ngữ",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Chương VII: Bất phương trình bậc hai một ẩn",
+      "lessons": [
+        {
+          "name": "Bài 1: Dấu của tam thức bậc hai",
+          "knowledge": [
+            {
+              "name": "Bài 1: Dấu của tam thức bậc hai",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Giải bất phương trình bậc hai một ẩn",
+          "knowledge": [
+            {
+              "name": "Bài 2: Giải bất phương trình bậc hai một ẩn",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Phương trình quy về phương trình bậc hai",
+          "knowledge": [
+            {
+              "name": "Bài 3: Phương trình quy về phương trình bậc hai",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương VII",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương VII",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Chương VIII: Đại số tổ hợp",
+      "lessons": [
+        {
+          "name": "Bài 1: Quy tắc cộng và quy tắc nhân",
+          "knowledge": [
+            {
+              "name": "Bài 1: Quy tắc cộng và quy tắc nhân",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Hoán vị, chỉnh hợp và tổ hợp",
+          "knowledge": [
+            {
+              "name": "Bài 2: Hoán vị, chỉnh hợp và tổ hợp",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Nhị thức Newton",
+          "knowledge": [
+            {
+              "name": "Bài 3: Nhị thức Newton",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương VIII",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương VIII",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Chương IX: Phương pháp toạ độ trong mặt phẳng",
+      "lessons": [
+        {
+          "name": "Bài 1: Toạ độ của vectơ",
+          "knowledge": [
+            {
+              "name": "Bài 1: Toạ độ của vectơ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Đường thẳng trong mặt phẳng toạ độ",
+          "knowledge": [
+            {
+              "name": "Bài 2: Đường thẳng trong mặt phẳng toạ độ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Đường tròn trong mặt phẳng toạ độ",
+          "knowledge": [
+            {
+              "name": "Bài 3: Đường tròn trong mặt phẳng toạ độ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Ba đường conic trong mặt phẳng toạ độ",
+          "knowledge": [
+            {
+              "name": "Bài 4: Ba đường conic trong mặt phẳng toạ độ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương IX",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương IX",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Chương X: Xác suất",
+      "lessons": [
+        {
+          "name": "Bài 1: Không gian mẫu và biến cố",
+          "knowledge": [
+            {
+              "name": "Bài 1: Không gian mẫu và biến cố",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Xác suất của biến cố",
+          "knowledge": [
+            {
+              "name": "Bài 2: Xác suất của biến cố",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương X",
+          "knowledge": [
+            {
+              "name": "Bài tập cuối chương X",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Hoạt động thực hành và trải nghiệm",
+      "lessons": [
+        {
+          "name": "Bài 1: Vẽ đồ thị hàm số bậc hai bằng phần mềm GeoGebra",
+          "knowledge": [
+            {
+              "name": "Bài 1: Vẽ đồ thị hàm số bậc hai bằng phần mềm GeoGebra",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Vẽ ba đường conic bằng phần mềm GeoGebra",
+          "knowledge": [
+            {
+              "name": "Bài 2: Vẽ ba đường conic bằng phần mềm GeoGebra",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bảng giải thích thuật ngữ",
+      "lessons": [
+        {
+          "name": "Bảng giải thích thuật ngữ",
+          "knowledge": [
+            {
+              "name": "Bảng giải thích thuật ngữ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bảng tra cứu thuật ngữ",
+      "lessons": [
+        {
+          "name": "Bảng tra cứu thuật ngữ",
+          "knowledge": []
+        }
+      ]
+    }
+  ]
+}

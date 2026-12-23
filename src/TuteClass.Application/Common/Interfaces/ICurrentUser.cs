@@ -7,4 +7,6 @@ public interface ICurrentUser
     string? Email { get; }
 
     bool IsAuthenticated { get; }
+
+    string? IpAddress { get; }
 }

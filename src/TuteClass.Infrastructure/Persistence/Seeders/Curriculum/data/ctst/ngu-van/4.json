@@ -1,0 +1,3398 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "ngu-van",
+  "grade": 4,
+  "programLabel": "Tiếng Việt",
+  "chapters": [
+    {
+      "name": "Tuần 1",
+      "lessons": [
+        {
+          "name": "Bài 1: Những ngày hè tươi đẹp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Những ngày hè tươi đẹp.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Những ngày hè tươi đẹp",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được về một món quà em được tặng hoặc em đã tặng cho bạn bè, người thân.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được phỏng đoán về nội dung bài học qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; bước đầu đọc phân biệt được lời nhân vật và lời người dẫn chuyện với giọng phù hợp; trả lời được các câu hỏi tìm hiểu bài.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được nội dung bài học: Kỉ niệm đẹp của bạn nhỏ với người thân, bạn bè… trước lúc lúc quay trở về thành phố sau chuyến nghỉ hè đầy ắp những kỉ niệm.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Ghi lại được một kỉ niệm mùa hè mà em nhớ nhất.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Danh từ (trang 11, 12)",
+          "knowledge": [
+            {
+              "name": "Nhận diện và biết cách sử dụng danh từ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân biệt được các từ chỉ người, từ chỉ vật, từ chỉ hiện tượng tự nhiên, từ chỉ thời gian…",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định được các danh từ trong câu/ văn bản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đặt được câu có sử dụng danh từ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Bài văn kể chuyện",
+          "knowledge": [
+            {
+              "name": "Nhận diện được bài văn kể chuyện; xác định được cấu tạo của một bài văn kể chuyện đã đọc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được bài văn ghi lại một kỉ niệm mùa hè mà em nhớ nhất.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Đóa hoa đồng thoại",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Đóa hoa đồng thoại.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Đóa hoa đồng thoại",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được về hiểu biết của em về một chương trình tổ chức cho thiếu nhi.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được phỏng đoán về nội dung bài học qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; bước đầu đọc phân biệt được lời nhân vật và lời người dẫn chuyện với giọng phù hợp; trả lời được các câu hỏi tìm hiểu bài.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được nội dung bài học: nói về một cuộc thi sáng tác truyện đồng thoại được tổ chức nhằm gắn kết tình cảm của người dân Việt – Nhật.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Viết được một số việc cần làm để xây dựng tủ sách.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Trao đổi về việc xây dựng tủ sách của lớp em",
+          "knowledge": [
+            {
+              "name": "Xác định được các vấn đề trao đổi về việc xây dựng tủ sách của lớp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được một số việc cần làm để xây dựng tủ sách của lớp.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Lập dàn ý cho bài văn kể chuyện",
+          "knowledge": [
+            {
+              "name": "Nhận diện được bài văn kể chuyện; xác định được dàn ý của một bài văn kể chuyện.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được một bài văn kể chuyện.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Viết và trang trí được “Nội quy sử dụng tủ sách” của lớp.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 2",
+      "lessons": [
+        {
+          "name": "Bài 3: Gieo ngày mới",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Gieo ngày mới.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Gieo ngày mới",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được về hoạt động của mỗi người trong gia đình em khi bắt đầu ngày mới.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được phỏng đoán về nội dung bài học qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; bước đầu đọc phân biệt được lời nhân vật và lời người dẫn chuyện với giọng phù hợp; trả lời được các câu hỏi tìm hiểu bài.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được nội dung bài học: nói về hoạt động của thiên nhiên, con người khi bắt đầu một ngày mới.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Danh từ chung, danh từ riêng",
+          "knowledge": [
+            {
+              "name": "Nhận diện và biết cách sử dụng danh từ chung và danh từ riêng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân biệt được các từ chỉ danh từ chung, danh từ riêng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định được các danh từ chung và danh từ riêng trong câu/ văn bản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đặt được câu có sử dụng danh từ chung và danh từ riêng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn mở bài và đoạn kết bài cho bài văn kể chuyện",
+          "knowledge": [
+            {
+              "name": "Nhận diện được bài văn kể chuyện; xác định được dàn ý của một bài văn kể chuyện.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được đoạn mở bài và đoạn kết bài cho một bài văn kể chuyện.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Lên nương",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Lên nương.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Lên nương",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được về hoạt động lên nương của người dân vùng cao.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được phỏng đoán về nội dung bài học qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; bước đầu đọc phân biệt được lời nhân vật và lời người dẫn chuyện với giọng phù hợp; trả lời được các câu hỏi tìm hiểu bài.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được nội dung bài học: nói về hoạt động của thiên nhiên, con người vùng cao.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về danh từ",
+          "knowledge": [
+            {
+              "name": "Nhận diện và biết cách sử dụng danh từ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân biệt được các từ chỉ danh từ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định được các danh từ trong câu/ văn bản.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đặt được câu có sử dụng danh từ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết bài văn kể chuyện",
+          "knowledge": [
+            {
+              "name": "Nhận diện được bài văn kể chuyện; xác định được dàn ý của một bài văn kể chuyện.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được đoạn mở bài và đoạn kết bài cho một bài văn kể chuyện.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 3",
+      "lessons": [
+        {
+          "name": "Bài 5: Cô bé ấy đã lớn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Cô bé ấy đã lớn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cô bé ấy đã lớn",
+          "knowledge": [
+            {
+              "name": "Kế được về một kỉ niệm vui với bạn bè; nêu được phỏng đoán của bản thân về",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "nội dung bài đọc qua tên bài, hoạt động khởi đông và tranh minh hoa.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng đâu câu, đúng logic ngữ nghĩa; phân biệt",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "được lời nhân vật và lời người dẫn chuyên; trả lời được các câu hỏi tìm hiểu",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Hiểu được nội dung bài đọc: Kỉ niệm của Phương và những người bạn hàng xóm với cây sấu trong vườn nhà thật đẹp. Từ đó, rút ra được ý nghĩa: Những lời nói, việc làm của Phương cho thấy em đã lớn, đã biết quan tâm, chia sẻ với bạn bè, người thân.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Thi kế tên món ăn làm từ hoa, quả; nói được 2 - 3 câu về một món ăn đã kế tên.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Động từ",
+          "knowledge": [
+            {
+              "name": "Hiểu được thế nào là động từ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận diện và biết cách sử dụng động từ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được động từ trong câu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết đặt câu với động từ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Tìm ý và viết đoạn văn cho bài văn kể chuyện",
+          "knowledge": [
+            {
+              "name": "Nắm được hình thức trình bày của đoạn văn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được ý chính của đoạn văn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định được câu chủ đề của đoạn và vị trí của câu chủ đề.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được câu chủ đề của đoạn văn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết tìm ý và viết đoạn văn cho bài văn kể chuyện đã đọc, đã nghe ca ngợi lòng",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "dũng cảm hoặc trí thông minh của con người.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Người thiếu niên anh hùng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Người thiếu niên anh hùng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Người thiếu niên anh hùng",
+          "knowledge": [
+            {
+              "name": "Giải câu đố và nói được 1 - 2 câu về nhân vật có tên trong lời giải đố; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài, hoạt động khởi động và tranh minh hoa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa. Hiểu được nội dung bài đọc: Nguyễn Bá Ngọc đã anh dũng hi sinh sau khi cứu được ba em nhỏ của người bạn hàng xóm.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Chia sẻ được suy nghĩ, cảm xúc sau khi nghe bài hát “Nguyễn Bá Ngọc - Người",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "thiếu niên dũng cảm”, nhạc và lời: Mộng Lân.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể về một hoạt động đền ơn đáp nghĩa hoặc một hoạt động thiện nguyện",
+          "knowledge": [
+            {
+              "name": "Kể được về một hoạt động đền ơn đáp nghĩa hoặc một hoạt động thiện nguyện mà em đã có dịp chứng kiến hoặc tham gia.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết kết hợp lời nói với cử chỉ, điệu bộ, nét mặt,… trong khi nói.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Lắng nghe bạn nói, biết nhận xét, đánh giá.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết trao đổi cùng các bạn về nội dung bài học.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn kể chuyện (trang 31, 32)",
+          "knowledge": [
+            {
+              "name": "Biết rút kinh nghiệm và chỉnh sửa bài văn đã viết.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 4",
+      "lessons": [
+        {
+          "name": "Bài 7: Sắc màu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Sắc màu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Sắc màu",
+          "knowledge": [
+            {
+              "name": "Quan sát, trao đổi được với bạn vẻ màu sắc trong bức tranh của bài đọc, nêu được",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "phỏng đoán của bản thân về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghir đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Trong bức tranh của bạn nhỏ, mỗi sự vật đều có màu sắc riêng, màu sắc nào cũng đẹp và có ý nghĩa. Từ đó, rút ra đư…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghir đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Trong bức tranh của bạn nhỏ, mỗi sự vật đều có màu sắc riêng, màu sắc nào cũng đẹp và có ý nghĩa. Từ đó, rút ra được ý nghĩa: Bức tranh đầy màu sắc gửi gầm thù cảm của bạn nhỏ với thiên nhiên và người mẹ kính yêu của mình.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm đọc được một bản tin viết về gương thiếu nhi vượt khó, tài năng hoặc dũng cảm, viết Nhật kí đọc sách và chia sẻ được với bạn về suy nghĩ, cảm xúc hoặc những điều học được từ gương thiếu nhi được nhắc đến trong bản tin.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tìm được thành ngữ chỉ màu sắc và đặt được câu với một thành ngữ tìm được.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về động từ (trang 34, 35)",
+          "knowledge": [
+            {
+              "name": "Hiểu được thế nào là động từ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận diện và biết cách sử dụng động từ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được động từ trong câu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết đặt câu với động từ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết bài văn kể chuyện (trang 35)",
+          "knowledge": [
+            {
+              "name": "Viết được bài văn kể chuyện ca ngợi lòng dũng cảm hoặc trí thông minh con người.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Mùa thu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Mùa thu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Mùa thu",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được cảm xúc sau khi đọc lời hoặc nghe một đoạn bài hát “Mùa thu ngày",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "khai trường”, nhạc và lời: Vũ Trọng Tường: nêu được phỏng đoán của bản thân về nội",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "dung bài đọc qua tên bài, hoạt động khởi động và tranh minh hoạ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Những thay đổi của thiên nhiên và hoạt động của các bạn HS khiến bức tranh mùa thu thêm đẹp, thắp sáng lung linh những ước mơ. Từ đó, rút ra được ý nghĩa: Với trẻ em, mùa thu bao giờ cũng đẹp, cũng…",
+              "requirement": "các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Những thay đổi của thiên nhiên và hoạt động của các bạn HS khiến bức tranh mùa thu thêm đẹp, thắp sáng lung linh những ước mơ. Từ đó, rút ra được ý nghĩa: Với trẻ em, mùa thu bao giờ cũng đẹp, cũng là mùa gieo ước mơ và hi vọng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "MRVT theo chủ đề Đoàn Kết.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết được cấu tạo, cách trình bày một lá đơn; Viết được đơn xin nghỉ học.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ghi được 3 - 5 từ ngữ hoặc thành ngữ biết thêm sau khi học chủ điểm “Tuổi nhỏ làm việc nhỏ” vào sổ tay và trang trí sổ tay.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Mở rộng vốn từ Đoàn kết",
+          "knowledge": [
+            {
+              "name": "MRVT theo chủ đề Đoàn Kết.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đơn",
+          "knowledge": [
+            {
+              "name": "Biết được cấu tạo, cách trình bày một lá đơn;",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được đơn xin nghỉ học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 5",
+      "lessons": [
+        {
+          "name": "Bài 1: Về thăm bà",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Về thăm bà.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Về thăm bà",
+          "knowledge": [
+            {
+              "name": "Nói được về một lần em đi thăm họ hàng hoặc người thân; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh họa và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Kể về chuyến thăm bà với những cảm xúc yêu thương thông qua sự…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Kể về chuyến thăm bà với những cảm xúc yêu thương thông qua sự quan tâm dành cho nhau của Thanh và bà. Từ đó, rút ra được ý nghĩa: Ca ngợi tình cảm yêu thương, quan tâm chăm sóc lẫn nhau của những người thân trong gia đình.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nói hoặc viết được lời yêu thương gửi tới một người thân của em.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về động từ (trang 43)",
+          "knowledge": [
+            {
+              "name": "Hiểu được thế nào là động từ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận diện và biết cách sử dụng động từ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được động từ trong câu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết đặt câu với động từ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn kể chuyện (trang 44)",
+          "knowledge": [
+            {
+              "name": "Biết rút kinh nghiệm và chính sửa được bài văn đã viết.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Ca dao về tình yêu thương",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Ca dao về tình yêu thương.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Ca dao về tình yêu thương",
+          "knowledge": [
+            {
+              "name": "Trao đổi được về nội dung, ý nghĩa của một câu tục ngữ hoặc ca dao nói về công ơn cha mẹ; nêu được phỏng đoán về nội dung bài qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa. Hiểu được nội dung bài đọc: Sự gắn kết, yêu thương, chia sẻ giữa người với người trong nhiều mối quan hệ: người thân trong gia đình, thầy và trò, người cùng một nước. Từ đó, rút ra đư…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa. Hiểu được nội dung bài đọc: Sự gắn kết, yêu thương, chia sẻ giữa người với người trong nhiều mối quan hệ: người thân trong gia đình, thầy và trò, người cùng một nước. Từ đó, rút ra được ý nghĩa: Cần biết ghi nhớ công ơn cha mẹ, thầy cô; yêu thương, hòa thuận với anh chị em; yêu thương mọi người xung quanh và nhớ đến cội nguồn dân tộc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Kể được 1 – 2 việc em có thể làm để thể hiện tình cảm yêu thương con người.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Kể về một việc làm thể hiện tình cảm của em với người thân",
+          "knowledge": [
+            {
+              "name": "Kể được một việc làm thể hiện tình cảm của em với người thân.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Nhận diện bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Nhận diện, nắm cấu trúc và sắp xếp các ý phù hợp với từng phần của bài văn thuật lại một sự việc.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 6",
+      "lessons": [
+        {
+          "name": "Bài 3: Quả ngọt cuối mùa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Quả ngọt cuối mùa.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Quả ngọt cuối mùa",
+          "knowledge": [
+            {
+              "name": "Chia sẻ suy nghĩ, cảm xúc của em khi nhận được sự quan tâm, chăm sóc cúa người thân; nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh hoa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đứng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Bà chăm chút, giữ gìn chùm cam dễ dành tặng cho con cháu và tình cảm yêu thương của cháu đối với bà, Từ đó, rút ra…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đứng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Bà chăm chút, giữ gìn chùm cam dễ dành tặng cho con cháu và tình cảm yêu thương của cháu đối với bà, Từ đó, rút ra được ý nghĩa: Ca ngợi tình cảm thương yêu, giàu đức hi sinh của bà với con cháu và lòng biết ơn sâu nặng của con cháu đối với bà.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm đọc được một bài thơ viết về tình cảm gia đình, bạn bè,...; viết Nhật kí đọc sách và chia sẻ được với bạn về bài thơ đã đọc: từ dùng hay, hình ảnh đẹp, đoạn thơ em thích và lí do.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết viết và gửi lời cảm ơn với người thân khi nhận được một món quả hoặc một",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "việc làm thể hiện sự quan tâm, chăm sóc từ người đó.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về động từ (trang 51, 52)",
+          "knowledge": [
+            {
+              "name": "Hiểu được thế nào là động từ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận diện và biết cách sử dụng động từ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được động từ trong câu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết đặt câu với động từ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Lập dàn ý cho bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Lập được dàn ý cho bài văn thuật lại một việc tốt.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thân thương xứ Vàm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Thân thương xứ Vàm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Thân thương xứ Vàm",
+          "knowledge": [
+            {
+              "name": "Nói được về nơi ở và những người hàng xóm; nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh hoa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đứng logic ngữ nghĩa, nhấn giọng ở những từ ngữ, hình ảnh miêu tả xử Vàm và thể hiện tình cảm của tác giả; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Cảnh vật và cuộc sống bình…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đứng logic ngữ nghĩa, nhấn giọng ở những từ ngữ, hình ảnh miêu tả xử Vàm và thể hiện tình cảm của tác giả; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Cảnh vật và cuộc sống bình dị, thân thương của người dân xứ Vàm. Từ đó, rút ra được ý nghĩa: Ca ngợi cuộc sống giản dị, thân tình của người dân xứ Vàm.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hỏi - đáp được vẻ những địa điểm quen thuộc ở quê em hoặc nơi em sống.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Tính từ",
+          "knowledge": [
+            {
+              "name": "Hiểu được thế nào là tính từ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận diện và biết cách sử dụng tính từ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được tính từ trong câu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết đặt câu với tính từ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn cho bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Nắm được hình thức trình bày của đoạn văn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được ý chính của đoạn văn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định được câu chủ đề của đoạn và vị trí của câu chủ đề.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được câu chủ đề của đoạn văn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Viết được đoạn văn ở phần thân bài của bài văn thuật lại một việc tốt dựa trên dàn ý đã lập.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 7",
+      "lessons": [
+        {
+          "name": "Bài 5: Một li sữa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Một li sữa.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Một li sữa",
+          "knowledge": [
+            {
+              "name": "Kể được về một lần giúp đỡ người khác hoặc được người khác giúp đỡ: nêu được",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh hoa.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "được lời nhân vật và lời người dẫn chuyện, trả lời được các câu hỏi tìm hiểu bài. Hiểu",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "được nội dung bài đọc: Bác sĩ Ke-ly 43 cứu chữa và trả viện phí giúp cô gái đã cho mình một li sữa khi ông còn là cậu bé bán hàng rong nghèo khổ . Từ đó, rút ra được ý nghĩa: Lòng nhân ái, tình yêu thương cùng sự sẻ chia, gíup đỡ lẫn nhau có thể khiến…",
+              "requirement": "được nội dung bài đọc: Bác sĩ Ke-ly 43 cứu chữa và trả viện phí giúp cô gái đã cho mình một li sữa khi ông còn là cậu bé bán hàng rong nghèo khổ . Từ đó, rút ra được ý nghĩa: Lòng nhân ái, tình yêu thương cùng sự sẻ chia, gíup đỡ lẫn nhau có thể khiến con người cảm thấy hạnh phúc, sống có ý nghĩa và nhận được nhiều điều tốt đẹp.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tìm được thành ngữ, tục ngữ phù hợp với nội dung câu chuyện “Một li sữa”.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về tính từ (trang 60)",
+          "knowledge": [
+            {
+              "name": "Hiểu được thế nào là tính từ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận diện và biết cách sử dụng tính từ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được tính từ trong câu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết đặt câu với tính từ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn mở bài và đoạn kết bài cho bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Nắm được hình thức trình bày của đoạn văn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được ý chính của đoạn văn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định được câu chủ đề của đoạn và vị trí của câu chủ đề.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được câu chủ đề của đoạn văn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận diện và viết được đoạn mở bài, đoạn kết bài cho bài văn thuật lại một sự việc.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Vì Hoàng Sa – Trường Sa thân yêu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Vì Hoàng Sa – Trường Sa thân yêu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Vì Hoàng Sa – Trường Sa thân yêu",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được những điều hiểu biết về quần đảo Hoàng Sa và quần đảo Trường Sa của Việt Nam; nêu được phỏng đoán của bản thân về nội dung bài qua tên bài, hoạt động khởi động và tranh minh hoạ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng đầu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Câu lạc bộ Vì Hoàng Sa - Trường Sa thân yêu là nơi kết nối những tấm lòng, sẻ chia yêu thương, hỗ trợ chiến sĩ và ng…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng đầu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Câu lạc bộ Vì Hoàng Sa - Trường Sa thân yêu là nơi kết nối những tấm lòng, sẻ chia yêu thương, hỗ trợ chiến sĩ và người dân ở hải đảo của Tổ quốc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trao đổi được với bạn về tên gọi và ý nghĩa của một phong trào thể hiện truyền thống “Tương thân tương ái” do Đội Thiếu niên Tiền Phong Hồ Chí Minh phát động.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Thảo luận về việc hỗ trợ học sinh có hoàn cảnh khó khăn",
+          "knowledge": [
+            {
+              "name": "Biết cùng bạn thảo luận để tìm giải pháp hỗ trợ một HS có hoàn cảnh khó khăn ở trường hoặc địa phương.... dựa vào gợi ý.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Biết rút kinh nghiệm và chỉnh sửa bài văn đã viết.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 8",
+      "lessons": [
+        {
+          "name": "Bài 7: Gió vườn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Gió vườn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Gió vườn",
+          "knowledge": [
+            {
+              "name": "Giải được câu đồ, nói được về hiện tượng tìm được trong lời giải đỗ, nêu được",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "phòng đoán vẻ nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh hoa.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đứng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bải. Hiểu được nội dung bài đọc: Gió vườn chăm chỉ suối ngày, làm được nhiều việc đề giáp đỡ mọi vật, mọi người . Từ đó, rút ra được ý nghĩa: Chăm c…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đứng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bải. Hiểu được nội dung bài đọc: Gió vườn chăm chỉ suối ngày, làm được nhiều việc đề giáp đỡ mọi vật, mọi người . Từ đó, rút ra được ý nghĩa: Chăm chỉ làm việc, gắn bó với công việc sẽ giúp mỗi người lớn khôn và có thêm nhiều bạn tốt ở mọi nơi.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm đọc được một bài văn viết về tình cảm với người thân: tình cảm với bạn bè, trường học; tình cảm với quê hương, đất nước;.... viết Nhật kí đọc sách và chia sẻ được với bạn về tình cảm, suy nghĩ sau khi đọc bài văn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nói được 2 — 3 câu về một hiện tượng thiên nhiên, trong đó có từ chỉ hình dáng, màu sắc hoặc âm thanh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về tính từ (trang 67, 68)",
+          "knowledge": [
+            {
+              "name": "Hiểu được thế nào là tính từ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận diện và biết cách sử dụng tính từ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được tính từ trong câu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết đặt câu với tính từ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết báo cáo thảo luận nhóm",
+          "knowledge": [
+            {
+              "name": "Biết được cấu tạo, cách trình bày của một báo cáo; Viết được báo cáo thảo luận nhóm.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Cây trái trong vườn Bác",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Cây trái trong vườn Bác.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cây trái trong vườn Bác",
+          "knowledge": [
+            {
+              "name": "Chia sẻ với bạn về một khu vườn mà em biết; nêu được phỏng đoán về nội dung",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "bài đọc qua tên bài, hoạt động khởi động và tranh minh hoạ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Miêu tả vẻ đẹp tốt tươi, đầy sức sống của cây cối trong mảnh vườn quanh nhà sàn Bác Hồ. Từ đó, rút ra được ý nghĩa:…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Miêu tả vẻ đẹp tốt tươi, đầy sức sống của cây cối trong mảnh vườn quanh nhà sàn Bác Hồ. Từ đó, rút ra được ý nghĩa: Vườn cây quanh nhà sàn thể hiện tình cảm yêu kính, biết ơn của nhân dân cả nước dành cho Bác Hồ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm đọc một bài vè hoặc một bài đồng dao về một loại cây hoặc một loại quả.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Mở rộng vốn từ Nhân hậu",
+          "knowledge": [
+            {
+              "name": "MRVT theo chủ đề Nhân hậu.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Biết rút kinh nghiệm và chỉnh sửa bài văn đã viết.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 9",
+      "lessons": [
+        {
+          "name": "Tuần 9",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tuần 9.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 10",
+      "lessons": [
+        {
+          "name": "Bài 1: Yết Kiêu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Yết Kiêu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Yết Kiêu",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được tài năng của một trong các nhân vật: Lương Thế Vinh, Lu-i Pa-xtơ, Mô-da ; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài, tranh minh họa và hoạt động khởi động.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Yết Kiêu là người anh hùng có tài, gan dạ và dũng cảm . Từ đó,…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Yết Kiêu là người anh hùng có tài, gan dạ và dũng cảm . Từ đó, rút ra được ý nghĩa: Ca ngợi tài năng và phẩm chất tốt đẹp của ông cha ta trong cuộc kháng chiến chống giặc ngoại xâm.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ghi chép được những điều ấn tượng về nhân vật Yết Kiêu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về tính từ (trang 84)",
+          "knowledge": [
+            {
+              "name": "Hiểu được thế nào là tính từ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận diện và sử dụng được tính từ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được tính từ trong câu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết đặt câu với tính từ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập lập dàn ý cho bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Nắm được hình thức trình bày của đoạn văn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu được ý chính của đoạn văn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định được câu chủ đề của đoạn và vị trí của câu chủ đề.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được câu chủ đề của đoạn văn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Lập được dàn ý cho bài văn thuật lại một sự việc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Mạc Đĩnh Chi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Mạc Đĩnh Chi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Mạc Đĩnh Chi",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được với bạn về một tấm gương hiếu học.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; hiểu được nội dung bài đọc: Mạc Đĩnh Chi là một vị quan có tài, hết lòng vì nước vì dân.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sưu tầm được câu chuyện về gương hiếu học và chia sẻ những điều học được từ tấm gương đó.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Nói về một anh hùng hoặc một tài năng nhỏ tuổi",
+          "knowledge": [
+            {
+              "name": "Nói được về một anh hùng hay một tài năng nhỏ tuổi, biết sử dụng các phương tiện để bài nói thêm hấp dẫn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn cho bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn cho bài văn thuật lại một sự việc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 11",
+      "lessons": [
+        {
+          "name": "Bài 3: Sáng tháng Năm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Sáng tháng Năm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Sáng tháng Năm",
+          "knowledge": [
+            {
+              "name": "Trao đổi được với bạn về ý nghĩa của một bài thơ, bài hát về Bác Hồ; phỏng đoán được nội dung bài đọc dựa vào tên bài và hoạt động khởi động.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Niềm vui của nhà thơ khi được lên thăm Bác Hồ ở chiến khu Việt Bắc. Chứng kiến những hành động, cử chỉ ân cần và cuộc sống giản dị của Bá…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Niềm vui của nhà thơ khi được lên thăm Bác Hồ ở chiến khu Việt Bắc. Chứng kiến những hành động, cử chỉ ân cần và cuộc sống giản dị của Bác, nhà thơ càng yêu thương, kính trọng Bác nhiều hơn . Từ đó, rút ra được ý nghĩa: Niềm vui và niềm xúc động, tình yêu thương và lòng kính trọng của nhà thơ đối với Bác Hồ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm đọc được một truyện viết về một người thông minh, tài năng,…; viết Nhật kí đọc sách và chia sẻ được với bạn những điều em học được từ nhân vật trong truyện đã đọc.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sưu tầm và chia sẻ được cảm xúc, suy nghĩ của em về một bức tranh hoặc bức ảnh Bác Hồ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về danh từ, động từ, tính từ",
+          "knowledge": [
+            {
+              "name": "Nhận diện và sử dụng được danh từ, động từ, tính từ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "Viết được bài văn thuật lại một sự việc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Trống đồng Đông Sơn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Trống đồng Đông Sơn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Trống đồng Đông Sơn",
+          "knowledge": [
+            {
+              "name": "Quan sát ảnh minh họa trong bài đọc và trả lời được câu hỏi về bức ảnh đó; phỏng đoán được nội dung bài đọc dựa vào tên bài, hoạt động khởi động và ảnh minh họa.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, nhấn giọng ở các từ ngữ, hình ảnh tả trống đồng và thể hiện tình cảm của tác giả; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Trống đồng Đông Sơn đa dạng về pho…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, nhấn giọng ở các từ ngữ, hình ảnh tả trống đồng và thể hiện tình cảm của tác giả; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Trống đồng Đông Sơn đa dạng về phong cách trang trí và sắp xếp hoa văn. Nổi bật trên hoa văn trống đồng là hình ảnh con người và thiên nhiên mang nhiều ý nghĩa khác nhau. Từ đó, rút ra được ý nghĩa: Trống đồng Đông Sơn vừa thể hiện vẻ tài hoa trong nghệ thuật trang trí, chạm khắc vừa chứa đựng bao khát vọng, ước mơ của ông cha ta.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ghi vào sổ tay 2 – 3 thông tin và đặc điểm nổi bật của trống đồng Đông Sơn.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Sử dụng từ điển",
+          "knowledge": [
+            {
+              "name": "Biết cách sử dụng từ điển tiếng Việt.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết giấy mời",
+          "knowledge": [
+            {
+              "name": "Viết được giấy mời.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 12",
+      "lessons": [
+        {
+          "name": "Bài 5: Ai tài giỏi nhất?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ai tài giỏi nhất?.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Ai tài giỏi nhất?",
+          "knowledge": [
+            {
+              "name": "Trao đổi được về điểm nổi bật của một nhân vật là đồ vật, con vật hoặc cây cối trong truyện đã đọc, đã nghe; nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Kể về cuộc trò chuyện giữa các sự vật xem ai tài giỏi nhất. Từ…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Kể về cuộc trò chuyện giữa các sự vật xem ai tài giỏi nhất. Từ đó, rút ra được ý nghĩa: Ca ngợi tài trí của con người; trên đời, con người là tài giỏi nhất.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trao đổi về nhận định “Con người là tài giỏi nhất!”.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Biện pháp nhân hoá",
+          "knowledge": [
+            {
+              "name": "Nhận diện được nhân hóa và tác dụng của nhân hóa, biết viết 1 – 2 câu có sử dụng nhân hóa.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn thuật lại một sự việc",
+          "knowledge": [
+            {
+              "name": "HS sẽ: Biết rút kinh nghiệm và chỉnh sửa bài văn thuật lại một sự việc trong lễ kỉ niệm ngày Nhà giáo Việt Nam.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Kì quan đê biển",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Kì quan đê biển.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Kì quan đê biển",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được một công trình ở quê hương em hoặc nơi em ở; nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và ảnh minh họa.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Đê biển được xem là một hình ảnh biểu tượng cho tài năng và lòng yêu nước của người Hà Lan, được bầu chọn là một tro…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Đê biển được xem là một hình ảnh biểu tượng cho tài năng và lòng yêu nước của người Hà Lan, được bầu chọn là một trong mười công trình vĩ đại nhất hành tinh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết đóng vai hướng dẫn viên giới thiệu về một công trình ở địa phương mà em biết.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Thuyết trình về trí tuệ và tài năng của con người",
+          "knowledge": [
+            {
+              "name": "Biết thuyết trình về trí tuệ và tài năng của con người.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Nhận diện bài văn viết thư",
+          "knowledge": [
+            {
+              "name": "Nhận diện được cấu tạo bài văn viết thư; tìm ý cho bài văn viết thư gửi người thân.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 13",
+      "lessons": [
+        {
+          "name": "Bài 7: Chuyện cổ tích về loài người",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Chuyện cổ tích về loài người.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Chuyện cổ tích về loài người",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được suy nghĩ, cảm xúc sau khi nghe hoặc đọc đoạn lời bài hát “Cho con” – nhạc: Phạm Trọng Cầu, thơ: Tuấn Dũng; nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài học: Lí giải được một cách sinh động, dí dỏm về sự ra đời của loài người. Mọi thứ trên đời đều sinh ra vì trẻ em, có nhi…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài học: Lí giải được một cách sinh động, dí dỏm về sự ra đời của loài người. Mọi thứ trên đời đều sinh ra vì trẻ em, có nhiệm vụ bảo vệ, chăm sóc trẻ em . Từ đó, rút ra được ý nghĩa: Trẻ em cần được yêu thương, chăm sóc, dạy dỗ. Hãy dành những điều tốt đẹp nhất cho trẻ em. Học thuộc lòng ba khổ thơ em thích.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm đọc được bản tin viết về một người dũng cảm, tài năng, sáng tạo,…; viết Nhật ký đọc sách và chia sẻ được với bạn những thông tin đáng chú ý, những điều biết thêm qua hình ảnh hoặc số liệu có trong bản tin.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Kể lại được “Chuyện cổ tích loài người” bằng lời của em.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về nhân hoá (trang 105, 106)",
+          "knowledge": [
+            {
+              "name": "Biết sử dụng biện pháp nhân hóa bằng cách sử dụng từ gọi người để gọi vật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết thư cho người thân",
+          "knowledge": [
+            {
+              "name": "Viết thư gửi cho một người thân ở xa để thăm hỏi và kể về tình hình gia đình em.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Những mùa hoa trên cao nguyên đá",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Những mùa hoa trên cao nguyên đá.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Những mùa hoa trên cao nguyên đá",
+          "knowledge": [
+            {
+              "name": "Nói được về 1 – 2 loài hoa thường nở vào một mùa trong năm; nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Tả cảnh sắc của những mùa hoa trên cao nguyên. Từ đó, rút ra được ý nghĩa: Ca ngợi vẻ đẹp của những con người kiên c…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Tả cảnh sắc của những mùa hoa trên cao nguyên. Từ đó, rút ra được ý nghĩa: Ca ngợi vẻ đẹp của những con người kiên cường, chịu thương chịu khó, ngày đêm lao động để mang lại ấm no trên mảnh đất cao nguyên đá xám lạnh lẽo.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sưu tầm được tranh, ảnh về một khu vườn hoặc cánh đồng hoa; viết được 2 – 3 câu miêu tả khu vườn hoặc cánh đồng hoa trong tranh, ảnh đã sưu tầm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Mở rộng vốn từ Tài trí",
+          "knowledge": [
+            {
+              "name": "MRVT theo chủ đề Tài trí",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết thư cho bạn bè",
+          "knowledge": [
+            {
+              "name": "Viết thư điện tử cho bạn bè.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 14",
+      "lessons": [
+        {
+          "name": "Bài 1: Ở Vương quốc Tương Lai",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Ở Vương quốc Tương Lai.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Ở Vương quốc Tương Lai",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được về ý tưởng chế tạo một đồ vật giúp con người hạnh phúc; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Cuộc trò chuyện của Tin-tin và Mi-tin với những người bạn sắp r…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Cuộc trò chuyện của Tin-tin và Mi-tin với những người bạn sắp ra đời trong công xưởng xanh. Từ đó, rút ra đực ý nghĩa: Thể hiện mong ước thay đổi thế giới qua những phát minh, sáng chế giúp cuộc sống con người hạnh phúc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được ba điều nên làm và ba điều không nên làm để cuộc sống của con người ngày càng tốt đẹp.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về nhân hoá (trang 113, 114)",
+          "knowledge": [
+            {
+              "name": "Nhận biết được nhân hóa bằng cách tả sự vật bằng từ ngữ dùng để tả người; sử dụng biện pháp nhân hóa để viết được câu văn sinh động.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn tưởng tượng",
+          "knowledge": [
+            {
+              "name": "HS sẽ: Nhận diện và tìm ý cho bài viết đoạn văn tưởng tượng dựa vào câu chuyện đã đọc, đã nghe.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Cậu bé ham học hỏi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Cậu bé ham học hỏi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cậu bé ham học hỏi",
+          "knowledge": [
+            {
+              "name": "Nói được về 1 – 2 phát minh có ý nghĩa với cuộc sống con người; nêu được phỏng đoán về nội dung bài qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Nhờ ham mê học hỏi, tìm tòi, khám phá, Hoóc-king đã trở thành nhà khoa học kiệt xuất của nhân loại.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nói được về mơ ước của em liên quan đến chủ đề đã chọn trên Ngôi sao mơ ước .",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Nghe – kể câu chuyện về ước mơ",
+          "knowledge": [
+            {
+              "name": "Biết ghi chép tóm tắt, trao đổi được với bạn về nội dung, ý nghĩa của một câu chuyện được nghe về một ước mơ đẹp.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn tưởng tượng",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn tưởng tượng kể về việc làm của Tin-tin và Mi-tin sau khi tham quan công xưởng xanh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 15",
+      "lessons": [
+        {
+          "name": "Bài 3: Thuyền trưởng và bầy ong",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Thuyền trưởng và bầy ong.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Thuyền trưởng và bầy ong",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được những điều đã quan sát trong tranh minh họa bài đọc; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Cậu bé – thuyền trưởng cùng con diều chu du theo đàn ong đến khám phá những vùng đất tươi đẹp. Từ đó, rút ra được ý nghĩa: Mơ ước cùng vớ…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Cậu bé – thuyền trưởng cùng con diều chu du theo đàn ong đến khám phá những vùng đất tươi đẹp. Từ đó, rút ra được ý nghĩa: Mơ ước cùng với diều và đàn ong bay xa để trải nghiệm, khám phá vẻ đẹp của quê hương, đất nước của cậu bé.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm đọc được một bài thơ hoặc lời một bài hát về ước mơ, viết Nhật kí đọc sách và chia sẻ được với bạn suy nghĩ về ước mơ được nhắc đến trong bài thơ hoặc lời bài hát.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tưởng tượng, biết cùng bạn đóng vai thuyền trưởng, diều và bầy ong để hỏi – đáp về những điều thú vị khám phá được sau những chặng bay.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về nhân hoá (trang 121)",
+          "knowledge": [
+            {
+              "name": "Nhận biết được nhân hóa bằng cách trò chuyện với sự vật hoặc để sự vật tự xưng.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn tưởng tượng Viết đoạn văn kể lại cuộc trò chuyện của em với bà tiên, ông bụt, trong một câu chuyện đã đọc, đã nghe",
+          "knowledge": [
+            {
+              "name": "Tìm ý và viết được đoạn văn tưởng tượng dựa vào câu chuyện đã đọc, đã nghe.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Cây táo đã nảy mầm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Cây táo đã nảy mầm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cây táo đã nảy mầm",
+          "knowledge": [
+            {
+              "name": "Biết tưởng tượng mình là người làm vườn, chia sẻ cảm xúc khi hạt giống nảy mầm, cây lên xanh tốt, ra hoa, kết quả,…; nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Nhờ được cô bé chăm sóc, hạt táo gieo trong chiếc chậu đất ngoài ban công đã nảy mầm . Từ đó, rút ra được ý nghĩa: M…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Nhờ được cô bé chăm sóc, hạt táo gieo trong chiếc chậu đất ngoài ban công đã nảy mầm . Từ đó, rút ra được ý nghĩa: Mầm cây táo là minh chứng rõ ràng cho một niềm tin: giéo hạt lành, ắt sẽ được quả thơm .",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nói được về ý nghĩa của việc làm trong tranh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về nhân hoá (trang 124, 125)",
+          "knowledge": [
+            {
+              "name": "Xác định đúng các cách nhân hóa, biết sử dụng biện pháp nhân hóa để ghi lại lời nói của sự vật.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn nêu tình cảm, cảm xúc",
+          "knowledge": [
+            {
+              "name": "Nhận diện và tìm ý cho bài viết đoạn văn nêu tình cảm, cảm xúc với một người gẫn gũi, thân thiết.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 16",
+      "lessons": [
+        {
+          "name": "Bài 5: Hái trăng trên đỉnh núi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Hái trăng trên đỉnh núi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Hái trăng trên đỉnh núi",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được với bạn về một buổi tối Trung thu có ý nghĩa đối với mình; nêu được phỏng đoán của bản thân về nội dung bài đọc quan tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Kể về những việc làm và mơ ước của hai chị em Xíu và đêm rằm Tr…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung bài đọc: Kể về những việc làm và mơ ước của hai chị em Xíu và đêm rằm Trung thu. Từ đó, rút ra được ý nghĩa: Thể hiện mong ước giản dị của các bạn thiếu nhi vùng cao.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được 2 – 4 dòng thơ hoặc 2 – 3 câu văn về mơ ước trong đêm Trung thu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập sử dụng từ ngữ (trang 129)",
+          "knowledge": [
+            {
+              "name": "Luyện tập lựa chọn, sử dụng từ ngữ để biểu đạt nghĩa.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn nêu tình cảm, cảm xúc (trang 129, 130)",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn nêu tình cảm, cảm xúc với một người gần gũi, thân thiết.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Hướng dẫn tham gia cuộc thi vẽ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Hướng dẫn tham gia cuộc thi vẽ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Hướng dẫn tham gia cuộc thi vẽ",
+          "knowledge": [
+            {
+              "name": "Cùng bạn hỏi – đáp được về một sản phẩm mĩ thuật của bạn mà em thích; nêu được phỏng đoán về nội dung bài qua tên bài, tranh minh họa và nội dung khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng câu, đúng logic ngữ nghĩa; trả lời được câu hỏi tìm hiểu bài. Hiểu đưcọ nội dung bài đọc: Bài đọc là văn bản hướng dẫn tham gia cuộc thi vẽ “Thế giới trong tương lai”.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nói được về đề tài em sẽ vẽ nếu tham gia cuộc thi vẽ “Thế giới trong tương lai”.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Giới thiệu một sản phẩm thực hiện ở trường",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được một sản phẩm thực hiện ở trường.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn nêu lí do thích một câu chuyện",
+          "knowledge": [
+            {
+              "name": "HS sẽ: Nhận diện và tìm ý cho bài viết đoạn văn ngắn nêu lí do thích một câu chuyện.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 17",
+      "lessons": [
+        {
+          "name": "Bài 7: Nếu chúng mình có phép lạ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Nếu chúng mình có phép lạ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Nếu chúng mình có phép lạ",
+          "knowledge": [
+            {
+              "name": "Trao đổi được với bạn: Nếu có phép lạ, em sẽ làm gì?; nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh họa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỉ tìm hiểu bài. Hiểu được nội dung bài đọc: Những điều các bạn nhỏ mong ước làm được để thay đổi cuộc sống nếu có phép lạ . Từ đó, rút ra được ý nghĩa: Mơ ước c…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỉ tìm hiểu bài. Hiểu được nội dung bài đọc: Những điều các bạn nhỏ mong ước làm được để thay đổi cuộc sống nếu có phép lạ . Từ đó, rút ra được ý nghĩa: Mơ ước của thiếu nhi về cuộc sống tương lai tươi đẹp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm đọc được một bài văn viết về ước mơ, viết Nhật kí đọc sách và chia sẻ được suy nghĩ của em về ước mơ được nhắc đến trong bài văn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Viết được một điều em muốn thay đổi để cuộc sống ngày càng tốt đẹp hơn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập sử dụng từ ngữ (trang 136, 137)",
+          "knowledge": [
+            {
+              "name": "Luyện tập lựa chọn, sử dụng từ ngữ để biểu đạt nghĩa.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn nêu lí do thích một câu chuyện",
+          "knowledge": [
+            {
+              "name": "Luyện tập viết đoạn văn ngắn nêu lí do thích một câu chuyện đã đọc, đã nghe.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Những giai điệu gió",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Những giai điệu gió.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Những giai điệu gió",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được với bạn về âm thanh của một loại nhạc cụ mà em thích; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và hoạt động khởi động.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Tình yêu của bạn nhỏ với những chiếc chuông gió. Từ đó, hiểu được ý nghĩa: Âm thanh của mỗi chiếc chuông gió là…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Tình yêu của bạn nhỏ với những chiếc chuông gió. Từ đó, hiểu được ý nghĩa: Âm thanh của mỗi chiếc chuông gió là giai điệu của hi vọng và sự tin tưởng vào một tương lai tươi sáng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tưởng tượng, chia sẻ về giai điệu nghe được từ những chiếc chuông gió.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Mở rộng vốn từ Ước mơ",
+          "knowledge": [
+            {
+              "name": "MRVT theo chủ đề ước mơ.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn nêu lí do em thích một câu chuyện đã đọc, đã nghe về tình cảm gia đình hoặc tình bạn",
+          "knowledge": [
+            {
+              "name": "HS sẽ: Luyện tập viết đoạn văn ngắn nêu lí do thích một câu chuyện.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 18",
+      "lessons": [
+        {
+          "name": "Tuần 18",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tuần 18.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 19",
+      "lessons": [
+        {
+          "name": "Bài 1: Cuộc phiêu lưu của bồ công anh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Cuộc phiêu lưu của bồ công anh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cuộc phiêu lưu của bồ công anh",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được cảm xúc về âm thanh, hình ảnh, màu sắc có trong đoạn lời bài hát “Ca ngợi Tổ quốc” (Nhạc và lời: Hoàng Vân); nêu được phỏng đoán vệ nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh hoạ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Kế về cuộc phiêu lưu ấm áp và đây tình yêu thương của bồ cô…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Kế về cuộc phiêu lưu ấm áp và đây tình yêu thương của bồ công anh út. Từ đó, rút ra được ý nghĩa: Cuộc sống rất tươi đẹp, đáng yêu, đảng quý, chứng ta hãy ước mơ và mạnh dạn thực hiện ước mơ của mình, biết chia sẻ niềm vui, những điều tốt đẹp cho mọi người.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết cùng bạn đóng vai bồ công anh, những chú dế, hoa lá và giọt sương để chào hỏi, làm quen.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Danh từ (trang 10)",
+          "knowledge": [
+            {
+              "name": "Nhận diện và biết sử dụng câu.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Nhận diện được cấu tạo bài văn miêu tả cây cối, biết được trình tự miêu tả cây cối.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Bác sĩ của nhân dân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Bác sĩ của nhân dân.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Bác sĩ của nhân dân",
+          "knowledge": [
+            {
+              "name": "Nói được với bạn những điều em biết về hình ảnh y, bác sĩ với HS; nêu được phỏng đoán về nội dung bài đọc qua tên bài và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; Hiểu được nội dung của bài đọc: Kể về tấm gương tận tuỵ, hết lòng vì người bệnh, vì nền y học nước nhà của bác sĩ Phạm Ngọc Thạch và sự tri ân của mọi người dành cho ông.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm được từ ngữ tả màu sắc, hình dáng của lá cây; nói được 1 – 2 câu tả một loại lá cây em biết.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Nghe – kể câu chuyện về lòng nhân ái",
+          "knowledge": [
+            {
+              "name": "Nghe – kể và ghi chép được các sự việc chính của câu chuyện “Sự tích hồ Ba Bể”, kể lại được câu chuyện dựa vào nội dung đã ghi chép.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Quan sát, tìm ý cho bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Biết quan sát, tìm được ý cho bài văn miêu tả cây cối (cây bóng mát).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 20",
+      "lessons": [
+        {
+          "name": "Bài 3: Xôn xao mùa hè",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Xôn xao mùa hè.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Xôn xao mùa hè",
+          "knowledge": [
+            {
+              "name": "Hỏi – đáp được về hoạt động em thích tham gia vào mùa hè; nêu được phỏng đoán về nội dung bài đọc qua tên bài, hoạt động khởi động và tranh minh hoa.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Khung cảnh mùa hè với những hình ảnh đẹp đầy sức sống, tươi vui. Từ đó, rút ra được ý nghĩa: Ca ngợi mùa hè t…",
+              "requirement": "+ Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Khung cảnh mùa hè với những hình ảnh đẹp đầy sức sống, tươi vui. Từ đó, rút ra được ý nghĩa: Ca ngợi mùa hè thật vui tươi, thú vị. Học thuộc lòng được 2 – 3 khổ thơ em thích.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Tìm đọc được một truyện cười viết về niềm vui, tiếng cười trong sinh hoạt, lao động, phê phán cái xấu,...; viết được Nhật kí đọc sách và chia sẻ được với bạn về lí do em thích câu chuyện.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sưu tầm được tranh, ảnh về hoạt động hè của trẻ em; chia sẻ được cảm xúc của em về một trải nghiệm thú vị trong mùa hè.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Thành phần chính của câu",
+          "knowledge": [
+            {
+              "name": "Nhận diện và biết sử dụng thành phần chính của câu.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Lập dàn ý cho bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Biết lập dàn ý cho bài văn miêu tả cây cối (cây bóng mát được trồng ở trường hoặc nơi em ở).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Trong ánh bình minh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Trong ánh bình minh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Trong ánh bình minh",
+          "knowledge": [
+            {
+              "name": "Nói được 1 – 2 câu về vẻ đẹp của bầu trời vào một buổi trong ngày; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh hoạ và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Cảnh vật buổi sớm mai ở đồng cỏ thật đẹp, sinh động . Từ đó, rút ra được ý nghĩa: Ca ngợi cảnh đẹp ở đồng cỏ lúc…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Cảnh vật buổi sớm mai ở đồng cỏ thật đẹp, sinh động . Từ đó, rút ra được ý nghĩa: Ca ngợi cảnh đẹp ở đồng cỏ lúc bình minh và cảnh thanh bình, chung sống chan hoà giữa các loài vật trên đồng cỏ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nói được câu về cảnh bình minh, trong đó có sử dụng biện pháp nhân hoá.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về chủ ngữ",
+          "knowledge": [
+            {
+              "name": "Nhận diện được chủ ngữ, chọn được chủ ngữ phù hợp cho câu; đặt được câu có chủ ngữ trả lời câu hỏi Ai?, Cái gì?, Con gì?",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn mở bài cho bài văn miêu tả",
+          "knowledge": [
+            {
+              "name": "Nhận diện được các cách mở bài và viết được đoạn văn mở bài cho bài văn miêu tả cây cối (cây bóng mát).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 21",
+      "lessons": [
+        {
+          "name": "Bài 5: Điều ước của vua Mi-đát",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Điều ước của vua Mi-đát.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Điều ước của vua Mi-đát",
+          "knowledge": [
+            {
+              "name": "Trao đổi được những điều em tưởng tượng ra khi mọi vật xung quanh ta đều biến thành vàng; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh hoạ và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Vua Mi-đất đã bị thần Đi-ô-ni-đốt trừng phạt vì tính tham l…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Vua Mi-đất đã bị thần Đi-ô-ni-đốt trừng phạt vì tính tham lam. Từ đó, rút ra được ý nghĩa: Những ước muốn tham lam không mang lại hạnh phúc cho con người.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm được từ gợi tả hình dáng, âm thanh, màu sắc; nói được 1 − 2 câu có từ tìm được.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về chủ ngữ",
+          "knowledge": [
+            {
+              "name": "Nhận diện được chủ ngữ trong câu; tìm được chủ ngữ phù hợp với câu; đặt được câu có chủ ngữ chỉ người, đồ vật, cây cối, loài vật.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn cho bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn cho bài văn miêu tả cây cối (cây bóng mát).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Món ngon mùa nước nổi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Món ngon mùa nước nổi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Món ngon mùa nước nổi",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được về một món ăn em thích; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh hoạ và hoạt động khởi động.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; Hiểu được nội dung của bài đọc: Giới thiệu về món canh chua cá linh – một món đặc sản nổi tiếng chỉ có vào mùa nước nổi của người dân vùng Tây Nam Bộ, gửi gắm niềm tự hào, yêu mến quê…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; Hiểu được nội dung của bài đọc: Giới thiệu về món canh chua cá linh – một món đặc sản nổi tiếng chỉ có vào mùa nước nổi của người dân vùng Tây Nam Bộ, gửi gắm niềm tự hào, yêu mến quê hương của tác giả.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết đóng vai hướng dẫn viên du lịch giới thiệu với du khách một món ăn ở địa phương em.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Nói về một tấm gương lạc quan, yêu cuộc sống mà em biết",
+          "knowledge": [
+            {
+              "name": "Nói được về một tấm gương lạc quan, yêu cuộc sống mà em biết.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn kết cho bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn kết bài cho bài văn miêu tả cây cối (cây bóng mát).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 22",
+      "lessons": [
+        {
+          "name": "Bài 7: Bè xuôi sông La",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Bè xuôi sông La.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Bè xuôi sông La",
+          "knowledge": [
+            {
+              "name": "Trao đổi được những điều em quan sát được trong bức tranh của bài đọc; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh hoạ và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Miêu tả cảnh bè xuôi sông La êm ả và cuộc sống thanh bình. Từ đó, rút ra được ý nghĩa: Ca ngợi quê hương, đất…",
+              "requirement": "+ Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Miêu tả cảnh bè xuôi sông La êm ả và cuộc sống thanh bình. Từ đó, rút ra được ý nghĩa: Ca ngợi quê hương, đất nước, cuộc sống, bày tỏ niềm lạc quan, ước mong quê hương thanh bình, đẹp giàu. Học thuộc lòng được hai khổ thơ em thích.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Tìm đọc được một bản tin viết về một người yêu cuộc sống, một người lạc quan, biết vượt lên hoàn cảnh,..., viết được Nhật kí đọc sách và chia sẻ được với bạn về những điều em học được từ nhân vật trong bản tin.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết tìm và sử dụng được từ ngữ là vẻ đẹp của một cảnh sông nước mà em biết.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về vị ngữ",
+          "knowledge": [
+            {
+              "name": "Nhận diện được vị ngữ trong câu, tìm được vị ngữ phù hợp với chủ ngữ, đặt được câu có vị ngữ trả lời câu hỏi Là gì?, Làm gì?, Thế nào?",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Viết được bài văn miêu tả cây cối (cây bóng mát).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Mùa hoa phố Hội",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Mùa hoa phố Hội.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Mùa hoa phố Hội",
+          "knowledge": [
+            {
+              "name": "Xếp được cụm từ “Phố cổ Hội An”; nói được câu về phố cổ Hội An; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh hoạ và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Bức tranh buổi sáng ở phố cổ Hội An tuyệt đẹp với sắc màu của muôn loài hoa. Từ đó, rút ra được ý nghĩa: Ca ngợi…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Bức tranh buổi sáng ở phố cổ Hội An tuyệt đẹp với sắc màu của muôn loài hoa. Từ đó, rút ra được ý nghĩa: Ca ngợi vẻ đẹp thanh bình, bày tỏ tình cảm yêu mến với con người và cảnh vật ở phố cổ Hội An - một địa điểm du lịch nổi tiếng của nước ta.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm hiểu và chia sẻ được thông tin, hình ảnh về phố cổ Hội An theo gợi ý.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Mở rộng vốn từ Cái đẹp",
+          "knowledge": [
+            {
+              "name": "Mở rộng vốn từ theo chủ đề Cái đẹp.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập quan sát, tìm ý cho bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Biết quan sát và tim được ý cho bài văn miêu tả cây cối (cây hoa).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 23",
+      "lessons": [
+        {
+          "name": "Bài 1: Sự tích bánh chưng, bánh giầy",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Sự tích bánh chưng, bánh giầy.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Sự tích bánh chưng, bánh giầy",
+          "knowledge": [
+            {
+              "name": "Hỏi – đáp được về một món bánh thường có vào dịp Tết ở quê em hoặc nơi em ở; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh hoạ và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Truyện nhằm giải thích nguồn gốc của bánh chưng, bánh giầy.…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Truyện nhằm giải thích nguồn gốc của bánh chưng, bánh giầy. Từ đó, rút ra được ý nghĩa: Truyện đề cao tinh thần lao động, đề cao vai trò của nghề nông và thể hiện sự tôn kinh Trời, Đất, tổ tiên của nhân dân ta.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Kể được tên một số loại bánh theo yêu cầu; nói được 1 − 2 câu về loại bánh em thích.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về vị ngữ",
+          "knowledge": [
+            {
+              "name": "Xác định được vị ngữ trong câu; tìm được vị ngữ phù hợp với chủ ngữ cho trước; đặt được câu có vị ngữ theo yêu cầu.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập lập dàn ý cho bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Lập được dàn ý cho bài văn miêu tả cây cối (cây hoa).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Độc đáo Tháp Chăm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Độc đáo Tháp Chăm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Độc đáo Tháp Chăm",
+          "knowledge": [
+            {
+              "name": "Trao đổi được với bạn về đặc điểm nổi bật của công trình kiến trúc trong các bức ảnh; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh hoạ và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Cung cấp thông tin về kiến trúc, ca ngợi vẻ đẹp độc đảo của tháp Chăm Pô Klông Ga-rai, từ đó biết quý trọng, giữ…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Cung cấp thông tin về kiến trúc, ca ngợi vẻ đẹp độc đảo của tháp Chăm Pô Klông Ga-rai, từ đó biết quý trọng, giữ gìn các di tích, các công trình kiến trúc lịch sử.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đố - đáp được về các loại cây trái bằng những từ ngữ chỉ đặc điểm.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Giới thiệu một cảnh đẹp",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được một cảnh đẹp ở quê hương hoặc nơi em ở.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn miêu tả cây cối (trang 46)",
+          "knowledge": [
+            {
+              "name": "Biết rút kinh nghiệm và chỉnh sửa bài văn đã viết; viết lại được một đoạn văn có hình ảnh so sánh hoặc nhân hoá.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 24",
+      "lessons": [
+        {
+          "name": "Bài 3: Dòng sông mặc áo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Dòng sông mặc áo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Dòng sông mặc áo",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được với bạn về một dòng sông; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh hoạ và hoạt động khởi động.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Tác giả miêu tả vẻ đẹp, sự thay đổi của dòng sông vào những thời điểm khác nhau trong ngày. Từ đó, rút ra được…",
+              "requirement": "+ Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa, trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Tác giả miêu tả vẻ đẹp, sự thay đổi của dòng sông vào những thời điểm khác nhau trong ngày. Từ đó, rút ra được ý nghĩa Nói lên tình yêu quê hương của tác giả thông qua việc ca ngợi vẻ đẹp của dòng sông quê hương. Học thuộc lòng được 10 dòng thơ em thích",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Tìm đọc một bài thơ hoặc ca dao viết về chủ điểm “Việt Nam quê hương em”, viết được Nhật ki đọc sách; nói được 1 – 2 câu bảy tỏ tình cảm cảm xúc về con người hoặc cảnh đẹp được nhắc đến trong bài thơ hoặc bài ca dao.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết cùng bạn nói nối tiếp để tả một loài hoa em biết, trong đó có hình ảnh so sánh.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về thành phần chính của câu",
+          "knowledge": [
+            {
+              "name": "Luyện tập về thành phần chính của câu, tìm được từ ngữ để mở rộng chủ ngữ, vị ngữ viết được đoạn văn tả một loại quả em thích và xác định được chủ ngữ, vị ngữ của mỗi câu trong đoạn văn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn cho bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn tả hoa của một cây hoa em thích, trong đoạn văn có hình ảnh so sánh hoặc nhân hoá.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Buổi sáng ở Hòn Gai",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Buổi sáng ở Hòn Gai.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Buổi sáng ở Hòn Gai",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được với bạn những điều thú vị vào buổi sáng ở quê hương hoặc nơi em ở; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh hoạ và hoạt động khởi động.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Sự nhộn nhịp vào buổi sáng ở Hòn Gai, vẻ đẹp lao động của người dân nơi đây. Từ đó, rút ra được ý nghĩa: Ca ngợi…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Sự nhộn nhịp vào buổi sáng ở Hòn Gai, vẻ đẹp lao động của người dân nơi đây. Từ đó, rút ra được ý nghĩa: Ca ngợi vẻ đẹp vào buổi sáng, không khi lao động nhộn nhịp, từ đó nói lên tình cảm của tác giả dành cho Hòn Gai.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được tên và từ chỉ đặc điểm tương ứng của 2 – 3 loài tôm, cá có trong bài “Buổi sáng ở Hòn Gai ”.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Câu chủ đề",
+          "knowledge": [
+            {
+              "name": "Nhận diện được câu chủ đề, viết được đoạn văn từ câu chủ đề cho trước.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết bài văn miêu tả cây cối",
+          "knowledge": [
+            {
+              "name": "Viết được bài văn miêu tả cây cối (cây hoa), có hình ảnh so sánh hoặc nhân hoá.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 25",
+      "lessons": [
+        {
+          "name": "Bài 5: Hoa cúc áo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Hoa cúc áo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Hoa cúc áo",
+          "knowledge": [
+            {
+              "name": "Trao đổi được với bạn về tên gọi của các loài hoa trong các bức ảnh; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh hoạ và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Sự xuất hiện của cô các ảo khiến khung cảnh, con người ở xó…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Sự xuất hiện của cô các ảo khiến khung cảnh, con người ở xóm Bờ Giậu trở nên tươi mới, vui vẻ hơn . Từ đó, rút ra được ý nghĩa: Ca ngợi cuộc sống bình dị, vui vẻ, lạc quan, chan chứa tình cảm ở xóm Bờ Giậu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải được ô chữ Xinh tươi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về câu chủ đề",
+          "knowledge": [
+            {
+              "name": "Chọn, tìm được câu chủ đề phù hợp với đoạn văn; viết được đoạn văn tả một loài hoa em thích, trong đó có câu chủ đề.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn nêu tình cảm, cảm xúc (trang 58, 59)",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được tình cảm, cảm xúc của em về một nhân vật trong câu chuyện hoặc bài thơ đã nghe, đã đọc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Một kì quan thế giới",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Một kì quan thế giới.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Một kì quan thế giới",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được một cảnh vật là niềm tự hào của người dân Việt Nam; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh hoạ và hoạt động khởi động.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa. Hiểu được nội dung của bài đọc: Giới thiệu sự kì vĩ và vẻ đẹp của hang Sơn Đoòng – báu vật thiên nhiên ban tặng và là niềm tự hào của Việt Nam.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc được thơ, ca dao về danh lam thắng cảnh, quê hương đất nước.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Nói về một việc làm góp phần bảo vệ môi trường",
+          "knowledge": [
+            {
+              "name": "Nói được một việc làm góp phần bảo vệ môi trường.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn nêu tình cảm, cảm xúc (trang 62, 63)",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn bày tỏ tình cảm, cảm xúc của bản thân về một nhân vật trong câu chuyện hoặc bài thơ đã nghe, đã đọc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 26",
+      "lessons": [
+        {
+          "name": "Bài 7: Chợ Tết",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Chợ Tết.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Chợ Tết",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được những hoạt động thưởng được tổ chức vào dịp tết Nguyên đán ở trưởng hoặc nơi em sống, nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh hoạ và hoạt động khởi động.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Miêu tả bức tranh chợ Tết vùng trung du đầy màu sắc, nhộn nhịp, vui vẻ. Từ đó, rút ra được ý nghĩa: Ca ngợi c…",
+              "requirement": "+ Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Miêu tả bức tranh chợ Tết vùng trung du đầy màu sắc, nhộn nhịp, vui vẻ. Từ đó, rút ra được ý nghĩa: Ca ngợi cuộc sống ẩm no, bình yên, hạnh phúc, vui vẻ của người dân quê thông qua cảnh chợ Tết . Học thuộc lòng được đoạn từ đầu đến “bên yếm mẹ”.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Tìm đọc được bài văn viết về cuộc sống, sinh hoạt, con người, vẻ đẹp quê hương, đất nước, viết được Nhật kỉ đọc sách và chia sẻ được với bạn những điều em biết thêm về đất nước, con người Việt Nam sau khi đọc bài văn",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đóng vai và giới thiệu được một vài nét đẹp của chợ quê.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Dấu gạch ngang",
+          "knowledge": [
+            {
+              "name": "Nhận diện và biết cách sử dụng dấu gạch ngang.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn miêu tả cây cối (trang 67)",
+          "knowledge": [
+            {
+              "name": "Biết rút kinh nghiệm và chỉnh sửa bài văn đã viết.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Về lại Gò Công",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Về lại Gò Công.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Về lại Gò Công",
+          "knowledge": [
+            {
+              "name": "Hỏi – đáp được về cảnh vật trong các bức ảnh; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh hoạ và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Miêu tả vẻ đẹp của cửa biển Gò Công và rừng đước, rừng tràm. Từ đó, rút ra được ý nghĩa: Tình cảm và niềm tự hào…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Miêu tả vẻ đẹp của cửa biển Gò Công và rừng đước, rừng tràm. Từ đó, rút ra được ý nghĩa: Tình cảm và niềm tự hào của tác giả dành cho vùng đất và người dân nơi cửa biển Gò Công, tỉnh Cà Mau.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đồi đắp tình yêu quê hương, đất nước.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Mở rộng vốn từ quê hương",
+          "knowledge": [
+            {
+              "name": "Mở rộng vốn từ về Quê hương.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết hướng dẫn làm hoặc sử dụng một sản phẩm",
+          "knowledge": [
+            {
+              "name": "Viết được hướng dẫn làm hoặc sử dụng một sản phẩm.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sáng tác được 4 – 6 dòng thơ hoặc viết được 2 – 3 câu văn về một cảnh đẹp.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 27",
+      "lessons": [
+        {
+          "name": "Tuần 27",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tuần 27.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 28",
+      "lessons": [
+        {
+          "name": "Bài 1: Cậu bé gặt gió",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Cậu bé gặt gió.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cậu bé gặt gió",
+          "knowledge": [
+            {
+              "name": "Sắp xếp và xác định được ý nghĩa của câu tục ngữ “Đi một ngày đàng, học một sàng khôn”; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh họa và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Bằng sự chăm chỉ học tập và nỗ lực vượt qua khó khăn, Uy-li-am Cam-goam-ba đã thực hiện được ước mơ chế tạo chiế…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Bằng sự chăm chỉ học tập và nỗ lực vượt qua khó khăn, Uy-li-am Cam-goam-ba đã thực hiện được ước mơ chế tạo chiếc cối xay gió, giúp ích cho gia đình và quê hương của cậu. Từ đó, rút ra được ý nghĩa: Chăm chỉ học tập, nỗ lực không ngừng không chỉ giúp bản thân đạt được ước mơ mà còn đem lại những điều tốt đẹp cho những người xung quanh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Kể lại được câu chuyện “Cậu bé gặt gió” và bày tỏ được suy nghĩ, cảm xúc về nhân vật trong truyện.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Dấu ngoặc kép",
+          "knowledge": [
+            {
+              "name": "Nhận diện và biết cách sử dụng dấu ngoặc kép.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Bài văn miêu tả con vật",
+          "knowledge": [
+            {
+              "name": "Nhận diện được bài văn miêu tả con vật; viết được câu tả hình dáng hoặc hoạt động, thói quen của con vật, trong câu có hình ảnh so sánh hoặc nhân hóa.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Kì lạ thế giới thực vật ở Nam Mỹ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Kì lạ thế giới thực vật ở Nam Mỹ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Kì lạ thế giới thực vật ở Nam Mỹ",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được về một loài cây có những đặc điểm thú vị; nêu được phỏng đoán về nội dung bài đọc qua tên bài và hoạt động khởi động.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Ở Nam Mỹ có những loài cây, loài hoa rất đặc biệt về hình dáng, màu sắc, thời gian sinh trưởng,…",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Nói về vai trò của cây xanh",
+          "knowledge": [
+            {
+              "name": "Nói được vai trò của cây xanh và biết kêu gọi mọi người trồng, chăm sóc cây xanh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Quan sát, tìm ý cho bài văn miêu tả con vật",
+          "knowledge": [
+            {
+              "name": "Biết quan sát và tìm ý cho bài văn miêu tả con vật (con vật nuôi trong nhà).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải được ô chữ Hoa lá ; nói được về hình dáng, màu sắc của một loài hoa có trong ô chữ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 29",
+      "lessons": [
+        {
+          "name": "Bài 3: Từ Cu-ba",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Từ Cu-ba.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Từ Cu-ba",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được với bạn về vẻ đẹp của một bãi biển hoặc hòn đảo mà em biết; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh họa và hoạt động khởi động.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Đất nước Cu-ba tươi đẹp, thơ mộng và gần gũi đã để lại trong nhà thơ biết bao cảm xúc. Từ đó, rút ra được ý ngh…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Đất nước Cu-ba tươi đẹp, thơ mộng và gần gũi đã để lại trong nhà thơ biết bao cảm xúc. Từ đó, rút ra được ý nghĩa: Ca ngợi vẻ đẹp thiên nhiên trù phú của Cu-ba, lòng yêu quý đất nước Cu-ba và yêu quê hương của tác giả . Học thuộc lòng được ba khổ thơ em thích.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm đọc được một truyện hoặc một đoạn kịch viết về tình bạn giữa thiếu nhi các nước hoặc khám phá thế giới,…; viết được Nhật kí đọc sách; biết kể phân vai hoặc dựng được hoạt cảnh đơn giản dựa vào truyện hoặc đoạn kịch đã đọc; chia sẻ được những điều h…",
+              "requirement": "Tìm đọc được một truyện hoặc một đoạn kịch viết về tình bạn giữa thiếu nhi các nước hoặc khám phá thế giới,…; viết được Nhật kí đọc sách; biết kể phân vai hoặc dựng được hoạt cảnh đơn giản dựa vào truyện hoặc đoạn kịch đã đọc; chia sẻ được những điều học được sau khi đọc truyện hoặc đoạn kịch.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nói được 2 – 3 câu về vẻ đẹp của đất nước Cu-ba dựa vào gợi ý.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Dấu ngoặc đơn",
+          "knowledge": [
+            {
+              "name": "Nhận diện và biết cách sử dụng dấu ngoặc đơn.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Lập dàn ý cho bài văn miêu tả con vật",
+          "knowledge": [
+            {
+              "name": "Lập được dàn ý cho bài văn miêu tả con vật (con vật nuôi trong nhà).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thảo nguyên bao la",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Thảo nguyên bao la.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Thảo nguyên bao la",
+          "knowledge": [
+            {
+              "name": "Tìm được từ ngữ tả không gian trong mỗi bức tranh; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh họa và hoạt động khởi động.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Vẻ đẹp của thiên nhiên và cuộc sống trên thảo nguyên bao la . Từ đó, rút ra được ý nghĩa: Ca ngợi vẻ đẹp, sức số…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Vẻ đẹp của thiên nhiên và cuộc sống trên thảo nguyên bao la . Từ đó, rút ra được ý nghĩa: Ca ngợi vẻ đẹp, sức sống của thảo nguyên vào mùa xuân.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sưu tầm và nói được 1 – 2 câu về cảnh vật trong tranh, ảnh về thảo nguyên.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về dấu câu",
+          "knowledge": [
+            {
+              "name": "Luyện tập sử dụng dấu gạch ngang, dấu ngoặc kép, dấu ngoặc đơn trong câu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn văn cho bài văn miêu tả con vật",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn tả đặc điểm nổi bật về hình dáng của con vật nuôi trong nhà.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sưu tầm và nói được 1 – 2 câu về cảnh vật trong tranh, ảnh về thảo nguyên.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 30",
+      "lessons": [
+        {
+          "name": "Bài 5: Biển và rừng cây dưới lòng đất",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Biển và rừng cây dưới lòng đất.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Biển và rừng cây dưới lòng đất",
+          "knowledge": [
+            {
+              "name": "Trao đổi được với bạn những điều quan sát được trong bức tranh của bài đọc; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh họa và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Trong chuyến thám hiểm dưới lòng đất cùng chú Brốc và anh H…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Trong chuyến thám hiểm dưới lòng đất cùng chú Brốc và anh Han, Éc-xen đã khám phá được những điều rất kì lạ ở biển và rừng cây. Từ đó, rút ra được ý nghĩa: Thế giới tự nhiên luôn chứa đựng nhiều điều kì lạ, bí ẩn.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Trạng ngữ",
+          "knowledge": [
+            {
+              "name": "Nhận diện và biết cách sử dụng trạng ngữ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn cho bài văn miêu tả con vật (trang 98)",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn tả hoạt động hoặc thói quen của con vật nuôi trong nhà, có sử dụng hình ảnh nhân hóa.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tìm từ và nói được câu tả tiếng kêu của con vật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Một biểu tượng của Ô-xtrây-li-a",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Một biểu tượng của Ô-xtrây-li-a.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Một biểu tượng của Ô-xtrây-li-a",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được những điểm thú vị về một công trình kiến trúc mà em biết; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh họa và hoạt động khởi động.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Nhà hát ô-pê-ra là một công trình kiến trúc độc đáo, có giá trị văn hóa và được coi là biểu tượng của đất nước Ô…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Nhà hát ô-pê-ra là một công trình kiến trúc độc đáo, có giá trị văn hóa và được coi là biểu tượng của đất nước Ô-xtrây-li-a.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Giới thiệu về một công trình kiến trúc",
+          "knowledge": [
+            {
+              "name": "Giới thiệu được về một công trình kiến trúc.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết đoạn mở bài và đoạn kết bài cho bài văn miêu tả con vật",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn mở bài và đoạn kết bài cho bài văn miêu tả con vật (con vật nuôi trong nhà).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đoán được tên con vật dựa vào hình vẽ hoặc hoạt động; nói được 1 – 2 câu về con vật đã đoán được tên.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 31",
+      "lessons": [
+        {
+          "name": "Bài 7: Rừng mơ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Rừng mơ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Rừng mơ",
+          "knowledge": [
+            {
+              "name": "Nói được về một địa điểm du lịch ở Việt Nam thu hút nhiều khách nước ngoài; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh họa và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Vẻ đẹp lung linh, quyến rũ của rừng mơ vào mùa xuân làm say lòng bao du khách gần xa . Từ đó, rút ra được ý ngh…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Vẻ đẹp lung linh, quyến rũ của rừng mơ vào mùa xuân làm say lòng bao du khách gần xa . Từ đó, rút ra được ý nghĩa: Ca ngợi vẻ đẹp của quê hương, đất nước .",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Trạng ngữ chỉ thời gian, nơi chốn",
+          "knowledge": [
+            {
+              "name": "Nhận diện và biết cách sử dụng trạng ngữ chỉ thời gian, nơi chốn.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết bài văn tả một con vật nuôi trong nhà",
+          "knowledge": [
+            {
+              "name": "Viết được bài văn miêu tả con vật (con vật nuôi trong nhà).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đóng vai, giới thiệu được một cảnh đẹp ở quê hương Việt Nam với du khách nước ngoài.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Kì diệu Ma-rốc",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Kì diệu Ma-rốc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Kì diệu Ma-rốc",
+          "knowledge": [
+            {
+              "name": "Nói được những điều đã biết về sa mạc; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh họa và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Sa mạc mênh mông, khổng lồ ở Ma-rốc không chỉ có nắng, gió và những bãi cát nóng bỏng trải dài đến vô tận, mà cò…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Sa mạc mênh mông, khổng lồ ở Ma-rốc không chỉ có nắng, gió và những bãi cát nóng bỏng trải dài đến vô tận, mà còn chứa đựng nhiều điều vô cùng kì diệu. Từ đó, rút ra được ý nghĩa: Ở nơi tưởng chừng như khô cằn, khắc nghiệt nhất vẫn có những nét đẹp, những điều kì diệu.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Mở rộng vốn từ Du lịch",
+          "knowledge": [
+            {
+              "name": "Mở rộng vốn từ theo chủ đề Du lịch .",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập quan sát, tìm ý cho bài văn miêu tả con vật",
+          "knowledge": [
+            {
+              "name": "Biết quan sát và tìm được ý cho bài văn miêu tả con vật (con vật sống trong môi trường tự nhiên).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Kể được tên một số loài vật được đặt dựa vào: hình dáng, màu sắc; tiếng kêu; cách kiếm mồi.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 32",
+      "lessons": [
+        {
+          "name": "Bài 1: Cá heo ở biển Trường Sa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Cá heo ở biển Trường Sa.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Cá heo ở biển Trường Sa",
+          "knowledge": [
+            {
+              "name": "Chia sẻ điều em biết về một loài vật sống ở biển dựa vào gợi ý; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh họa và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Cá heo rất gần gũi và biết cách thể hiện tình cảm với con n…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; phân biệt được lời nhân vật và lời người dẫn chuyện; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Cá heo rất gần gũi và biết cách thể hiện tình cảm với con người. Từ đó, rút ra được ý nghĩa: Mối quan hệ gắn bó giữa con người với thiên nhiên.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận diện và biết sử dụng trạng ngữ chỉ mục đích, nguyên nhân.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Lập được dàn ý cho bài văn miêu tả con vật (con vật sống trong môi trường tự nhiên).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Viết và trang trí được thông điệp bảo vệ động vật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Trạng ngữ chỉ mục đích, nguyên nhân",
+          "knowledge": [
+            {
+              "name": "Nhận diện và biết sử dụng trạng ngữ chỉ mục đích, nguyên nhân.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập lập dàn ý cho bài văn miêu tả con vật",
+          "knowledge": [
+            {
+              "name": "Lập được dàn ý cho bài văn miêu tả con vật (con vật sống trong môi trường tự nhiên).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Viết và trang trí được thông điệp bảo vệ động vật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Vòng tay bè bạn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Vòng tay bè bạn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Vòng tay bè bạn",
+          "knowledge": [
+            {
+              "name": "Cùng bạn hỏi đáp được về tình cảm, cảm xúc khi tham gia một hoạt động dành cho thiếu nhi; nêu được phỏng đoán về nội dung bài đọc qua tên bài và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Ca ngợi mối quan hệ hữu nghị truyền thống của nhân dân ba nước Việt Nam – Lào – Cam-pu-chia thông qua Liên hoan…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Ca ngợi mối quan hệ hữu nghị truyền thống của nhân dân ba nước Việt Nam – Lào – Cam-pu-chia thông qua Liên hoan Thiếu nhi ba nước.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Tranh luận theo chủ đề Thời gian là vốn quý",
+          "knowledge": [
+            {
+              "name": "Tranh luận được theo chủ đề Thời gian là vốn quý.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn miêu tả con vật (trang 117)",
+          "knowledge": [
+            {
+              "name": "Biết rút kinh nghiệm và chỉnh sửa bài văn đã viết.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết bày tỏ suy nghĩ, cảm xúc của em sau khi đọc đoạn lời bài hát.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 33",
+      "lessons": [
+        {
+          "name": "Bài 3: Nàng tiên Ốc",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Nàng tiên Ốc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Nàng tiên Ốc",
+          "knowledge": [
+            {
+              "name": "Sắp xếp được các từ thành câu tục ngữ “Ở hiền gặp lành”; nêu được ý nghĩa của câu tục ngữ; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh họa và hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Bài thơ là câu chuyện kể về cuộc gặp gỡ giữa bà lão và nàng tiên Ốc . Từ đó, rút ra được ý nghĩa: Khuyên chúng…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng nhịp thơ, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Bài thơ là câu chuyện kể về cuộc gặp gỡ giữa bà lão và nàng tiên Ốc . Từ đó, rút ra được ý nghĩa: Khuyên chúng ta sống nhân hậu, biết giúp đỡ mọi người. Những người giàu lòng yêu thương, sống nhân hậu sẽ gặp được nhiều điều tốt đẹp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tìm đọc được một bài thơ hoặc đoạn lời bài hát viết về tình cảm, sự gắn bó với thiên nhiên, tình cảm với con người; viết được Nhật kí đọc sách ; chia sẻ được với bạn tình cảm, suy nghĩ của em sau khi đọc bài thơ hoặc đoạn lời bài hát.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Trạng ngữ chỉ phương tiện",
+          "knowledge": [
+            {
+              "name": "Nhận diện và biết cách sử dụng trạng ngữ chỉ phương tiện.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết đoạn văn cho bài văn miêu tả con vật (trang 120, 121)",
+          "knowledge": [
+            {
+              "name": "Viết được đoạn văn tả hoạt động hoặc thói quen của con vật sống trong môi trường tự nhiên mà em thích.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Kể lại được câu chuyện “Nàng tiên Ốc” bằng lời của em.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Nghe hạt dẻ hát",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Nghe hạt dẻ hát.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Nghe hạt dẻ hát",
+          "knowledge": [
+            {
+              "name": "Chia sẻ được với bạn những hình ảnh và âm thanh có trong một khu vườn hoặc khu rừng; nêu được phỏng đoán về nội dung bài đọc qua tên bài, tranh minh họa và hoạt động khởi động.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Ca ngợi vẻ đẹp và những điều tuyệt vời ở khu rừng dẻ. Từ đó, rút ra được ý nghĩa: Thể hiện tình cảm, niềm tự hào…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Ca ngợi vẻ đẹp và những điều tuyệt vời ở khu rừng dẻ. Từ đó, rút ra được ý nghĩa: Thể hiện tình cảm, niềm tự hào của tác giả đối với rừng dẻ quê hương.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Luyện tập về trạng ngữ",
+          "knowledge": [
+            {
+              "name": "Luyện tập nhận diện và sử dụng trạng ngữ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Luyện tập viết bài văn miêu tả con vật",
+          "knowledge": [
+            {
+              "name": "Viết được bài văn miêu tả con vật (con vật sống trong môi trường tự nhiên).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tìm được từ ngữ gợi tả âm thanh; nói được 1 – 2 câu về âm thanh em thích.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 34",
+      "lessons": [
+        {
+          "name": "Bài 5: Quà tặng của chim non",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Quà tặng của chim non.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Quà tặng của chim non",
+          "knowledge": [
+            {
+              "name": "Giải được câu đố và chia sẻ được với bạn về loài chim được nhắc đến trong câu đố; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài và tranh minh họa.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Cuộc dạo chơi trong khu rừng là món quà chim non đền ơn cho bạn nhỏ giàu lòng nhân ái. Từ đó, rút ra được ý nghĩ…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: Cuộc dạo chơi trong khu rừng là món quà chim non đền ơn cho bạn nhỏ giàu lòng nhân ái. Từ đó, rút ra được ý nghĩa: Ca ngợi lòng nhân ái của bạn nhỏ, giúp chim non chữa lành vết thương, cũng như ca ngợi chú chim non là con vật biết ơn, tình nghĩa.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Luyện từ và câu: Mở rộng vốn từ Kết nối",
+          "knowledge": [
+            {
+              "name": "Mở rộng vốn từ theo chủ đề Kết nối .",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Viết hướng dẫn thực hiện một công việc",
+          "knowledge": [
+            {
+              "name": "Viết được hướng dẫn thực hiện một công việc.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tìm đọc được một bài vè hoặc đồng dao về các loài chim hoặc các loài cây.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Thành phố nối hai châu lục",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Thành phố nối hai châu lục.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Đọc: Thành phố nối hai châu lục",
+          "knowledge": [
+            {
+              "name": "Nói được 1 – 2 câu về điểm nổi bật của một đất nước mà em biết; nêu được phỏng đoán của bản thân về nội dung bài đọc qua tên bài, hoạt động khởi động.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: I-xtan-bun là thành phố trải dài từ châu Á sang châu Âu, nổi tiếng về sự giao thoa kiến trúc và văn hóa Á – Âu,…",
+              "requirement": "Đọc trôi chảy bài đọc, ngắt nghỉ đúng dấu câu, đúng logic ngữ nghĩa; trả lời được các câu hỏi tìm hiểu bài. Hiểu được nội dung của bài đọc: I-xtan-bun là thành phố trải dài từ châu Á sang châu Âu, nổi tiếng về sự giao thoa kiến trúc và văn hóa Á – Âu, sự hài hòa giữa truyền thống và hiện đại.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Nói và nghe: Nghe kể chuyện về một câu chuyện thám hiểm",
+          "knowledge": [
+            {
+              "name": "Nghe – kể được câu chuyện về một chuyến thám hiểm, ghi chép được nội dung chính của câu chuyện và trao đổi với bạn về nội dung của câu chuyện đó.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Viết: Trả bài văn miêu tả con vật (trang 131)",
+          "knowledge": [
+            {
+              "name": "Biết rút kinh nghiệm và chỉnh sửa bài văn đã viết.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải được ô chữ Thú vị ; nói được 1 – 2 câu về một con vật có trong ô chữ vừa hoàn thành.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuần 35",
+      "lessons": [
+        {
+          "name": "Tuần 35",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tuần 35.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

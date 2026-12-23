@@ -1,0 +1,596 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "ngu-van",
+  "grade": 6,
+  "programLabel": "Ngữ văn",
+  "chapters": [
+    {
+      "name": "Bài mở đầu",
+      "lessons": [
+        {
+          "name": "Nội dung sách Ngữ văn 6",
+          "knowledge": [
+            {
+              "name": "Nội dung sách Ngữ văn 6",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Cấu trúc của sách Ngữ văn 6",
+          "knowledge": [
+            {
+              "name": "Cấu trúc của sách Ngữ văn 6",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 1: Truyện",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn",
+          "knowledge": []
+        },
+        {
+          "name": "Thánh Gióng",
+          "knowledge": [
+            {
+              "name": "Thánh Gióng",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thạch Sanh",
+          "knowledge": [
+            {
+              "name": "Thạch Sanh",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Sự tích Hồ Gươm",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Sự tích Hồ Gươm",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn kể lại một truyện truyền thuyết hoặc cổ tích",
+          "knowledge": [
+            {
+              "name": "Viết bài văn kể lại một truyện truyền thuyết hoặc cổ tích",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Kể lại một truyện truyền thuyết hoặc cổ tích",
+          "knowledge": [
+            {
+              "name": "Kể lại một truyện truyền thuyết hoặc cổ tích",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Em bé thông minh",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá: Em bé thông minh",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 2: Thơ",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn",
+          "knowledge": []
+        },
+        {
+          "name": "À ơi tay mẹ",
+          "knowledge": [
+            {
+              "name": "À ơi tay mẹ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Về thăm mẹ",
+          "knowledge": [
+            {
+              "name": "Về thăm mẹ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Ca dao Việt Nam",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Ca dao Việt Nam",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tập làm thơ lục bát",
+          "knowledge": [
+            {
+              "name": "Tập làm thơ lục bát",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Kể lại một trải nghiệm đáng nhớ",
+          "knowledge": [
+            {
+              "name": "Kể lại một trải nghiệm đáng nhớ",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Những điều bố yêu",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá: Những điều bố yêu",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 3: Kí",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn",
+          "knowledge": []
+        },
+        {
+          "name": "Trong lòng mẹ",
+          "knowledge": [
+            {
+              "name": "Trong lòng mẹ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Đồng Tháp Mười mùa nước nổi",
+          "knowledge": [
+            {
+              "name": "Đồng Tháp Mười mùa nước nổi",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Thời thơ ấu của Hon-đa",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Thời thơ ấu của Hon-đa",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn kể về một kỉ niệm của bản thân",
+          "knowledge": [
+            {
+              "name": "Viết bài văn kể về một kỉ niệm của bản thân",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Kể lại một kỉ niệm của bản thân",
+          "knowledge": [
+            {
+              "name": "Kể lại một kỉ niệm của bản thân",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Thẳm sâu Hồng Ngài",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá: Thẳm sâu Hồng Ngài",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 4: Văn bản nghị luận",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn",
+          "knowledge": []
+        },
+        {
+          "name": "Nguyên Hồng – nhà văn của những người cùng khổ",
+          "knowledge": [
+            {
+              "name": "Nguyên Hồng – nhà văn của những người cùng khổ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Vẻ đẹp của một bài ca dao",
+          "knowledge": [
+            {
+              "name": "Vẻ đẹp của một bài ca dao",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Thánh Gióng – tượng đài vĩnh cửu của lòng yêu nước",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Thánh Gióng – tượng đài vĩnh cửu của lòng yêu nước",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết đoạn văn nêu cảm nghĩ về bài thơ lục bát",
+          "knowledge": [
+            {
+              "name": "Viết đoạn văn nêu cảm nghĩ về bài thơ lục bát",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Trình bày ý kiến về một vấn đề",
+          "knowledge": [
+            {
+              "name": "Trình bày ý kiến về một vấn đề",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tự đánh giá: Con cò trong ca dao",
+          "knowledge": [
+            {
+              "name": "Tự đánh giá: Con cò trong ca dao",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 1 – Bài 5: Văn bản thông tin",
+      "lessons": [
+        {
+          "name": "Kiến thức ngữ văn",
+          "knowledge": []
+        },
+        {
+          "name": "Hồ Chí Minh và Tuyên ngôn Độc lập",
+          "knowledge": [
+            {
+              "name": "Hồ Chí Minh và Tuyên ngôn Độc lập",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Diễn biến Chiến dịch Điện Biên Phủ",
+          "knowledge": [
+            {
+              "name": "Diễn biến Chiến dịch Điện Biên Phủ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành đọc hiểu: Giờ Trái Đất",
+          "knowledge": [
+            {
+              "name": "Thực hành đọc hiểu: Giờ Trái Đất",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn thuyết minh thuật lại một sự kiện",
+          "knowledge": [
+            {
+              "name": "Viết bài văn thuyết minh thuật lại một sự kiện",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Trao đổi, thảo luận về ý nghĩa của một sự kiện lịch sử",
+          "knowledge": [
+            {
+              "name": "Trao đổi, thảo luận về ý nghĩa của một sự kiện lịch sử",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối học kì I",
+          "knowledge": [
+            {
+              "name": "Ôn tập cuối học kì I",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 6: Truyện",
+      "lessons": [
+        {
+          "name": "Bài học đường đời đầu tiên",
+          "knowledge": [
+            {
+              "name": "Bài học đường đời đầu tiên",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Ông lão đánh cá và con cá vàng",
+          "knowledge": [
+            {
+              "name": "Ông lão đánh cá và con cá vàng",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt: Cô bé bán diêm",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt: Cô bé bán diêm",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn kể lại một trải nghiệm đáng nhớ",
+          "knowledge": [
+            {
+              "name": "Viết bài văn kể lại một trải nghiệm đáng nhớ",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 7: Thơ",
+      "lessons": [
+        {
+          "name": "Đêm nay Bác không ngủ",
+          "knowledge": [
+            {
+              "name": "Đêm nay Bác không ngủ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Lượm",
+          "knowledge": [
+            {
+              "name": "Lượm",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt: Gấu con chân vòng kiềng",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt: Gấu con chân vòng kiềng",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết đoạn văn ghi lại cảm nghĩ về bài thơ có yếu tố tự sự, miêu tả",
+          "knowledge": [
+            {
+              "name": "Viết đoạn văn ghi lại cảm nghĩ về bài thơ có yếu tố tự sự, miêu tả",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 8: Văn bản nghị luận",
+      "lessons": [
+        {
+          "name": "Vì sao chúng ta phải đối xử thân thiện với động vật?",
+          "knowledge": [
+            {
+              "name": "Vì sao chúng ta phải đối xử thân thiện với động vật?",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Khan hiếm nước ngọt",
+          "knowledge": [
+            {
+              "name": "Khan hiếm nước ngọt",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt: Tại sao nên có vật nuôi trong nhà?",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt: Tại sao nên có vật nuôi trong nhà?",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn trình bày ý kiến về một hiện tượng đời sống",
+          "knowledge": [
+            {
+              "name": "Viết bài văn trình bày ý kiến về một hiện tượng đời sống",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 9: Truyện",
+      "lessons": [
+        {
+          "name": "Bức tranh của em gái tôi",
+          "knowledge": [
+            {
+              "name": "Bức tranh của em gái tôi",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Điều không tính trước",
+          "knowledge": [
+            {
+              "name": "Điều không tính trước",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt: Chích bông ơi!",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt: Chích bông ơi!",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Viết bài văn tả cảnh sinh hoạt",
+          "knowledge": [
+            {
+              "name": "Viết bài văn tả cảnh sinh hoạt",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tập 2 – Bài 10: Văn bản thông tin",
+      "lessons": [
+        {
+          "name": "Phạm Tuyên và ca khúc mừng chiến thắng",
+          "knowledge": [
+            {
+              "name": "Phạm Tuyên và ca khúc mừng chiến thắng",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Điều gì giúp bóng đá Việt Nam chiến thắng?",
+          "knowledge": [
+            {
+              "name": "Điều gì giúp bóng đá Việt Nam chiến thắng?",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành tiếng Việt: Những phát minh tình cờ và bất ngờ",
+          "knowledge": [
+            {
+              "name": "Thực hành tiếng Việt: Những phát minh tình cờ và bất ngờ",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Tóm tắt văn bản thông tin",
+          "knowledge": [
+            {
+              "name": "Tóm tắt văn bản thông tin",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

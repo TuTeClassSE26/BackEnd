@@ -1,0 +1,410 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "dia-ly",
+  "grade": 7,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chương 1: Châu Âu",
+      "lessons": [
+        {
+          "name": "Bài 1: Thiên nhiên châu Âu",
+          "knowledge": [
+            {
+              "name": "Trình bày được vị trí địa lí, hình dạng và kích thước của châu Âu.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được đặc điểm các khu vực địa hình chính của châu Âu; đặc điểm phân hóa khí hậu; xác định được trên bản đồ các sông lớn (Rai-nơ, Đa-nuýp, Vôn-ga); các đới thiên nhiên ở châu Âu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Đặc điểm dân cư, xã hội châu Âu",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm của cơ cấu dân cư, di cư và đô thị hóa ở châu Âu.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Phương thức con người khai thác, sử dụng và bảo vệ thiên nhiên châu Âu",
+          "knowledge": [
+            {
+              "name": "Lựa chọn và trình bày được một vấn đề bảo vệ môi trường ở châu Âu.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Liên minh châu Âu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Liên minh châu Âu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Châu Á",
+      "lessons": [
+        {
+          "name": "Bài 5: Thiên nhiên châu Á",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm vị trí địa lí, hình dạng và kích thước châu Á.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được một trong những đặc điểm thiên nhiên châu Á, ý nghĩa của đặc điểm này đối với việc sử dụng và bảo vệ tự nhiên.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định được trên bản đồ các khu vực địa hình và các khoáng sản chính ở châu Á.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Đặc điểm dân cư, xã hội châu Á",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm dân cư, tôn giáo; sự phân bố dân cư và các đô thị lớn ở châu Á",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Rèn luyện kĩ năng phân tích, khai thác số liệu",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết cách sử dụng bản đồ để xác định sự phân bố dân cư, các đô thị lớn ở châu Á",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Bản đó chính trị châu Á, các khu vực của châu Á",
+          "knowledge": [
+            {
+              "name": "Xác định được trên bản đồ chính trị các khu vực của châu Á.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Trình bày được đặc điểm tự nhiên của một trong các khu vực ở châu Á.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Biết cách sử dụng bản đồ để phân tích các đặc điểm tự nhiên của từng khu vực.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Thực hành tìm hiểu các nền kinh tế lớn và kinh tế mới nổi ở châu Á",
+          "knowledge": [
+            {
+              "name": "Có hiểu biết về các nền kinh tế lớn và kinh tế mới nổi của châu Á: Trung Quốc, Nhật Bản, Hàn Quốc, Xin – ga - po.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết thu thập, xử lí thông tin, số liệu thống kê, bản đồ, biểu đồ của một quốc gia.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Rèn luyện kĩ năng viết và trình bày báo cáo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Châu Phi",
+      "lessons": [
+        {
+          "name": "Bài 9: Thiên nhiên châu Phi",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm vị trí địa lí, hình dạng và kích thước châu Phi.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được một trong những đặc điểm tự nhiên của châu Phi, một trong những vấn đề môi trường trong sử dụng thiên nhiên (ví dụ vấn đề săn bắn và buôn bán động vật hoang dã, lấy ngà voi, sừng tê giác,.. .).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Dân cư, xã hội châu Phi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Dân cư, xã hội châu Phi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Phương thức con người khai thác, sử dụng và bảo vệ thiên nhiên châu Phi",
+          "knowledge": [
+            {
+              "name": "Trình bày được cách thức người dân châu Phi khai thác thiên nhiên ở các mỏi trường khác nhau.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Thực hành sưu tầm tư liệu về Cộng hoà Nam Phi",
+          "knowledge": [
+            {
+              "name": "Sưu tầm được một số tư liệu về sự kiện lịch sử gần đây của Nam Phi",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Châu Mỹ",
+      "lessons": [
+        {
+          "name": "Bài 13: Phát kiến ra châu Mỹ, vị trí địa lí và phạm vi châu Mỹ",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái quát về vị trí địa lí, phạm vi châu Mỹ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được các hệ quả địa lí - lịch sử cua việc Cri-xtô phơ Cô-lôm-bô phát kiến ra châu Mỹ (1492 - 1502).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Xác định được vị trí và phạm vi châu Mỹ trên bản đổ tự nhiên châu Mỹ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Thiên nhiên và dân cư, xã hội Bắc Mỹ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Thiên nhiên và dân cư, xã hội Bắc Mỹ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Phương thức con người khai thác tự nhiên bền vững, một số trung tâm kinh tế của Bắc Mỹ",
+          "knowledge": [
+            {
+              "name": "Phương thức khai thác tự nhiên theo hướng bền vững ở Bắc Mỹ.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "+ Khai thác tài nguyên đất",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "+ khai thác tài nguyên nước",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "+ Khai thác tài nguyên khoáng sản",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+Khai thác các tài nguyên khác",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Xác định được trên bản đồ mội số trung tầm kinh tế quan trọng ở Bắc Mỹ.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Thiên nhiên Trung và Nam Mỹ",
+          "knowledge": [
+            {
+              "name": "Trình bày được sự phân hóa tự nhiên theo chiều đông – tây , theo chiều bắc – nam và theo chiều cao (trên dãy An-đét)",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Trình bày được đặc điểm của rừng nhiệt đới A-ma-dôn.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Đặc điểm dân cư Trung và Nam Mỹ, văn đề đô thị hoá, văn hoá Mỹ Latinh",
+          "knowledge": [
+            {
+              "name": "Trình bày đặc điểm, nguồn gốc dân cư Trung và Nam Mỹ, vấn đề đô thị hóa, văn hóa Mỹ Latinh.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Vấn đề khai thác, sử dụng và bảo vệ rừng A-ma-dôn",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điếm của rừng nhiệt đới A-ma-dôn.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Phân tích được vấn đề khai thác, sử dụng và bảo vệ thiên nhiên thông qua trường hợp rừng A-ma-dôn.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Châu Đại Dương",
+      "lessons": [
+        {
+          "name": "Bài 19: Thiên nhiên châu Đại Dương",
+          "knowledge": [
+            {
+              "name": "Xác định được các bộ phận của Châu Đại Dương; vị trí địa lí, hình dạng và kích thước lục địa Ô-xtrây-li-a.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân tích được đặc điểm khí hậu, những nét đặc sắc của tài nguyên sinh vật ở Ô-xtrây-li-a.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Dân cư, xã hội Ô-xtrây-li-a",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm dân cư Ô-xtrây-li-a.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được được một số vấn đề về lịch sử và văn hoá độc đáo của Ô-xtrây-li-a.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Phương thức con người khai thác, sử dụng và bảo vệ thiên nhiên ở Ô-xtrây-li-a",
+          "knowledge": [
+            {
+              "name": "Phân tích được phương thức con người khai thác, sử dụng và bảo vệ thiên nhiên ở",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Ô xtrây –li-a.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Châu Nam Cực",
+      "lessons": [
+        {
+          "name": "Bài 22: Vị trí địa lí, lịch sự khám phá và nghiên cứu châu Nam Cực",
+          "knowledge": [
+            {
+              "name": "Xác định được đặc điểm vị trí địa lí của châu Nam Cực.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được lịch sử khám phá và nghiên cứu Châu Nam Cực.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Thiên nhiên châu Nam Cực",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm thiên nhiên nổi bật của châu Nam Cực: địa hình, khí hậu, sinh vật.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được kịch bản về sự thay đổi của thiên nhiên châu Nam Cực khi có biến đổi khí hậu toàn cầu.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề chung Lịch Sử và Địa Lí 7 Chân trời sáng tạo",
+      "lessons": [
+        {
+          "name": "Chủ đề chung Lịch Sử và Địa Lí 7 Chân trời sáng tạo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề chung Lịch Sử và Địa Lí 7 Chân trời sáng tạo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề chung 1: Các cuộc đại phát kiến địa lí thế kỉ XV – XVI",
+      "lessons": [
+        {
+          "name": "Chủ đề chung 1: Các cuộc đại phát kiến địa lí thế kỉ XV – XVI",
+          "knowledge": [
+            {
+              "name": "Giải thích được nguyên nhân và những yếu tố tác động đến các cuộc đại phát kiến địa lí.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được các cuộc đại phát kiến địa lí: C. Cô-lôm-bô tìm ra châu Mĩ (1942 – 1502), cuộc thám hiểm của Ph. Ma-gien-lăng vòng quanh Trái Đất (1519 – 1522).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được những tác động của các cuộc đại phát kiến địa lí đối với tiến trình lịch sử.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề chung 2: Đô thị: Lịch Sử và hiện tại",
+      "lessons": [
+        {
+          "name": "Chủ đề chung 2: Đô thị: Lịch Sử và hiện tại",
+          "knowledge": [
+            {
+              "name": "Phân tích được các điều kiện địa lí và lịch sử góp phần hình thành và phát triển một đô thị cổ đại và trung đại (qua một số trường hợp cụ thể).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được mối quan hệ giữa đô thị với các nền văn minh cổ đại; vai trò của giới thương nhân với sự phát triển đô thị châu Âu trung đại.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

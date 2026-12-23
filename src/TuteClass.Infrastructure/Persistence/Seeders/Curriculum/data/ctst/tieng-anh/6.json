@@ -1,0 +1,178 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tieng-anh",
+  "grade": 6,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: Home",
+      "lessons": [
+        {
+          "name": "Unit 1 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 1 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 1 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: School",
+      "lessons": [
+        {
+          "name": "Unit 2 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 2 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 2 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Friends",
+      "lessons": [
+        {
+          "name": "Unit 3 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 3 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 3 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: Festivals and free time",
+      "lessons": [
+        {
+          "name": "Unit 4 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 4 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 4 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Around town",
+      "lessons": [
+        {
+          "name": "Unit 5 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 5 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 5 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Community services",
+      "lessons": [
+        {
+          "name": "Unit 6 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 6 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 6 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Movies",
+      "lessons": [
+        {
+          "name": "Unit 7 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 7 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 7 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: The world around us",
+      "lessons": [
+        {
+          "name": "Unit 8 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 8 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 8 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: Houses in the future",
+      "lessons": [
+        {
+          "name": "Unit 9 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 9 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 9 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: Cities around the world",
+      "lessons": [
+        {
+          "name": "Unit 10 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 10 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 10 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "sinh-hoc",
+  "grade": 12,
+  "programLabel": "Sinh học",
+  "chapters": [
+    {
+      "name": "Chương 1: Di truyền phân tử và di truyền nhiễm sắc thể",
+      "lessons": [
+        {
+          "name": "Bài 1: Gene và cơ chế truyền thông tin di truyền",
+          "knowledge": [
+            {
+              "name": "Dựa vào cấu trúc hóa học của phân tử DNA, trình bày được chức năng của DNA. Nêu được ý nghĩa của các kết cặp đặc hiệu A – T và G – C.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Phân tích được cơ chế tái bản của DNA là một quá trình tự sao thông tin di truyền từ tế bào mẹ sang tế bào con hay từ thế hệ này sang thế hệ sau.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Nêu được khái niệm và cấu trúc của gene. Phân biệt được các loại gene dựa vào cấu trúc và chức năng.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Phân biệt được các loại RNA. Phân tích được bản chất phiên mã thông tin di truyền là cơ chế tổng hợp RNA dựa trên DNA. Nêu được khái niệm phiên mã ngược và ý nghĩa.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Nêu được khái niệm và các đặc điểm của mã di truyền.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Trình bày được cơ chế tổng hợp protein từ bản sao là RNA có bản chất là quá trình dịch mã.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Vẽ và giải thích được sơ đồ liên kết ba quá trình thể hiện cơ chế di truyền ở cấp độ phân tử là quá trình truyền đạt thông tin di truyền.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thực hành: Tách chiết DNA",
+          "knowledge": [
+            {
+              "name": "Củng cố được kiến thức về DNA.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Tách chiết được DNA.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Điều hoà biểu hiện gene",
+          "knowledge": [
+            {
+              "name": "Trình bày được thí nghiệm operon lactose (lac) của E.coli.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Phân tích được ý nghĩa của điều hòa biểu hiện gene trong tế bào và trong quá trình phát triển cá thể.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Nêu được ứng dụng của điều hòa biểu hiện gene.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Đặt được câu hỏi khác nhau về các vấn đề tìm hiểu trong bài học. Vận dụng kiến thức về điều hòa biểu hiện gene để giải thích các câu hỏi thực tiễn.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Hệ gene, đột biến gene và công nghệ gene",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Hệ gene, đột biến gene và công nghệ gene.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Nhiễm sắc thể và đột biến nhiễm sắc thể",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Nhiễm sắc thể và đột biến nhiễm sắc thể.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Thực hành: Quan sát đột biến nhiễm sắc thể; Tìm hiểu tác hại gây đột biến của một số chất độc",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Thực hành: Quan sát đột biến nhiễm sắc thể; Tìm hiểu tác hại gây đột biến của một số chất độc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Di truyền học Mendel và mở rộng học thuyết Mendel",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 7: Di truyền học Mendel và mở rộng học thuyết Mendel.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Các quy luật di truyền của Morgan và di truyền giới tính",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 8: Các quy luật di truyền của Morgan và di truyền giới tính.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Di truyền gene ngoài nhân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 9: Di truyền gene ngoài nhân.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Tương tác giữa kiểu gene với môi trường và thành tựu chọn giống",
+      "lessons": [
+        {
+          "name": "Bài 10: Mối quan hệ giữa kiểu gene - kiểu hình - môi trường",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 10: Mối quan hệ giữa kiểu gene - kiểu hình - môi trường.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thực hành: Thí nghiệm về thường biển ở cây trồng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 11: Thực hành: Thí nghiệm về thường biển ở cây trồng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Thành tựu chọn, tạo giống bằng phương pháp lai hữu tính",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 12: Thành tựu chọn, tạo giống bằng phương pháp lai hữu tính.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Di truyền quần thể và di truyền học người",
+      "lessons": [
+        {
+          "name": "Bài 13: Di truyền quần thể",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 13: Di truyền quần thể.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Di truyền học người",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 14: Di truyền học người.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Bằng chứng và cơ chế tiến hoá",
+      "lessons": [
+        {
+          "name": "Bài 15: Các bằng chứng tiến hoá",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 15: Các bằng chứng tiến hoá.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 16: Quan niệm của Darwin về chọn lọc tự nhiên và hình thành loài.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Thuyết tiến hoá tổng hợp hiện đại",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 17: Thuyết tiến hoá tổng hợp hiện đại.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 4.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Sự phát sinh và phát triển của sự sống trên Trái Đất",
+      "lessons": [
+        {
+          "name": "Bài 18: Sự phát sinh sự sống",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 18: Sự phát sinh sự sống.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Sự phát triển sự sống",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 19: Sự phát triển sự sống.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 5",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 5.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Môi trường và quần thể sinh vật",
+      "lessons": [
+        {
+          "name": "Bài 20: Môi trường và các nhân tố sinh thái",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 20: Môi trường và các nhân tố sinh thái.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Quần thể sinh vật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 21: Quần thể sinh vật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 22: Thực hành: Xác định một số đặc trưng cơ bản của quần thể sinh vật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 22: Thực hành: Xác định một số đặc trưng cơ bản của quần thể sinh vật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 6",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 6.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Quần xã sinh vật và hệ sinh thái",
+      "lessons": [
+        {
+          "name": "Bài 23: Quần xã sinh vật",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 23: Quần xã sinh vật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Thực hành: Tìm hiểu một số đặc trưng cơ bản của quần xã sinh vật trong tự nhiên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 24: Thực hành: Tìm hiểu một số đặc trưng cơ bản của quần xã sinh vật trong tự nhiên.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 25: Hệ sinh thái",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 25: Hệ sinh thái.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 26: Thực hành: Thiết kế hệ sinh thái",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 26: Thực hành: Thiết kế hệ sinh thái.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 7",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 7.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 8: Sinh thái học phục hồi, bảo tồn và phát triển bền vững",
+      "lessons": [
+        {
+          "name": "Bài 27: Sinh thái học phục hồi và bảo tồn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 27: Sinh thái học phục hồi và bảo tồn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 28: Phát triển bền vững",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 28: Phát triển bền vững.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập Chương 8",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Ôn tập Chương 8.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

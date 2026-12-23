@@ -1,0 +1,52 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "dia-ly",
+  "grade": 5,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Bài 1: Vị trí địa lí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca của Việt Nam",
+      "lessons": [
+        {
+          "name": "Bài 1: Vị trí địa lí, lãnh thổ, đơn vị hành chính, Quốc kì, Quốc huy, Quốc ca của Việt Nam",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí địa lí của Việt Nam trên bản đồ hoặc lược đó.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được ảnh hưởng của vị trí địa lí đối với tự nhiên và hoạt động sản xuất.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được hình dạng lãnh thổ phần đất liền của Việt Nam.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được số lượng đơn vị hành chính của Việt Nam; kế được tên một số tỉnh, thành phố của Việt Nam.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được ý nghĩa của Quốc kì, Quốc huy, Quốc ca của Việt Nam.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bài 4: Dân cư và dân tộc ở Việt Nam",
+      "lessons": [
+        {
+          "name": "Những quốc gia đầu tiên trên lãnh thổ Việt Nam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Những quốc gia đầu tiên trên lãnh thổ Việt Nam.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

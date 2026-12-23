@@ -1,0 +1,756 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "tieng-anh",
+  "grade": 4,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: My friends",
+      "lessons": [
+        {
+          "name": "Unit 1 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: Time and daily routines",
+      "lessons": [
+        {
+          "name": "Unit 2 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: My week",
+      "lessons": [
+        {
+          "name": "Unit 3 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: My birthday party",
+      "lessons": [
+        {
+          "name": "Unit 4 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Things we can do",
+      "lessons": [
+        {
+          "name": "Unit 5 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 1 & Extension activities",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 1 & Extension activities.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Extension activities trang 42",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Extension activities trang 42.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Our school facilities",
+      "lessons": [
+        {
+          "name": "Unit 6 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Our timetable",
+      "lessons": [
+        {
+          "name": "Unit 7 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: My favourite subjects",
+      "lessons": [
+        {
+          "name": "Unit 8 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: Our sports day",
+      "lessons": [
+        {
+          "name": "Unit 9 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: Our summer holidays",
+      "lessons": [
+        {
+          "name": "Unit 10 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 2 & Extension activities",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 2 & Extension activities.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Extension activities trang 76",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Extension activities trang 76.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 11: My home",
+      "lessons": [
+        {
+          "name": "Unit 11 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 12: Jobs",
+      "lessons": [
+        {
+          "name": "Unit 12 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 13: Appearance",
+      "lessons": [
+        {
+          "name": "Unit 13 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 13 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 13 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 13 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 13 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 13 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 14: Daily activities",
+      "lessons": [
+        {
+          "name": "Unit 14 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 14 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 14 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 14 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 14 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 14 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 15: My family's weekends",
+      "lessons": [
+        {
+          "name": "Unit 15 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 15 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 15 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 15 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 15 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 15 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 3 & Extension activities",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 3 & Extension activities.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Extension activities trang 38",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Extension activities trang 38.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 16: Weather",
+      "lessons": [
+        {
+          "name": "Unit 16 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 16 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 16 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 16 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 16 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 16 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 17: In the city",
+      "lessons": [
+        {
+          "name": "Unit 17 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 17 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 17 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 17 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 17 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 17 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 18: At the shopping centre",
+      "lessons": [
+        {
+          "name": "Unit 18 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 18 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 18 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 18 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 18 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 18 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 19: The animal world",
+      "lessons": [
+        {
+          "name": "Unit 19 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 19 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 19 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 19 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 19 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 19 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 20: At summer camp",
+      "lessons": [
+        {
+          "name": "Unit 20 Lesson 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 20 Lesson 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 20 Lesson 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 20 Lesson 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 20 Lesson 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 20 Lesson 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 4 & Extension activities",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 4 & Extension activities.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 4.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Extension activities trang 72",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Extension activities trang 72.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

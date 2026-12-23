@@ -1,0 +1,347 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "dia-ly",
+  "grade": 8,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chương 1: Vị trí địa lí và phạm vi lãnh thổ, địa hình và khoáng sản Việt Nam",
+      "lessons": [
+        {
+          "name": "Giáo án Địa Lí 8 Bài 1: Vị trí và phạm vị lãnh thổ Việt Nam",
+          "knowledge": [
+            {
+              "name": "+ Trình bày được đặc điểm vị trí địa lí Việt Nam.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Phân tích ảnh hưởng của vị trí địa lí, phạm vi lãnh thổ đối với sự hình thành đặc điểm địa lí tự nhiên Việt Nam",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Sử dụng bản đồ vị trí Việt Nam trong khu vực Đông Nam Á để trình bày được đặc điểm vị trí địa lí, phạm vi lãnh thổ Việt Nam.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "+Sử dụng các tranh ảnh liên quan đến tự nhiên Việt Nam để phát hiện kiến thức.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Trả lời các câu hỏi vận dụng liên hệ giữa địa phương nơi em sinh sống và các địa phương khác",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 2: Địa hình Việt Nam",
+          "knowledge": [
+            {
+              "name": "+ Trình bày được một trong những đặc điểm chủ yếu của địa hình Việt Nam.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Trình bày được đặc điểm của các khu vực địa hình đồi núi, địa hìn đồng bằng, địa hình bờ biển và thềm lục địa.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "+ Sử dụng bản đồ để trình bày được đặc điểm địa hình Việt Nam, đặc điểm các khu vực địa hình.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "+ Sử dụng tranh ảnh, sơ đồ, video các tài liệu liên quan phân biệt, nhận diện đặc điểm các dạng địa hình",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Vận dụng kiến thức đã học để tìm hiểu đặc điểm địa hình địa phương nơi em sinh sống và các địa phương khác",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 3: Thực hành: Tìm hiểu về ảnh hưởng của địa hình đối với sự phân hoá tự nhiên và khai thác kinh tế",
+          "knowledge": [
+            {
+              "name": "+ Tìm được ví dụ chứng minh ảnh hưởng của sự phân hóa địa hình đối với sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế ở nước ta.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "+ Sử dụng bản đồ địa hình, tranh ảnh, sơ đồ, video để tìm ví dụ chứng minh ảnh hưởng của sự phân hóa địa hình đối với sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "+ Sử dụng năng lực Internet để tìm các ví dụ về sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Vận dụng kiến thức đã học để làm bài báo báo thực hành",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "+ Chủ động, tích cực thực hiện các nhiệm vụ thực hành tìm các ví dụ chứng minh ảnh hưởng của sự phân hóa địa hình đối với sự phân hóa lãnh thổ tự nhiên và khai thác kinh tế ở nước ta.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            },
+            {
+              "name": "+ Biết đánh giá được kết quả bản thân đạt được sau từng hoạt động trong bài học.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 4: Khoáng sản Việt Nam",
+          "knowledge": [
+            {
+              "name": "Khoáng sản Việt Nam",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Khí hậu và thuỷ văn Việt Nam",
+      "lessons": [
+        {
+          "name": "Giáo án Địa Lí 8 Bài 5: Khí hậu Việt Nam",
+          "knowledge": [
+            {
+              "name": "Khí hậu Việt Nam",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 6: Thực hành: Vẽ và phân tích biểu đồ khí hậu",
+          "knowledge": [
+            {
+              "name": "Thực hành: Vẽ và phân tích biểu đồ khí hậu",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 7: Thuỷ văn Việt Nam",
+          "knowledge": [
+            {
+              "name": "Thuỷ văn Việt Nam",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 8: Tác động của biến đổi khí hậu đối với khí hậu và thuỷ văn Việt Nam",
+          "knowledge": [
+            {
+              "name": "Tác động của biến đổi khí hậu đối với khí hậu và thuỷ văn Việt Nam",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Thổ nhưỡng và sinh vật Việt Nam",
+      "lessons": [
+        {
+          "name": "Giáo án Địa Lí 8 Bài 9: Thổ nhưỡng Việt Nam",
+          "knowledge": [
+            {
+              "name": "+ Chứng minh được tính chất nhiệt đới gió mùa của lớp phủ thổ nhưỡng.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "+ Trình bày được đặc điểm phân bố của ba nhóm đất chính.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "+ Phân tích được đặc điểm và giá trị sử dụng của đất feralit và đất phù sa.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "+ Chứng minh được tính cấp thiết của vấn đề chống thoái hóa đất và nêu được một số giải pháp chống thoái hóa đất.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "+ Phát hiện nội dung kiến thức địa lí từ tranh ảnh, video",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            },
+            {
+              "name": "+ Sơ đồ hóa kiến thức về tính chất nhiệt đới gió mùa của lớp phủ thổ nhưỡng",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "+ Sử dụng bản đồ phân bố các loại đất chính ở Việt Nam để kể tên và trình bày được đặc điểm phân bố của 3 nhóm đất chính ở nước ta.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            },
+            {
+              "name": "+ Tìm được nội dung địa lí trong một đoạn thông tin.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 10: Đặc điểm chung của sinh vật và vấn để bảo tồn đa dạng sinh học ở Việt Nam",
+          "knowledge": [
+            {
+              "name": "+ Chứng minh được sự đa dạng của sinh vật Việt Nam.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "+ Chứng minh được tính cấp thiết của vấn đề bảo tồn đa dạng sinh học ở Việt Nam.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Nêu được một số giải pháp để bảo tồn đa dạng sinh học của Việt Nam",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "+ Phát hiện nội dung kiến thức về đa dạng sinh học và suy giảm đa dạng sinh học từ các bài báo, video GV cung cấp",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "+ Sơ đồ hóa kiến thức, triển lãm ảnh về sự đa dạng sinh học ở Việt Nam.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            },
+            {
+              "name": "+ Sử dụng bản đồ phân bố phân bố sinh vật Việt Nam, xã định được các vườn quốc gia, khu dự trữ sinh quyển, các thảm thực vật…",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Tìm kiếm và thu thập các thông tin về một loài động vật trong sách đỏ Việt Nam hoặc một vườn quốc gia/khu dự trữ sinh quyển để viết báo cáo",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Biển đảo Việt Nam",
+      "lessons": [
+        {
+          "name": "Giáo án Địa Lí 8 Bài 11: Phạm vi Biển Đông: Các vùng biển của Việt Nam ở Biển Đông: Đặc điểm tự nhiên vùng biển đảo Việt Nam",
+          "knowledge": [
+            {
+              "name": "+ Trình bày được phạm vi của biển Đông.",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "+ Trình bày được đặc điểm tự nhiên vùng biển đảo Việt Nam.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "+ Trình bày được các bộ phận của vùng biển của Việt Nam ở biển Đông",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "+ Xác định được trên bản đồ hình 11.1 phạm vi biển Đông, các nước và vùng lãnh thổ có chung biển Đông với Việt Nam",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Xác định được trên bản đồ hình 11.3; 11.4 các mốc xác định đường cơ sở, đường phân chia vịnh Bắc Bộ giữa Việt Nam, Trung Quốc; các đảo lớn của nước ta.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Xác định được trên sơ đồ hình 11.2 khái quát các bộ phận hợp thành vùng biển Việt Nam",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            },
+            {
+              "name": "+ Xác định được trên lược đồ hình 11.5 các dòng biển hoạt động trên biển Đông.",
+              "cognitiveLevel": "Recognize",
+              "index": 11
+            },
+            {
+              "name": "+ Phát hiện được nội dung kiến thức địa lí từ văn bản, tranh ảnh.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Giáo án Địa Lí 8 Bài 12: Môi trường và tài nguyên biển đảo Việt Nam",
+          "knowledge": [
+            {
+              "name": "+ Nêu được đặc điểm môi trường biển đảo và vấn đề bảo vệ môi trường biển đảo Việt Nam",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "+ Trình bày được các tài nguyên biển và thềm lục địa Việt Nam",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "+ Phát hiện được nội dung kiến thức địa lí từ văn bản, tranh ảnh.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "+ Đánh giá được ảnh hưởng của các tài nguyên biển và thềm lục địa đối với sự phát triển kinh tế - xã hội nước ta.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 8
+            },
+            {
+              "name": "+ Xác định được sự phân bố của các tài nguyên khoáng sản, các bãi biển đẹp, các bãi tôm, bãi cá trên bản đồ.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Tìm hiểu các dẫn chứng để chứng minh được môi trường biển đảo nước ta đang bị ô nhiễm; Tìm hiểu về một trong số các nguồn tài nguyên biển đảo nước ta và việc khai thác các tài nguyên này",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề chung Lịch Sử & Địa Lí 8",
+      "lessons": [
+        {
+          "name": "Chủ đề chung Lịch Sử & Địa Lí 8",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề chung Lịch Sử & Địa Lí 8.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

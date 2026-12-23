@@ -1,0 +1,443 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "dia-ly",
+  "grade": 6,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chương 1: Bản đồ - Phương tiện thể hiện bề mặt Trái đất",
+      "lessons": [
+        {
+          "name": "Bài 1 : Hệ thống kinh, vĩ tuyến và tọa độ địa lí",
+          "knowledge": [
+            {
+              "name": "Biết được kinh tuyến, vĩ tuyến, kinh tuyến gốc, vĩ tuyến gốc, các bán cầu và tọa độ",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "địa lí, kinh độ, vĩ độ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Hiểu và phân biệt được sự khác nhau giữa kinh tuyến và vĩ tuyến, giữa kinh độ và",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "kinh tuyến, giữa vĩ độ và vĩ tuyến.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được một số lưới kinh vĩ tuyến của bản đồ thế giới",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2 : Kí hiệu và chú giải trên một số bản đồ thông dụng",
+          "knowledge": [
+            {
+              "name": "Hiểu được khái niệm bản đồ, các yếu tố cơ bản của bản đổ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được một số lưới kinh, vĩ tuyến của bản đồ thế giới.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được sự cần thiết của bản đồ trong học tập và đời sống",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Tìm đường đi trên bản đồ",
+          "knowledge": [
+            {
+              "name": "Biết xác định hướng trên bản đồ và tính khoảng cách thực tế giữa hai địa điểm trên bản đồ theo tỉ lệ bản đồ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết đọc bản đồ, xác định được vị trí của đối tượng địa lí trên bản đồ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết tìm đường đi trên bản đồ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Lược đồ trí nhớ",
+          "knowledge": [
+            {
+              "name": "Vẽ được lược đồ trí nhớ thể hiện các đối tượng địa lí thân quen đối với học sinh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Trái đất - Hành tinh của hệ mặt trời",
+      "lessons": [
+        {
+          "name": "Bài 5: Vị trí Trái Đất trong hệ Mặt Trời. Hình dạng, kích thước của Trái Đất",
+          "knowledge": [
+            {
+              "name": "Biết được vị trí của Trái Đất trong hệ Mặt Trời: vị trí, tương quan với các hành tỉnh khác,...",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Mô tả được hình dạng, kích thước của Trái Đất.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Chuyển động tự quay quanh trục của Trái Đất và hệ quả",
+          "knowledge": [
+            {
+              "name": "Mô tả được chuyển động tự quay quanh trục của Trái Đất.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được các hệ quả của chuyển động tự quay quanh trục của Trái Đất: ngày đêm luân phiên nhau, giờ trên Trái Đất (giờ địa phương/giờ khu vực), sự lệch hướng chuyển động của vật thể theo chiều kinh tuyến",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "So sánh được giờ của hai địa điểm trên Trái Đất.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được sự lệch hướng chuyển động của vật thể theo chiều kinh tuyến",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Chuyển động quanh Mặt Trời của Trái Đất và hệ quả",
+          "knowledge": [
+            {
+              "name": "Mô tả được chuyển động của Trái Đất quanh Mặt Trời: hướng, thời gian,...",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được hiện tượng mùa: mùa ở các vùng vĩ độ và các bán cầu.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được hiện tượng ngày đêm dài ngắn theo mùa và theo vĩ độ.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Thực hành xác định phương hướng ngoài thực tế",
+          "knowledge": [
+            {
+              "name": "Xác định được phương hướng ngoài thực tế dựa vào la bàn hoặc quan sát các hiện tượng tự nhiên.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Cấu tạo của Trái đất, Vỏ Trái đất",
+      "lessons": [
+        {
+          "name": "Bài 9: Cấu tạo của Trái Đất. Động đất và núi lửa",
+          "knowledge": [
+            {
+              "name": "Trình bày được cấu tạo của Trái Đất",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Xác định được trên lược đồ các mảng kiến tạo lớn, đới tiếp giáp của hai mảng xô vào nhau.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được hiện tượng động đất, núi lửa và nêu được nguyên nhân.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết tìm kiếm thông tin về các thảm họa thiên nhiên do động đất và núi lửa gây ra vào nhau",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Quá trình nội sinh và ngoại sinh. Các dạng địa hình chính. Khoáng sản",
+          "knowledge": [
+            {
+              "name": "Phân biệt được quá trình nội sinh và ngoại sinh.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được tác động đồng thời của quá trình nội sinh và ngoại sinh trong hiện tượng tạo núi.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân biệt được các dạng địa hình chính trên Trái Đất.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Kể được tên một số loại khoáng sản",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thực hành đọc lược đồ địa hình tỉ lệ lớn và lát cắt địa hình đơn giản",
+          "knowledge": [
+            {
+              "name": "Đọc được lược đồ địa hình tỉ lệ lớn và lát cắt địa hình đơn giản",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Khí hậu và biến đổi khí hậu",
+      "lessons": [
+        {
+          "name": "Bài 12: Lớp vỏ khí. Khí áp và gió trên Trái Đất",
+          "knowledge": [
+            {
+              "name": "Hiểu đuợc vai trò của oxy, hơi nước và khí cacbonic trong khí quyển.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được các tầng khí quyển, đặc điểm chính của tầng đối lưu và tầng bình lưu.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Kể được tên và nêu được đặc điểm về nhiệt độ, độ ẩm của một số khối khí.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được sự phân bố các đai khí áp và các loại gió thổi thường xuyên trên Trái Đất.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết cách sử dụng khi áp kế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Thời tiết và khí hậu",
+          "knowledge": [
+            {
+              "name": "Trình bày được sự thay đổi nhiệt độ bề mặt Trái Đất theo vĩ độ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được hiện tượng hình thành mây và mưa.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết sử dụng nhiệt kế và ẩm kế.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân biệt thời tiết và khí hậu.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được khái quát đặc điểm của một đới khí hậu.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Biến đổi khí hậu và ứng phó với biến đổi khí hậu",
+          "knowledge": [
+            {
+              "name": "Nêu được một số biểu hiện của biến đổi khí hậu.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Trình bày được một số biện pháp phòng tránh thiên tai và ứng phó với biến đổi khí hậu 2. Năng lực",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Biết liên hệ thực tế để giải thích các hiện tượng, các vấn đề liên quan đến bài học; Liên hệ với Việt Nam nếu có",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Phân tích mối liên hệ giữa các yếu tố tự nhiên",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Thực hành phân tích biểu đồ nhiệt đồ và lượng mưa",
+          "knowledge": [
+            {
+              "name": "Phân tích được biểu đồ nhiệt độ, lượng mưa.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Xác định đưa cục đặc điểm về nhiệt độ và lượng mưa của một số địa điểm trên bản đồ khí hậu thế giới",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Nước trên trái đất",
+      "lessons": [
+        {
+          "name": "Bài 16: Thủy quyền. Vòng tuần hoàn nước. Nước ngầm, băng hà",
+          "knowledge": [
+            {
+              "name": "Kể tên được các thành phần chủ yếu của thuỷ quyển.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Mô tả được vòng tuần hoàn lớn của nước.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được tầm quan trọng của nước ngầm và băng hà",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Sông và hồ",
+          "knowledge": [
+            {
+              "name": "Mô tả được các bộ phận của một dòng sông lớn, mối quan hệ giữa mùa lũ của sông với các nguồn cấp nước sông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được tầm quan trọng của việc sử dụng tổng hợp nước sông, hồ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Biển và đại dương",
+          "knowledge": [
+            {
+              "name": "Mô tả được các bộ phận của một dòng sông lớn, mối quan hệ giữa mùa lũ của sông với các nguồn cấp nước sông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được tầm quan trọng của việc sử dụng tổng hợp nước sông, hồ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Đất và sinh vật trên Trái đất",
+      "lessons": [
+        {
+          "name": "Bài 19: Lớp đất và các nhân tố hình thành đất. Một số nhóm đất điển hình",
+          "knowledge": [
+            {
+              "name": "Nêu được các tầng đất và các thành phần chính của đất.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được một số nhân tố hình thành đất.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Kể được tên một số nhóm đất điển hình trên thế giới.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được trên bản đồ một số nhóm đất ở vùng nhiệt đới hoặc ở vùng ôn đới.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Sinh vật và sự phân bố các đới thiên nhiên. Rừng nhiệt đới",
+          "knowledge": [
+            {
+              "name": "Nêu được ví dụ về sự đa dạng của thế giới sinh vật ở lục địa và ở đại dương.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được trên bản đồ sự phân bố các đới thiên nhiên trên thế giới.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được đặc điểm của rừng nhiệt đới",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Thực hành tìm hiểu môi trường tự nhiên qua tài liệu và tham quan địa phương",
+          "knowledge": [
+            {
+              "name": "Biết cách tìm hiểu môi trường tự nhiên qua tài liệu và tham quan địa phương.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Con người và thiên nhiên",
+      "lessons": [
+        {
+          "name": "Bài 22: Dân số và phân bố dân cư",
+          "knowledge": [
+            {
+              "name": "Biết được số dàn trên thế giới. Trình bày và giải thích được đặc điểm phân bố dân cư trên thế giới.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc được biểu đồ quy mô dân số thế giới.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Xác định được trên bản đồ một số thành phố đông dân nhất thế giới",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 23: Con người và thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Nêu được các tác động của thiên nhiên lén hoạt động sản xuất và sinh hoạt của con người.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được những tác động chủ yếu của con người tới thiên nhiên Trái Đất",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 24: Thực hành tác động của con người đến thiên nhiên",
+          "knowledge": [
+            {
+              "name": "Biết được mối quan hệ giữa con người và thiên nhiên ở địa phương.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết cách tìm hiểu môi trường tự nhiên qua tài liệu và tham quan địa phương",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

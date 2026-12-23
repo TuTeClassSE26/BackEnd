@@ -4,25 +4,23 @@ namespace TuteClass.Domain.Entities.Schedules;
 
 public class Lesson : SoftDeletableEntity
 {
+    public DateTime? AttendanceOpenedAt { get; set; }
+    public DateTime? AttendanceSavedAt { get; set; }
+    public Guid? AttendanceSavedByUserId { get; set; }
+    public int AttendanceVersion { get; set; }
+    public ICollection<LessonAttendanceStudent> AttendanceStudents { get; set; } = [];
+
     public Guid LessonId { get; set; } = Guid.NewGuid();
 
-    public Guid ClassId { get; set; }
-
-    public Guid? SessionId { get; set; }
+    public Guid SessionId { get; set; }
 
     public string Title { get; set; } = string.Empty;
-
-    public DateTime LessonDate { get; set; }
 
     public string? ContentSummary { get; set; }
 
     public string? TeacherNote { get; set; }
 
-    public string Status { get; set; } = string.Empty;
-
-    public ClassEntity Class { get; set; } = null!;
-
-    public ClassSession? Session { get; set; }
+    public ClassSession Session { get; set; } = null!;
 
     public ICollection<Attendance> Attendances { get; set; } = [];
 

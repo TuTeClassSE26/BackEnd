@@ -1,0 +1,880 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "toan",
+  "grade": 9,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Chương 1: Phương trình và hệ phương trình",
+      "lessons": [
+        {
+          "name": "Bài 1: Phương trình quy về phương trình bậc nhất một ẩn",
+          "knowledge": [
+            {
+              "name": "Giải được phương trình tích và các phương trình có thể đưa được về dạng phương trình tích.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Xác định được điều kiện xác định của phương trình chứa ẩn ở mẫu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải được các phương trình chứa ẩn ở mẫu đơn giản.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Ứng dụng các vào giải quyết các bài toán thực tế liên quan đến giải phương trình tích, phương trình chứa ẩn ở mẫu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Phương trình bậc nhất hai ẩn và hệ hai phương trình bậc nhất hai ẩn",
+          "knowledge": [
+            {
+              "name": "HS nhận biết được khái niệm phương trình bậc nhất hai ẩn, hệ hai phương trình bậc nhất hai ẩn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "HS nhận hận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "HS biểu diễn được tất cả các nghiệm của phương trình bậc nhất hai ẩn trên mặt phẳng tọa độ Oxy.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "HS thực hành giải hệ hai phương trình bậc nhất hai ẩn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "HS ứng dụng cách giải hệ để giải quyết các bài toán thực tế.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Giải hệ hai phương trình bậc nhất hai ẩn",
+          "knowledge": [
+            {
+              "name": "Giải được hệ hai phương trình bậc nhất hai ẩn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tìm được nghiệm của hệ hai phương trình bậc nhất hai ẩn bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với hệ hai phương trình bậc nhất hai ẩn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 1",
+          "knowledge": [
+            {
+              "name": "Giải được phương trình tích và phương trình chứa ẩn ở mẫu quy về phương trình bậc nhất.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được khái niệm phương trình bậc nhất hai ẩn, hệ hai phương trình bậc nhất hai ẩn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được khái niệm nghiệm của hệ hai phương trình bậc nhất hai ẩn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải được hệ hai phương trình bậc nhất hai ẩn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tìm được nghiệm của hệ hai phương trình bậc nhất hai ẩn bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với hệ hai phương trình bậc nhất hai ẩn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Bất đẳng thức. Bất phương trình bậc nhất một ẩn",
+      "lessons": [
+        {
+          "name": "Bài 1: Bất đẳng thức",
+          "knowledge": [
+            {
+              "name": "Nhận biết được thứ tự trên tập hợp các số thực.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được bất đẳng thức và mô tả được một số tính chất cơ bản của bất đẳng thức(tính chất bắc cầu; tính chất liên hệ giữa thứ tự và phép cộng, phép nhân).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Bất phương trình bậc nhất một ẩn",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm bất phương trình bậc nhất một ẩn, nghiệm của bất phương trình bậc nhất một ẩn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải được bất phương trình bậc nhất một ẩn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 2",
+          "knowledge": [
+            {
+              "name": "Nhận biết được thứ tự trên tập hợp các số thực.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được bất đẳng thức và mô tả được một số tính chất cơ bản của bất đẳng thức (tính chất bắc cầu; liên hệ giữa thứ tự và phép cộng, phép nhân).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được khái niệm bất phương trình bậc nhất một ẩn, nghiệm của bất phương trình bậc nhất một ẩn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải được bất phương trình bậc nhất một ẩn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Căn thức",
+      "lessons": [
+        {
+          "name": "Bài 1: Căn bậc hai",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm căn bậc hai của một số thực không âm.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được giá trị (đúng hoặc gần đúng) căn bậc hai của một số hữu tỉ bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được khái niệm căn thức bậc hai của một biểu thức đại số.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Căn bậc ba",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm căn bậc ba của một số thực.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được giá trị (đúng hoặc gần đúng) căn bậc ba của một số hữu tỉ bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được khái niệm căn thức bậc ba của một biểu thức đại số, tính giá trị của căn thức bậc ba tại giá trị của biến.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Tính chất của phép khai phương",
+          "knowledge": [
+            {
+              "name": "Sử dụng các tính chất của phép khai phương (khai phương của một bình phương, một tích hay một thương) để thực hiện biến đổi, tính giá trị, rút gọn biểu thức.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hiện được phép biến đổi đưa thừa số ra ngoài dấu căn và đưa thừa số vào trong dấu căn để rút gọn biểu thức.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Biến đổi đơn giản biểu thức chứa căn thức bậc hai",
+          "knowledge": [
+            {
+              "name": "Thực hiện các biến đổi trục căn thức ở mẫu, khử mẫu của biểu thức lấy căn, rút gọn biểu thức chứa dấu căn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 3",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm về căn bậc hai của số thực không âm, căn bậc ba của một số thực.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được giá trị (đúng hoặc gần đúng) căn bậc hai, căn bậc ba của một số hữu tỉ bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hiện được một số phép tính đơn giản về căn bậc hai của số thực không âm (căn bậc hai của một bình phương, căn bậc hai của một tích, căn bậc hai của một thương, đưa thừa số ra ngoài dấu căn bậc hai, đưa thừa số vào trong dấu căn bậc hai).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 4: Hệ thức lượng trong tam giác vuông",
+      "lessons": [
+        {
+          "name": "Bài 1: Tỉ số lượng giác của góc nhọn",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các giá trị sin, côsin, tang, côtangcủa góc nhọn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được tỉ số lượng giác của các góc nhọn đặc biệt (góc 30 o , 45 o , 60 o ) và của hai góc phụ nhau.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tính được giá trị (đúng hoặc gần đúng) tỉ số lượng giác của góc nhọn bằng máy tính cầm tay và ngược lại, tìm được số đo của góc nhọn khi biết một tỉ số lượng giác của góc đó.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với tỉ số lượng giác của góc nhọn (ví dụ: Tính độ dài đoạn thẳng, độ lớn góc, ...).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Hệ thức giữa cạnh và góc của tam giác vuông",
+          "knowledge": [
+            {
+              "name": "Giải thích được một số hệ thức về cạnh và góc trong tam giác vuông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với hệ thức lượng trong tam giác vuông.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 4",
+          "knowledge": [
+            {
+              "name": "Nhận biết được các tỉ số lượng giác của góc nhọn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được tỉ số lượng giác của các góc nhọn đặc biệt và của hai góc phụ nhau.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tính được giá trị (đúng hoặc gần đúng) tỉ số lượng giác của góc nhọn bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải thích được một số hệ thức về cạnh và góc trong tam giác vuông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với tỉ số lượng giác của góc nhọn và hệ thức lượng trong tam giác vuông như: Tính độ dài đoạn thẳng, độ lớn góc, áp dụng giải tam giác vuông,...",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 5: Đường tròn",
+      "lessons": [
+        {
+          "name": "Bài 1: Đường tròn",
+          "knowledge": [
+            {
+              "name": "Nhận biết được tâm, bán kính, đường kính, dây của đường tròn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được tâm đối xứng, trục đối xứng của đường tròn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "So sánh được độ dài của đường kính và dây.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được ba vị trí tương đối của hai đường tròn (hai đường tròn không giao nhau, hai đường tròn cắt nhau, hai đường tròn tiếp xúc nhau).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tiếp tuyến của đường tròn",
+          "knowledge": [
+            {
+              "name": "Mô tả được ba vị trí tương đối của đường thẳng và đường tròn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được dấu hiệu nhận biết tiếp tuyến của đường tròn và tính chất của hai tiếp tuyến cắt nhau.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng được tính chất tiếp tuyến của đường tròn vào giải toán và giải quyết các tình huống thực tế liên quan đến tiếp tuyến.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Góc ở tâm, góc nội tiếp",
+          "knowledge": [
+            {
+              "name": "Nhận biết được góc ở tâm, góc nội tiếp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được mối liên hệ giữa số đo của cung với số đo góc ở tâm, số đo góc nội tiếp.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được mối liên hệ giữa số đo góc nội tiếp và số đo góc ở tâm cùng chắn một cung.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Hình quạt tròn và hình vành khuyên",
+          "knowledge": [
+            {
+              "name": "Tính được độ dài cung tròn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được hình quạt tròn và hình vành khuyên.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được diện tích hình quạt tròn, diện tích hình vành khuyên.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với đường tròn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 5",
+          "knowledge": [
+            {
+              "name": "Đường tròn. Tính đối xứng của đường tròn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "So sánh được độ dài của đường kính và dây.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được ba vị trí tương đối của hai đường tròn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được ba vị trí tương đối của đường thẳng và đường tròn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được dấu hiệu nhận biết tiếp tuyến của đường tròn và tính chất của hai tiếp tuyến cắt nhau.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Góc ở tâm, góc nội tiếp. Cung và số đo cung. Hình quạt tròn, hình vành khuyên.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải thích được mối liên hệ giữa số đo của cung với số đo góc ở tâm, số đo góc nội tiếp.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được mối liên hệ giữa số đo góc nội tiếp và số đo góc ở tâm cùng chắn một cung.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với đường tròn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hoạt động thực hành và trải nghiệm",
+      "lessons": [
+        {
+          "name": "Hoạt động 1: Làm giác kế đo góc nâng đơn giản",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Hoạt động 1: Làm giác kế đo góc nâng đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hoạt động 2: Vẽ đường tròn bằng phần mềm GeoGebra",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Hoạt động 2: Vẽ đường tròn bằng phần mềm GeoGebra.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 6: Hàm số y = ax 2 (a ≠ 0) và Phương trình bậc hai một ẩn",
+      "lessons": [
+        {
+          "name": "Bài 1: Hàm số và đồ thị của hàm số y = ax 2 (a ≠ 0)",
+          "knowledge": [
+            {
+              "name": "Nhận biết được hàm số y = ax 2 (a ≠ 0).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vẽ được đồ thị của hàm số y = ax 2 (a ≠ 0).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được tính đối xứng (trục) và trục đối xứng của đồ thị hàm số y = ax 2 (a ≠ 0).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với đồ thị của hàm số y = ax 2 (a ≠ 0).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Phương trình bậc hai một ẩn",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm phương trình bậc hai một ẩn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải được phương trình bậc hai một ẩn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính được nghiệm phương trình bậc hai một ẩn bằng máy tính cầm tay.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được phương trình bậc hai vào giải quyết bài toán thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Định lí Viète",
+          "knowledge": [
+            {
+              "name": "Giải thích được định lí Viète và ứng dụng (ví dụ: tính nhẩm nghiệm của phương trình bậc hai, tìm hai số biết tổng và tích của chúng, ...).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 6",
+          "knowledge": [
+            {
+              "name": "Biết và vẽ được đồ thị của hàm số y = ax 2 (a ≠ 0).",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với đồ thị của hàm số y = ax 2 (a ≠ 0).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được khái niệm phương trình bậc hai một ẩn. Giải được phương trình bậc hai một ẩn. Tính được nghiệm phương trình bậc hai một ẩn bằng máy tính cầm tay.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải thích được định lí Viète và ứng dụng (ví dụ: tính nhẩm nghiệm của phương trình bậc hai, tính giá trị biểu thức có liên quan hai nghiệm phương trình, tính nhẩm nghiệm của phương trình bậc hai, tìm hai số biết tổng và tích của chúng, ...).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng được phương trình bậc hai vào giải quyết bài toán thực tiễn.",
+              "cognitiveLevel": "ApplyHigh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 7: Một số yếu tố thống kê",
+      "lessons": [
+        {
+          "name": "Bài 1: Bảng tần số và biểu đồ tần số",
+          "knowledge": [
+            {
+              "name": "Xác định được tần số của một giá trị.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thiết lập được bảng tần số, biểu đồ tần số (biểu diễn các giá trị và tần số của chúng ở dạng biểu đồ cột hoặc biểu đồ đoạn thẳng).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải thích được ý nghĩa và vai trò của tần số trong thực tiễn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Lí giải và thiết lập được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: bảng thống kê; biểu đồ cột; biểu đồ đoạn thẳng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Lí giải và thực hiện được cách chuyển dữ liệu từ dạng biểu diễn này sang biểu diễn khác.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Bảng tần số tương đối và biểu đồ tần số tương đối",
+          "knowledge": [
+            {
+              "name": "Xác định được tần số tương đối của một giá trị.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thiết lập được bảng tần số tương đối, biểu đồ tần số tương đối (biểu diễn các giá trị và tần số tương đối của chúng ở dạng biểu đồ cột hoặc biểu đồ hình quạt tròn).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải thích được ý nghĩa và vai trò của tần số tương đối trong thực tiễn.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Lí giải và thiết lập được dữ liệu vào bảng, biểu đồ thích hợp ở dạng: bảng thống kê;",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "biểu đồ tranh; biểu đồ dạng cột; biểu đồ hình quạt tròn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Lí giải và thực hiện được cách chuyển dữ liệu từ dạng biểu diễn này sang dạng biểu diễn khác.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phát hiện và lí giải được số liệu không chính xác dựa trên mối liên hệ toán học đơn giản giữa các số liệu đã được biểu diễn trong những ví dụ đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Biểu diễn số liệu ghép nhóm",
+          "knowledge": [
+            {
+              "name": "Thiết lập được bảng tần số ghép nhóm, bảng tần số tương đối ghép nhóm.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thiết lập được biểu đồ tần số tương đối ghép nhóm ở dạng biểu đồ cột và dạng biểu đồ đoạn thẳng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Lí giải và thiết lập được dữ liệu vào bảng thích hợp.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Lí giải và thực hiện được cách chuyển dữ liệu từ dạng biểu diễn này sang dạng biểu diễn khác.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được mối liên hệ giữa thống kê với những kiến thức của các môn học khác trong Chương trình lớp 9 và trong thực tiễn.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 7",
+          "knowledge": [
+            {
+              "name": "Xác định được cỡ mẫu, tần số tương đối của một giá trị, cỡ mẫu của dữ liệu, nhóm chứa các giá trị của mẫu số liệu, tỉ lệ số liệu.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Lập được bảng tần số và tần số tương đối, bảng tần số ghép nhóm và tần số tương đối ghép nhóm.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết vẽ biểu đồ hình cột, hình quạt, vẽ biểu đồ tần số tương đối ghép nhóm dạng cột.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định ý nghĩa của tần số tương đối trong thực tiễn, phát hiện và lí giải số liệu không chính xác.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 8: Một số yếu tố xác suất",
+      "lessons": [
+        {
+          "name": "Bài 1: Không gian mẫu và biến cố",
+          "knowledge": [
+            {
+              "name": "Nhận biết được phép thử ngẫu nhiên và không gian mẫu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được một kết quả là thuận lợi cho một biến cố trong một số phép thử đơn giản.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Xác suất của biến cố",
+          "knowledge": [
+            {
+              "name": "Nhận biết được khái niệm đồng khả năng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính được xác suất của biến cố bằng cách kiểm đếm số trường hợp có thể và số trường hợp thuận lợi trong một số mô hình xác suất đơn giản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 8",
+          "knowledge": [
+            {
+              "name": "Xác định được một hoạt động cho trước có phải là phép thử ngẫu nhiên, xác định được không gian mẫu của các phép thử.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được số phần tử của không gian mẫu.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết cách tính xác suất của các biến cố.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 9: Tứ giác nội tiếp. Đa giác đều",
+      "lessons": [
+        {
+          "name": "Bài 1: Đường tròn ngoại tiếp tam giác. Đường tròn nội tiếp tam giác",
+          "knowledge": [
+            {
+              "name": "Nhận biết được định nghĩa đường tròn ngoại tiếp tam giác.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được tâm và bán kính đường tròn ngoại tiếp tam giác, trong đó có tâm và bán kính đường tròn ngoại tiếp tam giác vuông, tam giác đều.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vẽ được đường tròn ngoại tiếp tam giác bằng dụng cụ học tập.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được định nghĩa đường tròn nội tiếp tam giác.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được tâm và bán kính đường tròn nội tiếp tam giác, trong đó có tâm và bán kính đường tròn nội tiếp tam giác đều.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vẽ được đường tròn nội tiếp tam giác bằng dụng cụ học tập.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tứ giác nội tiếp",
+          "knowledge": [
+            {
+              "name": "Nhận biết được tứ giác nội tiếp đường tròn và giải thích được định lí về tổng hai góc đối của tứ giác nội tiếp bằng 180°.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được tâm và bán kính đường tròn ngoại tiếp hình chữ nhật, hình vuông.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Đa giác đều và phép quay",
+          "knowledge": [
+            {
+              "name": "Nhận dạng được đa giác đều.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được phép quay. Mô tả được các phép quay giữ nguyên hình đa giác đều.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận biết được những hình phẳng đều trong tự nhiên, nghệ thuật, kiến trúc, công nghệ chế tạo. Nhận biết được vẻ đẹp của thế giới tự nhiên biểu hiện qua tính đều.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 9",
+          "knowledge": [
+            {
+              "name": "Xác định được tâm và bán kính đường tròn ngoại tiếp tam giác, trong đó có tâm và bán kính đường tròn ngoại tiếp tam giác vuông.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được tâm và bán kính đường tròn nội tiếp tam giác, trong đó có tâm và bán kính đường tròn nội tiếp tam giác đều.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xác định được tứ giác nội tiếp đường tròn và giải thích được định lí về tổng hai góc đối của tứ giác nội tiếp bằng 180°.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận dạng được đa giác đều.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được phép quay. Mô tả được các phép quay giữ nguyên hình đa giác đều để giải quyết vấn đề thực tiễn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Ngoài các kiến thức của chương này, HS còn áp dụng các kiến thức đã học như định lí Pythagore, hệ thức lượng trong tam giác vuông, xác định vị trí của hai đường tròn, tiếp tuyến, góc nội tiếp, chứng minh song song, vuông góc, tính diện tích tam giác, …",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 10: Các hình khối trong thực tiễn",
+      "lessons": [
+        {
+          "name": "Bài 1: Hình trụ",
+          "knowledge": [
+            {
+              "name": "Mô tả được đường sinh, chiều cao, bán kính đáy của hình trụ, tạo lập được hình trụ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tính được diện tích xung quanh và thể tích của hình trụ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với việc tính diện tích xung quanh và thể tích của hình trụ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Hình nón",
+          "knowledge": [
+            {
+              "name": "Mô tả được đỉnh, đường sinh, chiều cao, bán kính đáy của hình nón, tạo lập được hình nón.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tính được diện tích xung quanh và thể tích của hình nón.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với việc tính diện tích xung quanh và thể tích của hình nón.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Hình cầu",
+          "knowledge": [
+            {
+              "name": "Mô tả được tâm, bán kính của hình cầu, tạo lập được hình cầu, mặt cầu. Nhận biết được phần chung của mặt phẳng và hình cầu.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Tính được diện tích của mặt cầu, thể tích của hình cầu.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết được một số vấn đề thực tiễn gắn với việc tính diện tích của mặt cầu và thể tích của hình cầu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài tập cuối chương 10",
+          "knowledge": [
+            {
+              "name": "Nhận dạng được hình trụ, hình nón, hình cầu.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Áp dụng công thức để tính được diện tích xung quanh và thể tích của hình trụ, hình nón, diện tích của mặt cầu và thể tích hình cầu. Tính được các yếu tố của hình trụ, hình nón, hình cầu.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng kiến thức về tính diện tích xung quanh và thể tích các hình khối vào giải quyết một số vấn đề thực tiễn.",
+              "cognitiveLevel": "ApplyHigh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hoạt động thực hành và trải nghiệm",
+      "lessons": [
+        {
+          "name": "Hoạt động 3: Vẽ đồ thị hàm số bậc hai y = ax 2 (a ≠ 0) bằng phần mềm GeoGebra",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Hoạt động 3: Vẽ đồ thị hàm số bậc hai y = ax 2 (a ≠ 0) bằng phần mềm GeoGebra.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hoạt động 4: Chuyển dữ liệu từ bảng vào biểu đồ trên phần mềm Microsoft Word",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Hoạt động 4: Chuyển dữ liệu từ bảng vào biểu đồ trên phần mềm Microsoft Word.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hoạt động 5: Cắt đa giác đều làm vòng quay may mắn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Hoạt động 5: Cắt đa giác đều làm vòng quay may mắn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

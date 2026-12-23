@@ -1,0 +1,2483 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "ngu-van",
+  "grade": 1,
+  "programLabel": "Tiếng Việt",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Những bài học đầu tiên",
+      "lessons": [
+        {
+          "name": "Bài 1: A, a",
+          "knowledge": [
+            {
+              "name": "Biết trao đổi với bạn về sự vật, hoạt động được đặt tên chủ đề gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề : Những bài học đầu tiên.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết trao đồi với bạn về các sự vật, hoạt động, trạng thái được vẽ trong tranh.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đọc được, viết được chữ a và số 1.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được tiếng có âm chữ a, nói câu có từ ngữ chứa tiếng có âm chữ a.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: B, b",
+          "knowledge": [
+            {
+              "name": "Đọc được chữ ô, ~. Viết được chữ ô, cỗ , và số 7.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết được tiếng có âm chữ ô, nói câu có từ ngữ chứa tiếng có âm chữ ô.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận diện được sự tương hợp giữa âm và chữ ô.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: C, c, `, ˊ",
+          "knowledge": [
+            {
+              "name": "Nhận diện được sự tương hợp giữa âm và chữ c, dấu huyền, dấu sắc.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Đọc được chữ c, ca, cá, cà. Viết được chữ c, ca, cá, cà và số 3.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết được tiếng có âm chữ c, dấu huyền, dấu sắc. Nói câu có từ ngữ chưa tiếng có âm chữ c, dấu huyền, dấu sắc.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: O, o, ˀ",
+          "knowledge": [
+            {
+              "name": "Nhận diện được sự tương hợp giữa âm và chữ o, dấu hỏi.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Đọc được chữ o, cỏ. Viết được chữ o, cỏ và số 4.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết được tiếng có âm chữ o, dấu hỏi. Nói câu có từ ngữ chưa tiếng có âm chữ o, dấu hỏi.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 18",
+          "knowledge": [
+            {
+              "name": "Củng cố được các âm chữ, dấu ghi thanh: a, b, c, dấu huyền, dấu sắc, o, dấu hỏi.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Sử dụng được các âm chữ và dấu ghi thanh được học trong tuần để tạo tiếng mới.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Đánh vần và đọc đúng câu ứng dụng.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Viết được cụm từ ứng dụng.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Bé và bà",
+      "lessons": [
+        {
+          "name": "Bài 1: Ơ, ơ, .",
+          "knowledge": [
+            {
+              "name": "Đọc được chữ ơ, bơ, cọ,dấu nặng. Viết được chữ ơ, bơ, cọ , và số 6.Nhận biết được tiếng có âm chữ ơ, nói câu có từ ngữ chứa tiếng có âm chữ ơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận diện được sự tương hợp giữa âm và chữ ơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Ô, ô, ˜",
+          "knowledge": [
+            {
+              "name": "Đọc được chữ ô, ~. Viết được chữ ô, cỗ , và số 7.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết được tiếng có âm chữ ô, nói câu có từ ngữ chứa tiếng có âm chữ ô.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận diện được sự tương hợp giữa âm và chữ ô.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: V, v",
+          "knowledge": [
+            {
+              "name": "Đọc được chữ v. Viết được chữ v, vở , và số 8.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết được tiếng có âm chữ v, nói câu có từ ngữ chứa tiếng có âm chữ v.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận diện được sự tương hợp giữa âm và chữ v.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 4 : E, e, Ê, ê",
+          "knowledge": [
+            {
+              "name": "Đọc được chữ e,ê. Viết được chữ e,ê, bé,bế, và số 9.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Nhận biết được tiếng có âm chữ e,ê, nói câu có từ ngữ chứa tiếng có âm chữ e,ê.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Nhận diện được sự tương hợp giữa âm và chữ e,ê.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 28",
+          "knowledge": [
+            {
+              "name": "Củng cố được các âm chữ, dấu ghi thanh: ơ, . , ô, ~, v, e, ê.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Sử dụng được các âm chữ và dấu ghi thanh được học trong tuần để tạo tiếng mới.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Đánh vần và đọc đúng câu ứng dụng.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Viết được cụm từ ứng dụng.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Đi chợ",
+      "lessons": [
+        {
+          "name": "Bài 1: D, d, Đ, đ",
+          "knowledge": [
+            {
+              "name": "Biết quan tâm, chia sẻ với mọi người.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: I, i, K, k",
+          "knowledge": [
+            {
+              "name": "Biết quan tâm, chia sẻ với mọi người.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: L, l, H, h",
+          "knowledge": [
+            {
+              "name": "Biết quan tâm, chia sẻ với mọi người.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: ch, kh",
+          "knowledge": [
+            {
+              "name": "Biết quan tâm, chia sẻ với mọi người.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 38",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập và kể chuyện trang 38.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Kì nghỉ",
+      "lessons": [
+        {
+          "name": "Bài 1: N, n, M, m",
+          "knowledge": [
+            {
+              "name": "Biết quan tâm, chia sẻ với mọi người.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: U, u, Ư, ư",
+          "knowledge": [
+            {
+              "name": "Biết quan tâm, chia sẻ với mọi người.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: G, g, gh",
+          "knowledge": [
+            {
+              "name": "Biết quan tâm, chia sẻ với mọi người.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: ng, ngh",
+          "knowledge": [
+            {
+              "name": "Biết quan tâm, chia sẻ với mọi người.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 48",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập và kể chuyện trang 48.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Ở nhà",
+      "lessons": [
+        {
+          "name": "Bài 1 : T, t , th , nh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1 : T, t , th , nh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2 : R, r , tr",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2 : R, r , tr.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: ia",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: ia.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: ua, ưa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: ua, ưa.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 58",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập và kể chuyện trang 58.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Đi sở thú",
+      "lessons": [
+        {
+          "name": "Bài 1: P, p, ph",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: P, p, ph.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: S, s, X, x",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: S, s, X, x.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Q, q, qu, Y, y",
+          "knowledge": [
+            {
+              "name": "1.a. Biết trao đổi với bạn về sự vật, hoạt động được tên chủ đề gợi ra, sử dụng đượcmột số từ khoá sẽ xuất hiện trong các bài học thuộc chủ đề Đi sở tại (đi sở thai, sẻ, xe,qua, ...). - Quan sát tranh khởi động, biết trao đổi với bạn về các sự vật, hoạ…",
+              "requirement": "1.a. Biết trao đổi với bạn về sự vật, hoạt động được tên chủ đề gợi ra, sử dụng đượcmột số từ khoá sẽ xuất hiện trong các bài học thuộc chủ đề Đi sở tại (đi sở thai, sẻ, xe,qua, ...). - Quan sát tranh khởi động, biết trao đổi với bạn về các sự vật, hoạt động, trạng tháiđược vẽ trong tranh có tên gọi chứa qu, y(cô y sĩ, y tá, hoa dã quỳ, que kem, con quạ).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: gi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: gi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 68",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập và kể chuyện trang 68.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 7: Thể thao",
+      "lessons": [
+        {
+          "name": "Bài 1: ao, eo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: ao, eo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: au, êu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: au, êu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: â, âu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: â, âu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: iu, ưu",
+          "knowledge": [
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi có tiếng chứa vần iu, ưu (địu con, bé xíu, con cừu, quả lựu).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận diện sự tương hợp giữa âm và chữ của vần iu, ưu. Đánh vần và ghép tiếng chứa vần có bán âm cuối “u”; hiểu nghĩa của các từ đó.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Viết được vần iu, ưu và tiếng, từ ngữ có vần iu, ưu.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đánh vần các tiếng, từ mở rộng và hiệu nghĩa của các từ đó; đọc được đoạn ứng dụng và hiểu nghĩa của đoạn ứng dụng mức độ đơn giản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nói được câu có từ ngữ chứa tiếng có vần được học có nội dung liên quan với nội dung bài học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 78",
+          "knowledge": [
+            {
+              "name": "Kể đúng, đọc đúng các vần ao, eo, au, êu, âu, ưu, iu. 2. Nhận diện đúng các vần được học trong tiếng, từ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đánh vần tiếng có vần mới, tập đọc nhanh tiếng có vần đã học, gia tăng tốc độ đọc trơn câu, đoạn, bài đọc ứng dụng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận diện được quy tắc chính tả, chính tả phương ngữ. 5. Hoàn thành được câu theo từ ngữ/ tranh minh hoạ đã cho.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 8: Đồ chơi - trò chơi",
+      "lessons": [
+        {
+          "name": "Bài 1: ai, oi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: ai, oi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: ôi, ơi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: ôi, ơi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: ui, ưi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: ui, ưi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: ay, ây",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: ay, ây.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 88",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập và kể chuyện trang 88.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 9: Vui học",
+      "lessons": [
+        {
+          "name": "Bài 1: ac, âc",
+          "knowledge": [
+            {
+              "name": "1 - HS biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề ( và tranh chủ đề nếu có) gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Vui học ( lạc đà, quả gấc, đọc sách, hát nhạc,…)",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn bè về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần ac, âc ( lạc đà, quả gấc, nhấc,…)",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "2 – Nhận diện được sự tương hợp giữa âm và chữ của vần ac, âc đánh vần thầm và ghép tiếng chứa vần có âm cuối “c”.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "3- Viết được các vần ac, âc và các tiếng, từ ngữ có các vần ac, âc ( lạc đà, quả gấc).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "4- Đánh vần nhỏ các tiếng, đọc trơn từ mở rộng và hiểu nghĩa của các từ đó, đọc được bài ứng dụng và hiểu được nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "5- Nói được câu có từ ngữ, chứa tiếng có vần được học có nội dung liên quan với nội dung bài học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: ă, ăc",
+          "knowledge": [
+            {
+              "name": "1 - HS biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề ( và tranh chủ đề nếu có) gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Vui học",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn bè về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần ă, ăc ( mắc áo, bắc cầu, khắc chữ,…)",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "2 – Nhận diện được sự tương hợp giữa âm ă và vần ăc đánh vần thầm và ghép tiếng chứa vần có âm cuối “c”.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "3- Viết được các vần ă, ăc và các tiếng, từ ngữ có các vần ă, ăc ( mắc áo).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "4- Đánh vần nhỏ các tiếng, đọc trơn từ mở rộng và hiểu nghĩa của các từ đó, đọc được bài ứng dụng và hiểu được nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "5- Nói được câu có từ ngữ, chứa tiếng có vần được học có nội dung liên quan với nội dung bài học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: oc, ôc",
+          "knowledge": [
+            {
+              "name": "1 - HS biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề ( và tranh chủ đề nếu có) gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Vui học",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn bè về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần oc, ôc",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "2 – Nhận diện được sự tương hợp giữa vần oc, ôc đánh vần thầm và ghép tiếng chứa vần có âm cuối “c”.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "3- Viết được các vần oc, ôc và các tiếng, từ ngữ có các vần oc , ôc .",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "4- Đánh vần nhỏ các tiếng, đọc trơn từ mở rộng và hiểu nghĩa của các từ đó, đọc được bài ứng dụng và hiểu được nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "5- Nói được câu có từ ngữ, chứa tiếng có vần được học có nội dung liên quan với nội dung bài học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: uc, ưc",
+          "knowledge": [
+            {
+              "name": "1 - HS biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề ( và tranh chủ đề nếu có) gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Vui học.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn bè về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần uc, ưc.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "2 – Nhận diện được sự tương hợp giữa vần uc, ưc đánh vần thầm và ghép tiếng chứa vần có âm cuối “c”.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "3- Viết được các vần uc, ưc và các tiếng, từ ngữ có các vần uc , ưc .",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "4- Đánh vần nhỏ các tiếng, đọc trơn từ mở rộng và hiểu nghĩa của các từ đó, đọc được bài ứng dụng và hiểu được nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "5- Nói được câu có từ ngữ, chứa tiếng có vần được học có nội dung liên quan với nội dung bài học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 98",
+          "knowledge": [
+            {
+              "name": "1. Ôn luyện, củng cố được các vần ac, âc, ăc, oc, ôc, uc, ưc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 10: Ngày Chủ nhật",
+      "lessons": [
+        {
+          "name": "Bài 1: at, ăt, ât",
+          "knowledge": [
+            {
+              "name": "1 - HS biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Ngày chủ nhật ( lạc đà, quả gấc, đọc sách, hát nhạc,…)",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn bè về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần at, ăt, ât.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "2 – Nhận diện được sự tương hợp giữa âm và chữ của vần at, ăt, ât đánh vần thầm và ghép tiếng chứa vần có âm cuối “t”. Hiểu nghĩa của các từ đó.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "3- Viết được các vần at, ăt, ât và các tiếng, từ ngữ có các vần at, ăt, ât .",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "4- Đánh vần , đọc trơn hiểu nghĩa của các từ mở rộng, đọc được đoạn ứng dụng và hiểu nghĩa nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "5- Nói được câu có từ ngữ, chứa tiếng có vần được học có nội dung liên quan với nội dung bài học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: et, êt, it",
+          "knowledge": [
+            {
+              "name": "1 - HS biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Ngày chủ nhật .",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn bè về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần et, êt, it.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "2 – Nhận diện được sự tương hợp giữa âm và chữ của vần et, êt, it đánh vần thầm và ghép tiếng chứa vần có âm cuối “t”. Hiểu nghĩa của các từ đó.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "3- Viết được các vần et, êt, it và các tiếng, từ ngữ có các vần et, êt, it .",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "4- Đánh vần , đọc trơn hiểu nghĩa của các từ mở rộng, đọc được đoạn ứng dụng và hiểu nghĩa nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "5- Nói được câu có từ ngữ, chứa tiếng có vần được học có nội dung liên quan với nội dung bài học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: ot, ôt, ơt",
+          "knowledge": [
+            {
+              "name": "1 - HS biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Ngày chủ nhật .",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn bè về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần ot, ôt, ơt.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "2 – Nhận diện được sự tương hợp giữa âm và chữ của vần ot, ôt, ơt đánh vần thầm và ghép tiếng chứa vần có âm cuối “t”. Hiểu nghĩa của các từ đó.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "3- Viết được các vần ot, ôt, ơt và các tiếng, từ ngữ có các vần ot, ôt, ơt .",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "4- Đánh vần , đọc trơn hiểu nghĩa của các từ mở rộng, đọc được đoạn ứng dụng và hiểu nghĩa nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "5- Nói được câu có từ ngữ, chứa tiếng có vần được học có nội dung liên quan với nội dung bài học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: ut, ưt",
+          "knowledge": [
+            {
+              "name": "1 - HS biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Ngày chủ nhật .",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn bè về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần ut, ưt. đánh vần thầm và ghép tiếng chứa vần có âm cuối “t”. Hiểu nghĩa của các từ đó.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "3- Viết được các vần ut, ưt và các tiếng, từ ngữ có các vần ut, ưt .",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "4- Đánh vần , đọc trơn hiểu nghĩa của các từ mở rộng, đọc được đoạn ứng dụng và hiểu nghĩa nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "5- Nói được câu có từ ngữ, chứa tiếng có vần được học có nội dung liên quan với nội dung bài học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 108",
+          "knowledge": [
+            {
+              "name": "1. Ôn luyện, củng cố được các at ,ât, ăt, et, êt, it, ot, ôt, ut, ưt.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 11: Bạn bè",
+      "lessons": [
+        {
+          "name": "Bài 1: an, ăn, ân",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: an, ăn, ân.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: en, ên, in",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: en, ên, in.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: on, ôn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: on, ôn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: ơn, un",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: ơn, un.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 118",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập và kể chuyện trang 118.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 12: Trung thu",
+      "lessons": [
+        {
+          "name": "Bài 1: ang, ăng, âng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: ang, ăng, âng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: ong, ông",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: ong, ông.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: ung, ưng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: ung, ưng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: ach, êch, ich",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: ach, êch, ich.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 128",
+          "knowledge": [
+            {
+              "name": "Ôn tập và kể chuyện",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 13: Thăm quê",
+      "lessons": [
+        {
+          "name": "Bài 1: am, ăm, âm",
+          "knowledge": [
+            {
+              "name": "Biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Thăm quê( quả cam, cá trắm, que kem, tấm nệm, con tôm, cây rơm…)",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần am, ăm, âm ( quả cam, cám ơn, cầm…)",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nhận diện sự tương hợp giữa âm và chữ của vần am, ăm, âm. Đánh vần, ghép tiếng và hiểu nghĩa từ chứa vần có âm cuối “m”.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Viết được các vần am, ăm, âm và các tiếng, từ ngữ có các vần am, ăm, âm.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Đánh vần thầm, gia tăng tốc độ đọc trơn và hiểu nghĩa của các từ mở rộng, đọc được bài ứng dụng và hiểu nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Tập đọc bằng mắt tăng, tốc độ trơn, hiểu nội dung bài đọc ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Nói được câu có từ ngữ chứa tiếng có vần được học có nội dung liên quan với bài học, biết nói lời cảm ơn.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: em, êm",
+          "knowledge": [
+            {
+              "name": "Biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Thăm quê (nem chua, tấm nệm, que kem, têm trầu, …)",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần em, êm (nem chua, tấm nệm, que kem, têm trầu,…)",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nhận diện sự tương hợp giữa âm và chữ của vần em, êm. Đánh vần, ghép tiếng và hiểu nghĩa từ chứa vần có âm cuối “m”.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Viết được các vần em, êm và các tiếng, từ ngữ có các vần em, êm.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Đánh vần thầm, gia tăng tốc độ đọc trơn và hiểu nghĩa của các từ mở rộng, đọc được bài ứng dụng và hiểu nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Tập đọc bằng mắt tăng tốc độ trơn, hiểu nội dung bài đọc ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Nói được câu có từ ngữ chứa tiếng có vần được học có nội dung liên quan với bài học, biết chơi trò chơi nói nối đuôi.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: om, ôm, ơm",
+          "knowledge": [
+            {
+              "name": "Biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Thăm quê (đom đóm, con tôm, cây rơm, lom khom, nấu cơm, …)",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần om, ôm, ơm (thôn xóm, lom khom, đống rơm,…)",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nhận diện sự tương hợp giữa âm và chữ của vần om, ôm, ơm. Đánh vần, ghép tiếng và hiểu nghĩa từ chứa vần có âm cuối “m”.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Viết được các vần om, ôm, ơm và các tiếng, từ ngữ có các vần om, ôm, ơm.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Đánh vần thầm, gia tăng tốc độ đọc trơn và hiểu nghĩa của các từ mở rộng, đọc được bài ứng dụng và hiểu nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Tập đọc bằng mắt tăng tốc độ trơn, hiểu nội dung bài đọc ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Nói được câu có từ ngữ chứa tiếng có vần được học có nội dung liên quan với bài học, biết nói lời cảm ơn.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: im, um",
+          "knowledge": [
+            {
+              "name": "Biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Thăm quê (chim sáo, chùm khế, tôm hùm, cái chum, …)",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần im, um (chim bồ câu, chùm khế, lim dim ngủ, …)",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nhận diện sự tương hợp giữa âm và chữ của vần im, um. Đánh vần, ghép tiếng và hiểu nghĩa từ chứa vần có âm cuối “m”.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Viết được các vần im, um và các tiếng, từ ngữ có các vần im, um.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Đánh vần thầm, gia tăng tốc độ đọc trơn và hiểu nghĩa của các từ mở rộng, đọc được bài ứng dụng và hiểu nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Tập đọc bằng mắt tăng tốc độ trơn, hiểu nội dung bài đọc ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Nói được câu có từ ngữ chứa tiếng có vần được học có nội dung liên quan với bài học, biết nói lời cảm ơn.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 138",
+          "knowledge": [
+            {
+              "name": "Củng cố được các vần am, ăm, âm; em, êm; om, ôm, ơm; im, um.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Sử dụng được các vần đã học trong tuần để ghép tiếng mới.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Đánh vần thầm và gia tăng tốc độ đọc trơn bài đọc.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Thực hiện đúng các bài tập chính tả.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Viết đúng cụm từ ứng dụng.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Luyện nói và mở rộng vốn từ về chủ đề của tuần học.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Phán đoán nội dung câu chuyện dựa vào tên chuyện và tranh.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Kể từng đoạn của câu chuyện dựa vào tranh và câu hỏi gợi ý dưới tranh",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Trả lời câu hỏi về nội dung bài học và liên hệ bản thân.",
+              "cognitiveLevel": "Understand",
+              "index": 10
+            },
+            {
+              "name": "Sử dụng âm lượng, ánh mắt, giọng nói phù hợp với từng đoạn của câu chuyện khi kể.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            },
+            {
+              "name": "Bày tỏ cảm xúc của bản thân với từng nhân vật trong câu chuyện.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 14: Lớp em",
+      "lessons": [
+        {
+          "name": "Bài 1: ap, ăp, âp",
+          "knowledge": [
+            {
+              "name": "ap, ăp, âp",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: ep, êp",
+          "knowledge": [
+            {
+              "name": "Trao đổi với bạn về sự vật, hoạt động có trong bài: Các bạn đang xếp hàng để được xem cá chép.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Nhận diện được sự tương hợp giữa âm của cần ep, êp; đánh vần, ghép tiếng và hiểu nghĩa từ chứa vần có âm cuối “p”",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Viết được các vần ep, êp",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Đánh vần, đọc trơn, hiểu nghĩa các từ mở rộng; đọc được bài ứng dụng và hiểu nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            },
+            {
+              "name": "Nói được câu có từ ngữ chứa tiếng có vần được học có nội dung liên quan với bài học.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: op, ôp, ơp",
+          "knowledge": [
+            {
+              "name": "Biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Lớp em( họp tổ,nộp bài,lớp học…)",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần op,ôp,ơp (họp tổ,nộp bài,lớp học, cửa chớp,tốp ca,chóp núi…)",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nhận diện sự tương hợp giữa âm và chữ của vần op,ôp,ơp. Đánh vần, ghép tiếng và hiểu nghĩa từ chứa vần có âm cuối “p”.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Viết được các vần op,ôp,ơp và các tiếng, từ ngữ có các vần op,ôp,ơp.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Đánh vần thầm, gia tăng tốc độ đọc trơn và hiểu nghĩa của các từ mở rộng, đọc được bài ứng dụng và hiểu nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Tập đọc bằng mắt tăng, tốc độ trơn, hiểu nội dung bài đọc ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Nói được câu có từ ngữ chứa tiếng có vần được học có nội dung liên quan với bài học, biết nói lời cảm ơn.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: ip, up",
+          "knowledge": [
+            {
+              "name": "Biết trao đổi với bạn bè về sự vật, hoạt động được tên chủ đề gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Lớp em( bắt nhịp, giúp bạn, …)",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần ip,up (cúp vàng,bìm bịp, múp míp,búp sen …)",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nhận diện sự tương hợp giữa âm và chữ của ip,up. Đánh vần, ghép tiếng và hiểu nghĩa từ chứa vần có âm cuối “p”.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Viết được các vần ip,up và các tiếng, từ ngữ có các vần ip,up.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Đánh vần thầm, gia tăng tốc độ đọc trơn và hiểu nghĩa của các từ mở rộng, đọc được bài ứng dụng và hiểu nội dung của bài ứng dụng ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Tập đọc bằng mắt tăng, tốc độ trơn, hiểu nội dung bài đọc ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Nói được câu có từ ngữ chứa tiếng có vần được học có nội dung liên quan với bài học, biết nói lời cảm ơn.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 148",
+          "knowledge": [
+            {
+              "name": "Củng cố được các vần ap, ăp, âp, ep, êp, op, ôp, ơp, ip, up.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Sử dụng được các vần đã học trong tuần để ghép tiếng mới.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Đánh vần thầm và gia tăng tốc độ đọc trơn bài đọc.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Thực hiện đúng các bài tập chính tả.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Viết đúng cụm từ ứng dụng.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Luyện nói và mở rộng vốn từ về chủ đề của tuần học.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Phán đoán nội dung câu chuyện dựa vào tên chuyện và tranh.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Kể từng đoạn của câu chuyện dựa vào tranh và câu hỏi gợi ý dưới tranh",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Trả lời câu hỏi về nội dung bài học và liên hệ bản thân.",
+              "cognitiveLevel": "Understand",
+              "index": 10
+            },
+            {
+              "name": "Sử dụng âm lượng, ánh mắt, giọng nói phù hợp với từng đoạn của câu chuyện khi kể.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            },
+            {
+              "name": "Bày tỏ cảm xúc của bản thân với từng nhân vật trong câu chuyện.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 15: Sinh nhật",
+      "lessons": [
+        {
+          "name": "Bài 1: anh, ênh, inh",
+          "knowledge": [
+            {
+              "name": "Biết trao đổi với bạn về sự vật, hoạt động theo chủ đề, sử dụng được một số từ khóa có trong các bài thuộc chủ đề Sinh nhật (bánh kem, quà mừng sinh nhật, bong bóng, thổi nến, bình hoa, …).",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần anh, ênh, inh (bánh, bánh kem, bình bông, bập bênh, …).",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Nhận diện sự tương hợp giữa âm và chữ của vần anh, ênh, inh. Đánh vần, ghép tiếng và hiểu nghĩa từ chứa vần có âm cuối “nh”.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": ". Viết được các vần anh, ênh, inh và các tiếng, từ ngữ có vần anh, ênh, inh. Viết đúng cách viết nối thuận lợi và nối không thuận lợi",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Đánh vần, đọc trơn, hiểu nghĩa các từ mở rộng; đọc được bài ứng dụng và hiểu nội dung của bài ứng dụng mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Nói được câu có từ ngữ chứa tiếng có vần được học có nội dung liên quan với nội dung bài học",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: ươu",
+          "knowledge": [
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần ươu (gia đình đi xem vườn thú, ở đó có hươu sao, chim khướu, lạc đà, lạc đà có bướu trên lưng, có nhiều cây xanh, …)",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nhận diện sự tương hợp giữa âm và chữ của vần ươu. Đánh vần, ghép tiếng và hiểu nghĩa từ chứa vần có âm cuối “u”.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Viết được vần ươu và từ ngữ có vần ươu. Viết đúng cách viết nối thuận lợi và nối không thuận lợi.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Đánh vần, đọc trơn, hiểu nghĩa các từ mở rộng (khướu, ốc bươu, bướu lạc đà); đọc được bài ứng dụng (Những món quà ngộ nghĩnh) và hiểu nội dung của bài ứng dụng mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Nói được câu có từ ngữ chứa tiếng có vần được học có nội dung liên quan với nội dung bài học.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: iêu, yêu",
+          "knowledge": [
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần iêu, yêu (buổi chiều, thả diều, dĩa hạt điều, ông bà thương yêu cháu, anh chị em yêu quý nhau, …).",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nhận diện sự tương hợp giữa âm và chữ của vần iêu, yêu. Đánh vần, ghép tiếng và hiểu nghĩa từ chứa vần có âm cuối “u”.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Viết được các vần iêu, yêu và các tiếng, từ ngữ có vần iêu, yêu. Viết đúng cách viết nối thuận lợi và nối không thuận lợi.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Đánh vần, đọc trơn, hiểu nghĩa các từ mở rộng; đọc được bài ứng dụng và hiểu nội dung của bài ứng dụng mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 6
+            },
+            {
+              "name": "Nói được câu có từ ngữ chứa tiếng có vần được học có nội dung liên quan với nội dung bài học.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: uôi, ươi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: uôi, ươi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 158",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập và kể chuyện trang 158.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 16: Ước mơ",
+      "lessons": [
+        {
+          "name": "Bài 1: iêu, uôc, ươc",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: iêu, uôc, ươc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: iêt, yêt, uôt, ươt",
+          "knowledge": [
+            {
+              "name": "Qua bài học, học sinh đạt các yêu cầu sau:",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Biết trao đổi với bạn về sự vật, hoạt động được tên chủ đề ( và tranh chủ đề nếu có) gợi ra, sử dụng được một số từ khóa sẽ xuất hiện trong các bài học thuộc chủ đề Ước mơ (cầu trượt, chiết cành, thiết kế, chuột máy tính,…)",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Quan sát tranh khởi động, biết trao đổi với bạn bè về các sự vật, hoạt động, trạng thái được vẽ trong tranh có tên gọi chứa vần iêt, yêt, uôt, ươt",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Nhận diện sự tương hợp giữa âm và chữ của vần iêt, yêt, uôt, ươt; nhận diện cấu trúc vần có âm chính là nguyên âm đội kết hợp âm cuối /t/, đánh vần, ghép tiếng chứa vần mới.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Viết được các vần iêt, yêt, uôt, ươt và các tiếng, từ ngữ có các vần iêt, yêt, uôt, ươt",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Đánh vần thầm, gia tăng tốc độ đọc trơn, hiểu nghĩa các từ mở rộng, tập đọc bằng mắt các tiếng chứa vần đã học.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Tập đọc bằng mắt, tốc độ đọc trơn, hiểu nội dung bài đọc ở mức độ đơn giản.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "Nói được câu có từ ngữ chứa tiếng có vần được học.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: iên, yên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: iên, yên.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: uôn, ươn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: uôn, ươn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 168",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập và kể chuyện trang 168.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 17: Vườn ươm",
+      "lessons": [
+        {
+          "name": "Bài 1: iêng, yêng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: iêng, yêng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: uông, ương",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: uông, ương.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: iêm, yêm, uôm, ươm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: iêm, yêm, uôm, ươm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: iêp, ươp",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: iêp, ươp.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 178",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập và kể chuyện trang 178.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 18: Những điều em đã học",
+      "lessons": [
+        {
+          "name": "Bài 1: Ôn tập 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Ôn tập 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Ôn tập 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Ôn tập 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 19: Ngàn hoa khoe sắc",
+      "lessons": [
+        {
+          "name": "Bài 1: oa, oe",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: oa, oe.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: uê, uy",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: uê, uy.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: oai, oay, oac",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: oai, oay, oac.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: oat, oan, oang",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: oat, oan, oang.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 14",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập và kể chuyện trang 14.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 20: Ngày tuyệt vời",
+      "lessons": [
+        {
+          "name": "Bài 1: uân, uyên, uyt",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: uân, uyên, uyt.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: oăt, uât, uyêt",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: oăt, uât, uyêt.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: oanh, uynh, uych",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: oanh, uynh, uych.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: oăng, oam, oap",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: oăng, oam, oap.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Ôn tập và kể chuyện trang 24",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 5: Ôn tập và kể chuyện trang 24.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 21: Những bông hoa nhỏ",
+      "lessons": [
+        {
+          "name": "Bài 1: Bông hoa niềm vui",
+          "knowledge": [
+            {
+              "name": "Bông hoa niềm vui",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Những bông hoa nhỏ trên sân",
+          "knowledge": [
+            {
+              "name": "Những bông hoa nhỏ trên sân",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Như bông hoa nhỏ",
+          "knowledge": [
+            {
+              "name": "Như bông hoa nhỏ",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Câu chuyện về chú trống choai",
+          "knowledge": [
+            {
+              "name": "Câu chuyện về chú trống choai",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 22: Mưa và nắng",
+      "lessons": [
+        {
+          "name": "Bài 1: Mưa",
+          "knowledge": [
+            {
+              "name": "Mưa",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Mặt trời và hạt đậu",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Mặt trời và hạt đậu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Cầu vồng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Cầu vồng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thần mưa và thần nắng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Thần mưa và thần nắng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 23: Tết quê em",
+      "lessons": [
+        {
+          "name": "Bài 1: Chào xuân",
+          "knowledge": [
+            {
+              "name": "Từ tên chủ đề, trao đổi với bạn về ngày Tết ở gia đình mình.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Từ những kinh nghiệm xã hội của bản thân và việc quan sát tranh minh họa bài thơ, trao đổi với bạn về quang cảnh ngày Tết nơi mình ở.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Đọc trơn bài thơ, bước đầu biết cách ngắt nhịp, ngắt nghỉ đúng chỗ có dấu câu, chỗ xuống dòng khi đọc một bài thơ. Đọc đúng các tiếng có vần khó đọc: nõn nà, rạng rỡ, khoe sắc…",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Luyện tập khả năng nhận diện vần thông qua hoạt động tìm tiếng trong bài và từ ngữ ngoài bài có chứa vần cần luyện tập và đặt câu.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nhận diện nội dung chính của bài thơ và chỉ ra các hoạt động diễn ra trong ngày Tết của bạn nhỏ trong bài thơ.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Học thuộc lòng một khổ thơ.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Luyện tập đặt và trả lời câu hỏi về ngày Tết.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "Bồi dưỡng tình cảm, cảm xúc hạnh phúc khi Tết đến thông qua hoạt động luyện nói, nghe, đọc hiểu.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Chợ hoa ngày Tết ở Hà Nội",
+          "knowledge": [
+            {
+              "name": "Từ việc quan sát tranh minh họa bài đọc, nhận xét về quang cảnh ngày Tết nơi mình ở.",
+              "cognitiveLevel": "Understand",
+              "index": 2
+            },
+            {
+              "name": "Đọc trơn bài đọc, bước đầu biết ngắt nghỉ đúng dấu câu.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Luyện tập khả năng nhận diện vần thông qua hoạt động tìm tiếng trong bài và từ ngữ ngoài bài có chứa vần cần luyện tập và đặt câu.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận diện từ chỉ màu sắc. Chỉ ra được những quang cảnh chợ hoa ngày Tết, từ đó bồi dưỡng cảm xúc yêu quý quê hương.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Tô đúng kiểu chữ hoa D và viết câu ứng dụng. Bước đầu thực hiện kĩ năng nhìn – viết đoạn văn.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Phân biệt đúng chính tả d/gi và dấu hỏi/ dấu ngã.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            },
+            {
+              "name": "Luyện tập việc đóng vai và dùng từ xưng hô với đối tượng không bằng vai. Viết sáng tạo dựa trên những gì đã nói. Phát triển ý tưởng thông qua việc trao đổi với bạn.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Mâm cơm ngày Tết ở Huế",
+          "knowledge": [
+            {
+              "name": "Từ việc quan sát tranh minh họa bài đọc, nói về những món ăn ngày Tết.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Đọc trơn bài đọc, bước đầu biết ngắt nghỉ đúng dấu câu.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Luyện tập khả năng nhận diện vần thông qua hoạt động tìm tiếng trong bài và từ ngữ ngoài bài có chứa vần cần luyện tập và đặt câu.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Nhận biết một số món ăn đặc sắc trong ngày Tết ở Huế. Từ đó liên hệ đến những món ăn ngày Tết ở gia đình mình.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Tô đúng kiểu chữ hoa Đ và viết câu ứng dụng. Bước đầu thực hiện kĩ năng nghe – viết đoạn văn.",
+              "cognitiveLevel": "Apply",
+              "index": 6
+            },
+            {
+              "name": "Ôn luyện quy tắc chính tả g/gh và phân biệt chính tả d / gi.",
+              "cognitiveLevel": "Apply",
+              "index": 7
+            },
+            {
+              "name": "Luyện nói và viết sáng tạo theo gợi ý. Phát triển ý tưởng thông qua việc trao đổi với bạn.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Đêm giao thừa ý nghĩa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Đêm giao thừa ý nghĩa.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 24: Những người bạn đầu tiên",
+      "lessons": [
+        {
+          "name": "Bài 1: Gia đình thân thương",
+          "knowledge": [
+            {
+              "name": "Từ tên chủ đề, trao đổi với bạn về những người bạn đầu tiên của em.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Từ việc quan sát tranh minh họa, trao đổi với bạn về cảm giác hạnh phúc khi được yêu thương.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Đọc trơn bài thơ, bước đầu biết cách ngắt nhịp, ngắt nghỉ đúng chỗ có dấu câu, chỗ xuống dòng khi đọc một bài thơ. Đọc đúng các tiếng chứa vần khó đọc: cưỡi, ú òa, nắc nẻ…",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Luyện tập khả năng nhận diện vần thông qua hoạt động tìm tiếng trong bài và từ ngữ ngoài bài chứa tiếng có vần cần luyện tập và đặt câu.",
+              "cognitiveLevel": "Recognize",
+              "index": 5
+            },
+            {
+              "name": "Nhận diện được nội dung gia đình chính là những người bạn đầu tiên của em.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Học thuộc lòng bài thơ. Giới thiệu về gia đình của em.",
+              "cognitiveLevel": "Understand",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Làm bạn với bố",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Làm bạn với bố.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Những trò chơi cùng ông bà",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Những trò chơi cùng ông bà.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Vinh và chiếc gối mèo",
+          "knowledge": [
+            {
+              "name": "Phán đoán nội dung câu chuyện dựa vào tên truyện VINH VÀ CHIẾC GỐI MÈO, tên chủ đề: Những người bạn đầu tiên và tranh minh họa.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Biết dựa vào tranh minh họa, các từ ngữ trong bóng nói và câu hỏi gợi ý dưới tranh để xây dựng nội dung của từng đoạn truyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Kể từng đoạn của câu chuyện, bước đầu kể toàn bộ câu chuyện.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            },
+            {
+              "name": "Bày tỏ cảm xúc của bản thân với từng nhân vật trong câu chuyện.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Biết điều chỉnh âm lượng giọng kể của bản thân khi kể trong nhóm nhỏ và trước cả lớp.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 25: Mẹ và cô",
+      "lessons": [
+        {
+          "name": "Bài 1: Mẹ của thỏ bông",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Mẹ của thỏ bông.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Nói với em",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Nói với em.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Mẹ và cô",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Mẹ và cô.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Cô giáo như mẹ hiền",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Cô giáo như mẹ hiền.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 26: Những người bạn im lặng",
+      "lessons": [
+        {
+          "name": "Bài 1: Cô chổi rơm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Cô chổi rơm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Ngưỡng cửa",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Ngưỡng cửa.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Mũ bảo hiểm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Mũ bảo hiểm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Chuyện ghế và bàn",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Chuyện ghế và bàn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 27: Bạn cùng học cùng chơi",
+      "lessons": [
+        {
+          "name": "Bài 1: Mít học vẽ tranh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Mít học vẽ tranh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Vui học ở Thảo cầm viên",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Vui học ở Thảo cầm viên.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Cùng vui chơi",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Cùng vui chơi.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Đôi bạn và hai chú chim non",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Đôi bạn và hai chú chim non.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 28: Trong chiếc cặp của em",
+      "lessons": [
+        {
+          "name": "Bài 1: Câu chuyện về giấy kẻ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Câu chuyện về giấy kẻ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Trong chiếc cặp của em",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Trong chiếc cặp của em.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Những điều cần biết về bút chì",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Những điều cần biết về bút chì.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Ai quan trọng nhất?",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Ai quan trọng nhất?.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 29: Đường đến trường",
+      "lessons": [
+        {
+          "name": "Bài 1: Chuyện xảy ra trên đường",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Chuyện xảy ra trên đường.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Đi học",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Đi học.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Biển báo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Biển báo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Chuyện hai chú thỏ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Chuyện hai chú thỏ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 30: Làng quê yên bình",
+      "lessons": [
+        {
+          "name": "Bài 1: Làng em buổi sáng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Làng em buổi sáng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Ban mai trên bản",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Ban mai trên bản.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Làng gốm Bát Tràng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Làng gốm Bát Tràng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Mong ước của ngựa con",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Mong ước của ngựa con.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 31: Phố xá nhộn nhịp",
+      "lessons": [
+        {
+          "name": "Bài 1: Dạo phố",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Dạo phố.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Bưu điện Thành phố Hồ Chí Minh",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Bưu điện Thành phố Hồ Chí Minh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Hồ Gươm",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Hồ Gươm.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Xe lu và xe ca",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Xe lu và xe ca.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 32: Biển đảo yêu thương",
+      "lessons": [
+        {
+          "name": "Bài 1: Khu rừng kì lạ dưới đáy biển",
+          "knowledge": [
+            {
+              "name": "1. Từ tên chủ đề và những kinh nghiệm xã hội của bản thân, trao đổi với bạn nói về những điều HS biết về biển và đảo (cảnh biển và các sản vật ở biển).",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Thư gửi bố ngoài đảo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Thư gửi bố ngoài đảo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Nữ hoàng của đảo",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Nữ hoàng của đảo.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Tôm càng và cá con",
+          "knowledge": [
+            {
+              "name": "Phán đoán nội dung câu chuyện dựa vào tên truyện Tôm càng và cá con, tên chủ đề Biển đảo yêu thương và tranh minh họa.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhớ được các tình tiết, diễn tiến theo trật tự xảy ra của câu chuyện.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Biết dựa vào tranh minh họa, các từ ngữ gợi ý để ghi nhớ nội dung của từng đoạn truyện.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Kể từng đoạn của câu chuyện, thực hành đóng vai để kể toàn bộ câu chuyện",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trả lời câu hỏi liên hệ bản thân.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Bày tỏ cảm xúc của bản thân với từng nhân vật trong câu chuyện.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết điều chỉnh âm lượng giọng kể của bản thân khi kể trong nhóm nhỏ và trước cả lớp.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận diện được nội dung câu chuyên, liên hệ bài học với bản thân .",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 33: Chúng mình thật đặc biệt",
+      "lessons": [
+        {
+          "name": "Bài 1: Chuyện của Nam",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Chuyện của Nam.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Mọi người đều khác biệt",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Mọi người đều khác biệt.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Ước mơ nào cũng quý",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Ước mơ nào cũng quý.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Xe cứu hỏa Tí Hon",
+          "knowledge": [
+            {
+              "name": "1. Phán đoán nội dung câu chuyện dựa vào tên truyện Xe cứu hoả tí hon, tên chủ đề Chúng mình thật đặc biệt và tranh minh hoạ.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 34: Gửi lời chào lớp Một",
+      "lessons": [
+        {
+          "name": "Bài 1: Buổi học cuối năm",
+          "knowledge": [
+            {
+              "name": "1. Từ tên chù đề, trao đổi vời bạn về những điều mình nhớ nhất trong năm học vừa qua.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Gửi lời chào lớp Một",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Gửi lời chào lớp Một.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Kì nghỉ hè của em",
+          "knowledge": [
+            {
+              "name": "1. Từ những kinh nghiệm xã hội và ngôn ngữ của bản thân, nói về các kì nghỉ cùng gia đình.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Những phần thưởng đặc biệt",
+          "knowledge": [
+            {
+              "name": "1. Phán đoán nội dung câu chuyện dựa vào tên truyện Những phần thưởng đặc biệt, tên chủ đề Gửi lời chào lớp Một và tranh minh hoạ.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 35: Những điều em đã học",
+      "lessons": [
+        {
+          "name": "Bài 1: Ôn tập 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Ôn tập 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Ôn tập 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Ôn tập 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Ôn tập 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 3: Ôn tập 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

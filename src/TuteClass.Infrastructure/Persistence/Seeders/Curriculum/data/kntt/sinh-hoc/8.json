@@ -1,0 +1,564 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "sinh-hoc",
+  "grade": 8,
+  "programLabel": "Khoa học tự nhiên",
+  "chapters": [
+    {
+      "name": "Chương 7: Sinh học cơ thể người",
+      "lessons": [
+        {
+          "name": "Bài 30: Khái quát về cơ thể người",
+          "knowledge": [
+            {
+              "name": "Nhận thức khoa học tự nhiên: Nêu được các phần của cơ thể người. Nêu được tên và vai trò chính của các cơ quan, hệ cơ quan trong cơ thể người.",
+              "cognitiveLevel": "Recognize",
+              "index": 6
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Quan sát hình ảnh, liên hệ với cơ thể mình để nêu được các phần của cơ thể.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức bài học vào thực tế để lập kế hoạch học tập, làm việc hợp lí và khoa học.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "name": "Bài 31: Hệ vận động ở người",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập và thực hành.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Nêu được cấu tạo, chức năng và phân tích được sự phù hợp giữa cấu tạo với chức năng của hệ vận động.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Mô tả được cấu tạo sơ lược các cơ quan của hệ vận động. Liên hệ được kiến thức đòn bẩy vào hệ vận động. Giải thích sự co cơ, khả năng chịu tải của xương.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            },
+            {
+              "name": "+ Trình bày được một số bệnh, tật và bệnh học đường liên quan đến hệ vận động.",
+              "cognitiveLevel": "Understand",
+              "index": 10
+            },
+            {
+              "name": "+ Nêu được biện pháp bảo vệ các cơ quan của hệ vận động và cách phòng chống bệnh.",
+              "cognitiveLevel": "Recognize",
+              "index": 11
+            },
+            {
+              "name": "+ Nêu được ý nghĩa của tập thể dục, thể thao và chọn phương pháp luyện tập thể thao phù hợp.",
+              "cognitiveLevel": "Recognize",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 32: Dinh dưỡng và tiêu hóa ở người",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập và thực hành.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Nêu được khái niệm dinh dưỡng, chất dinh dưỡng và mối quan hệ giữa tiêu hóa, dinh dưỡng.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Trình bày được chức năng của hệ tiêu hóa; kể tên được các cơ quan của hệ tiêu hóa, nêu được chức năng của mỗi cơ quan và sự phối hợp các cơ quan thể hiện chức năng của cả hệ tiêu hóa.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            },
+            {
+              "name": "+ Trình bày được chế độ dinh dưỡng của con người ở các độ tuổi; nêu được nguyên tắc lập khẩu phần ăn cho con người.",
+              "cognitiveLevel": "Understand",
+              "index": 10
+            },
+            {
+              "name": "+ Nêu được một số bệnh về đường tiêu hóa và cách phòng chống các bệnh đó; vận dụng để phòng chống các bệnh về tiêu hóa cho bản thân và gia đình.",
+              "cognitiveLevel": "Recognize",
+              "index": 11
+            },
+            {
+              "name": "+ Trình bày được một số vấn đề an toàn thực phẩm. Đọc và hiểu được ý nghĩa của các thông tin ghi trên nhãn hiệu bao bì thực phẩm và biết cách sử dụng thực phẩm đó một cách phù hợp.",
+              "cognitiveLevel": "Understand",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 33: Máu và hệ tuần hoàn của cơ thể người",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập và thực hành.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Nêu được chức năng của máu; nêu tên các thành phần của máu và chức năng của mỗi thành phần.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Nêu được khái niệm nhóm máu; phân tích được vai trò của việc hiểu biết về nhóm máu trong thực tiễn.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Nêu được khái niệm miễn dịch, kháng nguyên, kháng thể; vai trò của vaccine và tiêm vaccine trong việc phòng bệnh; trình bày được cơ chế miễn dịch trong cơ thể người.",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            },
+            {
+              "name": "+ Nêu được một số bệnh về máu, tim mạch và cách phòng chống.",
+              "cognitiveLevel": "Recognize",
+              "index": 11
+            },
+            {
+              "name": "+ Kể tên được các cơ quan của hệ tuần hoàn; nêu được chức năng của mỗi cơ quan và sự phối hợp các cơ quan thể hiện chức năng của cả hệ tuần hoàn.",
+              "cognitiveLevel": "Recognize",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 34: Hệ hô hấp ở người",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: GQVĐ trong thực hành hô hấp nhân tạo và thiết kế bài tuyên truyền tìm hiểu về thuốc lá, các bệnh hô hấp, bảo vệ sức khỏe cá nhân, cộng đồng.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Nêu được cấu tạo và chức năng của hệ hô hấp. Nêu được chức năng của mỗi cơ quan và sự phối hợp các cơ quan thể hiện chức năng của hệ hô hấp.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Nêu được nguyên nhân một số bệnh về phổi, về đường hô hấp và cách phòng tránh bệnh.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Trình bày được vai trò của việc chống ô nhiễm không khí liên quan đến các bệnh hô hấp.",
+              "cognitiveLevel": "Understand",
+              "index": 11
+            },
+            {
+              "name": "+ Điều tra một số bệnh về đường hô hấp trong trường học hoặc tại địa phương, nêu đuoc nguyên nhân và cách phòng tránh.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 35: Hệ bài tiết ở người",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập và thực hành.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Nêu được chức năng của hệ bài tiết; kể tên được các cơ quan của hệ bài tiết nước tiểu; kể tên được các bộ phận chủ yếu của thận.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Trình bày được một số bệnh về hệ bài tiết và cách phòng chống các bệnh đó.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Thực hiện được dự án, bài tập: điều tra bệnh về thận như sỏi thận, viêm thận,... trong trường học hoặc tại địa phương; tìm hiểu được một số thành tựu ghép thận, chạy thận nhân tạo.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng được hiểu biết về hệ bài tiết để bảo vệ sức khoẻ cho bản thân và người thân trong gia đình.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Bài 36: Điều hòa môi trường trong của cơ thể người",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Bài 37: Hệ thần kinh và các giác quan ở người",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết vấn đề kịp thời với các thành viên trong nhóm để thảo luận hiệu quả, giải quyết các vấn đề trong bài học và hoàn thành các nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Nêu được cấu tạo và chức năng của hệ thần kinh; nêu được chức năng của các giác quan, giác quan thị giác và thính giác.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Trình bày được một số bệnh về hệ thần kinh và cách phòng chống bệnh đó.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            },
+            {
+              "name": "+ Nêu được tác hại của các chất gây nghiện đối với hệ thần kinh; không sử dụng các chất gây nghiện và tuyên truyền hiểu biết cho người khác.",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            },
+            {
+              "name": "+ Kể tên được các bộ phận của mắt và sơ đồ đơn giản quá trình thu nhận ánh sáng; liên hệ được kiến thức truyền ánh sáng trong thu nhận ánh sáng ở mắt.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            },
+            {
+              "name": "+ Kể tên được các bộ phận của tai và sơ đồ đơn giản quá trình thu nhận âm thanh; liên hệ được cơ chế chuyển âm thanh trong thu nhận âm thanh ở tai.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 38: Hệ nội tiết ở người",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức học được về hệ nội tiết ở người để giải thích một số vấn đề xong thực tiễn; đề xuất được các biện pháp phòng tránh các bệnh về hệ nội tiết.",
+              "cognitiveLevel": "ApplyHigh",
+              "index": 5
+            },
+            {
+              "name": "+ Kể được tên và nêu được chức năng của các tuyến nội tiết.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Nêu được một số bệnh liên quan đến hệ nội tiết và cách phòng chống các bệnh đó.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Dựa vào kiến thức đã tìm hiểu, hoàn thành hình ảnh về vị trí các tuyến nội tiết trên cơ thể người. Tìm hiểu được các bệnh nội tiết ở địa phương (tiểu đường, bướu cổ do thiếu iodine,…).",
+              "cognitiveLevel": "Understand",
+              "index": 10
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng được hiểu biết về các tuyến nội tiết để bảo vệ sức khỏe bản thân và người thân trong gia đình; xây dựng được khẩu phần ăn phù hợp để bảo vệ hệ nội tiết cho bản thân và gia đình.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Bài 39: Da và điều hòa thân nhiệt ở người",
+          "knowledge": [
+            {
+              "name": "+ Nêu được cấu tạo sơ lược và chức năng của da. Trình bày được một số bệnh về da và các biện pháp chăm sóc, bảo vệ và làm đẹp da an toàn.",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Nêu được khái niệm thân nhiệt.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Nêu được vai trò và cơ chế duy trì thân nhiệt ổn định ở người; vai trò của da và hệ thần kinh trong điều hoà thân nhiệt.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Trình bày được một số phương pháp chống nóng, lạnh cho cơ thể.",
+              "cognitiveLevel": "Understand",
+              "index": 10
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Thực hành được cách đo thân nhiệt và nêu được ý nghĩa của việc đo thân nhiệt. Thực hiện được tình huống giả định cấp cứu khi cảm nóng hoặc lạnh. Tìm hiểu được các bệnh về da trong trường học hoặc trong khu dân cư. Tìm hiểu được một s…",
+              "requirement": "Tìm hiểu tự nhiên: Thực hành được cách đo thân nhiệt và nêu được ý nghĩa của việc đo thân nhiệt. Thực hiện được tình huống giả định cấp cứu khi cảm nóng hoặc lạnh. Tìm hiểu được các bệnh về da trong trường học hoặc trong khu dân cư. Tìm hiểu được một số thành tựu ghép da trong y học.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng được hiểu biết về da để chăm sóc da, trang điểm an toàn cho da.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 40: Sinh sản ở người",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 8: Sinh vật và môi trường",
+      "lessons": [
+        {
+          "name": "Bài 41: Môi trường và các nhân tố sinh thái",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết vấn đề trong làm và quay video tìm hiểu về môi trường sống, nhân tố sinh thái và giới hạn sinh thái.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Nêu được khái niệm môi trường sống của sinh vật; phân biệt được bốn loại môi trường sống chủ yếu và lấy được ví dụ minh họa.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Nêu được khái niệm nhân tố sinh thái; phân biệt được nhân tố vô sinh và hữu sinh; lấy được ví dụ minh họa các nhân tố sinh thái và ảnh hưởng của nhân tố sinh thái lên đời sống sinh vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Trình bày được khái niệm và lấy được ví dụ về giới hạn sinh thái.",
+              "cognitiveLevel": "Understand",
+              "index": 10
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học:",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 42: Quần thể sinh vật",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Biết phối hợp với bạn vè làm việc nhóm, tư duy logic, sáng tạo khi giải quyết vấn đề.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Phát biểu được khái niệm quần thể sinh vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Nêu được các đặc trưng cơ bản của quần thể sinh vật và lấy được ví dụ minh họa.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Nêu được một số biện pháp bảo vệ quần thể.",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Tìm hiểu được được một số biện pháp bảo vệ quần thể.",
+              "cognitiveLevel": "Understand",
+              "index": 11
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng kiến thức về quần thể và các đặc trưng cơ bản của quần thể để đề xuất các biện pháp bảo vệ các quần thể trong tự nhiên và quần thể có nguy cơ bị tuyệt chủng.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 43: Quần xã sinh vật",
+          "knowledge": [
+            {
+              "name": "Giao tiếp hợp tác: Tương tác, chia sẻ tích cực với các thành viên trong nhóm để tìm hiểu về quần xã, một số đặc trưng cơ bản của quần xã và bảo vệ đa dạng sinh học trong quần xã.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Phát biểu được khái niệm quần xã sinh vật.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Nêu được một số đặc trưng cơ bản của quần xã. Lấy được ví dụ minh họa.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Nêu được một số biện pháp bảo vệ đa dạng sinh học trong quần xã.",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Lấy ví dụ được một số quần xã ở địa phương; tìm hiểu được một số biện pháp bảo vệ đa dạng sinh học trong quần xã.",
+              "cognitiveLevel": "Understand",
+              "index": 11
+            },
+            {
+              "name": "Vận dụng kiến thức, kĩ năng đã học: Vận dụng kiến thức bài học để tuyên truyền trong cộng đồng về các biện pháp bảo vệ đa dạng sinh học.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 44: Hệ sinh thái",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Phát biểu được khái niệm hệ sinh thái. Lấy được ví dụ về các kiểu hệ sinh thái.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Nêu được khái niệm chuỗi, lưới thức ăn; sinh vật sản xuất, sinh vật tiêu thụ, sinh vật phân giải, tháp sinh thái. Lấy được ví dụ chuỗi thức ăn, lưới thức ăn trong quần xã.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Trình bày được khái quát quá trình trao đổi chất và chuyển hóa năng lượng trong hệ sinh thái.",
+              "cognitiveLevel": "Understand",
+              "index": 10
+            },
+            {
+              "name": "+ Nêu được tầm quan trọng của việc bảo vệ một số hệ sinh thái điển hình tại Việt Nam.",
+              "cognitiveLevel": "Recognize",
+              "index": 11
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Quan sát sơ đồ vòng tuần hoàn của các chất trong hệ sinh thái, trình bày được khái quát quá trình trao đổi chất và chuyển hóa năng lượng trong hệ sinh thái. Thực hành: điều tra thành phần quần xã sinh vật trong hệ sinh thái.",
+              "cognitiveLevel": "Apply",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Bài 45: Sinh quyển",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề: Thảo luận với các thành viên trong nhóm nhằm giải quyết các vấn đề trong bài học để hoàn thành nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "Nhận biết kiến thức khoa học tự nhiên:",
+              "cognitiveLevel": "Recognize",
+              "index": 7
+            },
+            {
+              "name": "+ Nêu được khái niệm, các thành phần của sinh quyển.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Nhận biết được các khu sinh học trên Trái Đất.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "Tìm tòi khám phá khoa học tự nhiên: Quan sát hình ảnh, liên hệ với kiến thức thực tế để chỉ ra các thành phần của sinh quyển, mối quan hệ giữa sinh vật và các nhân tố vô sinh trong sinh quyển.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Vận dụng hiểu biết về sinh quyển, các khu sinh học chủ yếu trên Trái Đất để đề xuất các biện pháp bảo vệ sinh quyển.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Bài 46: Cân bằng tự nhiên",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Vận dụng linh hoạt các kiến thức, kĩ năng đã học để đề xuất biện pháp bảo vệ và duy trì cân bằng tự nhiên.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Nêu được khái niệm cân bằng tự nhiên.",
+              "cognitiveLevel": "Recognize",
+              "index": 8
+            },
+            {
+              "name": "+ Trình bày được các nguyên nhân gây mất cân bằng tự nhiên.",
+              "cognitiveLevel": "Understand",
+              "index": 9
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Phân tích được một số biện pháp bảo vệ, duy trì cân bằng tự nhiên.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Vận dụng kiến thức, kỹ năng đã học: Đề xuất và thực hiện được một số biện pháp bảo vệ và duy trì cân bằng tự nhiên.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Bài 47: Bảo vệ môi trường",
+          "knowledge": [
+            {
+              "name": "Giải quyết vấn đề và sáng tạo: Giải quyết kịp thời các vấn đề với các thành viên trong nhóm để tìm hiểu về tác động của con người qua các thời kì phát triển xã hội, ô nhiễm môi trường.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            },
+            {
+              "name": "+ Trình bày được tác động của con người đối với môi trường qua các thời kì phát triển xã hội; tác động của con người làm suy thoái môi trường tự nhiên và vai trò của con người trong bảo vệ, cải tạo môi trường tự nhiên.",
+              "cognitiveLevel": "Understand",
+              "index": 8
+            },
+            {
+              "name": "+ Nêu được khái niệm khát quát về biến đôi khí hậu và biện pháp thích ứng.",
+              "cognitiveLevel": "Recognize",
+              "index": 9
+            },
+            {
+              "name": "+ Nêu được khái niệm ô nhiễm môi trường.",
+              "cognitiveLevel": "Recognize",
+              "index": 10
+            },
+            {
+              "name": "+ Trình bày được sự cần thiết phải bảo vệ động vật hoang dã có nguy cơ tuyệt chủng.",
+              "cognitiveLevel": "Understand",
+              "index": 11
+            },
+            {
+              "name": "Tìm hiểu tự nhiên: Trình bày được một số nguyên nhân và biện pháp hạn chế ô nhiễm môi trường. Điều tra được hiện trạng ô nhiễm môi trường ở địa phương.",
+              "cognitiveLevel": "Understand",
+              "index": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

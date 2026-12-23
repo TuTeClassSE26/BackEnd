@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TuteClass.Domain.Entities.Classes;
 
@@ -13,14 +13,36 @@ public class ClassEntityConfiguration : IEntityTypeConfiguration<ClassEntity>
         builder.HasKey(c => c.ClassId);
 
         builder.Property(c => c.ClassName).HasMaxLength(255).IsRequired();
+        builder.Property(c => c.NormalizedClassName).HasMaxLength(255).IsRequired();
+        builder.Property(c => c.ImageUrl).HasMaxLength(1000);
+        builder.Property(c => c.GradeLevel).HasMaxLength(20).IsRequired();
         builder.Property(c => c.Description);
         builder.Property(c => c.FeeType).HasMaxLength(30).IsRequired();
         builder.Property(c => c.FeeAmount).HasPrecision(12, 2);
         builder.Property(c => c.Status).HasMaxLength(30).IsRequired();
+        builder.Property(c => c.CancelReason).HasMaxLength(500);
 
-        builder.HasIndex(c => new { c.TeacherId, c.ClassName })
+        builder.HasOne(c => c.Term)
+            .WithMany(t => t.Classes)
+            .HasForeignKey(c => c.TermId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        builder.HasIndex(c => c.TermId)
+            .HasDatabaseName("IX_Classes_TermId")
+            .HasFilter("\"IsDeleted\" = false");
+
+        builder.HasOne(c => c.ClassSettings)
+            .WithOne(s => s.Class)
+            .HasForeignKey<ClassSettings>(s => s.ClassId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasIndex(c => c.GradeLevel)
+            .HasDatabaseName("IX_Classes_GradeLevel")
+            .HasFilter("\"IsDeleted\" = false");
+
+        builder.HasIndex(c => new { c.TeacherId, c.NormalizedClassName })
             .IsUnique()
-            .HasDatabaseName("UX_Classes_TeacherId_ClassName")
+            .HasDatabaseName("UX_Classes_TeacherId_NormalizedClassName")
             .HasFilter("\"IsDeleted\" = false");
 
         builder.HasIndex(c => c.TeacherId)
@@ -51,11 +73,6 @@ public class ClassEntityConfiguration : IEntityTypeConfiguration<ClassEntity>
             .HasForeignKey(s => s.ClassId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasMany(c => c.Lessons)
-            .WithOne(l => l.Class)
-            .HasForeignKey(l => l.ClassId)
-            .OnDelete(DeleteBehavior.Restrict);
-
         builder.HasMany(c => c.Assignments)
             .WithOne(a => a.Class)
             .HasForeignKey(a => a.ClassId)
@@ -74,6 +91,11 @@ public class ClassEntityConfiguration : IEntityTypeConfiguration<ClassEntity>
         builder.HasMany(c => c.StudentRiskAlerts)
             .WithOne(a => a.Class)
             .HasForeignKey(a => a.ClassId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasMany(c => c.ChatConversations)
+            .WithOne(conversation => conversation.Class)
+            .HasForeignKey(conversation => conversation.ClassId)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

@@ -1,0 +1,860 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "tieng-anh",
+  "grade": 3,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: This is your doll",
+      "lessons": [
+        {
+          "name": "Unit 1 Lesson one: Words",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Lesson one: Words.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Lesson two: Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Lesson two: Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Lesson three: Song",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Lesson three: Song.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Lesson four: Phonics",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Lesson four: Phonics.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Lesson five: Skills Time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Lesson five: Skills Time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 1 Lesson six: Skills time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 1 Lesson six: Skills time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: That is his ruler",
+      "lessons": [
+        {
+          "name": "Unit 2 Lesson one: Words",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Lesson one: Words.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Lesson two: Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Lesson two: Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Lesson three: Song",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Lesson three: Song.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Lesson four: Phonics",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Lesson four: Phonics.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Lesson five: Skills Time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Lesson five: Skills Time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 2 Lesson six: Skills time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 2 Lesson six: Skills time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Let’s find Mom",
+      "lessons": [
+        {
+          "name": "Unit 3 Lesson one: Words",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Lesson one: Words.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Lesson two: Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Lesson two: Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Lesson three: Song",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Lesson three: Song.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Lesson four: Phonics",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Lesson four: Phonics.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Lesson five: Skills Time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Lesson five: Skills Time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 3 Lesson six: Skills time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 3 Lesson six: Skills time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Fluency Time! 1",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Fluency Time! 1.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Lesson one: Everyday English",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Lesson one: Everyday English.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Lesson two: CLIL: Art",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Lesson two: CLIL: Art.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: I like monkeys",
+      "lessons": [
+        {
+          "name": "Unit 4 Lesson one: Words",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Lesson one: Words.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Lesson two: Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Lesson two: Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Lesson three: Song",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Lesson three: Song.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Lesson four: Phonics",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Lesson four: Phonics.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Lesson five: Skills Time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Lesson five: Skills Time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 4 Lesson six: Skills time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 4 Lesson six: Skills time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Do you like yogurt?",
+      "lessons": [
+        {
+          "name": "Unit 5 Lesson one: Words",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Lesson one: Words.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Lesson two: Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Lesson two: Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Lesson three: Song",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Lesson three: Song.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Lesson four: Phonics",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Lesson four: Phonics.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Lesson five: Skills Time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Lesson five: Skills Time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 5 Lesson six: Skills time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 5 Lesson six: Skills time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: I have a new friend",
+      "lessons": [
+        {
+          "name": "Unit 6 Lesson one: Words",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Lesson one: Words.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Lesson two: Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Lesson two: Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Lesson three: Song",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Lesson three: Song.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Lesson four: Phonics",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Lesson four: Phonics.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Lesson five: Skills Time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Lesson five: Skills Time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 6 Lesson six: Skills time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 6 Lesson six: Skills time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Fluency Time! 2",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Fluency Time! 2.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Lesson one: Everyday English",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Lesson one: Everyday English.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Lesson two: CLIL: Science",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Lesson two: CLIL: Science.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: I’m wearing a blue skirt",
+      "lessons": [
+        {
+          "name": "Unit 7 Lesson one: Words",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Lesson one: Words.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Lesson two: Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Lesson two: Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Lesson three: Song",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Lesson three: Song.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Lesson four: Phonics",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Lesson four: Phonics.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Lesson five: Skills Time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Lesson five: Skills Time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 7 Lesson six: Skills time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 7 Lesson six: Skills time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: I’m dancing with Dad",
+      "lessons": [
+        {
+          "name": "Unit 8 Lesson one: Words",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Lesson one: Words.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Lesson two: Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Lesson two: Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Lesson three: Song",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Lesson three: Song.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Lesson four: Phonics",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Lesson four: Phonics.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Lesson five: Skills Time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Lesson five: Skills Time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 8 Lesson six: Skills time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 8 Lesson six: Skills time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: He can run",
+      "lessons": [
+        {
+          "name": "Unit 9 Lesson one: Words",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Lesson one: Words.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Lesson two: Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Lesson two: Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Lesson three: Song",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Lesson three: Song.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Lesson four: Phonics",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Lesson four: Phonics.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Lesson five: Skills Time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Lesson five: Skills Time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 9 Lesson six: Skills time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 9 Lesson six: Skills time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Fluency Time! 3",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Fluency Time! 3.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Lesson one: Everyday English",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Lesson one: Everyday English.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Lesson two: CLIL: Science",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Lesson two: CLIL: Science.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: May I take a photo?",
+      "lessons": [
+        {
+          "name": "Unit 10 Lesson one: Words",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Lesson one: Words.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Lesson two: Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Lesson two: Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Lesson three: Song",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Lesson three: Song.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Lesson four: Phonics",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Lesson four: Phonics.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Lesson five: Skills Time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Lesson five: Skills Time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 10 Lesson six: Skills time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 10 Lesson six: Skills time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 11: There is a doll on the rug",
+      "lessons": [
+        {
+          "name": "Unit 11 Lesson one: Words",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Lesson one: Words.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Lesson two: Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Lesson two: Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Lesson three: Song",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Lesson three: Song.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Lesson four: Phonics",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Lesson four: Phonics.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Lesson five: Skills Time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Lesson five: Skills Time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 11 Lesson six: Skills time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 11 Lesson six: Skills time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 12: Those are our computers",
+      "lessons": [
+        {
+          "name": "Unit 12 Lesson one: Words",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Lesson one: Words.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Lesson two: Grammar",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Lesson two: Grammar.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Lesson three: Song",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Lesson three: Song.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Lesson four: Phonics",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Lesson four: Phonics.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Lesson five: Skills Time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Lesson five: Skills Time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Unit 12 Lesson six: Skills time",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Unit 12 Lesson six: Skills time.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Review 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Review 4.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Fluency Time! 4",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Fluency Time! 4.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Lesson one: Everyday English",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Lesson one: Everyday English.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Lesson two: CLIL: Math",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Lesson two: CLIL: Math.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

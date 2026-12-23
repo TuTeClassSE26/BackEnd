@@ -1,0 +1,985 @@
+{
+  "seriesCode": "ctst",
+  "subjectSlug": "toan",
+  "grade": 1,
+  "programLabel": "Toán",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Làm quen với một số hình",
+      "lessons": [
+        {
+          "name": "Vị trí",
+          "knowledge": [
+            {
+              "name": "Nhận biết và sử dụng đúng các thuật ngữ về vị trí, định hướng trong không gian: phải - trái (đối với bản thân), trên - dưới, trước - sau, ở giữa.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Khối hộp chữ nhật - Khối lập phương",
+          "knowledge": [
+            {
+              "name": "+ Nhận dạng, gọi tên khối hộp chữ nhật, khối lập phương thông qua việc sử dụng đồ dùng học tập hoặc vật thật có trong cuộc sống.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "+ Sử dụng bộ đồ dùng học tập môn Toán để nhận dạng hình khối hộp chữ nhật – khối lập phương thông qua việc ghép đôi mô hình với vật thật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Hình tròn – Hình tam giác – Hình vuông – Hình chữ nhật",
+          "knowledge": [
+            {
+              "name": "cùng nhau hoàn thành nhiệm vụ học tập theo sự hướng dẫn của thầy cô.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "nhận ra những vấn đề đơn giản và giải quyết được vấn đề.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Làm quen với việc quan sát, làm quen với việc nói kết quả của việc quan sát.",
+              "cognitiveLevel": "Recognize",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Xếp hình",
+          "knowledge": [
+            {
+              "name": "cùng nhau hoàn thành nhiệm vụ học tập theo sự hướng dẫn của thầy cô.",
+              "cognitiveLevel": "Apply",
+              "index": 8
+            },
+            {
+              "name": "nhận ra những vấn đề đơn giản và giải quyết được vấn đề.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Tư duy và lập luận toán học: Nêu được lí do và giải thích được cách thức xếp hình.",
+              "cognitiveLevel": "Understand",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Thực hành và trải nghiệm: Vui trung thu",
+          "knowledge": [
+            {
+              "name": "cùng nhau hoàn thành nhiệm vụ học tập theo sự hướng dẫn của thầy cô.",
+              "cognitiveLevel": "Apply",
+              "index": 9
+            },
+            {
+              "name": "nhận ra những vấn đề đơn giản và giải quyết được vấn đề.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Các số đến 10",
+      "lessons": [
+        {
+          "name": "Các số 1, 2, 3",
+          "knowledge": [
+            {
+              "name": "Đếm ,lập số , đọc ,viết các số trong phạm vi 3 .",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Làm quen với việc sử dụng ngón tay để đếm và lập số .",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được thứ tự dãy số từ 1 đến 3.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Làm quen với tách số và nói được cấu tạo của số trong phạm vi 3.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Các số 4, 5",
+          "knowledge": [
+            {
+              "name": "Đếm, lập số, đọc, viết số 4, 5.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Làm quen với việc sử dụng ngón tay để đếm và lập số.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết được thứ tự dãy số từ 1 đến 5.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Lập được dãy số từ 1 đến 5 bằng cách thêm 1 vào số liền trước.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Làm quen với tách số và nói được cấu tạo của số trong phạm vi 5.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Tách - Gộp số",
+          "knowledge": [
+            {
+              "name": "Nói được cách tách, gộp số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thể hiện được cách tách, gộp số trên cùng một sơ đồ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bằng nhau, nhiều hơn, ít hơn",
+          "knowledge": [
+            {
+              "name": "HS nhận biết được quan hệ: bằng nhau, nhiều hơn, ít hơn.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Sử dụng được các thuật ngữ “bằng”, “nhiều hơn”, “ít hơn” để so sánh các nhóm đồ vật có số lượng trong phạm vi 5.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Xác định được các nhóm đồ vật có số lượng nhiều hơn trong cuộc sống.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "So sánh các số: bằng, lớn hơn, bé hơn",
+          "knowledge": [
+            {
+              "name": "HS nhận biết được quan hệ: bằng nhau, lớn hơn, bé hơn giữa các số.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Sử dụng được các thuật ngữ “bằng”, “lớn hơn”, “bé hơn” để so sánh các số trong phạm vi 5.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết được dãy số 1, 2, 3, 4, 5 được xếp theo thứ tự từ bén đến lớn và ngược lại.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Các dấu =, >, <",
+          "knowledge": [
+            {
+              "name": "HS nhận biết được dấu =. >, <.",
+              "cognitiveLevel": "Recognize",
+              "index": 2
+            },
+            {
+              "name": "Sử dụng được các dấu =, >, < để so sánh các số trong phạm vi 5.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Nhận biết được dãy số 1, 2, 3, 4, 5 được xếp theo thứ tự từ bé đến lớn và ngược lại.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "name": "Số 6",
+          "knowledge": [
+            {
+              "name": "Đếm, lập số, đọc, viết số 6.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được thứ tự dãy số từ 1 đến 6.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Làm quen số thứ tự trong phạm vi 6.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng thuật ngữ, nói được câu sử dụng số thứ tự.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "So sánh các số trong phạm vi 6.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích, tổng hợp số.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Số 7",
+          "knowledge": [
+            {
+              "name": "Đếm, lập số, đọc, viết số 7.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được thứ tự dãy số từ 1 đến 7.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Làm quen số thứ tự trong phạm vi 7.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng thuật ngữ, nói được câu sử dụng số thứ tự.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "So sánh các số trong phạm vi 7.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích, tổng hợp số.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Số 8",
+          "knowledge": [
+            {
+              "name": "Đếm, lập số, đọc, viết số 8.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được thứ tự dãy số từ 1 đến 8.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Làm quen số thứ tự trong phạm vi 8.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng thuật ngữ, nói được câu sử dụng số thứ tự.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "So sánh các số trong phạm vi 8.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích, tổng hợp số. Giới thiệu bảng tách – gộp số 8.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Số 9",
+          "knowledge": [
+            {
+              "name": "Đếm, lập số, đọc, viết số 9",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được thứ tự dãy số từ 1 đến 9",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "So sánh các số trong phạm vi 9",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích, tổng hợp số. Giới thiệu bảng tách – gộp 9",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Số 0",
+          "knowledge": [
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Nhận biết và sử dụng sơ đồ tách – gộp, khối lập phương để thực hiện nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 10
+            },
+            {
+              "name": "Giao tiếp toán học: Biết trình bày, diễn đạt (nói và viết) kết quả để người khác hiểu.",
+              "cognitiveLevel": "Understand",
+              "index": 11
+            }
+          ]
+        },
+        {
+          "name": "Số 10",
+          "knowledge": [
+            {
+              "name": "Sử dụng công cụ, phương tiện toán học: Nhận biết và sử dụng sơ đồ tách – gộp, khối lập phương để thực hiện nhiệm vụ học tập.",
+              "cognitiveLevel": "Apply",
+              "index": 11
+            },
+            {
+              "name": "Giao tiếp toán học: Biết trình bày, diễn đạt (nói và viết) kết quả để người khác hiểu.",
+              "cognitiveLevel": "Understand",
+              "index": 12
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì trang 50",
+          "knowledge": [
+            {
+              "name": "Vận dụng thứ tự các số từ 1 đến 10 để hoàn thiện dãy số .Làm quen với dãy số theo quy luật đơn giản .",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng quan hệ lớn hơn, bé hơn giữa các số để xác định quan hệ nhiều hơn,ít hơn.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sắp xếp các số theo thứ tự từ lớn đến bé (nhóm 4 chữ số ).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải quyết vấn đề :",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải toán : làm quen với việc kết hợp các thao tác quan sát tranh , nói tình huống ( phù hợp sơ đồ tách –gộp)và điền số để hoàn thiện sơ đồ tách –gộp số.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Vận dụng cấu tạo số 10, giải quyết vấn đề .",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Ôn tập nhận dạng, gọi tên hình tam giác, hình chữ nhật.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành và trải nghiệm: Sông nước miền Tây",
+          "knowledge": [
+            {
+              "name": "Đếm, đọc, viết, nói cấu tạo số, so sánh, sắp thứ tự các số trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Giải toán: kết hợp hình ảnh và sơ đồ tách – gộp số ( chưa hoàn chỉnh), nói một tình huống thích hợp và hoàn thiện sơ đồ tách – gộp số.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Phép công, phép trừ trong phạm vi 10",
+      "lessons": [
+        {
+          "name": "Phép cộng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Phép cộng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép cộng trong phạm vi 10",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép cộng bằng cách sử dụng sơ đồ tách – gộp số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thành lập các bảng cộng trừ trong phạm vi 5, 6, 7, 8, 9, 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Quan sát tranh, nói được “câu chuyện” xảy ra phép cộng, lập sơ đồ phù hợp, viết phép tính liên quan.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Làm quen tính chất giao hoán của phép cộng qua các trường hợp cụ thể.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Cộng bằng cách đếm thêm",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép cộng bằng cách đếm thêm.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Hình thành thao tác đếm thêm bằng các ngón tay.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sử dụng đếm thêm để tìm “tất cả”.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng mẫu câu: “…thêm…được…” để thông báo.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hiện phép cộng một số với 0 và ngược lại.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Làm quen với việc thực hiện tính toán trong trường hợp có hai dấu phép tính cộng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Quan sát tranh, nói được “câu chuyện” xảy ra phép cộng, viết phép tính liên quan.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng tính chất giao hoán của phép cộng, tính hợp lí.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép trừ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Phép trừ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Phép trừ trong phạm vi 10",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép trừ trong phạm vi 10 bằng sơ đồ tách – gộp số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc, viết được phép tính trừ thích hợp với tình huống đưa ra trong phạm vi 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thành lập được bảng trừ trong phạm vi 5, 6, 7, 8, 9, 10.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được phép trừ để giải quyết những vấn đề liên quan trong thực tiễn.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Trừ bằng cách đếm bớt",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép trừ trong phạm vi 10 bằng cách đếm bớt.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Làm quen với việc thực hiện tính toán trong trường hợp có 2 dấu phép tính cộng và trừ.",
+              "cognitiveLevel": "Recognize",
+              "index": 3
+            },
+            {
+              "name": "Quan sát tranh, nói được “ câu chuyện” xảy ra phép trừ, viết phép tính cộng và trừ liên quan.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Hiểu quan hệ giữa phép cộng và trừ trên các trường hợp cụ thể.",
+              "cognitiveLevel": "Understand",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì trang 70",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Em làm được những gì trang 70.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành và trải nghiệm: Em đi bộ theo luật giao thông",
+          "knowledge": [
+            {
+              "name": "Vị trí, số thứ tự.",
+              "cognitiveLevel": "Apply",
+              "index": 1
+            },
+            {
+              "name": "Sử dụng tên gọi các hình đã học, mô tả một số vật.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "Lắp ghép, xếp hình.",
+              "cognitiveLevel": "Apply",
+              "index": 4
+            },
+            {
+              "name": "Nói câu chuyện và viết phép tính thích hợp.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Các số đến 20",
+      "lessons": [
+        {
+          "name": "Các số đến 20",
+          "knowledge": [
+            {
+              "name": "Lập số, đếm, đọc, viết các số từ 10 đến 20.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Phân tích cấu tạo số, tổng hợp số trong phạm vi 20.",
+              "cognitiveLevel": "Apply",
+              "index": 3
+            },
+            {
+              "name": "So sánh các số trong phạm vi 20 (trên cơ sở mở rộng cách so sánh các số trong phạm vi 10).",
+              "cognitiveLevel": "Understand",
+              "index": 4
+            },
+            {
+              "name": "Vận dụng thứ tự các số trong dãy số từ 1 đến 20, dự đoán qui luật, viết dãy số.",
+              "cognitiveLevel": "Apply",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "name": "Các phép tính dạng 10 + 4, 14 - 4",
+          "knowledge": [
+            {
+              "name": "Tính: 10 cộng với một số có một chữ số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Một số từ 11 đến 19 trừ chữ số hàng đơn vị.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận biết quan hệ cộng - trừ trên các trường hợp cụ thể.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải toán: Quan sát tranh - Nói tình huống xuất hiện phép tính - Viết phép tính thích hợp.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các phép tính dạng 12 + 3, 15 - 3",
+          "knowledge": [
+            {
+              "name": "Nhận biết tính chất giao hoán của phép cộng, quan hệ cộng - trừ trong các trường hợp cụ thể.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính: Cộng, trừ số có hai chữ số trong phạm vi 20 với số có một chữ số (không nhớ): Dựa vào các bảng cộng - trừ trong phạm vi 10; dựa vào cách đếm thêm, đếm bớt.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Chiếc đồng hồ của em",
+          "knowledge": [
+            {
+              "name": "Làm quen biểu tượng đại lượng thời gian.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhìn đồng hồ: Đọc, viết được thời điểm giờ đúng (kim phút chỉ số 12).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Liên hệ với các thời điểm sinh hoạt hằng ngày.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng thuật ngữ với đại lượng thời gian: lúc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì trang 96",
+          "knowledge": [
+            {
+              "name": "Đếm, đọc, viết số, cấu tạo số, thứ tự và so sánh các số trong phạm vi 20.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính nhẩm dạng 10 + 4, 14 – 4, 12 + 3, 15 – 3.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận dạng, phân biệt các hình đã học.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sắp dãy số thứ tự (nhóm 4 số).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Các số đến 100",
+      "lessons": [
+        {
+          "name": "Chục - Số tròn chục",
+          "knowledge": [
+            {
+              "name": "Nắm được các kiến thức về chục - số tròn chục trong phạm vi 100.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đếm, lập số, đọc, viết các số tròn chục trong phạm vi 100.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng thứ tự các số tròn chục, dự đoán quy luật, viết dãy số.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các phép tính dạng 30 + 20, 50 - 20",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép cộng, phép trừ các số tròn chục trong phạm vi 100 (tính nhẩm)",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết quan hệ giữa phép cộng và phép trừ, tính giao hoán của phép cộng trong các trường hợp cụ thể.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Làm quen với việc thực hiện tính toán trong trường hợp có hai dấu phép tính cộng và trừ.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Chục - Đơn vị",
+          "knowledge": [
+            {
+              "name": "HS nhận biết tên gọi chục, đơn vị; quan hệ giữa chục và đơn vị. Sử dụng các thuật ngữ chục, đơn vị khi lập số và phân tích số.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Làm quen: đếm, lập số, đọc, viết số, phân tích cấu tạo thập phân của các số trong phạm vi 40.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Các số đến 40",
+          "knowledge": [
+            {
+              "name": "Giúp học sinh đếm, lập số, đọc, viết số, phân tích, tổng hợp số theo cấu tạo thập phân của số trong phạm vi 40.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng thứ tự các số trong phạm vi 40, dự đoán quy luật, hoàn thành dãy số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Mở rộng tính nhẩm dạng 10 + 4, 14 – 10 trong phạm vi 40.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "So sánh các số",
+          "knowledge": [
+            {
+              "name": "Hệ thống cách so sánh số.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết được cách so sánh hai số: So sánh số chục, số đơn vị.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Xếp thứ tự các số.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Các số đến 100",
+          "knowledge": [
+            {
+              "name": "Đếm, lập số, đọc, viết số, phân tích, tổng hợp số theo cấu tạo thập phân của số trong phạm vi 100",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Luyện tập các dạng phép cộng, trừ đã học; nhận biết quan hệ cộng, trừ; tính chất giao hoán của phép cộng trong trường hợp cụ thể",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bảng các số từ 1 đến 100",
+          "knowledge": [
+            {
+              "name": "Hệ thống dãy số từ 1 đến 100.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc, viết số, nhận biết thứ tự các số trong phạm vi 100.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "So sánh hai số trong phạm vi 100 .",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Khái quát hóa cách so sánh 3 số trong phạm vi 100.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vận dụng thứ tự các số trong dãy số, dự đoán quy luật, hoàn thiện dãy số.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các phép tính dạng 34 + 23, 57 - 23",
+          "knowledge": [
+            {
+              "name": "Thực hiện được phép cộng, phép trừ (không nhớ) các số trong phạm vi 100 (đặt tính, tính).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận biết quan hệ giữa phép cộng và phép trừ trong các trường hợp cụ thể.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Tính nhẩm cộng, trừ với các dạng đã học",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Làm quen với việc tính toán trong trường hợp có hai dấu phép tính cộng, trừ",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Làm quen việc so sánh kết quả các phép tính.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì trang 123",
+          "knowledge": [
+            {
+              "name": "Đếm, đọc, viết số, cấu tạo số, thứ tự và so sánh các số trong phạm vi 20.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Tính nhẩm dạng 10 + 4, 14 – 4, 12 + 3, 15 – 3.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận dạng, phân biệt các hình đã học.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sắp dãy số thứ tự (nhóm 4 số).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Các ngày trong tuần",
+          "knowledge": [
+            {
+              "name": "Các ngày trong tuần",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Tờ lịch của em",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Tờ lịch của em.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành và trải nghiệm: Em và các bạn",
+          "knowledge": [
+            {
+              "name": "Đếm (thêm 1; 2; 5 hoặc 10).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Chọn được phép tính thích hợp và thực hiện được phép tính đó (trừ không nhớ trong phạm vi 100).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Xem giờ đúng, sử dụng tên các ngày trong tuần để nói câu thể hiện thời điểm.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng được các thuật ngữ hôm qua, hôm nay, ngày mai kết hợp tên các ngày trong tuần để nói.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Độ dài",
+          "knowledge": [
+            {
+              "name": "Làm quen biểu tượng độ dài qua việc nhận biết “dài hơn”, “ngắn hơn”.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sử dụng đúng các thuật ngữ:",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Ngắn hơn, dài hơn, ngắn nhất, dài nhất khi so sánh độ dài các vật.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "+ Cao hơn, thấp hơn, cao nhất, thấp nhất khi so sánh chiều cao các vật.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết so sánh độ dài các vật tùy ý bằng hai cách: so sánh trực tiếp hoặc so sánh gián tiếp qua độ dài trung gian.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Đo độ dài",
+          "knowledge": [
+            {
+              "name": "Nhận biết nhu cầu cần có đơn vị đo và nhu cầu đo độ dài.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Làm thước đo, ước lượng, đo độ dài theo đơn vị “khối lập phương”.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Thực hành đo và ước lượng độ dài theo một số đơn vị tự quy ước thông dụng (gang tay, sải tay, bước chân, viên gạch).",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Xăng-ti-mét. Đơn vị đo độ dài",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Xăng-ti-mét. Đơn vị đo độ dài.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Em làm được những gì trang 144",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Em làm được những gì trang 144.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Ôn tập cuối năm",
+          "knowledge": [
+            {
+              "name": "+ Đếm, lập số, đọc, viết số trong phạm vi 100",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "+ Sử dụng những hiểu biết về cấu tạo số:",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân loại nhóm các đồ vật: hình dạng, kích cỡ, màu sắc, phương hướng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "+ Nhận dạng các hình phẳng và hình khối đã học",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận diện các hình phẳng đã học ở các mặt của hình khối.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Giải quyết được vấn đề thực tiễn đơn giản liên quan đến khả năng (lăn) của một hình khối",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Thực hành và trải nghiệm: Ong và hoa",
+          "knowledge": [
+            {
+              "name": "Đọc, đếm các số trong phạm vi 100",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đếm thêm 2, 5, 10",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bảng từ ngữ",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bảng từ ngữ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,459 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "dia-ly",
+  "grade": 9,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chương 1: Địa lí dân cư Việt Nam",
+      "lessons": [
+        {
+          "name": "Bài 1: Dân tộc và dân số",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 1: Dân tộc và dân số.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Phân bố dân cư và các loại hình quần cư",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 2: Phân bố dân cư và các loại hình quần cư.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 3: Lao động và việc làm",
+          "knowledge": [
+            {
+              "name": "Nêu được đặc điểm nguồn lao động nước ta về số lượng và chất lượng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được thực trạng sử dụng nguồn lao động ở nước ta theo ngành kinh tế và theo thành phần kinh tế.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được thực trạng vấn đề việc làm ở nước ta; nhận xét được tỉ lệ thất nghiệp, thiếu việc làm giai đoạn 2010 - 2024.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được phương hướng giải quyết việc làm ở nước ta; liên hệ trách nhiệm học tập, rèn luyện của bản thân trước yêu cầu thị trường lao động.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 4: Thực hành: Tìm hiểu vấn đề việc làm ở địa phương và phân hoá thu nhập theo vùng",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 4: Thực hành: Tìm hiểu vấn đề việc làm ở địa phương và phân hoá thu nhập theo vùng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 2: Địa lí các ngành kinh tế",
+      "lessons": [
+        {
+          "name": "Bài 5: Nông nghiệp",
+          "knowledge": [
+            {
+              "name": "Phân tích được một trong các nhân tố chính ảnh hưởng tới sự phát triển và phân bố nông nghiệp.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được sự phát triển và phân bố nông nghiệp.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được ý nghĩa của việc phát triển nông nghiệp xanh.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Lâm nghiệp và thuỷ sản",
+          "knowledge": [
+            {
+              "name": "Phân tích được các nhân tố ảnh hưởng tới sự phát triển và phân bố ngành lâm nghiệp, thủy sản.",
+              "cognitiveLevel": "Apply",
+              "index": 2
+            },
+            {
+              "name": "Trình bày được sự phát triển và phân bố lâm nghiệp, thủy sản.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Thực hành: Viết báo cáo về một mô hình sản xuất nông nghiệp có hiệu quả",
+          "knowledge": [
+            {
+              "name": "Thực hành: Viết báo cáo về một mô hình sản xuất nông nghiệp có hiệu quả",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 8: Công nghiệp",
+          "knowledge": [
+            {
+              "name": "Phân tích được vai trò của một trong các nhân tố quan trọng ảnh hưởng đến sự phát triển và phân bố công nghiệp.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được sự phát triển và phân bố của một trong các ngành công nghiệp chủ yếu.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được tại sao cần phát triển công nghiệp xanh.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Thực hành: Xác định một số hình thức tổ chức lãnh thổ công nghiệp ở nước ta",
+          "knowledge": [
+            {
+              "name": "Xác định được trên bản đồ công nghiệp Việt Nam năm 2024 một số hình thức tổ chức lãnh thổ công nghiệp ở nước ta: khu công nghiệp, khu công nghệ cao.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Xác định được tên một số khu công nghiệp, khu công nghệ cao và tỉnh/thành phố nơi phân bố.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nhận xét được bước đầu về sự phân bố của các khu công nghiệp, khu công nghệ cao ở nước ta.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Liên hệ được vai trò của khu công nghiệp, khu công nghệ cao đối với phát triển kinh tế địa phương và đất nước.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Dịch vụ",
+          "knowledge": [
+            {
+              "name": "Phân tích được vai trò của một trong các nhân tố quan trọng ảnh hưởng đến sự phát triển và phân bố các ngành dịch vụ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Xác định được trên bản đồ các tuyến đường bộ huyết mạch, các tuyến đường sắt, các cảng biển lớn và các sân bay quốc tế chính.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được sự phát triển ngành bưu chính viễn thông.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Thực hành: Tìm hiểu xu hướng phát triển ngành thương mại, du lịch",
+          "knowledge": [
+            {
+              "name": "Phân tích được một số xu hướng phát triển mới trong ngành thương mại và du lịch.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chương 3: Địa lí các vùng kinh tế - xã hội",
+      "lessons": [
+        {
+          "name": "Bài 12: Vùng Trung du và miền núi phía Bắc",
+          "knowledge": [
+            {
+              "name": "Xác định được trên bản đồ vị trí địa lí và phạm vi lãnh thổ của vùng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được đặc điểm phân hoá thiên nhiên giữa Đông Bắc và Tây Bắc; thế mạnh để phát triển công nghiệp, lâm – nông - thuỷ sản, du lịch.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận xét được đặc điểm nổi bật về thành phần dân tộc, phân bố dân cư và chất lượng cuộc sống dân cư.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được sự phát triển và phân bố một trong các ngành kinh tế của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Vẽ được sơ đồ tư duy thể hiện các thế mạnh về tự nhiên để phát triển kinh tế – xã hội của vùng Trung du và miền núi Bắc Bộ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Vùng Đồng bằng sông Hồng",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm vị trí địa lí và phạm vi lãnh thổ của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được thế mạnh của vùng về tài nguyên thiên nhiên đối với sự phát triển nông nghiệp, lâm nghiệp và thuỷ sản; vấn đề phát triển kinh tế biển.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân tích được đặc điểm dân cư, nguồn lao động và ảnh hưởng của các nhân tố này đến sự phát triển kinh tế - xã hội của vùng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân tích được vấn đề đô thị hoá ở Đồng bằng sông Hồng; vị thế của Thủ đô Hà Nội.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được sự phát triển và phân bố kinh tế ở vùng Đồng bằng sông Hồng.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Vùng Bắc Trung Bộ",
+          "knowledge": [
+            {
+              "name": "Xác định được trên bản đồ vị trí địa lí và phạm vi lãnh thổ của Bắc Trung Bộ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được đặc điểm phân hoá của tự nhiên và giải thích ảnh hưởng của tự nhiên đến sự hình thành cơ cấu kinh tế của Bắc Trung Bộ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày và giải thích được đặc điểm phân bố dân cư ở Bắc Trung Bộ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được sự phát triển và phân bố kinh tế ở Bắc Trung Bộ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân tích được thế mạnh về du lịch ở Bắc Trung Bộ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân tích được vấn đề phát triển kinh tế biển ở Bắc Trung Bộ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 15: Thực hành: Tìm hiểu vấn đề phòng, chống thiên tai và ứng phó với biến đổi khí hậu ở vùng Bắc Trung Bộ",
+          "knowledge": [
+            {
+              "name": "Trình bày được vấn đề phòng, chống thiên tai và ứng phó với biến đổi khí hậu ở vùng Bắc Trung Bộ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nhận diện được một số thiên tai tiêu biểu ở Bắc Trung Bộ: bão, lũ, lũ quét, sạt lở đất, hạn hán, nắng nóng, xâm nhập mặn, xói lở bờ biển.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân biệt được các nhóm biện pháp: phòng ngừa, ứng phó, khắc phục hậu quả thiên tai; giải pháp giảm nhẹ và thích ứng với biến đổi khí hậu.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Liên hệ được một số việc làm phù hợp với học sinh nhằm phòng tránh thiên tai, bảo vệ môi trường và ứng phó với biến đổi khí hậu.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Vùng Duyên hải Nam Trung Bộ và Tây Nguyên",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm vị trí địa lí và phạm vi lãnh thổ của vùng Duyên hải Nam Trung Bộ và Tây Nguyên.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được đặc điểm tự nhiên, tài nguyên thiên nhiên; xác định các thế mạnh và hạn chế chính của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được sự phân bố dân cư, dân tộc và những nét văn hoá nổi bật của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được tình hình phát triển một số ngành kinh tế thế mạnh: nông nghiệp, thuỷ sản, công nghiệp, dịch vụ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân tích được một số vấn đề môi trường trong quá trình phát triển kinh tế - xã hội ở vùng.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Vùng Đông Nam Bộ",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm vị trí địa lí và phạm vi lãnh thổ của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được các thế mạnh, hạn chế về điều kiện tự nhiên và tài nguyên thiên nhiên của vùng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được đặc điểm về dân cư, đô thị hoá ở vùng Đông Nam Bộ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được sự phát triển và phân bố một trong các ngành kinh tế thế mạnh của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được vị thế của Thành phố Hồ Chí Minh.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Thực hành: Phân tích ý nghĩa của việc tăng cường kết nối liên vùng đối với sự phát triển của vùng Đông Nam Bộ",
+          "knowledge": [
+            {
+              "name": "Nêu được quan niệm đơn giản về kết nối liên vùng và nhận diện được các hướng liên kết chủ yếu của vùng Đông Nam Bộ với các vùng lân cận.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Phân tích được ý nghĩa của việc tăng cường kết nối liên vùng đối với sự phát triển của vùng Đông Nam Bộ: mở rộng không gian và thị trường; tiếp cận tài nguyên, nguyên liệu; thu hút lao động, khoa học - công nghệ; thúc đẩy các vùng khác cùng phát triển.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Biết khai thác thông tin từ SGK, bản đồ/lược đồ, số liệu, hình ảnh, nguồn tư liệu số để hoàn thành nhiệm vụ thực hành.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Liên hệ được một ví dụ thực tế về kết nối liên vùng giữa Đông Nam Bộ với Duyên hải Nam Trung Bộ và Tây Nguyên, hoặc Đồng bằng sông Cửu Long.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Vùng Đồng bằng sông Cửu Long",
+          "knowledge": [
+            {
+              "name": "Trình bày được đặc điểm vị trí địa lí và phạm vi lãnh thổ của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được các thế mạnh và hạn chế về điều kiện tự nhiên và tài nguyên thiên nhiên của vùng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Phân tích được đặc điểm dân cư; một số vấn đề xã hội của vùng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được sự phát triển và phân bố một số ngành kinh tế thế mạnh của vùng.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Trình bày được về Vùng kinh tế trọng điểm vùng Đồng bằng sông Cửu Long.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 20: Thực hành: Tìm hiểu về tác động của biến đổi khí hậu đối với Đồng bằng sông Cửu Long",
+          "knowledge": [
+            {
+              "name": "Tìm hiểu thông tin và phân tích được tác động của biến đổi khí hậu đối với Đồng bằng sông Cửu Long; đề xuất giải pháp ứng phó.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 21: Phát triển tổng hợp kinh tế và bảo vệ tài nguyên, môi trường biển đảo",
+          "knowledge": [
+            {
+              "name": "Trình bày được trên sơ đồ các vùng biển quốc gia; xác định trên bản đồ một số đảo, quần đảo và các đặc khu biển đảo theo nội dung SGK mới.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được vấn đề phát triển tổng hợp kinh tế biển, đảo ở Việt Nam: du lịch biển, đảo; giao thông vận tải biển; khai thác khoáng sản biển; khai thác và nuôi trồng hải sản; liên hệ một số ngành kinh tế biển khác như công nghiệp ven biển, năng lượng…",
+              "requirement": "Phân tích được vấn đề phát triển tổng hợp kinh tế biển, đảo ở Việt Nam: du lịch biển, đảo; giao thông vận tải biển; khai thác khoáng sản biển; khai thác và nuôi trồng hải sản; liên hệ một số ngành kinh tế biển khác như công nghiệp ven biển, năng lượng tái tạo và dược liệu biển.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Trình bày được ý nghĩa của việc phát triển tổng hợp kinh tế biển, đảo đối với bảo vệ tài nguyên, môi trường và giữ vững chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân tích được thực trạng; giải thích nguyên nhân, hậu quả và đề xuất được giải pháp bảo vệ tài nguyên, môi trường biển, đảo ở nước ta.",
+              "cognitiveLevel": "ApplyHigh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề chung Lịch Sử & Địa Lí 9 Kết nối tri thức",
+      "lessons": [
+        {
+          "name": "Chủ đề chung Lịch Sử & Địa Lí 9 Kết nối tri thức",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề chung Lịch Sử & Địa Lí 9 Kết nối tri thức.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 1: Đô thị: Lịch sử và hiện tại",
+      "lessons": [
+        {
+          "name": "Chủ đề 1: Đô thị: Lịch sử và hiện tại",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 1: Đô thị: Lịch sử và hiện tại.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Văn minh châu thổ sông Hồng và sông Cửu Long",
+      "lessons": [
+        {
+          "name": "Chủ đề 2: Văn minh châu thổ sông Hồng và sông Cửu Long",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 2: Văn minh châu thổ sông Hồng và sông Cửu Long.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+      "lessons": [
+        {
+          "name": "Chủ đề 3: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Chủ đề 3: Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "_comment": "Knowledge cards (flashcard + matching + fill-in-the-blank) of Toán 9 KNTT, written from the VietJack 'Lý thuyết Toán 9 Kết nối tri thức' pages (url per lesson) and, where the theory page only has a picture, from the worked answers of the quiz bank. Formulas use Unicode (the flashcard and fill-blank screens show plain text). k = knowledge node chXX.bYY.kZZ; match = right-hand side of the matching game; blank = words of the definition hidden in fill-in-the-blank.",
+  "lessons": {
+    "ch01.b01": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-1-khai-niem-phuong-trinh-va-he-hai-phuong-trinh-bac.jsp",
+      "cards": [
+        { "k": "k01", "term": "Phương trình bậc nhất hai ẩn", "definition": "Phương trình bậc nhất hai ẩn x và y là hệ thức dạng ax + by = c, trong đó a, b và c là các số đã biết (a ≠ 0 hoặc b ≠ 0).", "match": "ax + by = c (a ≠ 0 hoặc b ≠ 0)", "blank": "a ≠ 0 hoặc b ≠ 0", "example": "x – 2y = 3; x = 1; 2y = –3 là các phương trình bậc nhất hai ẩn; 0x + 0y = 1 thì không phải." },
+        { "k": "k01", "term": "Hệ hai phương trình bậc nhất hai ẩn", "definition": "Một cặp gồm hai phương trình bậc nhất hai ẩn ax + by = c và a’x + b’y = c’ được gọi là một hệ hai phương trình bậc nhất hai ẩn.", "match": "Một cặp gồm hai phương trình bậc nhất hai ẩn", "blank": "Một cặp", "example": "Hệ gồm x + y = –1 và 0x + 0y = 2 không phải là hệ hai phương trình bậc nhất hai ẩn vì 0x + 0y = 2 không phải là phương trình bậc nhất hai ẩn." },
+        { "k": "k02", "term": "Nghiệm của phương trình bậc nhất hai ẩn", "definition": "Nếu tại x = x₀ và y = y₀ ta có ax₀ + by₀ = c là một khẳng định đúng thì cặp số (x₀; y₀) được gọi là một nghiệm của phương trình ax + by = c.", "match": "Cặp số (x₀; y₀) làm ax₀ + by₀ = c đúng", "blank": "khẳng định đúng", "hint": "Một phương trình bậc nhất hai ẩn đều có vô số nghiệm.", "example": "(–1; –2) là một nghiệm của x – 2y = 3 vì –1 – 2.(–2) = 3." },
+        { "k": "k02", "term": "Nghiệm của hệ hai phương trình bậc nhất hai ẩn", "definition": "Mỗi cặp số (x₀; y₀) được gọi là một nghiệm của hệ nếu nó đồng thời là nghiệm của cả hai phương trình của hệ.", "match": "Nghiệm chung của cả hai phương trình", "blank": "đồng thời", "hint": "Điểm (x₀; y₀) là giao điểm của hai đường thẳng ax + by = c và a’x + b’y = c’." },
+        { "k": "k03", "term": "Biểu diễn hình học các nghiệm của ax + by = c", "definition": "Trong mặt phẳng tọa độ, tập hợp các điểm có tọa độ (x; y) thỏa mãn phương trình bậc nhất hai ẩn ax + by = c là một đường thẳng, gọi là đường thẳng ax + by = c.", "match": "Một đường thẳng trong mặt phẳng tọa độ", "blank": "một đường thẳng", "example": "x – 2y = 3 có nghiệm tổng quát (x; ½x – 3/2) với x ∈ ℝ, biểu diễn bởi đường thẳng y = ½x – 3/2." },
+        { "k": "k03", "term": "Nghiệm của phương trình x + 0y = 1", "definition": "Phương trình x + 0y = 1 có nghiệm là (1; y) với y ∈ ℝ tùy ý; các nghiệm được biểu diễn bởi đường thẳng x = 1, song song với trục tung và cắt trục hoành tại điểm (1; 0).", "match": "Đường thẳng x = 1 song song với trục tung", "blank": "song song với trục tung" }
+      ]
+    },
+    "ch01.b02": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-2-giai-he-hai-phuong-trinh-bac-nhat-hai-an.jsp",
+      "cards": [
+        { "k": "k01", "term": "Phương pháp thế", "definition": "Bước 1. Từ một phương trình của hệ, biểu diễn một ẩn theo ẩn kia rồi thế vào phương trình còn lại để được phương trình chỉ còn chứa một ẩn. Bước 2. Giải phương trình một ẩn vừa nhận được, từ đó suy ra nghiệm của hệ.", "match": "Biểu diễn một ẩn theo ẩn kia rồi thế vào phương trình còn lại", "blank": "biểu diễn một ẩn theo ẩn kia" },
+        { "k": "k01", "term": "Phương pháp cộng đại số", "definition": "Khi hệ số của cùng một ẩn trong hai phương trình bằng nhau hoặc đối nhau: Bước 1. Cộng hay trừ từng vế hai phương trình để được phương trình chỉ còn chứa một ẩn. Bước 2. Giải phương trình một ẩn đó, từ đó suy ra nghiệm của hệ.", "match": "Cộng hay trừ từng vế hai phương trình để khử một ẩn", "blank": "bằng nhau hoặc đối nhau", "hint": "Nếu không có hệ số nào của cùng một ẩn bằng nhau hay đối nhau, nhân hai vế của mỗi phương trình với một số thích hợp (khác 0) trước." },
+        { "k": "k02", "term": "Giải hệ bằng máy tính cầm tay", "definition": "Viết hệ về dạng a₁x + b₁y = c₁ và a₂x + b₂y = c₂, vào chức năng giải hệ hai phương trình bậc nhất hai ẩn (thường có phím MODE), nhập lần lượt a₁, b₁, c₁, a₂, b₂, c₂ rồi đọc kết quả x, y.", "match": "Đưa về dạng a₁x + b₁y = c₁ rồi nhập các hệ số", "blank": "phím MODE", "example": "Hệ 2x – 3y – 4 = 0 và 5x – 6y – 7 = 0 được viết lại là 2x – 3y = 4 và 5x – 6y = 7; máy cho nghiệm (–1; 2)." },
+        { "k": "k02", "term": "Thông báo của máy tính khi giải hệ", "definition": "Nếu máy báo “Infinite Sol” thì hệ phương trình đã cho có vô số nghiệm. Nếu máy báo “No-Solution” thì hệ phương trình đã cho vô nghiệm.", "match": "Infinite Sol: vô số nghiệm; No-Solution: vô nghiệm", "blank": "vô số nghiệm" }
+      ]
+    },
+    "ch01.b04": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-3-giai-bai-toan-bang-cach-lap-he-phuong-trinh.jsp",
+      "cards": [
+        { "k": "k01", "term": "Các bước giải bài toán bằng cách lập hệ phương trình", "definition": "Bước 1. Lập hệ phương trình. Bước 2. Giải hệ phương trình. Bước 3. Trả lời: kiểm tra xem trong các nghiệm tìm được của hệ, nghiệm nào thỏa mãn, nghiệm nào không thỏa mãn điều kiện của ẩn, rồi kết luận.", "match": "Lập hệ → giải hệ → kiểm tra điều kiện của ẩn và trả lời", "blank": "Giải hệ phương trình" },
+        { "k": "k01", "term": "Lập hệ phương trình", "definition": "Để lập hệ phương trình: chọn ẩn số (thường chọn hai ẩn), đặt điều kiện thích hợp cho ẩn, biểu diễn các đại lượng chưa biết theo ẩn và các đại lượng đã biết, rồi lập hệ phương trình biểu thị mối quan hệ giữa các đại lượng.", "match": "Chọn ẩn → đặt điều kiện → biểu diễn đại lượng → lập hệ", "blank": "đặt điều kiện thích hợp cho ẩn", "example": "Đoàn xe chở hàng: gọi x là số xe, y là số tấn hàng thì 15x – y = –5 và 16x – y = 3." }
+      ]
+    },
+    "ch02.b01": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-4-phuong-trinh-quy-ve-phuong-trinh-bac-nhat-mot-an.jsp",
+      "cards": [
+        { "k": "k01", "term": "Giải phương trình tích (ax + b)(cx + d) = 0", "definition": "Để giải phương trình (ax + b)(cx + d) = 0, ta giải hai phương trình ax + b = 0 và cx + d = 0. Sau đó lấy tất cả các nghiệm của chúng.", "match": "Giải ax + b = 0 và cx + d = 0 rồi lấy tất cả nghiệm", "blank": "tất cả các nghiệm", "example": "–4(x – 5)(9 – 3x) = 0 có tập nghiệm S = {5; 3}." },
+        { "k": "k01", "term": "Đưa phương trình về dạng tích", "definition": "Đặt nhân tử chung để đưa phương trình về dạng tích, chẳng hạn 3(x – 5) – 2x(5 – x) = 0 trở thành (x – 5)(3 + 2x) = 0.", "match": "(x – 5)(3 + 2x) = 0", "blank": "nhân tử chung" },
+        { "k": "k02", "term": "Điều kiện xác định của phương trình chứa ẩn ở mẫu", "definition": "Đối với phương trình chứa ẩn ở mẫu, ta đặt điều kiện cho ẩn để tất cả các mẫu thức trong phương trình đều khác 0 và gọi là điều kiện xác định (viết tắt là ĐKXĐ) của phương trình.", "match": "Mọi mẫu thức trong phương trình đều khác 0", "blank": "khác 0", "example": "(x + 1)/(x – 6) + 3x = (x – 5)/(x² + 6) có ĐKXĐ là x ≠ 6." },
+        { "k": "k02", "term": "Phương trình chứa ẩn ở mẫu", "definition": "Phương trình chứa ẩn ở mẫu là phương trình có ẩn nằm ở mẫu thức, chẳng hạn (x + 1)/(2x) + 3 = 0; còn 2x/3 – 4 = 0 không chứa ẩn ở mẫu.", "match": "Ẩn nằm ở mẫu thức, ví dụ (x + 1)/(2x) + 3 = 0", "blank": "ẩn nằm ở mẫu thức" }
+      ]
+    },
+    "ch02.b02": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-5-bat-dang-thuc-va-tinh-chat.jsp",
+      "cards": [
+        { "k": "k01", "term": "Thứ tự trên tập hợp số thực", "definition": "Trên tập số thực, với hai số a và b có ba trường hợp: số a bằng số b (a = b), số a lớn hơn số b (a > b) hoặc số a nhỏ hơn số b (a < b).", "match": "a = b, a > b hoặc a < b", "blank": "ba trường hợp" },
+        { "k": "k01", "term": "Số không âm", "definition": "Phát biểu “x là số không âm” được viết bằng bất đẳng thức x ≥ 0.", "match": "x ≥ 0", "blank": "x ≥ 0", "example": "“Số giờ làm việc tối thiểu là 8 giờ” được viết là t ≥ 8." },
+        { "k": "k02", "term": "Hai bất đẳng thức cùng chiều", "definition": "Hai bất đẳng thức cùng dùng dấu > (hoặc cùng dùng dấu <) được gọi là hai bất đẳng thức cùng chiều, chẳng hạn –1 > –2√5 và 2 > √3.", "match": "–1 > –2√5 và 2 > √3", "blank": "cùng chiều" },
+        { "k": "k03", "term": "Liên hệ giữa thứ tự và phép cộng", "definition": "Khi cộng cùng một số vào cả hai vế của một bất đẳng thức ta được một bất đẳng thức mới cùng chiều với bất đẳng thức đã cho.", "match": "Nếu a < b thì a + c < b + c", "blank": "cộng cùng một số", "example": "Từ a – 3 < b suy ra a + 10 < b + 13." },
+        { "k": "k03", "term": "Nhân hai vế với cùng một số dương", "definition": "Khi nhân cả hai vế của một bất đẳng thức với cùng một số dương thì được một bất đẳng thức mới cùng chiều với bất đẳng thức đã cho.", "match": "Nếu a < b và c > 0 thì ac < bc", "blank": "số dương" },
+        { "k": "k03", "term": "Nhân hai vế với cùng một số âm", "definition": "Khi nhân cả hai vế của một bất đẳng thức với cùng một số âm thì được một bất đẳng thức mới ngược chiều với bất đẳng thức đã cho.", "match": "Nếu a < b và c < 0 thì ac > bc", "blank": "ngược chiều", "example": "Nhân hai vế của –5x ≤ 45 với –2/5 được 2x ≥ –18." },
+        { "k": "k04", "term": "Tính chất bắc cầu", "definition": "Nếu a < b và b < c thì a < c (tính chất bắc cầu của thứ tự).", "match": "a < b và b < c ⇒ a < c", "blank": "bắc cầu" }
+      ]
+    },
+    "ch02.b04": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-6-bat-phuong-trinh-bac-nhat-mot-an.jsp",
+      "cards": [
+        { "k": "k01", "term": "Bất phương trình bậc nhất một ẩn", "definition": "Bất phương trình dạng ax + b < 0 (hoặc ax + b > 0, ax + b ≤ 0, ax + b ≥ 0), trong đó a, b là hai số đã cho, a ≠ 0, được gọi là bất phương trình bậc nhất một ẩn (ẩn x).", "match": "ax + b < 0 (> 0, ≤ 0, ≥ 0) với a ≠ 0", "blank": "a ≠ 0", "example": "6x ≥ 12 – x là bất phương trình bậc nhất một ẩn; x² – 4x + 5 > 0 thì không." },
+        { "k": "k02", "term": "Kiểm tra một số có là nghiệm của bất phương trình", "definition": "Thay giá trị của x vào bất phương trình: nếu được một khẳng định đúng thì giá trị đó là nghiệm, chẳng hạn x = 3 là nghiệm của 3x – 8 ≥ –7x vì 3.3 – 8 = 1 ≥ –21.", "match": "Thay x vào được khẳng định đúng", "blank": "khẳng định đúng" },
+        { "k": "k03", "term": "Giải bất phương trình ax + b < 0", "definition": "ax + b < 0 ⇔ ax < –b. Nếu a > 0 thì x < –b/a. Nếu a < 0 thì x > –b/a. Các bất phương trình ax + b > 0, ax + b ≤ 0, ax + b ≥ 0 được giải tương tự.", "match": "a > 0: x < –b/a; a < 0: x > –b/a", "blank": "x > –b/a", "example": "4x + 1 < 0 ⇔ x < –1/4." }
+      ]
+    },
+    "ch03.b01": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-7-can-bac-hai-va-can-thuc-bac-hai.jsp",
+      "cards": [
+        { "k": "k01", "term": "Căn bậc hai", "definition": "Căn bậc hai của số thực không âm a là số thực x sao cho x² = a.", "match": "Số x sao cho x² = a (a ≥ 0)", "blank": "x² = a", "example": "Căn bậc hai của 25 là 5 và –5." },
+        { "k": "k01", "term": "Số căn bậc hai của một số", "definition": "Số âm không có căn bậc hai. Số 0 có một căn bậc hai duy nhất là 0. Số dương a có đúng hai căn bậc hai đối nhau là √a (căn bậc hai số học của a) và –√a.", "match": "Số dương a có hai căn bậc hai là √a và –√a", "blank": "căn bậc hai số học" },
+        { "k": "k02", "term": "Căn thức bậc hai", "definition": "Căn thức bậc hai là biểu thức có dạng √A, trong đó A là một biểu thức đại số. A được gọi là biểu thức lấy căn hoặc biểu thức dưới dấu căn.", "match": "Biểu thức dạng √A với A là biểu thức đại số", "blank": "biểu thức lấy căn" },
+        { "k": "k02", "term": "Điều kiện xác định của √A", "definition": "√A xác định khi A lấy giá trị không âm, viết là A ≥ 0. Ta nói A ≥ 0 là điều kiện xác định (hay điều kiện có nghĩa) của √A.", "match": "A ≥ 0", "blank": "không âm", "example": "√(–12x + 5) xác định khi x ≤ 5/12." },
+        { "k": "k03", "term": "Căn bậc hai của một bình phương", "definition": "√(a²) = |a| với mọi số thực a.", "match": "√(a²) = |a|", "blank": "|a|", "example": "Với x < 0 thì √(x²) = –x." }
+      ]
+    },
+    "ch03.b02": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-8-khai-can-bac-hai-voi-phep-nhan-va-phep-chia.jsp",
+      "cards": [
+        { "k": "k01", "term": "Khai căn bậc hai và phép nhân", "definition": "Với A, B là các biểu thức không âm, ta có √A.√B = √(AB).", "match": "√A.√B = √(AB) với A, B ≥ 0", "blank": "không âm" },
+        { "k": "k01", "term": "Khai căn bậc hai và phép chia", "definition": "Nếu A, B là các biểu thức với A ≥ 0, B > 0 thì √A/√B = √(A/B).", "match": "√A/√B = √(A/B) với A ≥ 0, B > 0", "blank": "B > 0", "example": "√((x + 1)/(x + 2)) = √(x + 1)/√(x + 2) với x ≥ 0." },
+        { "k": "k02", "term": "Nhân nhiều căn bậc hai", "definition": "Phép nhân có thể mở rộng cho nhiều biểu thức không âm: √A.√B.√C = √(A.B.C) với A ≥ 0, B ≥ 0, C ≥ 0.", "match": "√A.√B.√C = √(ABC)", "blank": "nhiều biểu thức không âm", "example": "√3.√16.√14 = √(3.16.14)." },
+        { "k": "k03", "term": "Khai căn tích các bình phương", "definition": "Nếu A ≥ 0, B ≥ 0, C ≥ 0 thì √(A²B²C²) = ABC.", "match": "√(A²B²C²) = ABC", "blank": "ABC", "example": "(√(2/3) + √(50/3) – √24).√6 = √4 + √100 – √144 = 0." }
+      ]
+    },
+    "ch03.b04": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-9-bien-doi-don-gian-va-rut-gon-bieu-thuc-chua.jsp",
+      "cards": [
+        { "k": "k01", "term": "Đưa thừa số ra ngoài dấu căn", "definition": "Nếu a là một số và b là một số không âm thì √(a².b) = |a|√b.", "match": "√(a²b) = |a|√b", "blank": "|a|√b", "example": "√96 = 4√6." },
+        { "k": "k01", "term": "Đưa thừa số vào trong dấu căn", "definition": "Nếu a và b là hai số không âm thì a√b = √(a²b). Nếu a là số âm và b là số không âm thì a√b = –√(a²b).", "match": "a < 0, b ≥ 0: a√b = –√(a²b)", "blank": "–√(a²b)", "example": "3√11 = √99." },
+        { "k": "k02", "term": "Trục căn thức ở mẫu", "definition": "Với các biểu thức A, B và B > 0, ta có A/√B = A√B/B.", "match": "A/√B = A√B/B (B > 0)", "blank": "A√B/B", "example": "√16/√5 = 4√5/5." },
+        { "k": "k02", "term": "Trục căn thức ở mẫu dạng √A + √B", "definition": "Với các biểu thức A, B, C mà A ≥ 0, B ≥ 0, A ≠ B, ta có C/(√A + √B) = C(√A – √B)/(A – B) và C/(√A – √B) = C(√A + √B)/(A – B).", "match": "C/(√A + √B) = C(√A – √B)/(A – B)", "blank": "C(√A – √B)/(A – B)" },
+        { "k": "k02", "term": "Khử mẫu của biểu thức lấy căn", "definition": "Khử mẫu của biểu thức lấy căn là biến đổi căn thức bậc hai có mẫu dưới dấu căn thành một biểu thức mà trong căn thức không còn mẫu.", "match": "Trong căn thức không còn mẫu", "blank": "không còn mẫu", "example": "√(3/7) = √21/7." },
+        { "k": "k03", "term": "Rút gọn biểu thức chứa căn thức bậc hai", "definition": "Khi rút gọn biểu thức có chứa căn thức bậc hai, ta phối hợp các phép tính (cộng, trừ, nhân, chia) và các phép biến đổi đã học: đưa thừa số ra ngoài hoặc vào trong dấu căn, khử mẫu của biểu thức lấy căn, trục căn thức ở mẫu.", "match": "Phối hợp các phép tính và các phép biến đổi căn thức", "blank": "trục căn thức ở mẫu", "example": "3√5 – √(6 – 2√5) = 3√5 – (√5 – 1) = 2√5 + 1." }
+      ]
+    },
+    "ch03.b05": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-10-can-bac-ba-va-can-thuc-bac-3.jsp",
+      "cards": [
+        { "k": "k01", "term": "Căn bậc ba", "definition": "Căn bậc ba của số thực a là số thực x thỏa mãn x³ = a. Mỗi số a đều có duy nhất một căn bậc ba, kí hiệu là ∛a.", "match": "Số x thỏa mãn x³ = a, kí hiệu ∛a", "blank": "x³ = a", "example": "∛64 = 4." },
+        { "k": "k01", "term": "Chỉ số của căn bậc ba", "definition": "Trong kí hiệu ∛a, số 3 được gọi là chỉ số của căn. Phép tìm căn bậc ba của một số gọi là phép khai căn bậc ba.", "match": "Số 3 trong kí hiệu ∛a", "blank": "chỉ số của căn" },
+        { "k": "k02", "term": "Căn thức bậc ba", "definition": "Căn thức bậc ba là biểu thức có dạng ∛A, trong đó A là một biểu thức đại số.", "match": "Biểu thức dạng ∛A với A là biểu thức đại số", "blank": "∛A", "example": "∛(–2/(x – 1)) có nghĩa khi x ≠ 1." },
+        { "k": "k03", "term": "Tính căn bậc ba bằng máy tính cầm tay", "definition": "Máy tính cầm tay cho giá trị gần đúng của căn bậc ba, chẳng hạn khối lập phương có thể tích khoảng 220 348 cm³ thì cạnh dài khoảng ∛220348 ≈ 60,4 cm.", "match": "∛220348 ≈ 60,4", "blank": "60,4 cm" },
+        { "k": "k04", "term": "Lập phương của căn bậc ba", "definition": "Với mọi số thực a ta có (∛a)³ = ∛(a³) = a; tương tự (∛A)³ = ∛(A³) = A với A là một biểu thức.", "match": "(∛A)³ = ∛(A³) = A", "blank": "∛(a³)", "example": "5√144 – ∛125 + 7 = 60 – 5 + 7 = 62." },
+        { "k": "k04", "term": "Tính giá trị căn thức bậc ba", "definition": "Để tính giá trị của ∛A tại những giá trị cho trước của biến, ta thay các giá trị cho trước của biến vào căn thức rồi tính giá trị của biểu thức số nhận được.", "match": "Thay giá trị của biến rồi tính biểu thức số", "blank": "thay các giá trị cho trước của biến" }
+      ]
+    },
+    "ch04.b01": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-11-ti-so-luong-giac-cua-goc-nhon.jsp",
+      "cards": [
+        { "k": "k01", "term": "sin α", "definition": "Trong tam giác vuông có góc nhọn α, tỉ số giữa cạnh đối và cạnh huyền gọi là sin của α, kí hiệu sin α.", "match": "Cạnh đối chia cạnh huyền", "blank": "cạnh đối và cạnh huyền" },
+        { "k": "k01", "term": "cos α", "definition": "Trong tam giác vuông có góc nhọn α, tỉ số giữa cạnh kề và cạnh huyền gọi là côsin của α, kí hiệu cos α.", "match": "Cạnh kề chia cạnh huyền", "blank": "cạnh kề và cạnh huyền" },
+        { "k": "k01", "term": "tan α", "definition": "Trong tam giác vuông có góc nhọn α, tỉ số giữa cạnh đối và cạnh kề của góc α gọi là tang của α, kí hiệu tan α.", "match": "Cạnh đối chia cạnh kề", "blank": "cạnh đối và cạnh kề" },
+        { "k": "k01", "term": "cot α", "definition": "Trong tam giác vuông có góc nhọn α, tỉ số giữa cạnh kề và cạnh đối của góc α gọi là côtang của α, kí hiệu cot α.", "match": "Cạnh kề chia cạnh đối", "blank": "cạnh kề và cạnh đối", "hint": "cot α = 1/tan α." },
+        { "k": "k01", "term": "Giá trị sin, côsin của góc nhọn", "definition": "sin, côsin của góc nhọn luôn dương và bé hơn 1 vì trong tam giác vuông, cạnh huyền dài nhất.", "match": "0 < sin α < 1 và 0 < cos α < 1", "blank": "bé hơn 1" },
+        { "k": "k02", "term": "Tỉ số lượng giác của góc 30°", "definition": "sin 30° = 1/2; cos 30° = √3/2; tan 30° = √3/3; cot 30° = √3.", "match": "sin 30° = 1/2; tan 30° = √3/3", "blank": "√3/2" },
+        { "k": "k02", "term": "Tỉ số lượng giác của góc 45°", "definition": "sin 45° = cos 45° = √2/2; tan 45° = cot 45° = 1.", "match": "sin 45° = cos 45° = √2/2", "blank": "√2/2" },
+        { "k": "k02", "term": "Tỉ số lượng giác của góc 60°", "definition": "sin 60° = √3/2; cos 60° = 1/2; tan 60° = √3; cot 60° = √3/3.", "match": "cos 60° = 1/2; tan 60° = √3", "blank": "1/2" },
+        { "k": "k03", "term": "Tỉ số lượng giác của hai góc phụ nhau", "definition": "Nếu hai góc phụ nhau thì sin góc này bằng côsin góc kia, tang góc này bằng côtang góc kia: sin α = cos β, cos α = sin β, tan α = cot β, cot α = tan β.", "match": "α + β = 90°: sin α = cos β, tan α = cot β", "blank": "côsin góc kia", "hint": "Hai góc phụ nhau có thể coi là hai góc nhọn của một tam giác vuông." }
+      ]
+    },
+    "ch04.b02": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-12-mot-so-he-thuc-giua-canh-goc-trong-tam-giac.jsp",
+      "cards": [
+        { "k": "k01", "term": "Hệ thức giữa cạnh huyền và cạnh góc vuông", "definition": "Trong tam giác vuông, mỗi cạnh góc vuông bằng cạnh huyền nhân với sin góc đối hoặc nhân với côsin góc kề.", "match": "b = a.sin B = a.cos C", "blank": "sin góc đối" },
+        { "k": "k01", "term": "Hệ thức giữa hai cạnh góc vuông", "definition": "Trong tam giác vuông, mỗi cạnh góc vuông bằng cạnh góc vuông kia nhân với tang góc đối hoặc nhân với côtang góc kề.", "match": "b = c.tan B = c.cot C", "blank": "tang góc đối", "example": "Tam giác ABC vuông tại A có AC = 10 cm, góc C = 30° thì AB = AC.tan 30° = 10√3/3 cm." },
+        { "k": "k02", "term": "Giải tam giác vuông", "definition": "Trong một tam giác vuông, nếu cho biết trước hai cạnh (hoặc một góc nhọn và một cạnh) thì ta sẽ tìm được tất cả các cạnh và các góc còn lại. Bài toán này gọi là bài toán giải tam giác vuông.", "match": "Biết hai cạnh, hoặc một cạnh và một góc nhọn, tìm các yếu tố còn lại", "blank": "giải tam giác vuông", "example": "Tam giác ABC vuông tại A có BC = 12 cm, góc B = 40° thì AC = BC.sin 40° ≈ 7,71 cm và góc C = 50°." },
+        { "k": "k03", "term": "Tính độ dài trong thực tế bằng tỉ số lượng giác", "definition": "Trong bài toán thực tế, đưa về tam giác vuông rồi dùng hệ thức cạnh – góc, chẳng hạn tam giác ABC vuông tại A có AC = 20 cm, góc C = 60° thì BC = AC/cos 60° = 40 cm.", "match": "BC = AC/cos C", "blank": "tam giác vuông" }
+      ]
+    },
+    "ch05.b01": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-13-mo-dau-ve-duong-tron.jsp",
+      "cards": [
+        { "k": "k01", "term": "Đường tròn (O; R)", "definition": "Đường tròn tâm O bán kính R (R > 0), kí hiệu là (O; R), là hình gồm tất cả các điểm cách điểm O một khoảng bằng R.", "match": "Các điểm cách O một khoảng bằng R", "blank": "một khoảng bằng R" },
+        { "k": "k01", "term": "Vị trí của một điểm đối với đường tròn", "definition": "Điểm M nằm trên đường tròn (O; R) nếu OM = R; nằm trong đường tròn (O; R) nếu OM < R; nằm ngoài đường tròn (O; R) nếu OM > R.", "match": "OM = R: trên; OM < R: trong; OM > R: ngoài", "blank": "OM > R" },
+        { "k": "k01", "term": "Hình tròn", "definition": "Hình tròn tâm O bán kính R là hình gồm các điểm nằm trên và nằm trong đường tròn (O; R).", "match": "Các điểm nằm trên và nằm trong đường tròn", "blank": "nằm trên và nằm trong" },
+        { "k": "k02", "term": "Hai điểm đối xứng qua một tâm", "definition": "Hai điểm M và M’ gọi là đối xứng với nhau qua điểm I (hay qua tâm I) nếu I là trung điểm của đoạn thẳng MM’.", "match": "I là trung điểm của MM’", "blank": "trung điểm", "example": "Trong hình bình hành ABCD có O là giao điểm hai đường chéo, A và C đối xứng với nhau qua O." },
+        { "k": "k02", "term": "Hai điểm đối xứng qua một trục", "definition": "Hai điểm M và M’ gọi là đối xứng với nhau qua đường thẳng d (hay qua trục d) nếu d là đường trung trực của đoạn thẳng MM’.", "match": "d là đường trung trực của MM’", "blank": "đường trung trực", "example": "Tam giác ABC cân tại A có đường cao AH thì B và C đối xứng với nhau qua AH." },
+        { "k": "k03", "term": "Tâm đối xứng của đường tròn", "definition": "Đường tròn là hình có tâm đối xứng; tâm của đường tròn là tâm đối xứng của nó.", "match": "Chính là tâm của đường tròn", "blank": "tâm đối xứng của nó" },
+        { "k": "k03", "term": "Trục đối xứng của đường tròn", "definition": "Đường tròn là hình có trục đối xứng; mỗi đường thẳng qua tâm của đường tròn là một trục đối xứng của nó. Đường tròn có một tâm đối xứng nhưng có vô số trục đối xứng.", "match": "Mọi đường thẳng đi qua tâm (vô số trục)", "blank": "vô số trục đối xứng" }
+      ]
+    },
+    "ch05.b02": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-14-cung-va-day-cua-mot-duong-tron.jsp",
+      "cards": [
+        { "k": "k01", "term": "Dây cung", "definition": "Đoạn thẳng nối hai điểm tùy ý của một đường tròn gọi là một dây (hay dây cung) của đường tròn.", "match": "Đoạn thẳng nối hai điểm của đường tròn", "blank": "hai điểm tùy ý" },
+        { "k": "k01", "term": "Đường kính", "definition": "Mỗi dây đi qua tâm là một đường kính của đường tròn; đường kính của đường tròn bán kính R có độ dài bằng 2R. Trong một đường tròn, đường kính là dây cung lớn nhất.", "match": "Dây đi qua tâm, dài 2R, là dây lớn nhất", "blank": "dây cung lớn nhất" },
+        { "k": "k02", "term": "Góc ở tâm", "definition": "Góc ở tâm là góc có đỉnh trùng với tâm của đường tròn.", "match": "Góc có đỉnh trùng với tâm đường tròn", "blank": "đỉnh trùng với tâm" },
+        { "k": "k02", "term": "Cung nhỏ và cung lớn", "definition": "Khi góc AOB không bẹt thì cung nằm trong góc AOB gọi là cung nhỏ, cung còn lại gọi là cung lớn. Khi góc AOB bẹt thì mỗi cung AB được gọi là một nửa đường tròn. Ta nói góc AOB chắn cung AB.", "match": "Cung nằm trong góc ở tâm không bẹt", "blank": "cung nhỏ" },
+        { "k": "k03", "term": "Số đo của một cung", "definition": "Số đo của cung nhỏ bằng số đo của góc ở tâm chắn cung đó. Số đo của cung lớn bằng hiệu giữa 360° và số đo của cung nhỏ có chung hai mút.", "match": "Cung nhỏ = góc ở tâm; cung lớn = 360° – cung nhỏ", "blank": "360°", "example": "Góc AOB = 100° thì cung lớn AB có số đo 260°." },
+        { "k": "k03", "term": "Cộng số đo cung", "definition": "Nếu A là một điểm thuộc cung BAC thì sđ cung BAC = sđ cung BA + sđ cung AC. Hai cung trên một đường tròn gọi là bằng nhau nếu chúng có cùng số đo.", "match": "sđ BAC = sđ BA + sđ AC", "blank": "cùng số đo" }
+      ]
+    },
+    "ch05.b03": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-15-do-dai-cua-cung-tron-dien-tich-hinh-quat-tron.jsp",
+      "cards": [
+        { "k": "k01", "term": "Độ dài đường tròn", "definition": "Công thức tính độ dài C của đường tròn (O; R), đường kính d = 2R là C = πd = 2πR.", "match": "C = πd = 2πR", "blank": "2πR", "example": "Đường tròn bán kính 9 có chu vi 18π." },
+        { "k": "k01", "term": "Độ dài cung tròn", "definition": "Độ dài l của cung n° trên đường tròn (O; R) là l = πRn/180. Tỉ số giữa độ dài cung n° và độ dài đường tròn (cùng bán kính) bằng n/360.", "match": "l = πRn/180", "blank": "πRn/180", "example": "Cung 30° của đường tròn bán kính 4 dm dài 2π/3 dm." },
+        { "k": "k02", "term": "Hình quạt tròn", "definition": "Hình quạt tròn là phần hình tròn giới hạn bởi một cung tròn và hai bán kính đi qua hai đầu mút của cung đó.", "match": "Phần hình tròn giới hạn bởi một cung và hai bán kính", "blank": "hai bán kính" },
+        { "k": "k02", "term": "Diện tích hình quạt tròn", "definition": "Diện tích hình quạt tròn bán kính R ứng với cung n° là S = πR²n/360 = lR/2; tỉ số giữa diện tích hình quạt và diện tích hình tròn cùng bán kính bằng n/360.", "match": "S = πR²n/360", "blank": "πR²n/360" },
+        { "k": "k02", "term": "Hình vành khuyên", "definition": "Hình vành khuyên (hình vành khăn) là phần nằm giữa hai đường tròn đồng tâm có bán kính khác nhau; diện tích hình vành khuyên tạo bởi hai đường tròn bán kính R và r (R > r) là S = π(R² – r²).", "match": "S = π(R² – r²)", "blank": "π(R² – r²)" }
+      ]
+    },
+    "ch05.b05": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-16-vi-tri-tuong-doi-cua-duong-thang-va-duong.jsp",
+      "cards": [
+        { "k": "k01", "term": "Đường thẳng cắt đường tròn", "definition": "Đường thẳng a và đường tròn (O; R) gọi là cắt nhau nếu chúng có đúng hai điểm chung; khi đó khoảng cách d từ O đến a nhỏ hơn R.", "match": "Hai điểm chung, d < R", "blank": "đúng hai điểm chung" },
+        { "k": "k01", "term": "Đường thẳng tiếp xúc với đường tròn", "definition": "Đường thẳng a và đường tròn (O; R) gọi là tiếp xúc nhau nếu chúng có duy nhất một điểm chung H (tiếp điểm); khi đó d = R và a là tiếp tuyến của (O) tại H.", "match": "Một điểm chung, d = R", "blank": "duy nhất một điểm chung" },
+        { "k": "k01", "term": "Đường thẳng và đường tròn không giao nhau", "definition": "Đường thẳng a và đường tròn (O; R) gọi là không giao nhau nếu chúng không có điểm chung; khi đó d > R.", "match": "Không có điểm chung, d > R", "blank": "không có điểm chung" },
+        { "k": "k02", "term": "Dấu hiệu nhận biết tiếp tuyến", "definition": "Nếu một đường thẳng đi qua một điểm nằm trên một đường tròn và vuông góc với bán kính đi qua điểm đó thì đường thẳng ấy là một tiếp tuyến của đường tròn.", "match": "Đi qua điểm trên đường tròn và vuông góc với bán kính tại đó", "blank": "vuông góc với bán kính" },
+        { "k": "k02", "term": "Tiếp tuyến vuông góc với bán kính", "definition": "Nếu đường thẳng a tiếp xúc với đường tròn (O) tại H thì OH ⊥ a.", "match": "OH ⊥ a tại tiếp điểm H", "blank": "OH ⊥ a", "example": "Đường tròn tâm O bán kính 4 cm, OA = 7 cm, tiếp tuyến AB thì AB = √(49 – 16) = √33 cm." },
+        { "k": "k03", "term": "Tính chất hai tiếp tuyến cắt nhau", "definition": "Nếu hai tiếp tuyến của đường tròn (O) cắt nhau tại điểm M thì: điểm M cách đều hai tiếp điểm; MO là tia phân giác của góc tạo bởi hai tiếp tuyến; OM là tia phân giác của góc tạo bởi hai bán kính qua hai tiếp điểm.", "match": "M cách đều hai tiếp điểm", "blank": "cách đều hai tiếp điểm" }
+      ]
+    },
+    "ch05.b06": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-17-vi-tri-tuong-doi-cua-hai-duong-tron.jsp",
+      "cards": [
+        { "k": "k01", "term": "Hai đường tròn cắt nhau", "definition": "Nếu hai đường tròn có đúng hai điểm chung thì ta nói đó là hai đường tròn cắt nhau; (O; R) và (O’; R’) cắt nhau khi R – R’ < OO’ < R + R’ (với R > R’).", "match": "R – R’ < OO’ < R + R’", "blank": "đúng hai điểm chung" },
+        { "k": "k01", "term": "Hai đường tròn tiếp xúc nhau", "definition": "Nếu hai đường tròn có duy nhất một điểm chung thì đó là hai đường tròn tiếp xúc nhau: tiếp xúc ngoài khi OO’ = R + R’, tiếp xúc trong khi OO’ = R – R’ (R > R’). Tiếp điểm thẳng hàng với hai tâm.", "match": "OO’ = R + R’ hoặc OO’ = R – R’", "blank": "thẳng hàng với hai tâm" },
+        { "k": "k01", "term": "Hai đường tròn ngoài nhau", "definition": "Hai đường tròn không có điểm chung nào gọi là không giao nhau; (O; R) và (O’; R’) ngoài nhau khi OO’ > R + R’.", "match": "OO’ > R + R’", "blank": "ngoài nhau" },
+        { "k": "k01", "term": "Đường tròn đựng đường tròn", "definition": "Đường tròn (O; R) đựng đường tròn (O’; R’) khi R > R’ và OO’ < R – R’. Đặc biệt, khi O trùng với O’ và R ≠ R’ thì ta có hai đường tròn đồng tâm.", "match": "R > R’ và OO’ < R – R’", "blank": "đồng tâm" }
+      ]
+    },
+    "ch07.b01": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-18-ham-so-y-bang-ax-mu-hai.jsp",
+      "cards": [
+        { "k": "k01", "term": "Hàm số y = ax² (a ≠ 0)", "definition": "Hàm số y = ax² (a ≠ 0) xác định với mọi giá trị x thuộc ℝ; để lập bảng giá trị ta thay từng giá trị của x để tính y.", "match": "Xác định với mọi x thuộc ℝ", "blank": "mọi giá trị x", "example": "Với y = 4x², khi x = –2 thì y = 16." },
+        { "k": "k02", "term": "Cách vẽ đồ thị hàm số y = ax²", "definition": "Bước 1. Lập bảng ghi một số cặp giá trị tương ứng của x và y. Bước 2. Trong mặt phẳng tọa độ Oxy, biểu diễn các điểm (x; y) trong bảng và nối chúng lại để được một đường cong là đồ thị của hàm số y = ax² (a ≠ 0).", "match": "Lập bảng giá trị rồi nối các điểm thành đường cong", "blank": "đường cong" },
+        { "k": "k02", "term": "Số điểm cần xác định khi vẽ đồ thị", "definition": "Khi vẽ đồ thị hàm số y = ax² (a ≠ 0), ta cần xác định tối thiểu 5 điểm thuộc đồ thị là gốc tọa độ O và hai cặp điểm đối xứng với nhau qua trục tung Oy.", "match": "Tối thiểu 5 điểm: O và hai cặp điểm đối xứng", "blank": "5 điểm", "example": "Với y = –¼x² có thể chọn (–4; –4), (–2; –1), (0; 0), (2; –1), (4; –4)." },
+        { "k": "k03", "term": "Trục đối xứng của đồ thị y = ax²", "definition": "Đồ thị của hàm số y = ax² (a ≠ 0) nhận trục tung Oy là trục đối xứng; hai điểm (x; y) và (–x; y) đối xứng nhau qua trục tung Oy.", "match": "Trục tung Oy", "blank": "(–x; y)" },
+        { "k": "k03", "term": "Vị trí của parabol y = ax²", "definition": "Đồ thị của hàm số y = ax² (a ≠ 0) là một đường parabol có đỉnh là gốc tọa độ O, nằm phía trên trục hoành nếu a > 0 và nằm phía dưới trục hoành nếu a < 0.", "match": "a > 0: phía trên trục hoành; a < 0: phía dưới", "blank": "phía dưới trục hoành" },
+        { "k": "k04", "term": "Tìm hệ số khi đồ thị đi qua một điểm", "definition": "Đồ thị hàm số y = (m + 2)x² đi qua điểm (–1; 3) nên 3 = (m + 2).(–1)², suy ra m + 2 = 3 và m = 1.", "match": "Thay tọa độ điểm vào công thức hàm số", "blank": "m = 1" }
+      ]
+    },
+    "ch07.b02": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-19-phuong-trinh-bac-hai-mot-an.jsp",
+      "cards": [
+        { "k": "k01", "term": "Phương trình bậc hai một ẩn", "definition": "Phương trình bậc hai một ẩn (nói gọn là phương trình bậc hai) là phương trình có dạng ax² + bx + c = 0, trong đó x là ẩn; a, b, c là những số cho trước gọi là hệ số và a ≠ 0.", "match": "ax² + bx + c = 0 với a ≠ 0", "blank": "a ≠ 0", "example": "2x² – 2022 = 0 là phương trình bậc hai một ẩn với a = 2, b = 0, c = –2022." },
+        { "k": "k02", "term": "Biệt thức Δ", "definition": "Với phương trình ax² + bx + c = 0 (a ≠ 0), kí hiệu Δ = b² – 4ac và gọi là biệt thức của phương trình (Δ đọc là “đenta”).", "match": "Δ = b² – 4ac", "blank": "b² – 4ac" },
+        { "k": "k02", "term": "Công thức nghiệm khi Δ > 0", "definition": "Nếu Δ > 0 thì phương trình ax² + bx + c = 0 có hai nghiệm phân biệt x₁ = (–b + √Δ)/(2a) và x₂ = (–b – √Δ)/(2a).", "match": "Δ > 0: hai nghiệm phân biệt", "blank": "hai nghiệm phân biệt", "example": "2x² – 5x + 2 = 0 có Δ = 9 nên x₁ = 2, x₂ = 1/2." },
+        { "k": "k02", "term": "Trường hợp Δ = 0 và Δ < 0", "definition": "Nếu Δ = 0 thì phương trình có nghiệm kép x₁ = x₂ = –b/(2a). Nếu Δ < 0 thì phương trình vô nghiệm.", "match": "Δ = 0: nghiệm kép; Δ < 0: vô nghiệm", "blank": "nghiệm kép", "example": "9x² – 30x + 25 = 0 có nghiệm kép x = 5/3." },
+        { "k": "k02", "term": "Phương trình bậc hai dạng khuyết", "definition": "Phương trình bậc hai khuyết số hạng bậc nhất (b = 0) hoặc khuyết số hạng tự do (c = 0) được giải bằng phương pháp đặt nhân tử chung đưa về dạng tích hoặc dùng hằng đẳng thức để đưa vế trái về một bình phương.", "match": "Đặt nhân tử chung hoặc đưa về một bình phương", "blank": "đặt nhân tử chung", "hint": "Nếu A.B = 0 thì A = 0 hoặc B = 0; nếu A² = B (B ≥ 0) thì A = √B hoặc A = –√B." },
+        { "k": "k03", "term": "Tìm nghiệm bằng máy tính cầm tay", "definition": "Sử dụng máy tính cầm tay, chuyển về chế độ giải phương trình bậc hai, nhập các hệ số a, b, c rồi đọc các nghiệm; có thể bấm phím chuyển đổi để hiển thị kết quả xấp xỉ ở dạng số thập phân.", "match": "Chế độ giải phương trình bậc hai, nhập a, b, c", "blank": "số thập phân" },
+        { "k": "k04", "term": "Phương trình bậc hai trong bài toán thực tế", "definition": "Hai số tự nhiên liên tiếp có tổng các bình phương bằng 85: gọi số bé là x thì x² + (x + 1)² = 85, tức x² + x – 42 = 0, được x = 6 (nhận) hoặc x = –7 (loại); hai số là 6 và 7.", "match": "x² + (x + 1)² = 85", "blank": "6 và 7" }
+      ]
+    },
+    "ch07.b04": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-20-dinh-li-viete-va-ung-dung.jsp",
+      "cards": [
+        { "k": "k01", "term": "Định lí Viète", "definition": "Nếu x₁, x₂ là hai nghiệm của phương trình ax² + bx + c = 0 (a ≠ 0) thì x₁ + x₂ = –b/a và x₁x₂ = c/a.", "match": "x₁ + x₂ = –b/a; x₁x₂ = c/a", "blank": "x₁x₂ = c/a", "example": "x² – 3x + 2 = 0 có x₁ + x₂ = 3 và x₁x₂ = 2." },
+        { "k": "k02", "term": "Nhẩm nghiệm khi a + b + c = 0", "definition": "Nếu a + b + c = 0 thì phương trình ax² + bx + c = 0 có một nghiệm là x₁ = 1, còn nghiệm kia là x₂ = c/a.", "match": "x₁ = 1; x₂ = c/a", "blank": "x₁ = 1" },
+        { "k": "k02", "term": "Nhẩm nghiệm khi a – b + c = 0", "definition": "Nếu a – b + c = 0 thì phương trình ax² + bx + c = 0 có một nghiệm là x₁ = –1, còn nghiệm kia là x₂ = –c/a.", "match": "x₁ = –1; x₂ = –c/a", "blank": "x₁ = –1" },
+        { "k": "k02", "term": "Tìm hai số khi biết tổng và tích", "definition": "Nếu hai số có tổng bằng S và tích bằng P thì hai số đó là hai nghiệm của phương trình bậc hai x² – Sx + P = 0. Điều kiện để có hai số đó là S² – 4P ≥ 0.", "match": "Hai nghiệm của x² – Sx + P = 0", "blank": "S² – 4P ≥ 0", "example": "3 + √2 và 3 – √2 là hai nghiệm của x² – 6x + 7 = 0." }
+      ]
+    },
+    "ch07.b05": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-21-giai-bai-toan-bang-cach-lap-phuong-trinh.jsp",
+      "cards": [
+        { "k": "k01", "term": "Các bước giải bài toán bằng cách lập phương trình", "definition": "Bước 1. Lập phương trình. Bước 2. Giải phương trình. Bước 3. Trả lời: kiểm tra xem trong các nghiệm của phương trình, nghiệm nào thỏa mãn điều kiện của ẩn, nghiệm nào không, rồi kết luận.", "match": "Lập phương trình → giải → kiểm tra điều kiện của ẩn và kết luận", "blank": "điều kiện của ẩn" },
+        { "k": "k01", "term": "Lập phương trình bài toán hai vòi nước", "definition": "Hai vòi nước cùng chảy thì 6 giờ đầy bể, vòi thứ hai chảy riêng cần nhiều hơn vòi thứ nhất 3 giờ. Gọi x (giờ) là thời gian vòi thứ nhất chảy riêng đầy bể thì 1/x + 1/(x + 3) = 1/6.", "match": "1/x + 1/(x + 3) = 1/6", "blank": "1/x + 1/(x + 3) = 1/6" },
+        { "k": "k01", "term": "Lập phương trình bài toán chở hàng", "definition": "Đội xe cần chở 150 tấn hàng; 5 xe được điều đi nên mỗi xe còn lại chở thêm 5 tấn. Gọi x là số xe ban đầu thì 150/(x – 5) – 150/x = 5.", "match": "150/(x – 5) – 150/x = 5", "blank": "150/(x – 5) – 150/x = 5" }
+      ]
+    },
+    "ch08.b01": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-22-bang-tan-so-va-bieu-do-tan-so.jsp",
+      "cards": [
+        { "k": "k01", "term": "Bảng tần số", "definition": "Bảng tần số là bảng thống kê cho biết tần số của các giá trị trong mẫu dữ liệu; trong bảng tần số chỉ liệt kê các giá trị khác nhau, các giá trị này có thể không là số.", "match": "Bảng thống kê cho biết tần số các giá trị", "blank": "bảng thống kê" },
+        { "k": "k01", "term": "Biểu đồ tần số", "definition": "Biểu đồ biểu diễn bảng tần số được gọi là biểu đồ tần số. Biểu đồ tần số thường gặp là biểu đồ tần số dạng cột và biểu đồ tần số dạng đoạn thẳng.", "match": "Biểu đồ dạng cột hoặc đoạn thẳng biểu diễn bảng tần số", "blank": "dạng đoạn thẳng" },
+        { "k": "k01", "term": "Vẽ biểu đồ tần số dạng đoạn thẳng", "definition": "Bước 1. Vẽ trục ngang biểu diễn các giá trị, trục đứng thể hiện tần số. Bước 2. Với mỗi giá trị và tần số tương ứng xác định một điểm, nối các điểm liên tiếp với nhau. Bước 3. Ghi chú thích cho các trục, các điểm và tiêu đề của biểu đồ.", "match": "Xác định các điểm (giá trị; tần số) rồi nối liên tiếp", "blank": "nối các điểm liên tiếp" },
+        { "k": "k02", "term": "Tần số", "definition": "Tần số của một giá trị là số lần xuất hiện giá trị đó trong mẫu dữ liệu.", "match": "Số lần xuất hiện giá trị trong mẫu dữ liệu", "blank": "số lần xuất hiện" },
+        { "k": "k02", "term": "Ý nghĩa của tần số", "definition": "Tần số của một giá trị cho biết giá trị đó xuất hiện trong mẫu dữ liệu nhiều hay ít, từ đó ta dễ dàng xác định được giá trị xuất hiện nhiều nhất, ít nhất.", "match": "Cho biết giá trị xuất hiện nhiều hay ít", "blank": "nhiều hay ít" }
+      ]
+    },
+    "ch08.b02": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-23-bang-tan-so-tuong-doi-va-bieu-do.jsp",
+      "cards": [
+        { "k": "k01", "term": "Tần số tương đối", "definition": "Cho dãy dữ liệu x₁, x₂, …, xₙ. Tần số tương đối fᵢ của giá trị xᵢ là tỉ số giữa tần số mᵢ của xᵢ với n, tức fᵢ = mᵢ/n.100 (%).", "match": "fᵢ = mᵢ/n.100 (%)", "blank": "mᵢ/n.100 (%)", "example": "Giá trị có tần số 8 trong mẫu cỡ 20 có tần số tương đối 40%." },
+        { "k": "k01", "term": "Biểu đồ tần số tương đối", "definition": "Biểu đồ biểu diễn bảng tần số tương đối được gọi là biểu đồ tần số tương đối. Dạng thường gặp của biểu đồ tần số tương đối là biểu đồ cột và biểu đồ hình quạt tròn.", "match": "Biểu đồ cột hoặc hình quạt tròn", "blank": "hình quạt tròn" },
+        { "k": "k01", "term": "Số đo cung của hình quạt", "definition": "Khi vẽ biểu đồ hình quạt tròn, số đo cung của hình quạt biểu diễn tần số tương đối fᵢ được tính theo công thức 360°.fᵢ.", "match": "360°.fᵢ", "blank": "360°.fᵢ", "example": "f = 20% ứng với hình quạt có số đo cung 72°." },
+        { "k": "k02", "term": "Ý nghĩa của tần số tương đối", "definition": "Tần số tương đối của một giá trị là ước lượng cho xác suất xuất hiện của giá trị đó; tần số tương đối còn được gọi là tần suất.", "match": "Ước lượng cho xác suất xuất hiện", "blank": "xác suất xuất hiện" }
+      ]
+    },
+    "ch08.b04": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-24-bang-tan-so-tan-so-tuong-doi-ghep.jsp",
+      "cards": [
+        { "k": "k01", "term": "Bảng tần số ghép nhóm", "definition": "Bảng tần số ghép nhóm là bảng tần số của các nhóm số liệu; tần số mᵢ của nhóm [aᵢ; aᵢ₊₁) là số giá trị của mẫu số liệu lớn hơn hoặc bằng aᵢ và nhỏ hơn aᵢ₊₁.", "match": "Số giá trị ≥ aᵢ và < aᵢ₊₁", "blank": "nhỏ hơn aᵢ₊₁", "example": "Củ khoai tây nặng 86 gam thuộc nhóm [80; 90)." },
+        { "k": "k01", "term": "Bảng tần số tương đối ghép nhóm", "definition": "Bảng tần số tương đối ghép nhóm là bảng tần số tương đối của các nhóm số liệu, với fᵢ = mᵢ/n.100 (%) là tần số tương đối của nhóm thứ i.", "match": "Tần số tương đối của từng nhóm số liệu", "blank": "các nhóm số liệu" },
+        { "k": "k02", "term": "Biểu đồ tần số tương đối ghép nhóm dạng cột", "definition": "Biểu đồ tần số tương đối ghép nhóm dạng cột là biểu đồ gồm các cột liền nhau để biểu diễn bảng tần số tương đối ghép nhóm; chiều cao mỗi cột biểu diễn tần số tương đối của nhóm số liệu.", "match": "Các cột liền nhau, chiều cao là tần số tương đối", "blank": "cột liền nhau" },
+        { "k": "k02", "term": "Giá trị đại diện của nhóm", "definition": "Để vẽ biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng, chọn giá trị xᵢ = (aᵢ + aᵢ₊₁)/2 đại diện cho nhóm [aᵢ; aᵢ₊₁), xác định các điểm Mᵢ(xᵢ; fᵢ) rồi nối các điểm liên tiếp.", "match": "xᵢ = (aᵢ + aᵢ₊₁)/2", "blank": "(aᵢ + aᵢ₊₁)/2", "example": "Nhóm [8; 12) có giá trị đại diện là 10." }
+      ]
+    },
+    "ch09.b01": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-25-phep-thu-ngau-nhien-va-khong-gian-mau.jsp",
+      "cards": [
+        { "k": "k01", "term": "Phép thử ngẫu nhiên", "definition": "Một hoặc một số hành động, thực nghiệm được tiến hành liên tiếp hay đồng thời mà kết quả của chúng không thể biết được trước khi thực hiện nhưng có thể liệt kê được tất cả các kết quả có thể xảy ra, được gọi là một phép thử ngẫu nhiên, gọi tắt là phép thử.", "match": "Không biết trước kết quả nhưng liệt kê được mọi kết quả", "blank": "không thể biết được trước" },
+        { "k": "k01", "term": "Không gian mẫu", "definition": "Tập hợp tất cả các kết quả có thể xảy ra của một phép thử gọi là không gian mẫu của phép thử đó, kí hiệu là Ω.", "match": "Tập hợp mọi kết quả có thể, kí hiệu Ω", "blank": "tất cả các kết quả" },
+        { "k": "k02", "term": "Số phần tử của không gian mẫu", "definition": "Gieo một con xúc xắc có 6 phần tử; gieo hai đồng xu có 4 phần tử (SS, SN, NS, NN); tung con xúc xắc 6 mặt hai lần có 36 phần tử.", "match": "Xúc xắc hai lần: 36 phần tử", "blank": "36 phần tử" },
+        { "k": "k02", "term": "Mô tả không gian mẫu khi lấy liên tiếp không hoàn lại", "definition": "Hộp có 1 bóng đỏ, 1 bóng trắng, 1 bóng xanh; lấy lần lượt hai quả (không trả lại). Hai lần lấy không trùng màu nên không gian mẫu có 6 phần tử.", "match": "Hai quả khác màu từ 3 quả: 6 phần tử", "blank": "6 phần tử" }
+      ]
+    },
+    "ch09.b02": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-26-xac-suat-cua-bien-co-lien-quan-toi-phep-thu.jsp",
+      "cards": [
+        { "k": "k01", "term": "Kết quả thuận lợi cho biến cố", "definition": "Cho phép thử T. Xét biến cố E mà việc xảy ra hay không xảy ra của E tùy thuộc vào kết quả của phép thử T. Kết quả của phép thử T làm cho biến cố E xảy ra gọi là kết quả thuận lợi cho E.", "match": "Kết quả làm cho biến cố E xảy ra", "blank": "kết quả thuận lợi cho E" },
+        { "k": "k01", "term": "Xác suất của biến cố", "definition": "Giả sử các kết quả có thể của phép thử T là đồng khả năng. Khi đó xác suất của biến cố E là P(E) = n(E)/n(Ω), trong đó n(E) là số kết quả thuận lợi cho E và n(Ω) là số phần tử của không gian mẫu.", "match": "P(E) = n(E)/n(Ω)", "blank": "đồng khả năng", "example": "Gieo đồng xu 3 lần, xác suất cả ba lần đều sấp là 1/8." },
+        { "k": "k01", "term": "Các bước tính xác suất của một biến cố", "definition": "Bước 1. Mô tả không gian mẫu, xác định số phần tử. Bước 2. Chứng tỏ các kết quả có thể của phép thử là đồng khả năng. Bước 3. Mô tả các kết quả thuận lợi cho E, xác định số kết quả thuận lợi. Bước 4. Lập tỉ số giữa số kết quả thuận lợi cho E với số phần tử của không gian mẫu.", "match": "Mô tả Ω → đồng khả năng → đếm thuận lợi → lập tỉ số", "blank": "Lập tỉ số" }
+      ]
+    },
+    "ch10.b01": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-27-goc-noi-tiep.jsp",
+      "cards": [
+        { "k": "k01", "term": "Góc nội tiếp", "definition": "Góc nội tiếp của đường tròn là góc có đỉnh nằm trên đường tròn và hai cạnh chứa hai dây cung của đường tròn đó.", "match": "Đỉnh trên đường tròn, hai cạnh chứa hai dây cung", "blank": "đỉnh nằm trên đường tròn" },
+        { "k": "k02", "term": "Cung bị chắn", "definition": "Cung nằm bên trong góc được gọi là cung bị chắn.", "match": "Cung nằm bên trong góc", "blank": "bên trong góc" },
+        { "k": "k03", "term": "Định lí về góc nội tiếp", "definition": "Trong một đường tròn, số đo của góc nội tiếp bằng nửa số đo của cung bị chắn.", "match": "Bằng nửa số đo cung bị chắn", "blank": "nửa số đo" },
+        { "k": "k03", "term": "Góc nội tiếp và góc ở tâm", "definition": "Các góc nội tiếp chắn cung nhỏ thì có số đo bằng nửa số đo của góc ở tâm chắn cùng một cung.", "match": "Bằng nửa góc ở tâm cùng chắn một cung", "blank": "góc ở tâm" },
+        { "k": "k03", "term": "Góc nội tiếp chắn nửa đường tròn", "definition": "Góc nội tiếp chắn nửa đường tròn là góc vuông.", "match": "Là góc vuông (90°)", "blank": "góc vuông" },
+        { "k": "k03", "term": "Các góc nội tiếp cùng chắn một cung", "definition": "Các góc nội tiếp cùng chắn một cung hoặc chắn các cung bằng nhau thì bằng nhau; các góc nội tiếp bằng nhau chắn các cung bằng nhau.", "match": "Thì bằng nhau", "blank": "chắn các cung bằng nhau" }
+      ]
+    },
+    "ch10.b02": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-28-duong-tron-ngoai-tiep-va-duong-tron-noi-tiep.jsp",
+      "cards": [
+        { "k": "k01", "term": "Đường tròn ngoại tiếp tam giác", "definition": "Đường tròn ngoại tiếp một tam giác là đường tròn đi qua ba đỉnh của tam giác đó. Ta cũng nói tam giác nội tiếp đường tròn.", "match": "Đường tròn đi qua ba đỉnh của tam giác", "blank": "ba đỉnh" },
+        { "k": "k02", "term": "Tâm đường tròn ngoại tiếp tam giác", "definition": "Tâm đường tròn ngoại tiếp tam giác là giao điểm của ba đường trung trực của tam giác.", "match": "Giao điểm ba đường trung trực", "blank": "đường trung trực" },
+        { "k": "k02", "term": "Đường tròn ngoại tiếp tam giác vuông", "definition": "Đường tròn ngoại tiếp tam giác vuông có tâm là trung điểm của cạnh huyền và bán kính bằng nửa cạnh huyền.", "match": "Tâm là trung điểm cạnh huyền", "blank": "trung điểm của cạnh huyền", "example": "Tam giác vuông có hai cạnh góc vuông 5 cm và 12 cm thì cạnh huyền 13 cm, bán kính đường tròn ngoại tiếp 6,5 cm." },
+        { "k": "k02", "term": "Đường tròn ngoại tiếp tam giác đều", "definition": "Đường tròn ngoại tiếp tam giác đều cạnh a có bán kính R = a√3/3; cạnh của tam giác đều nội tiếp (O; R) là R√3.", "match": "R = a√3/3", "blank": "a√3/3" },
+        { "k": "k03", "term": "Đường tròn nội tiếp tam giác", "definition": "Đường tròn tiếp xúc với ba cạnh của tam giác được gọi là đường tròn nội tiếp tam giác. Tam giác đó được gọi là ngoại tiếp đường tròn.", "match": "Đường tròn tiếp xúc với ba cạnh", "blank": "tiếp xúc với ba cạnh" },
+        { "k": "k04", "term": "Tâm đường tròn nội tiếp tam giác", "definition": "Tâm đường tròn nội tiếp tam giác là giao điểm ba đường phân giác của tam giác.", "match": "Giao điểm ba đường phân giác", "blank": "phân giác" },
+        { "k": "k04", "term": "Đường tròn nội tiếp tam giác đều", "definition": "Đường tròn nội tiếp tam giác đều cạnh a có tâm trùng với tâm tam giác và bán kính r = a√3/6.", "match": "r = a√3/6", "blank": "a√3/6" }
+      ]
+    },
+    "ch10.b04": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-29-tu-giac-noi-tiep.jsp",
+      "cards": [
+        { "k": "k01", "term": "Tứ giác nội tiếp", "definition": "Tứ giác có bốn đỉnh nằm trên một đường tròn được gọi là tứ giác nội tiếp đường tròn (gọi tắt là tứ giác nội tiếp) và đường tròn được gọi là đường tròn ngoại tiếp tứ giác.", "match": "Bốn đỉnh cùng nằm trên một đường tròn", "blank": "bốn đỉnh" },
+        { "k": "k01", "term": "Định lí về tứ giác nội tiếp", "definition": "Trong một tứ giác nội tiếp, tổng số đo hai góc đối nhau bằng 180°.", "match": "Tổng hai góc đối bằng 180°", "blank": "180°", "example": "Tứ giác có các góc 65°, 85°, 115°, 95° có thể nội tiếp vì 65° + 115° = 85° + 95° = 180°." },
+        { "k": "k02", "term": "Đường tròn ngoại tiếp hình chữ nhật, hình vuông", "definition": "Hình chữ nhật và hình vuông là các tứ giác nội tiếp. Đường tròn ngoại tiếp của chúng có tâm là giao điểm của hai đường chéo và bán kính bằng một nửa độ dài đường chéo.", "match": "Tâm là giao điểm hai đường chéo, R bằng nửa đường chéo", "blank": "giao điểm của hai đường chéo", "example": "Hình vuông cạnh 6 cm có bán kính đường tròn ngoại tiếp 3√2 cm." },
+        { "k": "k03", "term": "Logo hình chữ nhật nội tiếp hình tròn", "definition": "Logo hình tròn chứa một hình chữ nhật nội tiếp có các cạnh 6 cm và 4 cm: đường kính của hình tròn bằng đường chéo √(6² + 4²) = √52 cm.", "match": "Đường kính bằng đường chéo hình chữ nhật", "blank": "đường chéo" }
+      ]
+    },
+    "ch10.b05": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-30-da-giac-deu.jsp",
+      "cards": [
+        { "k": "k01", "term": "Đa giác lồi", "definition": "Nếu với một cạnh bất kì của đa giác, các đỉnh không thuộc cạnh đó đều nằm về một phía đối với đường thẳng chứa cạnh đó thì đa giác được gọi là đa giác lồi.", "match": "Các đỉnh còn lại nằm về một phía của mỗi cạnh", "blank": "về một phía" },
+        { "k": "k01", "term": "Đa giác đều", "definition": "Đa giác đều là một đa giác lồi có các cạnh bằng nhau và các góc bằng nhau.", "match": "Đa giác lồi có các cạnh và các góc bằng nhau", "blank": "các góc bằng nhau", "example": "Mỗi góc của bát giác đều có số đo 135°." },
+        { "k": "k01", "term": "Tâm của đa giác đều", "definition": "Các đỉnh của mỗi đa giác đều luôn cùng nằm trên một đường tròn, gọi là đường tròn ngoại tiếp đa giác; tâm đường tròn được gọi là tâm của đa giác và đa giác nội tiếp đường tròn đó.", "match": "Tâm đường tròn qua mọi đỉnh của đa giác", "blank": "tâm của đa giác" },
+        { "k": "k03", "term": "Phép quay thuận chiều α°", "definition": "Phép quay thuận chiều α° (0° < α° < 360°) tâm O giữ nguyên điểm O, biến điểm A khác O thành điểm B thuộc đường tròn (O; OA) sao cho tia OA quay thuận chiều quay của kim đồng hồ đến tia OB thì điểm A tạo nên cung AB có số đo α°.", "match": "Biến A thành B trên (O; OA), cung AB có số đo α°", "blank": "kim đồng hồ", "hint": "Phép quay 0° và phép quay 360° giữ nguyên mọi điểm." },
+        { "k": "k03", "term": "Phép quay giữ nguyên đa giác đều", "definition": "Một phép quay được gọi là giữ nguyên một đa giác đều nếu phép quay đó biến mỗi điểm của đa giác thành một điểm của đa giác; nếu một phép quay biến các đỉnh của đa giác đều thành các đỉnh của nó thì phép quay đó giữ nguyên đa giác.", "match": "Biến các đỉnh thành các đỉnh của đa giác", "blank": "giữ nguyên", "example": "Có 4 phép quay thuận chiều tâm O (0°, 90°, 180°, 270°) giữ nguyên hình vuông tâm O; tam giác đều được giữ nguyên bởi phép quay 120°." }
+      ]
+    },
+    "ch11.b01": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-31-hinh-tru-va-hinh-tron.jsp",
+      "cards": [
+        { "k": "k01", "term": "Các yếu tố của hình trụ", "definition": "Hình trụ có chiều cao h = O’O (đoạn nối hai tâm đáy), bán kính đáy R = OB và đường sinh l = AB; độ dài đường sinh bằng chiều cao.", "match": "Chiều cao O’O, bán kính OB, đường sinh AB = h", "blank": "đường sinh" },
+        { "k": "k01", "term": "Các yếu tố của hình nón", "definition": "Hình nón có đỉnh S, chiều cao h = SO, đường sinh l = SA = SB và bán kính đáy R = OA.", "match": "Đỉnh S, chiều cao SO, đường sinh SA", "blank": "đỉnh S" },
+        { "k": "k02", "term": "Tạo lập hình trụ", "definition": "Quay hình chữ nhật một vòng quanh một cạnh cố định ta được một hình trụ: cạnh đó là chiều cao, cạnh kề với nó là bán kính đáy.", "match": "Quay hình chữ nhật quanh một cạnh", "blank": "hình chữ nhật", "example": "Quay hình chữ nhật 8 cm × 6 cm quanh cạnh 8 cm được hình trụ có h = 8 cm, r = 6 cm." },
+        { "k": "k02", "term": "Tạo lập hình nón", "definition": "Khi quay một tam giác vuông một vòng quanh đường thẳng cố định chứa một cạnh góc vuông của nó thì ta được một hình nón.", "match": "Quay tam giác vuông quanh một cạnh góc vuông", "blank": "tam giác vuông" },
+        { "k": "k03", "term": "Diện tích xung quanh của hình trụ", "definition": "Diện tích xung quanh của hình trụ là Sxq = 2πRh, trong đó R là bán kính đáy, h là chiều cao.", "match": "Sxq = 2πRh", "blank": "2πRh", "example": "Hình trụ có đường kính đáy 10 cm, chiều cao 4 cm có Sxq = 40π cm²." },
+        { "k": "k03", "term": "Thể tích của hình trụ", "definition": "Thể tích hình trụ là V = Sđáy.h = πR²h, trong đó R là bán kính đáy, h là chiều cao.", "match": "V = πR²h", "blank": "πR²h" },
+        { "k": "k03", "term": "Diện tích xung quanh của hình nón", "definition": "Diện tích xung quanh của hình nón là Sxq = πrl, trong đó r là bán kính đáy, l là độ dài đường sinh.", "match": "Sxq = πrl", "blank": "πrl" },
+        { "k": "k03", "term": "Thể tích của hình nón", "definition": "Thể tích hình nón là V = ⅓.Sđáy.h = ⅓πr²h, trong đó r là bán kính đáy, h là chiều cao.", "match": "V = ⅓πr²h", "blank": "⅓πr²h" },
+        { "k": "k04", "term": "Sơn bồn chứa hình trụ", "definition": "Để biết lượng sơn cần dùng cho một bồn chứa hình trụ, tính diện tích cần sơn (diện tích xung quanh, cộng diện tích hai đáy nếu sơn cả đáy) rồi chia cho diện tích mà 1 kg sơn phủ được.", "match": "Diện tích cần sơn chia cho diện tích 1 kg sơn phủ được", "blank": "diện tích cần sơn" }
+      ]
+    },
+    "ch11.b02": {
+      "url": "https://vietjack.com/toan-9-kn/ly-thuyet-bai-32-hinh-cau.jsp",
+      "cards": [
+        { "k": "k01", "term": "Tâm và bán kính mặt cầu", "definition": "Một số yếu tố của mặt cầu: tâm mặt cầu O và bán kính mặt cầu R = OB, với B là một điểm bất kì trên mặt cầu.", "match": "Tâm O, bán kính R = OB", "blank": "bán kính mặt cầu" },
+        { "k": "k02", "term": "Tạo lập hình cầu", "definition": "Hình cầu tâm O bán kính R được tạo ra khi quay nửa hình tròn tâm O bán kính R một vòng quanh đường kính của nó.", "match": "Quay nửa hình tròn quanh đường kính", "blank": "nửa hình tròn" },
+        { "k": "k02", "term": "Mặt cắt của hình cầu", "definition": "Nếu cắt một hình cầu bởi một mặt phẳng thì phần chung của mặt phẳng và hình cầu (còn gọi là mặt cắt) là một hình tròn.", "match": "Mặt cắt là một hình tròn", "blank": "hình tròn" },
+        { "k": "k02", "term": "Đường tròn lớn", "definition": "Cắt mặt cầu bán kính R bởi một mặt phẳng thì phần chung là một đường tròn; khi mặt phẳng đi qua tâm thì đường tròn đó có bán kính R và được gọi là đường tròn lớn, khi không đi qua tâm thì bán kính nhỏ hơn R.", "match": "Giao của mặt cầu với mặt phẳng qua tâm", "blank": "đường tròn lớn" },
+        { "k": "k03", "term": "Diện tích mặt cầu", "definition": "Diện tích mặt cầu bán kính R là S = 4πR².", "match": "S = 4πR²", "blank": "4πR²", "example": "Mặt cầu có đường kính 30 cm có diện tích 900π cm²." },
+        { "k": "k03", "term": "Thể tích hình cầu", "definition": "Thể tích hình cầu bán kính R là V = 4/3.πR³.", "match": "V = 4/3.πR³", "blank": "πR³", "example": "Hình cầu có đường kính đường tròn lớn 50 dm có thể tích 62 500π/3 dm³." },
+        { "k": "k04", "term": "Đường tròn lớn của quả bóng bi-a", "definition": "Quả bóng bi-a hình cầu có đường kính 61 mm thì độ dài đường tròn lớn là π.61 ≈ 3,14.61 ≈ 191,54 mm.", "match": "≈ 191,54 mm", "blank": "191,54 mm" }
+      ]
+    }
+  }
+}

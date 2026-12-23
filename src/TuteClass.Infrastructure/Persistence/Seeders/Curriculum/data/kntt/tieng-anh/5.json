@@ -1,0 +1,440 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "tieng-anh",
+  "grade": 5,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: All about me",
+      "lessons": [
+        {
+          "name": "Unit 1 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 1 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 1 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: Our homes",
+      "lessons": [
+        {
+          "name": "Unit 2 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 2 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 2 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: My foreign friends",
+      "lessons": [
+        {
+          "name": "Unit 3 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 3 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 3 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: Our free-time activities",
+      "lessons": [
+        {
+          "name": "Unit 4 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 4 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 4 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: My future job",
+      "lessons": [
+        {
+          "name": "Unit 5 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 5 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 5 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Review 1",
+      "lessons": [
+        {
+          "name": "Review 1",
+          "knowledge": [
+            {
+              "name": "Review 1",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Extension activities",
+          "knowledge": [
+            {
+              "name": "Extension activities",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Our school rooms",
+      "lessons": [
+        {
+          "name": "Unit 6 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 6 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 6 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Our favourite school activities",
+      "lessons": [
+        {
+          "name": "Unit 7 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 7 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 7 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: In our classroom",
+      "lessons": [
+        {
+          "name": "Unit 8 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 8 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 8 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: Our outdoor activities",
+      "lessons": [
+        {
+          "name": "Unit 9 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 9 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 9 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: Our school trip",
+      "lessons": [
+        {
+          "name": "Unit 10 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 10 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 10 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Review 2",
+      "lessons": [
+        {
+          "name": "Review 2",
+          "knowledge": [
+            {
+              "name": "Review 2",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Extension activities",
+          "knowledge": [
+            {
+              "name": "Extension activities",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 11: Family time",
+      "lessons": [
+        {
+          "name": "Unit 11 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 11 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 11 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 12: Our Tet holiday",
+      "lessons": [
+        {
+          "name": "Unit 12 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 12 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 12 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 13: Our special days",
+      "lessons": [
+        {
+          "name": "Unit 13 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 13 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 13 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 14: Staying healthy",
+      "lessons": [
+        {
+          "name": "Unit 14 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 14 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 14 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 15: Our health",
+      "lessons": [
+        {
+          "name": "Unit 15 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 15 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 15 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Review 3",
+      "lessons": [
+        {
+          "name": "Review 3",
+          "knowledge": [
+            {
+              "name": "Review 3",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Extension activities",
+          "knowledge": [
+            {
+              "name": "Extension activities",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 16: Seasons and the weather",
+      "lessons": [
+        {
+          "name": "Unit 16 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 16 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 16 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 17: Stories for children",
+      "lessons": [
+        {
+          "name": "Unit 17 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 17 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 17 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 18: Means of transport",
+      "lessons": [
+        {
+          "name": "Unit 18 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 18 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 18 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 19: Places of interest",
+      "lessons": [
+        {
+          "name": "Unit 19 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 19 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 19 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Unit 20: Our summer holiday",
+      "lessons": [
+        {
+          "name": "Unit 20 Lesson 1",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 20 Lesson 2",
+          "knowledge": []
+        },
+        {
+          "name": "Unit 20 Lesson 3",
+          "knowledge": []
+        }
+      ]
+    },
+    {
+      "name": "Review 4",
+      "lessons": [
+        {
+          "name": "Review 4",
+          "knowledge": [
+            {
+              "name": "Review 4",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Extension activities",
+          "knowledge": [
+            {
+              "name": "Extension activities",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

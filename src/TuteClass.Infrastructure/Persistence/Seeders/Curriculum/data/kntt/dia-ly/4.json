@@ -1,0 +1,304 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "dia-ly",
+  "grade": 4,
+  "programLabel": "Lịch sử và Địa lý",
+  "chapters": [
+    {
+      "name": "Chủ đề 2: Trung du và miền núi phía Bắc",
+      "lessons": [
+        {
+          "name": "Bài 4: Thiên nhiên vùng Trung du và miền núi phía Bắc",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí địa lí, một số địa danh tiêu biểu của vùng Trung du và miền núi phía Bắc trên bản đồ hoặc lược đồ.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Quan sát lược đồ, tranh ảnh, mô tả được một trong những đặc điểm thiên nhiên của vùng Trung du và miền núi phía Bắc.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được một cách đơn giản ảnh hưởng của địa hình, khí hậu, sông ngòi đối với đời sống và sản xuất của người dân ở vùng Trung du và miền núi phía Bắc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đưa ra được một số biện pháp bảo vệ thiên nhiên và phòng chống thiên tai ở vùng Trung du và miền núi phía Bắc.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Dân cư và hoạt động sản xuất ở vùng Trung du và miền núi phía Bắc",
+          "knowledge": [
+            {
+              "name": "Kể được tên một số dân tộc sinh sống ở vùng Trung du và miền núi phía Bắc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận xét được một cách đơn giản về sự phân bố dân cư ở vùng Trung du và miền núi phía Bắc thông qua lược đồ phân bố dân cư.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Kể được một số cách thức khai thác tự nhiên (ví dụ: làm ruộng bậc thang, xây dựng các công trình thủy điện, khai thác khoáng sản,...).",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 6: Một số nét văn hoá ở vùng Trung du và miền núi phía Bắc",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Một số nét văn hoá ở vùng Trung du và miền núi phía Bắc.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Đền Hùng và lễ giỗ Tổ Hùng Vương",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí khu di tích Đền Hùng; đọc được sơ đồ và giới thiệu được một số công trình kiến trúc chính trong quần thể khu di tích Đền Hùng; biết được thời gian, địa điểm tổ chức lễ giỗ Tổ Hùng Vương hiện nay.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Sử dụng tư liệu lịch sử và văn hóa dân gian để trình bày những nét sơ lược về lễ giỗ Tổ Hùng Vương.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Kể lại được một số truyền thuyết có liên quan đến thời Hùng Vương.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Đồng bằng Bắc Bộ",
+      "lessons": [
+        {
+          "name": "Bài 8: Thiên nhiên vùng Đồng bằng Bắc Bộ",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí địa lí của vùng Đồng bằng Bắc Bộ trên bản đồ hoặc lược đồ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, sông ngòi,…) của vùng Đồng bằng Bắc Bộ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được một số thuận lợi và khó khăn của địa hình, sông ngòi đối với sản xuất và đời sống ở vùng Đồng bằng Bắc Bộ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đưa ra được một số biện pháp bảo vệ thiên nhiên ở vùng Đồng bằng Bắc Bộ.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 9: Dân cư và hoạt động sản xuất ở vùng Đồng bằng Bắc Bộ",
+          "knowledge": [
+            {
+              "name": "Kể được tên một số dân tộc ở vùng Đồng bằng Bắc Bộ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nhận xét và giải thích được ở mức độ đơn giản sự phân bố dân cư ở vùng Đồng bằng Bắc Bộ thông qua bản đồ hoặc lược đồ phân bố dân cư.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Mô tả được một số hoạt động sản xuất truyền thống (trồng lúa nước, nghề thủ công,…) ở Đồng bằng Bắc Bộ. Mô tả được một hệ thống đê và nêu được vai trò của đê điều trong trị thủy.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Một số nét văn hoá ở vùng Đồng bằng Bắc Bộ",
+          "knowledge": [
+            {
+              "name": "Mô tả được một số nét văn hóa ở làng quê vùng Đồng bằng Bắc Bộ.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 11: Sông Hồng và văn minh sông Hồng",
+          "knowledge": [
+            {
+              "name": "Xác định được hệ thống sông Hồng trên bản đồ hoặc lược đồ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Kể được một số tên gọi khác của sông Hồng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Sưu tầm, sử dụng tư liệu lịch sử (tranh ảnh, đoạn trích tư liệu,…), trình bày được một số thành tựu tiêu biểu của văn minh sông Hồng.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Mô tả được một số nét cơ bản về đời sống vật chất và tinh thần của người Việt cổ thông qua quan sát một số hình ảnh về cuộc sống của người Việt cổ trong hoa văn trên trống đồng Đông Sơn, kết hợp với một số truyền thuyết (ví dụ: Sơn Tinh, Thủy Tinh ); s…",
+              "requirement": "Mô tả được một số nét cơ bản về đời sống vật chất và tinh thần của người Việt cổ thông qua quan sát một số hình ảnh về cuộc sống của người Việt cổ trong hoa văn trên trống đồng Đông Sơn, kết hợp với một số truyền thuyết (ví dụ: Sơn Tinh, Thủy Tinh ); sự tích Bánh chưng, bánh giầy,… )",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Thăng Long – Hà Nội",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí địa lí của Thăng Long – Hà Nội trên bản đồ hoặc lược đồ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được một số tên gọi khác của Thăng Long – Hà Nội.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được đặc điểm tự nhiên của Thăng Long thể hiện ở Chiếu dời đô của Lý Công Uẩn.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được một số nét chính về lịch sử Thăng Long – Hà Nội qua tư liệu tranh ảnh, câu chuyện lịch sử.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Sử dụng các nguồn tư liệu lịch sử và địa lí, nêu được Hà Nội là trung tâm chính trị, kinh tế, văn hóa, giáo dục quan trọng của Việt Nam.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Văn Miếu – Quốc Tử Giám",
+          "knowledge": [
+            {
+              "name": "Xác định được một số công trình tiêu biểu: Khuê Văn Các, nhà bia Tiến sĩ, Văn Miếu, Quốc Tử Giám trên sơ đồ khu di tích Văn Miếu – Quốc Tử Giám.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đọc tư liệu lịch sử, mô tả được kiến trúc và chức năng của một trong các công trình: Văn Miếu, Quốc Tử Giám, nhà bia Tiến sĩ.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Bày tỏ được cảm nghĩ về truyền thống hiếu học của dân tộc Việt Nam",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Đề xuất ở mức độ đơn giản một số biến pháp để giữ gìn, bảo vệ các di tích lịch sử.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 14: Ôn tập",
+          "knowledge": [
+            {
+              "name": "Củng cố kiến thức về đặc điểm thiên nhiên, dân cư và hoạt động xuất, lịch sử và văn hoá truyền thống ở địa phương em, vùng Trung du và miền núi Bắc Bộ, vùng Đồng bằng Bắc Bộ.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Duyên hải miền Trung",
+      "lessons": [
+        {
+          "name": "Bài 15: Thiên nhiên vùng Duyên hải miền Trung",
+          "knowledge": [
+            {
+              "name": "Xác định được trên bản đồ hoặc lược đồ vị trí địa lí và một số địa danh tiêu biểu (ví dụ: dãy núi Trường Sơn, dãy núi Bạch Mã, đèo Hải Vân, vườn quốc gia Phong Nha – Kẻ Bàng,...) của vùng Duyên hải miền Trung.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Quan sát lược đồ hoặc bản đồ, tranh ảnh, trình bày được một trong những đặc điểm thiên nhiên (ví dụ: địa hình, khí hậu, sông ngòi,...) của vùng Duyên hải miền Trung.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được một số tác động của môi trường thiên nhiên đối với đời sống và hoạt động sản xuất trong vùng.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đề xuất được ở mức độ đơn giản một số biện pháp phòng, chống thiên tai ở vùng Duyên hải miền Trung.",
+              "cognitiveLevel": "ApplyHigh"
+            },
+            {
+              "name": "Thể hiện được thái độ cảm thông và sẵn sàng có hành động chia sẻ với người dân gặp thiên tai.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 16: Dân cư và hoạt động sản xuất ở vùng Duyên hải miền Trung",
+          "knowledge": [
+            {
+              "name": "Kể được tên một số vật dụng chủ yếu có liên quan đến đời sống của người dân ở vùng Duyên hải miền Trung.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Kể được tên một số bãi biển, cảng biển của vùng Duyên hải miền Trung.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nếu được một số hoạt động kinh tế biển ở vùng Duyên hải miền Trung (làm muỗi, đánh bắt và nuôi trồng hải sản, du lịch biển, giao thông đường biển,...).",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 17: Một số nét văn hoá ở vùng Duyên hải miền Trung",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí các di sản thế giới ở vùng Duyên hải miền Trung trên bản đồ/ lược đồ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được một số điểm nổi bật về văn hoá ở vùng Duyên hải miền Trung.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 18: Cố đô Huế",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí địa lí của Cố đô Huế trên bản đồ hoặc lược đồ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Mô tả được vẻ đẹp của Cố đô Huế qua hình ảnh sông Hương, núi Ngự và một số công trình tiêu biểu",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Kể lại được một số câu chuyện lịch sử liên quan đến Cố đô Huế.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Đề xuất được một số biện pháp (ở mức độ đơn giản) để bảo tồn và giữ gìn giá trị của Cố đô Huế.",
+              "cognitiveLevel": "ApplyHigh"
+            }
+          ]
+        },
+        {
+          "name": "Bài 19: Phố cổ Hội An",
+          "knowledge": [
+            {
+              "name": "Xác định được vị trí địa lí của phố cổ Hội An trên bản đồ hoặc lược đồ.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Mô tả được một số công trình kiến trúc tiêu biểu của phố cổ Hội An, có sử dụng tư liệu (tranh ảnh, câu chuyện lịch sử).",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Đề xuất được một số biện pháp (ở mức độ đơn giản) để bảo tồn và giữ gìn giá trị của phố cổ Hội An.",
+              "cognitiveLevel": "ApplyHigh"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

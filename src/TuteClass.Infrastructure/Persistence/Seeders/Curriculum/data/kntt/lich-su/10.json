@@ -1,0 +1,251 @@
+{
+  "seriesCode": "kntt",
+  "subjectSlug": "lich-su",
+  "grade": 10,
+  "programLabel": "Lịch sử",
+  "chapters": [
+    {
+      "name": "Chủ đề 1: Lịch sử và sử học",
+      "lessons": [
+        {
+          "name": "Bài 1: Hiện thực lịch sử và lịch sử được con người nhận thức",
+          "knowledge": [
+            {
+              "name": "Trình bày được khái niệm lịch sử.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Phân biệt được hiện thực lịch sử và lịch sử được con người nhận thức.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Giải thích được khái niệm Sử học.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được chức năng, nhiệm vụ của Sử học; trình bày được đối tượng nghiên cứu của Sử học.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 2: Tri thức lịch sử và cuộc sống",
+          "knowledge": [
+            {
+              "name": "Giải thích được sự cần thiết phải học tập và khám phá lịch sử suốt đời.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết cách sưu tầm, thu thập, xử lí thông tin sử liệu để học tập, khám phá lịch sử.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Vận dụng được kiến thức, bài học lịch sử để giải thích những vấn để thời sự trong nước và thế giới, những vấn để trong thực tiễn cuộc sống (ở mức độ đơn giản).",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Quan tâm, yêu thích và tham gia các hoạt động tìm hiểu lịch sử, văn hoa của Việt Nam và thế giới.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 2: Vai trò của sử học",
+      "lessons": [
+        {
+          "name": "Bài 3: Vai trò của sử học",
+          "knowledge": [
+            {
+              "name": "Nêu được mối quan hệ giữa Sử học với công tác bảo tồn và phát huy giá trị di sản văn hoa, di sản thiên nhiên.",
+              "cognitiveLevel": "Recognize",
+              "index": 1
+            },
+            {
+              "name": "Giải thích được vai trò của lịch sử và văn hoa đối với sự phát triển du lịch.",
+              "cognitiveLevel": "Understand",
+              "index": 3
+            },
+            {
+              "name": "Nêu được tác động của du lịch với công tác bảo tồn di tích lịch sử, văn hoá.",
+              "cognitiveLevel": "Recognize",
+              "index": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 3: Một số nền văn minh thế giới thời kì cổ - trung đại",
+      "lessons": [
+        {
+          "name": "Bài 4: Khái niệm văn minh. Một số nền văn minh Phương Đông thời cổ - trung đại",
+          "knowledge": [
+            {
+              "name": "Giải thích được khái niệm văn minh. Phân biệt được khái niệm văn minh, văn hoá.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Biết cách sưu tầm và sử dụng tư liệu lịch sử để tìm hiểu về các nền văn minh cổ đại phương Đông.",
+              "cognitiveLevel": "Apply"
+            },
+            {
+              "name": "Nêu được thành tựu tiêu biểu và ý nghĩa của văn minh Ai Cập về chữ viết, khoa học tự nhiên, kiến trúc, điêu khắc.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được thành tựu tiêu biểu và ý nghĩa của văn minh Trung Hoa về chữ viết, văn học nghệ thuật, sử học, khoa học tự nhiên, y học, thiên văn học, lịch pháp, tư tưởng, tôn giáo.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được những thành tựu tiêu biểu và ý nghĩa của văn minh Ấn Độ về chữ viết, văn học nghệ thuật, khoa học tự nhiên, tư tưởng, tôn giáo.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 5: Một số nền văn minh phương Tây thời cổ - trung đại",
+          "knowledge": [
+            {
+              "name": "Nêu được những thành tựu tiêu biểu và ý nghĩa của văn minh Hy Lạp - La Mã về chữ viết, thiên văn học, lịch pháp, văn học, nghệ thuật, khoa học tự nhiên, tư tưởng, tôn giáo, thể thao.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được những thành tựu tiêu biểu và ý nghĩa của văn minh thời Phục hưng về tư tưởng, văn học, nghệ thuật, khoa học kĩ thuật, thiên văn học.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 4: Cuộc cách mạng công nghiệp trong lịch sử thế giới",
+      "lessons": [
+        {
+          "name": "Bài 6: Các cuộc cách mạng công nghiệp thời cận đại",
+          "knowledge": [
+            {
+              "name": "Ôn tập và vận dụng nội dung: Bài 6: Các cuộc cách mạng công nghiệp thời cận đại.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 7: Các cuộc cách mạng công nghiệp thời hiện đại",
+          "knowledge": [
+            {
+              "name": "Nêu được những thành tựu cơ bản của cuộc Cách mạng công nghiệp lần thứ ba và lần thứ tư.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được ý nghĩa của Cách mạng công nghiệp lần thứ ba và lần thứ tư về kinh tế, xã hội, văn hoá.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 5: Văn minh Đông Nam Á thời cổ - trung đại",
+      "lessons": [
+        {
+          "name": "Bài 8: Hành trình phát triển và thành tựu của văn minh Đông Nam Á thời cổ - trung đại",
+          "knowledge": [
+            {
+              "name": "Trình bày được các thời kì phát triển của văn minh Đông Nam Á.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được một số thành tựu tiêu biểu của văn minh Đông Nam Á về tôn giáo và tín ngưỡng, văn tự và văn học, kiến trúc và điêu khắc.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 6: Một số nền văn minh trên đất nước Việt Nam (trước năm 1858)",
+      "lessons": [
+        {
+          "name": "Bài 9: Một số nền văn minh cổ trên đất nước Việt Nam",
+          "knowledge": [
+            {
+              "name": "Nêu được cơ sở hình thành các nền văn minh cổ trên đất nước Việt Nam: văn minh Văn Lang - Âu Lạc, văn minh Chăm-pa, văn minh Phù Nam.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được một số thành tựu tiêu biểu của các nền văn minh cổ trên đất nước Việt Nam.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Liên hệ để thấy được sức sống trường tồn và ý nghĩa, vai trò của những thành tựu văn minh đó đối với việc phát triển của quốc gia Việt Nam hiện nay.",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        },
+        {
+          "name": "Bài 10: Văn minh Đại Việt",
+          "knowledge": [
+            {
+              "name": "Giải thích được khái niệm, phân tích được cơ sở hình thành, ý nghĩa của nền văn minh Đại Việt.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được quá trình phát triển của văn minh Đại Việt trên trục thời gian và một số thành tựu cơ bản của nền văn minh Đại Việt.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chủ đề 7: Cộng đồng các dân tộc Việt Nam",
+      "lessons": [
+        {
+          "name": "Bài 11: Các dân tộc trên đất nước Việt Nam",
+          "knowledge": [
+            {
+              "name": "Nêu được thành phần tộc người theo dân số.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Trình bày được việc phân chia tộc người theo ngữ hệ.",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        },
+        {
+          "name": "Bài 12: Khái quát về đời sống vật chất và tinh thần của cộng đồng các dân tộc Việt Nam",
+          "knowledge": [
+            {
+              "name": "Trình bày được nét chính về đời sống vật chất của cộng đồng các dân tộc Việt Nam.",
+              "cognitiveLevel": "Understand"
+            },
+            {
+              "name": "Nêu được nét chính về đời sống tinh thần của cộng đồng các dân tộc Việt Nam.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        },
+        {
+          "name": "Bài 13: Đời sống vật chất và tinh thần của cộng đồng các dân tộc Việt Nam",
+          "knowledge": [
+            {
+              "name": "Nêu được nét chính về sự hình thành khối đại đoàn kết dân tộc trong lịch sử Việt Nam.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được vai trò và tầm quan trọng của khối đại đoàn kết dân tộc trong lịch sử dựng nước, giữ nước và trong sự nghiệp xây dựng, bảo vệ Tổ quốc hiện nay.",
+              "cognitiveLevel": "Recognize"
+            },
+            {
+              "name": "Nêu được quan điểm nhất quán của Đảng, Nhà nước về chính sách dân tộc. Nêu được nội dung cơ bản trong chính sách dân tộc của Đảng và Nhà nước hiện nay.",
+              "cognitiveLevel": "Recognize"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

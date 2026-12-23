@@ -1,0 +1,176 @@
+{
+  "seriesCode": "cd",
+  "subjectSlug": "tieng-anh",
+  "grade": 10,
+  "programLabel": "Tiếng Anh",
+  "chapters": [
+    {
+      "name": "Unit 1: People",
+      "lessons": [
+        {
+          "name": "Unit 1: People",
+          "knowledge": [
+            {
+              "name": "People",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 2: A Day in the Life",
+      "lessons": [
+        {
+          "name": "Unit 2: A Day in the Life",
+          "knowledge": [
+            {
+              "name": "A Day in the Life",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 3: Going Places",
+      "lessons": [
+        {
+          "name": "Unit 3: Going Places",
+          "knowledge": [
+            {
+              "name": "Going Places",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 4: Food",
+      "lessons": [
+        {
+          "name": "Unit 4: Food",
+          "knowledge": [
+            {
+              "name": "Food",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 5: Sports",
+      "lessons": [
+        {
+          "name": "Unit 5: Sports",
+          "knowledge": [
+            {
+              "name": "Sports",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 6: Destinations",
+      "lessons": [
+        {
+          "name": "Unit 6: Destinations",
+          "knowledge": [
+            {
+              "name": "Destinations",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 7: Communication",
+      "lessons": [
+        {
+          "name": "Unit 7: Communication",
+          "knowledge": [
+            {
+              "name": "Unit 7: Communication",
+              "cognitiveLevel": "Apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 8: Making Plans",
+      "lessons": [
+        {
+          "name": "Unit 8: Making Plans",
+          "knowledge": [
+            {
+              "name": "Making Plans",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 9: Types of Clothing",
+      "lessons": [
+        {
+          "name": "Unit 9: Types of Clothing",
+          "knowledge": [
+            {
+              "name": "Types of Clothing",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 10: Lifestyles",
+      "lessons": [
+        {
+          "name": "Unit 10: Lifestyles",
+          "knowledge": [
+            {
+              "name": "Lifestyles",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 11: Achievements",
+      "lessons": [
+        {
+          "name": "Unit 11: Achievements",
+          "knowledge": [
+            {
+              "name": "Achievements",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Unit 12: Decisions",
+      "lessons": [
+        {
+          "name": "Unit 12: Decisions",
+          "knowledge": [
+            {
+              "name": "Decisions",
+              "cognitiveLevel": "Understand"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
